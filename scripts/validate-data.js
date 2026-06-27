@@ -255,7 +255,18 @@ for (const filePath of readMarkdownFiles(contentRoot)) {
     continue;
   }
 
-  const frontmatter = yaml.load(match[1]) || {};
+  // Parse frontmatter defensively: malformed YAML here (e.g. an unquoted
+  // scalar containing ": ") otherwise throws an uncaught YAMLException and
+  // aborts the whole build with a stack trace instead of a per-file error.
+  // This bites hardest on status: draft pages, whose frontmatter is still
+  // parsed even though Eleventy never renders them.
+  let frontmatter;
+  try {
+    frontmatter = yaml.load(match[1]) || {};
+  } catch (error) {
+    fail(`${relativePath}: invalid frontmatter YAML — ${error.message.split("\n")[0]}`);
+    continue;
+  }
   if (!contentStatuses.has(frontmatter.status)) {
     fail(`${relativePath}: status must be one of ${Array.from(contentStatuses).join(", ")}`);
   }
