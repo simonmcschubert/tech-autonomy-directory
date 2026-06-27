@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Stacks
+description: Recommended workspace software stacks for European SMB use cases.
+---
+
+<section class="section">
+  <div class="section-inner">
+    <p class="eyebrow">Recommended bundles</p>
+    <h1>Stacks</h1>
+    {% if directory.stacks.length %}
+      <div class="grid">
+        {% for stack in directory.stacks %}
+          <a class="card" href="/stacks/{{ stack.slug or stack.id | replace('stack_', '') | replace('_', '-') }}/">
+            <h2>{{ stack.name }}</h2>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No stacks have been added yet.</p>
+    {% endif %}
+  </div>
+</section>

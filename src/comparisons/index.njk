@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Comparisons
+description: Tool-vs-tool decision pages for European SMBs.
+---
+
+<section class="section">
+  <div class="section-inner">
+    <p class="eyebrow">Decisions</p>
+    <h1>Comparisons</h1>
+    {% if directory.comparisons.length %}
+      <div class="grid">
+        {% for comparison in directory.comparisons %}
+          <a class="card" href="/comparisons/{{ comparison.slug or comparison.id | replace('comparison_', '') | replace('_', '-') }}/">
+            <h2>{{ comparison.primary_question }}</h2>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No comparisons have been added yet.</p>
+    {% endif %}
+  </div>
+</section>

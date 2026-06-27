@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Tools
+description: Software tools evaluated for European SMB workspace decisions.
+---
+
+<section class="section">
+  <div class="section-inner">
+    <p class="eyebrow">Directory</p>
+    <h1>Tools</h1>
+    <p class="lead">Tool profiles will appear here as the dataset grows.</p>
+
+    {% if directory.tools.length %}
+      <div class="grid">
+        {% for tool in directory.tools %}
+          <a class="card" href="/tools/{{ tool.slug }}/">
+            <h2>{{ tool.name }}</h2>
+            <p>{{ tool.summary or "Profile in progress." }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No tools have been added yet. Add YAML files in <code>src/_data/tools/</code> to start generating profiles.</p>
+    {% endif %}
+  </div>
+</section>

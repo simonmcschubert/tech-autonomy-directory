@@ -1,0 +1,15 @@
+{% if breadcrumbs %}
+  <nav class="breadcrumbs" aria-label="Breadcrumbs">
+    <ol>
+      {% for crumb in breadcrumbs %}
+        <li>
+          {% if crumb.url and not loop.last %}
+            <a href="{{ crumb.url }}">{{ crumb.label }}</a>
+          {% else %}
+            <span>{{ crumb.label }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

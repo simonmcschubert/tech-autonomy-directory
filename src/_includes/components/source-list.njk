@@ -1,0 +1,13 @@
+{% if sources and sources.length %}
+  <section class="source-list" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <ul>
+      {% for source in sources %}
+        <li>
+          <a href="{{ source.url }}">{{ source.title }}</a>
+          <span>{{ source.publisher }}{% if source.accessed_at %}, accessed {{ source.accessed_at | readableDate }}{% endif %}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

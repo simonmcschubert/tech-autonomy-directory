@@ -1,0 +1,49 @@
+module.exports = function(eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+
+  eleventyConfig.addFilter("readableDate", function(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat("en", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    }).format(date);
+  });
+
+  eleventyConfig.addFilter("scoreLabel", function(score) {
+    if (!score || typeof score.value === "undefined") return "Not scored";
+    return `${score.value}/5`;
+  });
+
+  eleventyConfig.addFilter("findById", function(items, id) {
+    return (items || []).find((item) => item.id === id);
+  });
+
+  eleventyConfig.addFilter("where", function(items, key, value) {
+    return (items || []).filter((item) => item[key] === value);
+  });
+
+  eleventyConfig.addFilter("labelize", function(value) {
+    return String(value || "")
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  });
+
+  eleventyConfig.addShortcode("year", function() {
+    return new Date().getFullYear();
+  });
+
+  return {
+    dir: {
+      input: "src",
+      includes: "_includes",
+      data: "_data",
+      output: "_site"
+    },
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+    dataTemplateEngine: "njk"
+  };
+};

@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: directory.categories
+  size: 1
+  alias: category
+permalink: "/categories/{{ category.slug }}/"
+eleventyComputed:
+  title: "{{ category.name }}"
+  description: "{{ category.summary or category.buyer_question }}"
+---
+
+{% set tools = directory.tools | where("primary_category_id", category.id) %}
+
+<section class="section">
+  <div class="section-inner">
+    {% set breadcrumbs = [
+      { label: "Categories", url: "/categories/" },
+      { label: category.name }
+    ] %}
+    {% include "components/breadcrumbs.njk" %}
+
+    <p class="eyebrow">Category guide</p>
+    <h1>{{ category.buyer_question }}</h1>
+    <p class="lead">{{ category.summary }}</p>
+
+    {% set callout_label = "Current recommendation" %}
+    {% set callout_title = "Add the first researched recommendation here." %}
+    {% set callout_body = "This page is wired for the CRM cluster. Add tool data, scorecards, sources, and editorial notes to turn it into a decision guide." %}
+    {% include "components/recommendation-callout.njk" %}
+
+    <h2>Tools In This Category</h2>
+    {% if tools.length %}
+      <div class="grid">
+        {% for tool in tools %}
+          <a class="card" href="/tools/{{ tool.slug }}/">
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.summary or "Profile in progress." }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No tools have been added for this category yet.</p>
+    {% endif %}
+  </div>
+</section>

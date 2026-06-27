@@ -1,0 +1,13 @@
+{% if scores %}
+  <dl class="score-list">
+    {% for key, score in scores %}
+      <div class="score-list__item">
+        <dt>{{ key | labelize }}</dt>
+        <dd>
+          <strong>{{ score | scoreLabel }}</strong>
+          {% if score.reason %}<span>{{ score.reason }}</span>{% endif %}
+        </dd>
+      </div>
+    {% endfor %}
+  </dl>
+{% endif %}

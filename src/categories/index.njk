@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+title: Categories
+description: Category guides for European SMB software decisions.
+---
+
+<section class="section">
+  <div class="section-inner">
+    <p class="eyebrow">Buying guides</p>
+    <h1>Categories</h1>
+    <div class="grid">
+      {% for category in directory.categories %}
+        <a class="card" href="/categories/{{ category.slug }}/">
+          <h2>{{ category.name }}</h2>
+          <p>{{ category.summary or category.buyer_question }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

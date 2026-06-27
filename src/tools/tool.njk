@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: directory.tools
+  size: 1
+  alias: tool
+permalink: "/tools/{{ tool.slug }}/"
+eleventyComputed:
+  title: "{{ tool.name }}"
+  description: "{{ tool.summary or tool.name }}"
+---
+
+{% set vendor = directory.vendors | findById(tool.vendor_id) %}
+{% set category = directory.categories | findById(tool.primary_category_id) %}
+{% set scorecards = directory.scorecards | where("entity_id", tool.id) %}
+{% set scorecard = scorecards[0] %}
+
+<section class="section">
+  <div class="section-inner section-inner--reading">
+    {% set breadcrumbs = [
+      { label: "Tools", url: "/tools/" },
+      { label: tool.name }
+    ] %}
+    {% include "components/breadcrumbs.njk" %}
+
+    <p class="eyebrow">{{ category.name if category else "Tool profile" }}</p>
+    <h1>{{ tool.name }}</h1>
+    <p class="lead">{{ tool.summary or "This profile is ready for editorial content." }}</p>
+
+    <dl class="metadata">
+      {% if vendor %}<div><dt>Vendor</dt><dd>{{ vendor.name }}</dd></div>{% endif %}
+      <div><dt>Status</dt><dd>{{ tool.status }}</dd></div>
+      {% if tool.homepage_url %}<div><dt>Homepage</dt><dd><a href="{{ tool.homepage_url }}">{{ tool.homepage_url }}</a></dd></div>{% endif %}
+    </dl>
+
+    {% if scorecard %}
+      <h2>Score Summary</h2>
+      {% set scores = scorecard.scores %}
+      {% include "components/score-list.njk" %}
+    {% else %}
+      <p class="empty-state">No scorecard has been added yet.</p>
+    {% endif %}
+  </div>
+</section>
