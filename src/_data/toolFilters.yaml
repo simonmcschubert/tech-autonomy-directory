@@ -243,8 +243,8 @@ filter_groups:
               self_hostable: false
 
   - id: integrations
-    label: Integrations
-    description: Concrete integration surface available to buyers.
+    label: Agent surfaces
+    description: Concrete control surfaces available to buyers and agent-assisted workflows.
     filters:
       - id: api_access
         label: API access
@@ -259,6 +259,38 @@ filter_groups:
             label: Partial
           - value: false
             label: No
+
+      - id: webhook_support
+        label: Webhook support
+        type: tri_state
+        source:
+          entity: tool
+          field: agent_operability.webhook_support
+        options:
+          - value: true
+            label: Yes
+          - value: partial
+            label: Partial
+          - value: false
+            label: No
+          - value: unknown
+            label: Unknown
+
+      - id: audit_logs
+        label: Audit logs
+        type: tri_state
+        source:
+          entity: tool
+          field: agent_operability.audit_logs
+        options:
+          - value: true
+            label: Yes
+          - value: partial
+            label: Partial
+          - value: false
+            label: No
+          - value: unknown
+            label: Unknown
 
   - id: rating
     label: Rating
@@ -300,23 +332,77 @@ filter_groups:
           - value: 1
             label: 1 - Not suitable for GDPR use
 
-      - id: ai_readiness
-        label: AI readiness
+      - id: agent_readiness
+        label: Agent readiness
         type: minimum_score
         source:
           entity: scorecard
-          field: scores.ai_readiness.value
+          field: scores.agent_readiness.value
         options:
           - value: 5
-            label: 5 - Excellent AI readiness
+            label: 5 - Excellent agent readiness
           - value: 4
-            label: 4 - AI-ready
+            label: 4 - Agent-ready
           - value: 3
-            label: 3 - Some AI readiness
+            label: 3 - Some agent readiness
           - value: 2
-            label: 2 - Limited AI readiness
+            label: 2 - Limited agent readiness
           - value: 1
-            label: 1 - Poor AI readiness
+            label: 1 - Poor agent readiness
+
+      - id: agent_governance
+        label: Agent governance
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.agent_governance.value
+        options:
+          - value: 5
+            label: 5 - Excellent governance
+          - value: 4
+            label: 4 - Strong governance
+          - value: 3
+            label: 3 - Governable with setup
+          - value: 2
+            label: 2 - Limited governance
+          - value: 1
+            label: 1 - Poor governance
+
+      - id: agent_actionability
+        label: Agent actionability
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.agent_actionability.value
+        options:
+          - value: 5
+            label: 5 - Excellent actionability
+          - value: 4
+            label: 4 - Strong actionability
+          - value: 3
+            label: 3 - Useful action surface
+          - value: 2
+            label: 2 - Limited action surface
+          - value: 1
+            label: 1 - Poor action surface
+
+      - id: agent_recovery
+        label: Agent recovery
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.agent_recovery.value
+        options:
+          - value: 5
+            label: 5 - Excellent recovery
+          - value: 4
+            label: 4 - Strong recovery
+          - value: 3
+            label: 3 - Recoverable with process
+          - value: 2
+            label: 2 - Limited recovery
+          - value: 1
+            label: 1 - Poor recovery
 
       - id: modern_ui
         label: Modern UI

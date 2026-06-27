@@ -1,57 +1,126 @@
 ---
 layout: layouts/base.njk
 title: Tools
-description: Software tools evaluated for European SMB workspace decisions.
+description: Software tools evaluated for European SMB agent-ready workspace decisions.
 ---
 
 <section class="section">
   <div class="section-inner">
     <p class="eyebrow">Directory</p>
     <h1>Tools</h1>
-    <p class="lead">A structured directory of workspace tools, starting with CRM systems for European SMBs.</p>
-
-    <section class="directory-filters" aria-labelledby="directory-filters-heading">
-      <div class="directory-filters__header">
-        <h2 id="directory-filters-heading">Directory filters</h2>
-        <p>These are the filter definitions the tools directory will use for browsing, comparison, and later search experiences.</p>
-      </div>
-
-      <div class="filter-group-grid">
-        {% for group in toolFilters.filter_groups %}
-          <section class="filter-group" aria-labelledby="filter-group-{{ group.id }}">
-            <h3 id="filter-group-{{ group.id }}">{{ group.label }}</h3>
-            <p>{{ group.description }}</p>
-
-            <dl class="filter-list">
-              {% for filter in group.filters %}
-                <div class="filter-list__item">
-                  <dt>{{ filter.label }}</dt>
-                  <dd>
-                    <ul class="option-list" aria-label="{{ filter.label }} options">
-                      {% for option in filter.options %}
-                        <li>{{ option.label }}</li>
-                      {% endfor %}
-                    </ul>
-                  </dd>
-                </div>
-              {% endfor %}
-            </dl>
-          </section>
-        {% endfor %}
-      </div>
-    </section>
+    <p class="lead">A structured directory of workspace tools, starting with CRM systems evaluated for human use, agent readiness, governance, actionability, and recovery.</p>
 
     {% if directory.tools.length %}
-      <h2>All tools</h2>
-      <div class="grid">
-        {% for tool in directory.tools %}
-          {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
-          <a class="card" href="/tools/{{ tool.slug }}/">
-            <h2>{{ tool.name }}</h2>
-            <p>{{ toolContent.data.summary if toolContent else "Profile in progress." }}</p>
-          </a>
-        {% endfor %}
-      </div>
+      <section class="directory" data-tool-directory>
+        <div class="directory-toolbar" role="search">
+          <label for="tool-search">Search tools</label>
+          <input id="tool-search" type="search" data-tool-search placeholder="Search by name, vendor, or summary" autocomplete="off">
+        </div>
+
+        <div class="directory-layout">
+          <aside class="directory-sidebar" aria-labelledby="directory-filters-heading">
+            <div class="directory-filters__header">
+              <h2 id="directory-filters-heading">Filters</h2>
+              <button class="button button--secondary directory-reset" type="button" data-filter-reset>Reset</button>
+            </div>
+
+            <form class="directory-filters" data-filter-form>
+              {% for group in toolFilters.filter_groups %}
+                <fieldset class="filter-group">
+                  <legend>{{ group.label }}</legend>
+                  {% if group.description %}<p>{{ group.description }}</p>{% endif %}
+
+                  <div class="filter-list">
+                    {% for filter in group.filters %}
+                      <section class="filter-list__item" aria-labelledby="filter-{{ filter.id }}">
+                        <h3 id="filter-{{ filter.id }}">{{ filter.label }}</h3>
+                        <div class="option-list" aria-label="{{ filter.label }} options">
+                          {% for option in filter.options %}
+                            <label class="filter-option">
+                              <input type="checkbox" name="{{ filter.id }}" value="{{ option.value }}">
+                              <span>{{ option.label }}</span>
+                            </label>
+                          {% endfor %}
+                        </div>
+                      </section>
+                    {% endfor %}
+                  </div>
+                </fieldset>
+              {% endfor %}
+            </form>
+          </aside>
+
+          <section class="directory-results" aria-labelledby="directory-results-heading">
+            <div class="directory-results__header">
+              <h2 id="directory-results-heading">All tools</h2>
+              <p data-result-count>{{ directory.tools.length }} tools</p>
+            </div>
+
+            <div class="tool-grid" data-tool-results>
+              {% for tool in directory.tools %}
+                {% set vendor = directory.vendors | findById(tool.vendor_id) %}
+                {% set category = directory.categories | findById(tool.primary_category_id) %}
+                {% set scorecards = directory.scorecards | where("entity_id", tool.id) %}
+                {% set scorecard = scorecards[0] %}
+                {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
+                {% set summary = toolContent.data.summary if toolContent else "Profile in progress." %}
+                <article
+                  class="tool-card"
+                  data-tool-card
+                  data-name="{{ tool.name }}"
+                  data-vendor="{{ vendor.name if vendor else '' }}"
+                  data-summary="{{ summary }}"
+                  data-category="{{ tool.primary_category_id }}"
+                  data-min-employees="{{ tool.target_customer_size.min_employees if tool.target_customer_size else '' }}"
+                  data-max-employees="{{ tool.target_customer_size.max_employees if tool.target_customer_size else '' }}"
+                  data-launch-year="{{ tool.launch_year if tool.launch_year else 'unknown' }}"
+                  data-non-profit-discount="{{ tool.non_profit_discount.available if tool.non_profit_discount else 'unknown' }}"
+                  data-adoption-signal="{{ tool.adoption.signal if tool.adoption else 'unknown' }}"
+                  data-hosting-model="{{ tool.hosting_model | join(',') }}"
+                  data-hosting-region="{{ tool.hosting_regions | join(',') }}"
+                  data-license="{{ tool.license or 'unknown' }}"
+                  data-self-hostable="{{ tool.self_hostable }}"
+                  data-api-access="{{ tool.integrations.api if tool.integrations else 'unknown' }}"
+                  data-webhook-support="{{ tool.agent_operability.webhook_support if tool.agent_operability else 'unknown' }}"
+                  data-audit-logs="{{ tool.agent_operability.audit_logs if tool.agent_operability else 'unknown' }}"
+                  data-free-plan="{{ tool.free_plan if tool.free_plan else 'unknown' }}"
+                  data-directory-rating="{{ scorecard.scores.directory_rating.value if scorecard and scorecard.scores.directory_rating else '' }}"
+                  data-gdpr-conformity="{{ scorecard.scores.gdpr_conformity.value if scorecard and scorecard.scores.gdpr_conformity else '' }}"
+                  data-agent-readiness="{{ scorecard.scores.agent_readiness.value if scorecard and scorecard.scores.agent_readiness else '' }}"
+                  data-agent-governance="{{ scorecard.scores.agent_governance.value if scorecard and scorecard.scores.agent_governance else '' }}"
+                  data-agent-actionability="{{ scorecard.scores.agent_actionability.value if scorecard and scorecard.scores.agent_actionability else '' }}"
+                  data-agent-recovery="{{ scorecard.scores.agent_recovery.value if scorecard and scorecard.scores.agent_recovery else '' }}"
+                  data-modern-ui="{{ scorecard.scores.modern_ui.value if scorecard and scorecard.scores.modern_ui else '' }}"
+                  data-ease-of-use="{{ scorecard.scores.ease_of_use.value if scorecard and scorecard.scores.ease_of_use else '' }}"
+                  data-complexity="{{ scorecard.scores.complexity.value if scorecard and scorecard.scores.complexity else '' }}"
+                  data-lock-in-risk="{{ scorecard.scores.lock_in_risk.value if scorecard and scorecard.scores.lock_in_risk else '' }}"
+                  data-costs="{{ scorecard.scores.costs.value if scorecard and scorecard.scores.costs else '' }}"
+                >
+                  <div class="tool-card__body">
+                    <div>
+                      <p class="tool-card__meta">{{ category.name if category else "Tool" }}{% if vendor %} · {{ vendor.name }}{% endif %}</p>
+                      <h3><a href="/tools/{{ tool.slug }}/">{{ tool.name }}</a></h3>
+                      <p>{{ summary }}</p>
+                    </div>
+                    {% if scorecard %}
+                      <dl class="tool-card__scores">
+                        {% if scorecard.scores.directory_rating %}<div><dt>Rating</dt><dd>{{ scorecard.scores.directory_rating.value }}/5</dd></div>{% endif %}
+                        {% if scorecard.scores.agent_readiness %}<div><dt>Agent</dt><dd>{{ scorecard.scores.agent_readiness.value }}/5</dd></div>{% endif %}
+                        {% if scorecard.scores.agent_governance %}<div><dt>Governance</dt><dd>{{ scorecard.scores.agent_governance.value }}/5</dd></div>{% endif %}
+                      </dl>
+                    {% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+
+            <p class="empty-state directory-empty" data-empty-results hidden>No tools match the selected filters.</p>
+          </section>
+        </div>
+      </section>
+
+      <script type="application/json" id="tool-filter-data">{{ toolFilters | json | safe }}</script>
+      <script src="/assets/js/tools-directory.js" defer></script>
     {% else %}
       <p class="empty-state">No tools have been added yet. Add YAML files in <code>src/_data/tools/</code> to start generating profiles.</p>
     {% endif %}

@@ -31,6 +31,13 @@ module.exports = function(eleventyConfig) {
     return `${score.value}/5`;
   });
 
+  eleventyConfig.addFilter("json", function(value) {
+    return JSON.stringify(value ?? {})
+      .replace(/</g, "\\u003c")
+      .replace(/>/g, "\\u003e")
+      .replace(/&/g, "\\u0026");
+  });
+
   eleventyConfig.addFilter("findById", function(items, id) {
     return (items || []).find((item) => item.id === id);
   });
@@ -50,7 +57,10 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addFilter("labelize", function(value) {
     const labels = {
-      ai_readiness: "AI readiness",
+      agent_actionability: "Agent actionability",
+      agent_governance: "Agent governance",
+      agent_readiness: "Agent readiness",
+      agent_recovery: "Agent recovery",
       costs: "Costs",
       complexity: "Complexity",
       directory_rating: "Directory rating",
@@ -64,6 +74,14 @@ module.exports = function(eleventyConfig) {
     return String(value || "")
       .replace(/_/g, " ")
       .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  });
+
+  eleventyConfig.addFilter("formatValue", function(value) {
+    if (Array.isArray(value)) return value.map((item) => String(item).replace(/_/g, " ")).join(", ");
+    if (value === true) return "Yes";
+    if (value === false) return "No";
+    if (typeof value === "undefined" || value === null || value === "") return "Unknown";
+    return String(value).replace(/_/g, " ");
   });
 
   eleventyConfig.addShortcode("year", function() {

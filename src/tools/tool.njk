@@ -60,6 +60,38 @@ eleventyComputed:
       {{ toolContent.templateContent | safe }}
     {% endif %}
 
+    <h2>Agent Fit</h2>
+    <p>Agent fit measures whether this tool gives a small team usable data, stable action surfaces, approval boundaries, and recovery paths for delegated work.</p>
+
+    {% if scorecard %}
+      <div class="agent-score-grid">
+        {% for key in ["agent_readiness", "agent_governance", "agent_actionability", "agent_recovery"] %}
+          {% set score = scorecard.scores[key] %}
+          {% if score %}
+            <section>
+              <h3>{{ key | labelize }}</h3>
+              <p><strong>{{ score | scoreLabel }}</strong></p>
+              <p>{{ score.reason }}</p>
+            </section>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if tool.agent_operability %}
+      <h2>Agent Operability</h2>
+      <dl class="metadata">
+        <div><dt>API quality</dt><dd>{{ tool.agent_operability.api_quality | formatValue }}</dd></div>
+        <div><dt>Webhooks</dt><dd>{{ tool.agent_operability.webhook_support | formatValue }}</dd></div>
+        <div><dt>OAuth</dt><dd>{{ tool.agent_operability.oauth_support | formatValue }}</dd></div>
+        <div><dt>Granular permissions</dt><dd>{{ tool.agent_operability.granular_permissions | formatValue }}</dd></div>
+        <div><dt>Audit logs</dt><dd>{{ tool.agent_operability.audit_logs | formatValue }}</dd></div>
+        <div><dt>Reversible actions</dt><dd>{{ tool.agent_operability.reversible_actions | formatValue }}</dd></div>
+        <div><dt>Structured data quality</dt><dd>{{ tool.agent_operability.structured_data_quality | formatValue }}</dd></div>
+        <div><dt>Automation surfaces</dt><dd>{{ tool.agent_operability.automation_surfaces | formatValue }}</dd></div>
+      </dl>
+    {% endif %}
+
     {% if scorecard %}
       <h2>Score Summary</h2>
       {% set scores = scorecard.scores %}

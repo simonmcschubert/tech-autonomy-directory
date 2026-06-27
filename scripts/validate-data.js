@@ -16,6 +16,7 @@ const entityDirs = {
   sources: ["id", "source_type", "title", "url", "publisher", "accessed_at", "applies_to", "claim_types"],
   reviews: ["id", "entity_type", "entity_id", "reviewed_at", "review_status", "source_ids"],
   stacks: ["id", "name", "segment_id", "use_case_ids", "recommendations"],
+  "agent-workflows": ["id", "name", "slug", "segment_id", "use_case_id", "trigger", "required_surfaces", "recommended_tools", "delegation_boundary", "failure_modes"],
   comparisons: ["id", "tool_ids", "category_id", "primary_question", "recommended_for"],
   disclosures: ["id", "entity_type", "entity_id", "disclosure_type", "status"]
 };
@@ -101,12 +102,17 @@ const licenseValues = new Set([
   "CC0-1.0"
 ]);
 const availabilityValues = new Set([true, false, "unknown"]);
+const operabilityValues = new Set([true, false, "unknown", "none", "weak", "partial", "strong"]);
+const automationSurfaces = new Set(["api", "webhooks", "native_workflows", "zapier", "make", "n8n", "mcp", "browser_only"]);
 const adoptionSignals = new Set(["unknown", "niche", "growing", "established", "mainstream", "enterprise_standard"]);
 const contentStatuses = new Set(["draft", "online", "archive"]);
 const requiredScoreDimensions = [
   "directory_rating",
   "gdpr_conformity",
-  "ai_readiness",
+  "agent_readiness",
+  "agent_governance",
+  "agent_actionability",
+  "agent_recovery",
   "modern_ui",
   "ease_of_use",
   "complexity",
@@ -243,6 +249,37 @@ for (const tool of data.tools) {
   if (tool.adoption?.source_id) {
     requireKnownId(tool.__file, "adoption.source_id", tool.adoption.source_id);
   }
+  if (!tool.agent_operability) {
+    fail(`${tool.__file}: missing agent_operability`);
+  } else {
+    const requiredOperabilityFields = [
+      "api_quality",
+      "webhook_support",
+      "oauth_support",
+      "granular_permissions",
+      "audit_logs",
+      "sandbox_environment",
+      "bulk_actions",
+      "reversible_actions",
+      "structured_data_quality",
+      "natural_language_interface",
+      "mcp_support"
+    ];
+    for (const field of requiredOperabilityFields) {
+      if (!operabilityValues.has(tool.agent_operability[field])) {
+        fail(`${tool.__file}: agent_operability.${field} must be one of ${Array.from(operabilityValues).join(", ")}`);
+      }
+    }
+    if (!Array.isArray(tool.agent_operability.automation_surfaces) || tool.agent_operability.automation_surfaces.length === 0) {
+      fail(`${tool.__file}: agent_operability.automation_surfaces must be a non-empty list`);
+    } else {
+      for (const surface of tool.agent_operability.automation_surfaces) {
+        if (!automationSurfaces.has(surface)) {
+          fail(`${tool.__file}: agent_operability.automation_surfaces includes unsupported value "${surface}"`);
+        }
+      }
+    }
+  }
 }
 
 for (const useCase of data["use-cases"]) {
@@ -262,6 +299,33 @@ for (const review of data.reviews) {
 for (const comparison of data.comparisons) {
   requireIdList(comparison, "tool_ids");
   requireId(comparison, "category_id");
+}
+
+for (const workflow of data["agent-workflows"]) {
+  requireId(workflow, "segment_id");
+  requireId(workflow, "use_case_id");
+  if (!Array.isArray(workflow.required_surfaces) || workflow.required_surfaces.length === 0) {
+    fail(`${workflow.__file}: required_surfaces must be a non-empty list`);
+  }
+  for (const [role, recommendation] of Object.entries(workflow.recommended_tools || {})) {
+    if (!recommendation.tool_id) {
+      fail(`${workflow.__file}: recommended_tools.${role}.tool_id is required`);
+    } else {
+      requireKnownId(workflow.__file, `recommended_tools.${role}.tool_id`, recommendation.tool_id);
+    }
+    if (!recommendation.reason) {
+      fail(`${workflow.__file}: recommended_tools.${role}.reason is required`);
+    }
+  }
+  if (!Array.isArray(workflow.delegation_boundary?.agent_can) || workflow.delegation_boundary.agent_can.length === 0) {
+    fail(`${workflow.__file}: delegation_boundary.agent_can must be a non-empty list`);
+  }
+  if (!Array.isArray(workflow.delegation_boundary?.human_approval_required) || workflow.delegation_boundary.human_approval_required.length === 0) {
+    fail(`${workflow.__file}: delegation_boundary.human_approval_required must be a non-empty list`);
+  }
+  if (!Array.isArray(workflow.failure_modes) || workflow.failure_modes.length === 0) {
+    fail(`${workflow.__file}: failure_modes must be a non-empty list`);
+  }
 }
 
 for (const disclosure of data.disclosures) {

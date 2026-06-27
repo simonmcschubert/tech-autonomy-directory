@@ -1,0 +1,86 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: directory.agentWorkflows
+  size: 1
+  alias: workflow
+permalink: "/agent-workflows/{{ workflow.slug }}/"
+eleventyComputed:
+  title: "{{ workflow.name }}"
+  description: "{{ workflow.summary }}"
+---
+
+{% set segment = directory.segments | findById(workflow.segment_id) %}
+{% set useCase = directory.useCases | findById(workflow.use_case_id) %}
+
+<section class="section">
+  <div class="section-inner section-inner--reading">
+    {% set breadcrumbs = [
+      { label: "Agent Workflows", url: "/agent-workflows/" },
+      { label: workflow.name }
+    ] %}
+    {% include "components/breadcrumbs.njk" %}
+
+    <p class="eyebrow">Agent workflow</p>
+    <h1>{{ workflow.name }}</h1>
+    <p class="lead">{{ workflow.summary }}</p>
+
+    <dl class="metadata">
+      {% if segment %}<div><dt>Segment</dt><dd>{{ segment.name }}</dd></div>{% endif %}
+      {% if useCase %}<div><dt>Use case</dt><dd>{{ useCase.name }}</dd></div>{% endif %}
+      <div><dt>Trigger</dt><dd>{{ workflow.trigger.event | formatValue }}</dd></div>
+      <div><dt>Required surfaces</dt><dd>{{ workflow.required_surfaces | formatValue }}</dd></div>
+    </dl>
+
+    <h2>Recommended Tools</h2>
+    <div class="workflow-tool-list">
+      {% for role, recommendation in workflow.recommended_tools %}
+        {% set tool = directory.tools | findById(recommendation.tool_id) %}
+        {% set scorecard = (directory.scorecards | where("entity_id", recommendation.tool_id))[0] %}
+        <section class="workflow-tool">
+          <p class="eyebrow">{{ role | labelize }}</p>
+          <h3>{% if tool %}<a href="/tools/{{ tool.slug }}/">{{ tool.name }}</a>{% else %}{{ recommendation.tool_id }}{% endif %}</h3>
+          <p>{{ recommendation.reason }}</p>
+          {% if scorecard %}
+            <dl class="mini-score-list">
+              <div><dt>Agent readiness</dt><dd>{{ scorecard.scores.agent_readiness | scoreLabel }}</dd></div>
+              <div><dt>Governance</dt><dd>{{ scorecard.scores.agent_governance | scoreLabel }}</dd></div>
+              <div><dt>Actionability</dt><dd>{{ scorecard.scores.agent_actionability | scoreLabel }}</dd></div>
+              <div><dt>Recovery</dt><dd>{{ scorecard.scores.agent_recovery | scoreLabel }}</dd></div>
+            </dl>
+          {% endif %}
+        </section>
+      {% endfor %}
+    </div>
+
+    <div class="decision-grid">
+      <section>
+        <h2>Agent Can</h2>
+        <ul>
+          {% for item in workflow.delegation_boundary.agent_can %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Human Approval Required</h2>
+        <ul>
+          {% for item in workflow.delegation_boundary.human_approval_required %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <h2>Failure Modes</h2>
+    <ul>
+      {% for item in workflow.failure_modes %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Recovery Notes</h2>
+    <p>{{ workflow.recovery_notes }}</p>
+  </div>
+</section>

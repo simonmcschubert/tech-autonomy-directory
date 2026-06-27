@@ -1,0 +1,43 @@
+id: agent_workflow_crm_lead_enrichment
+name: Agent-assisted CRM lead enrichment
+slug: crm-lead-enrichment
+segment_id: segment_eu_smb
+use_case_id: usecase_small_service_business_crm
+summary: A supervised workflow where an agent researches a new qualified lead, drafts CRM updates, and queues follow-up recommendations for human review.
+trigger:
+  event: new_qualified_lead
+  source_tool_id: tool_pipedrive
+required_surfaces:
+  - api
+  - webhooks
+  - audit_logs
+  - human_approval
+recommended_tools:
+  crm:
+    tool_id: tool_attio
+    reason: Flexible records, structured relationship data, API access, and webhooks make it a strong base for supervised enrichment.
+  simple_sales_crm:
+    tool_id: tool_pipedrive
+    reason: Focused pipeline data and broad automation integrations make it practical for small teams that want simple deal hygiene.
+  suite_crm:
+    tool_id: tool_hubspot_crm
+    reason: Broad CRM and marketing surfaces support richer lead context when the team can manage the extra governance burden.
+delegation_boundary:
+  agent_can:
+    - Research company and contact context from approved sources.
+    - Draft CRM field updates for industry, size, source, notes, and next action.
+    - Suggest duplicate records for review.
+    - Prepare a follow-up task and message draft.
+  human_approval_required:
+    - Sending external messages.
+    - Changing deal stage.
+    - Merging or deleting records.
+    - Updating sensitive personal notes.
+    - Triggering downstream marketing automation.
+failure_modes:
+  - Incorrect or stale enrichment data.
+  - Duplicate lead or contact records.
+  - Overconfident next-action recommendations.
+  - Unapproved customer communication.
+  - Personal data stored without a clear purpose.
+recovery_notes: Keep enrichment drafts in a review queue, preserve field history where possible, export affected records before bulk updates, and limit the first rollout to one pipeline or lead source.

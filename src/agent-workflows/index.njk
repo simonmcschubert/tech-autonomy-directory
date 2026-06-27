@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Agent Workflows
+description: Practical delegated workflow guides for European SMBs choosing agent-ready workspace software.
+---
+
+<section class="section">
+  <div class="section-inner">
+    <p class="eyebrow">Delegated operations</p>
+    <h1>Agent Workflows</h1>
+    <p class="lead">Workflow guides for deciding what small European teams can safely delegate to agents, what needs approval, and which tools provide the right control surfaces.</p>
+
+    {% if directory.agentWorkflows.length %}
+      <div class="grid">
+        {% for workflow in directory.agentWorkflows %}
+          <a class="card" href="/agent-workflows/{{ workflow.slug }}/">
+            <h2>{{ workflow.name }}</h2>
+            <p>{{ workflow.summary }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No agent workflows have been added yet.</p>
+    {% endif %}
+  </div>
+</section>

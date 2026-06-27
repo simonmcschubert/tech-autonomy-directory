@@ -14,6 +14,7 @@ const folders = [
   "sources",
   "reviews",
   "stacks",
+  "agent-workflows",
   "comparisons",
   "disclosures"
 ];

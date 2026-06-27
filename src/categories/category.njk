@@ -25,6 +25,11 @@ eleventyComputed:
     <h1>{{ category.buyer_question }}</h1>
     <p class="lead">{{ categoryContent.data.summary if categoryContent else category.summary }}</p>
 
+    <section class="agent-band" aria-labelledby="agent-category-fit">
+      <h2 id="agent-category-fit">Agent Fit In This Category</h2>
+      <p>For CRM, agent fit depends less on a native AI button and more on clean records, stable APIs, webhooks, approval points, auditability, and a recovery path when an automated update is wrong.</p>
+    </section>
+
     {% if categoryContent and categoryContent.templateContent %}
       <div class="article">
         {{ categoryContent.templateContent | safe }}
@@ -41,9 +46,16 @@ eleventyComputed:
       <div class="grid">
         {% for tool in tools %}
           {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
+          {% set scorecard = (directory.scorecards | where("entity_id", tool.id))[0] %}
           <a class="card" href="/tools/{{ tool.slug }}/">
             <h3>{{ tool.name }}</h3>
             <p>{{ toolContent.data.summary if toolContent else "Profile in progress." }}</p>
+            {% if scorecard %}
+              <dl class="mini-score-list">
+                <div><dt>Agent readiness</dt><dd>{{ scorecard.scores.agent_readiness | scoreLabel }}</dd></div>
+                <div><dt>Recovery</dt><dd>{{ scorecard.scores.agent_recovery | scoreLabel }}</dd></div>
+              </dl>
+            {% endif %}
           </a>
         {% endfor %}
       </div>
