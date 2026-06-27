@@ -14,6 +14,10 @@ eleventyComputed:
 {% set category = directory.categories | findById(tool.primary_category_id) %}
 {% set scorecards = directory.scorecards | where("entity_id", tool.id) %}
 {% set scorecard = scorecards[0] %}
+{% set review = directory.reviews | findById(scorecard.review_id) if scorecard %}
+{% set sources = directory.sources | whereIdIn(review.source_ids) if review %}
+{% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
+{% set editorial = toolContent.data if toolContent else {} %}
 
 <section class="section">
   <div class="section-inner section-inner--reading">
@@ -25,13 +29,36 @@ eleventyComputed:
 
     <p class="eyebrow">{{ category.name if category else "Tool profile" }}</p>
     <h1>{{ tool.name }}</h1>
-    <p class="lead">{{ tool.summary or "This profile is ready for editorial content." }}</p>
+    <p class="lead">{{ editorial.summary or "This profile is ready for editorial content." }}</p>
 
     <dl class="metadata">
       {% if vendor %}<div><dt>Vendor</dt><dd>{{ vendor.name }}</dd></div>{% endif %}
       <div><dt>Status</dt><dd>{{ tool.status }}</dd></div>
+      {% if review %}<div><dt>Last reviewed</dt><dd>{{ review.reviewed_at | readableDate }}</dd></div>{% endif %}
       {% if tool.homepage_url %}<div><dt>Homepage</dt><dd><a href="{{ tool.homepage_url }}">{{ tool.homepage_url }}</a></dd></div>{% endif %}
     </dl>
+
+    {% if editorial.best_for or editorial.avoid_if %}
+      <div class="decision-grid">
+        {% if editorial.best_for %}
+          <section>
+            <h2>Best For</h2>
+            <p>{{ editorial.best_for }}</p>
+          </section>
+        {% endif %}
+        {% if editorial.avoid_if %}
+          <section>
+            <h2>Avoid If</h2>
+            <p>{{ editorial.avoid_if }}</p>
+          </section>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if toolContent and toolContent.templateContent %}
+      <h2>Practical Take</h2>
+      {{ toolContent.templateContent | safe }}
+    {% endif %}
 
     {% if scorecard %}
       <h2>Score Summary</h2>
@@ -40,5 +67,7 @@ eleventyComputed:
     {% else %}
       <p class="empty-state">No scorecard has been added yet.</p>
     {% endif %}
+
+    {% include "components/source-list.njk" %}
   </div>
 </section>

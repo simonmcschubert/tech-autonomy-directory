@@ -33,9 +33,10 @@ eleventyComputed:
     {% if tools.length %}
       <div class="grid">
         {% for tool in tools %}
+          {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
           <a class="card" href="/tools/{{ tool.slug }}/">
             <h3>{{ tool.name }}</h3>
-            <p>{{ tool.summary or "Profile in progress." }}</p>
+            <p>{{ toolContent.data.summary if toolContent else "Profile in progress." }}</p>
           </a>
         {% endfor %}
       </div>

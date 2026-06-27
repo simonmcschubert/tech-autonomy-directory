@@ -13,9 +13,10 @@ description: Software tools evaluated for European SMB workspace decisions.
     {% if directory.tools.length %}
       <div class="grid">
         {% for tool in directory.tools %}
+          {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
           <a class="card" href="/tools/{{ tool.slug }}/">
             <h2>{{ tool.name }}</h2>
-            <p>{{ tool.summary or "Profile in progress." }}</p>
+            <p>{{ toolContent.data.summary if toolContent else "Profile in progress." }}</p>
           </a>
         {% endfor %}
       </div>

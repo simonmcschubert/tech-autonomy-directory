@@ -25,6 +25,15 @@ module.exports = function(eleventyConfig) {
     return (items || []).filter((item) => item[key] === value);
   });
 
+  eleventyConfig.addFilter("whereIdIn", function(items, ids) {
+    const wanted = new Set(ids || []);
+    return (items || []).filter((item) => wanted.has(item.id));
+  });
+
+  eleventyConfig.addFilter("findContentForEntity", function(items, entityId) {
+    return (items || []).find((item) => item.data && item.data.entity_id === entityId);
+  });
+
   eleventyConfig.addFilter("labelize", function(value) {
     return String(value || "")
       .replace(/_/g, " ")
