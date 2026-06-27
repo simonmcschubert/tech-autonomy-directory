@@ -58,7 +58,12 @@ module.exports = function(eleventyConfig) {
   });
 
   eleventyConfig.addFilter("findContentForEntity", function(items, entityId) {
-    return (items || []).find((item) => item.data && item.data.entity_id === entityId);
+    // Tool and vendor content pages key on `entity_id`; category guide
+    // fragments key on `category_id` (per the documented content model). Match
+    // either so category guides render their body via category.njk. Entity ids
+    // are globally unique (enforced by validate-data.js), so there is no
+    // cross-type collision risk.
+    return (items || []).find((item) => item.data && (item.data.entity_id === entityId || item.data.category_id === entityId));
   });
 
   eleventyConfig.addFilter("labelize", function(value) {
