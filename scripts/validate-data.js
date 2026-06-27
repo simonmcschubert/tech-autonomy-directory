@@ -1,11 +1,14 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
+const { entityFolders, readYamlDir } = require("../lib/entities");
 
 const root = path.join(process.cwd(), "src", "_data");
 const contentRoot = path.join(process.cwd(), "src", "content");
 
-const entityDirs = {
+// Required fields per entity. Keys must stay in lockstep with the shared
+// entityFolders list (asserted below) so reading and validation never drift.
+const requiredFieldsByEntity = {
   vendors: ["id", "name", "website_url"],
   tools: ["id", "vendor_id", "name", "slug", "status", "primary_category_id", "homepage_url", "license", "launch_year", "non_profit_discount", "adoption"],
   categories: ["id", "name", "slug", "buyer_question"],
@@ -21,19 +24,6 @@ const entityDirs = {
   disclosures: ["id", "entity_type", "entity_id", "disclosure_type", "status"]
 };
 
-function readYamlDir(dirName) {
-  const dir = path.join(root, dirName);
-  if (!fs.existsSync(dir)) return [];
-
-  return fs.readdirSync(dir)
-    .filter((file) => file.endsWith(".yaml") || file.endsWith(".yml"))
-    .map((file) => {
-      const fullPath = path.join(dir, file);
-      const value = yaml.load(fs.readFileSync(fullPath, "utf8")) || {};
-      return { ...value, __file: path.relative(process.cwd(), fullPath) };
-    });
-}
-
 function fail(message) {
   errors.push(message);
 }
@@ -45,11 +35,23 @@ const toolFilters = fs.existsSync(toolFiltersPath)
   ? yaml.load(fs.readFileSync(toolFiltersPath, "utf8")) || {}
   : {};
 
-for (const dirName of Object.keys(entityDirs)) {
-  data[dirName] = readYamlDir(dirName);
+// Guard against the required-fields map and the shared folder list diverging.
+for (const folder of entityFolders) {
+  if (!requiredFieldsByEntity[folder]) {
+    fail(`validate-data.js: entity folder "${folder}" has no required-fields entry`);
+  }
+}
+for (const folder of Object.keys(requiredFieldsByEntity)) {
+  if (!entityFolders.includes(folder)) {
+    fail(`validate-data.js: required-fields entry "${folder}" is not a known entity folder`);
+  }
 }
 
-for (const [dirName, requiredFields] of Object.entries(entityDirs)) {
+for (const dirName of entityFolders) {
+  data[dirName] = readYamlDir(path.join(root, dirName), { attachFile: true });
+}
+
+for (const [dirName, requiredFields] of Object.entries(requiredFieldsByEntity)) {
   for (const item of data[dirName]) {
     for (const field of requiredFields) {
       if (typeof item[field] === "undefined" || item[field] === null || item[field] === "") {
@@ -120,6 +122,28 @@ const requiredScoreDimensions = [
   "costs"
 ];
 
+// Filter ids are a contract with src/assets/js/tools-directory.js, which
+// dispatches on filter.id. Non-score filters are handled by explicit branches
+// there (this set must mirror them); score filters derive a data-* attribute
+// and scorecard dimension from their id, so the id must be a real score
+// dimension. Renaming or mistyping a filter id therefore fails here instead of
+// silently matching nothing in the browser.
+const scoreFilterTypes = new Set(["minimum_score", "maximum_score"]);
+const clientHandledFilterIds = new Set([
+  "category",
+  "team_size",
+  "launch_year",
+  "non_profit_discount",
+  "adoption_signal",
+  "hosting_model",
+  "hosting_region",
+  "license",
+  "self_hosting",
+  "api_access",
+  "webhook_support",
+  "audit_logs"
+]);
+
 for (const group of toolFilters.filter_groups || []) {
   if (!group.id) fail("src/_data/toolFilters.yaml: filter group is missing an id");
   if (!group.label) fail(`src/_data/toolFilters.yaml: filter group "${group.id || "unknown"}" is missing a label`);
@@ -142,6 +166,19 @@ for (const group of toolFilters.filter_groups || []) {
     }
     if (!filter.source || !filterSourceEntities.has(filter.source.entity) || !filter.source.field) {
       fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" must include a supported source entity and field`);
+    }
+    if (filter.id) {
+      if (scoreFilterTypes.has(filter.type)) {
+        if (!requiredScoreDimensions.includes(filter.id)) {
+          fail(`src/_data/toolFilters.yaml: score filter "${filter.id}" must use a known score dimension as its id (${requiredScoreDimensions.join(", ")})`);
+        }
+        const expectedField = `scores.${filter.id}.value`;
+        if (filter.source && filter.source.field !== expectedField) {
+          fail(`src/_data/toolFilters.yaml: score filter "${filter.id}" must source "${expectedField}", not "${filter.source.field}"`);
+        }
+      } else if (!clientHandledFilterIds.has(filter.id)) {
+        fail(`src/_data/toolFilters.yaml: filter "${filter.id}" has no handler in tools-directory.js; add a branch there and to clientHandledFilterIds, or use a score-type filter`);
+      }
     }
     if (!Array.isArray(filter.options) || filter.options.length === 0) {
       fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" must include options`);

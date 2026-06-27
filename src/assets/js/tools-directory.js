@@ -82,6 +82,11 @@
       return card.dataset.freePlan === "true";
     }
 
+    // Score filter ids are snake_case score dimensions (e.g. agent_readiness)
+    // and map to the camelCase data-* attribute the card template emits
+    // (data-agent-readiness -> dataset.agentReadiness). validate-data.js
+    // enforces that every score filter id is a real dimension, so a rename
+    // fails the build rather than silently matching nothing here.
     const score = numberValue(card.dataset[filter.id.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase())]);
     const threshold = numberValue(value);
     if (score === null || threshold === null) return false;
