@@ -6,6 +6,18 @@
     <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
     <meta name="description" content="{{ description or site.description }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {% set pageTitle = title + " | " + site.name if title else site.name %}
+    {% set ogImage = site.url + (image or site.ogImage) %}
+    <meta property="og:type" content="{{ ogType or 'website' }}">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:title" content="{{ pageTitle }}">
+    <meta property="og:description" content="{{ description or site.description }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:image" content="{{ ogImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ pageTitle }}">
+    <meta name="twitter:description" content="{{ description or site.description }}">
+    <meta name="twitter:image" content="{{ ogImage }}">
     <link rel="stylesheet" href="/assets/css/main.css">
   </head>
   <body>

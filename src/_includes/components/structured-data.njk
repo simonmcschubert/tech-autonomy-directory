@@ -1,0 +1,68 @@
+{# JSON-LD structured data. Emit only what mirrors visible page content.
+   Included from templates where the relevant entities are already in scope:
+   - any page that sets `breadcrumbs` -> BreadcrumbList
+   - tool profiles (tool/vendor/category/scorecard/review) -> SoftwareApplication + Review
+   - editorial pages that set `articleSchema` -> Article #}
+
+{%- if breadcrumbs %}
+  {%- set crumbItems = [] %}
+  {%- for crumb in breadcrumbs %}
+    {%- set crumbItems = crumbItems.concat([{
+      "@type": "ListItem",
+      "position": loop.index,
+      "name": crumb.label,
+      "item": (site.url + crumb.url) if crumb.url else (site.url + page.url)
+    }]) %}
+  {%- endfor %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": crumbItems
+  } | json | safe }}</script>
+{%- endif %}
+
+{%- if tool %}
+  {%- set toolRating = scorecard.scores.directory_rating if scorecard %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": tool.name,
+    "applicationCategory": (category.name + " software") if category else "Business software",
+    "operatingSystem": "Web",
+    "url": tool.homepage_url,
+    "description": editorial.summary or tool.summary,
+    "publisher": { "@type": "Organization", "name": vendor.name, "url": vendor.website_url } if vendor else undefined,
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": toolRating.value,
+      "bestRating": 5,
+      "worstRating": 1,
+      "ratingCount": 1
+    } if toolRating else undefined,
+    "review": {
+      "@type": "Review",
+      "author": { "@type": "Organization", "name": site.name },
+      "datePublished": review.reviewed_at,
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": toolRating.value,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": toolRating.reason
+    } if (toolRating and review) else undefined
+  } | json | safe }}</script>
+{%- endif %}
+
+{%- if articleSchema %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": articleSchemaType or "Article",
+    "headline": title,
+    "description": summary or description,
+    "url": site.url + page.url,
+    "author": { "@type": "Organization", "name": site.name },
+    "publisher": { "@type": "Organization", "name": site.name },
+    "mainEntityOfPage": site.url + page.url
+  } | json | safe }}</script>
+{%- endif %}

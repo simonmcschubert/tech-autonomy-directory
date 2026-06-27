@@ -8,6 +8,10 @@ eleventyExcludeFromCollections: true
   {%- if item.url %}
   <url>
     <loc>{{ site.url }}{{ item.url }}</loc>
+    {%- set lastmod = item.date | isoDate %}
+    {%- if lastmod %}
+    <lastmod>{{ lastmod }}</lastmod>
+    {%- endif %}
   </url>
   {%- endif %}
 {%- endfor %}

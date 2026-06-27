@@ -26,6 +26,12 @@ module.exports = function(eleventyConfig) {
     }).format(date);
   });
 
+  eleventyConfig.addFilter("isoDate", function(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+  });
+
   eleventyConfig.addFilter("scoreLabel", function(score) {
     if (!score || typeof score.value === "undefined") return "Not scored";
     return `${score.value}/5`;

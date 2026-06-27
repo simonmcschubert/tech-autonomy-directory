@@ -11,5 +11,7 @@ layout: layouts/base.njk
     <h1>{{ title }}</h1>
     {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
     {{ content | safe }}
+    {% set articleSchema = true %}
+    {% include "components/structured-data.njk" %}
   </div>
 </article>
