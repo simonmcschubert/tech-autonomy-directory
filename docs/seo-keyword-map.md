@@ -75,7 +75,7 @@ No other conflicts are currently active. The tables below are structured to keep
 | 4 | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | AUTHORED (draft) |
 | 5 | Pipedrive vs Capsule | `/comparisons/pipedrive-vs-capsule/` | AUTHORED (draft) |
 | 6 | Attio vs folk | `/comparisons/attio-vs-folk/` | AUTHORED (draft) |
-| 7 | HubSpot vs monday CRM | `/comparisons/hubspot-vs-monday-crm/` | PLANNED |
+| 7 | HubSpot vs monday CRM | `/comparisons/hubspot-vs-monday-crm/` | AUTHORED (draft) |
 | 8 | Brevo CRM vs HubSpot | `/comparisons/brevo-crm-vs-hubspot-crm/` | PLANNED |
 | 9 | Zoho CRM alternative | `/alternatives/zoho-crm-alternative/` | PLANNED |
 | 10 | monday CRM alternative | `/alternatives/monday-crm-alternative/` | PLANNED |
