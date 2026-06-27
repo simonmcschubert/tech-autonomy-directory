@@ -1,0 +1,413 @@
+filter_groups:
+  - id: market
+    label: Market
+    description: Product category and buyer context.
+    filters:
+      - id: category
+        label: Category
+        type: multi_select
+        source:
+          entity: tool
+          field: primary_category_id
+        options:
+          - value: category_crm
+            label: CRM
+          - value: category_email_marketing
+            label: Email marketing
+          - value: category_customer_support
+            label: Customer support
+          - value: category_project_management
+            label: Project management
+          - value: category_workflow_automation
+            label: Workflow automation
+          - value: category_knowledge_management
+            label: Knowledge management
+          - value: category_ai_productivity
+            label: AI productivity
+          - value: category_accounting
+            label: Accounting
+          - value: category_hr
+            label: HR
+          - value: category_internal_communication
+            label: Internal communication
+          - value: category_worksace
+            label: Workspace
+
+      - id: team_size
+        label: Team size
+        type: multi_select
+        source:
+          entity: tool
+          field: target_customer_size
+        options:
+          - value: solo
+            label: Solo or founder-led
+            match:
+              min_employees_lte: 1
+          - value: small_team
+            label: 2-10 employees
+            match:
+              min_employees_lte: 10
+              max_employees_gte: 2
+          - value: growing_smb
+            label: 11-50 employees
+            match:
+              min_employees_lte: 50
+              max_employees_gte: 11
+          - value: established_smb
+            label: 51-150 employees
+            match:
+              min_employees_lte: 150
+              max_employees_gte: 51
+          - value: midmarket
+            label: 151-500 employees
+            match:
+              min_employees_lte: 500
+              max_employees_gte: 151
+          - value: enterprise
+            label: More than 500 employees
+            match:
+              max_employees_gte: 501
+
+      - id: launch_year
+        label: Launch year
+        type: multi_select
+        source:
+          entity: tool
+          field: launch_year
+        options:
+          - value: before_2010
+            label: Before 2010
+            match:
+              launch_year_lte: 2009
+          - value: 2010s
+            label: 2010-2019
+            match:
+              launch_year_gte: 2010
+              launch_year_lte: 2019
+          - value: 2020s
+            label: 2020 or later
+            match:
+              launch_year_gte: 2020
+          - value: unknown
+            label: Unknown
+            match:
+              launch_year: unknown
+
+      - id: non_profit_discount
+        label: Non-profit discount
+        type: tri_state
+        source:
+          entity: tool
+          field: non_profit_discount.available
+        options:
+          - value: true
+            label: Yes
+          - value: false
+            label: No
+          - value: unknown
+            label: Unknown
+
+      - id: adoption_signal
+        label: Popularity
+        type: multi_select
+        source:
+          entity: tool
+          field: adoption.signal
+        options:
+          - value: niche
+            label: Niche
+          - value: growing
+            label: Growing
+          - value: established
+            label: Established
+          - value: mainstream
+            label: Mainstream
+          - value: enterprise_standard
+            label: Enterprise standard
+          - value: unknown
+            label: Unknown
+
+  - id: deployment
+    label: Deployment and control
+    description: Hosting, data region, and practical ownership constraints.
+    filters:
+      - id: hosting_model
+        label: Hosting model
+        type: multi_select
+        source:
+          entity: tool
+          field: hosting_model
+        options:
+          - value: cloud
+            label: Cloud
+          - value: desktop
+            label: Desktop app
+          - value: on_premise
+            label: On-premise
+          - value: hybrid
+            label: Hybrid
+
+      - id: hosting_region
+        label: Hosting region
+        type: multi_select
+        source:
+          entity: tool
+          field: hosting_regions
+        options:
+          - value: eu
+            label: EU hosting
+          - value: eu_optional
+            label: EU hosting optional
+          - value: uk
+            label: UK hosting
+          - value: us
+            label: US hosting
+          - value: global
+            label: Global or unspecified
+
+      - id: license
+        label: License
+        type: multi_select
+        source:
+          entity: tool
+          field: license
+        options:
+          - value: proprietary
+            label: Proprietary
+          - value: MIT
+            label: MIT License
+          - value: Apache-2.0
+            label: Apache License 2.0
+          - value: GPL-2.0-only
+            label: GNU General Public License v2.0 only
+          - value: GPL-2.0-or-later
+            label: GNU General Public License v2.0 or later
+          - value: GPL-3.0-only
+            label: GNU General Public License v3.0 only
+          - value: GPL-3.0-or-later
+            label: GNU General Public License v3.0 or later
+          - value: LGPL-2.1-only
+            label: GNU Lesser General Public License v2.1 only
+          - value: LGPL-2.1-or-later
+            label: GNU Lesser General Public License v2.1 or later
+          - value: LGPL-3.0-only
+            label: GNU Lesser General Public License v3.0 only
+          - value: LGPL-3.0-or-later
+            label: GNU Lesser General Public License v3.0 or later
+          - value: AGPL-3.0-only
+            label: GNU Affero General Public License v3.0 only
+          - value: AGPL-3.0-or-later
+            label: GNU Affero General Public License v3.0 or later
+          - value: BSD-2-Clause
+            label: BSD 2-Clause License
+          - value: BSD-3-Clause
+            label: BSD 3-Clause License
+          - value: 0BSD
+            label: BSD Zero Clause License
+          - value: ISC
+            label: ISC License
+          - value: MPL-2.0
+            label: Mozilla Public License 2.0
+          - value: EPL-2.0
+            label: Eclipse Public License 2.0
+          - value: EUPL-1.2
+            label: European Union Public License 1.2
+          - value: CDDL-1.0
+            label: Common Development and Distribution License 1.0
+          - value: CDDL-1.1
+            label: Common Development and Distribution License 1.1
+          - value: Artistic-2.0
+            label: Artistic License 2.0
+          - value: Zlib
+            label: zlib License
+          - value: Unlicense
+            label: The Unlicense
+          - value: CC0-1.0
+            label: Creative Commons Zero v1.0 Universal
+
+      - id: self_hosting
+        label: Self-hosting
+        type: multi_select
+        source:
+          entity: tool
+          field: self_hostable
+        options:
+          - value: self_hostable
+            label: Self-hostable
+            match:
+              self_hostable: true
+          - value: managed_only
+            label: Managed SaaS only
+            match:
+              self_hostable: false
+
+  - id: integrations
+    label: Integrations
+    description: Concrete integration surface available to buyers.
+    filters:
+      - id: api_access
+        label: API access
+        type: tri_state
+        source:
+          entity: tool
+          field: integrations.api
+        options:
+          - value: true
+            label: Yes
+          - value: partial
+            label: Partial
+          - value: false
+            label: No
+
+  - id: rating
+    label: Rating
+    description: Directory ratings based on the full published 1-5 evaluation scale.
+    filters:
+      - id: directory_rating
+        label: Directory rating
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.directory_rating.value
+        options:
+          - value: 5
+            label: 5 - Excellent
+          - value: 4
+            label: 4 - Strong
+          - value: 3
+            label: 3 - Usable
+          - value: 2
+            label: 2 - Weak
+          - value: 1
+            label: 1 - Poor
+
+      - id: gdpr_conformity
+        label: GDPR conformity
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.gdpr_conformity.value
+        options:
+          - value: 5
+            label: 5 - Strong GDPR suitability
+          - value: 4
+            label: 4 - Likely suitable with standard setup
+          - value: 3
+            label: 3 - Requires buyer diligence
+          - value: 2
+            label: 2 - Significant GDPR concerns
+          - value: 1
+            label: 1 - Not suitable for GDPR use
+
+      - id: ai_readiness
+        label: AI readiness
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.ai_readiness.value
+        options:
+          - value: 5
+            label: 5 - Excellent AI readiness
+          - value: 4
+            label: 4 - AI-ready
+          - value: 3
+            label: 3 - Some AI readiness
+          - value: 2
+            label: 2 - Limited AI readiness
+          - value: 1
+            label: 1 - Poor AI readiness
+
+      - id: modern_ui
+        label: Modern UI
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.modern_ui.value
+        options:
+          - value: 5
+            label: 5 - Excellent modern UI
+          - value: 4
+            label: 4 - Modern UI
+          - value: 3
+            label: 3 - Usable UI
+          - value: 2
+            label: 2 - Dated UI
+          - value: 1
+            label: 1 - Poor UI
+
+      - id: ease_of_use
+        label: Ease of use
+        type: minimum_score
+        source:
+          entity: scorecard
+          field: scores.ease_of_use.value
+        options:
+          - value: 5
+            label: 5 - Very easy to use
+          - value: 4
+            label: 4 - Easy to use
+          - value: 3
+            label: 3 - Manageable
+          - value: 2
+            label: 2 - Hard to use
+          - value: 1
+            label: 1 - Very hard to use
+
+      - id: complexity
+        label: Complexity
+        type: maximum_score
+        source:
+          entity: scorecard
+          field: scores.complexity.value
+        options:
+          - value: 1
+            label: 1 - Very low complexity
+          - value: 2
+            label: 2 - Low complexity
+          - value: 3
+            label: 3 - Manageable complexity
+          - value: 4
+            label: 4 - High complexity
+          - value: 5
+            label: 5 - Very high complexity
+
+      - id: lock_in_risk
+        label: Lock-in risk
+        type: maximum_score
+        source:
+          entity: scorecard
+          field: scores.lock_in_risk.value
+        options:
+          - value: 1
+            label: 1 - Very low lock-in risk
+          - value: 2
+            label: 2 - Lower lock-in risk
+          - value: 3
+            label: 3 - Manageable lock-in risk
+          - value: 4
+            label: 4 - High lock-in risk
+          - value: 5
+            label: 5 - Very high lock-in risk
+
+      - id: costs
+        label: Costs
+        type: maximum_score
+        source:
+          entity: scorecard
+          field: scores.costs.value
+        options:
+          - value: free
+            label: Free
+            match:
+              free_plan: true
+          - value: 1
+            label: 1 - Very low cost
+          - value: 2
+            label: 2 - Low cost
+          - value: 3
+            label: 3 - Moderate cost
+          - value: 4
+            label: 4 - High cost
+          - value: 5
+            label: 5 - Very high cost

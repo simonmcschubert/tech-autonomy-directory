@@ -184,7 +184,7 @@ Minimum content:
 - Tool name
 - Category
 - One-sentence best-for
-- Key badges: EU fit, complexity, lock-in, last reviewed
+- Key badges: directory rating, complexity, lock-in, last reviewed
 - Link to profile
 
 Do not overload cards with every score. Use cards for selection; use profiles for detail.
@@ -195,7 +195,7 @@ Purpose: show a score with meaning.
 
 Format:
 
-`EU fit: 3/5 - usable with caveats`
+`Directory rating: 3/5 - usable with caveats`
 
 Rules:
 
@@ -257,7 +257,7 @@ Initial filters:
 
 - Category
 - Use case
-- EU fit
+- Directory rating
 - Self-hostable
 - Open source
 - Complexity

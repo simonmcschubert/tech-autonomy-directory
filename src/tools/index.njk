@@ -8,9 +8,41 @@ description: Software tools evaluated for European SMB workspace decisions.
   <div class="section-inner">
     <p class="eyebrow">Directory</p>
     <h1>Tools</h1>
-    <p class="lead">Tool profiles will appear here as the dataset grows.</p>
+    <p class="lead">A structured directory of workspace tools, starting with CRM systems for European SMBs.</p>
+
+    <section class="directory-filters" aria-labelledby="directory-filters-heading">
+      <div class="directory-filters__header">
+        <h2 id="directory-filters-heading">Directory filters</h2>
+        <p>These are the filter definitions the tools directory will use for browsing, comparison, and later search experiences.</p>
+      </div>
+
+      <div class="filter-group-grid">
+        {% for group in toolFilters.filter_groups %}
+          <section class="filter-group" aria-labelledby="filter-group-{{ group.id }}">
+            <h3 id="filter-group-{{ group.id }}">{{ group.label }}</h3>
+            <p>{{ group.description }}</p>
+
+            <dl class="filter-list">
+              {% for filter in group.filters %}
+                <div class="filter-list__item">
+                  <dt>{{ filter.label }}</dt>
+                  <dd>
+                    <ul class="option-list" aria-label="{{ filter.label }} options">
+                      {% for option in filter.options %}
+                        <li>{{ option.label }}</li>
+                      {% endfor %}
+                    </ul>
+                  </dd>
+                </div>
+              {% endfor %}
+            </dl>
+          </section>
+        {% endfor %}
+      </div>
+    </section>
 
     {% if directory.tools.length %}
+      <h2>All tools</h2>
       <div class="grid">
         {% for tool in directory.tools %}
           {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}

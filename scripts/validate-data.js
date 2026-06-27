@@ -6,7 +6,7 @@ const root = path.join(process.cwd(), "src", "_data");
 
 const entityDirs = {
   vendors: ["id", "name", "website_url"],
-  tools: ["id", "vendor_id", "name", "slug", "status", "primary_category_id", "homepage_url"],
+  tools: ["id", "vendor_id", "name", "slug", "status", "primary_category_id", "homepage_url", "license", "launch_year", "non_profit_discount", "adoption"],
   categories: ["id", "name", "slug", "buyer_question"],
   capabilities: ["id", "name", "capability_group"],
   "use-cases": ["id", "name", "category_ids", "segment_ids"],
@@ -38,6 +38,10 @@ function fail(message) {
 
 const errors = [];
 const data = {};
+const toolFiltersPath = path.join(root, "toolFilters.yaml");
+const toolFilters = fs.existsSync(toolFiltersPath)
+  ? yaml.load(fs.readFileSync(toolFiltersPath, "utf8")) || {}
+  : {};
 
 for (const dirName of Object.keys(entityDirs)) {
   data[dirName] = readYamlDir(dirName);
@@ -64,6 +68,99 @@ for (const [dirName, items] of Object.entries(data)) {
   }
 }
 
+const filterTypes = new Set(["multi_select", "boolean", "tri_state", "minimum_score", "maximum_score"]);
+const filterSourceEntities = new Set(["tool", "scorecard"]);
+const filterIds = new Map();
+const licenseValues = new Set([
+  "proprietary",
+  "MIT",
+  "Apache-2.0",
+  "GPL-2.0-only",
+  "GPL-2.0-or-later",
+  "GPL-3.0-only",
+  "GPL-3.0-or-later",
+  "LGPL-2.1-only",
+  "LGPL-2.1-or-later",
+  "LGPL-3.0-only",
+  "LGPL-3.0-or-later",
+  "AGPL-3.0-only",
+  "AGPL-3.0-or-later",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "0BSD",
+  "ISC",
+  "MPL-2.0",
+  "EPL-2.0",
+  "EUPL-1.2",
+  "CDDL-1.0",
+  "CDDL-1.1",
+  "Artistic-2.0",
+  "Zlib",
+  "Unlicense",
+  "CC0-1.0"
+]);
+const availabilityValues = new Set([true, false, "unknown"]);
+const adoptionSignals = new Set(["unknown", "niche", "growing", "established", "mainstream", "enterprise_standard"]);
+const requiredScoreDimensions = [
+  "directory_rating",
+  "gdpr_conformity",
+  "ai_readiness",
+  "modern_ui",
+  "ease_of_use",
+  "complexity",
+  "lock_in_risk",
+  "costs"
+];
+
+for (const group of toolFilters.filter_groups || []) {
+  if (!group.id) fail("src/_data/toolFilters.yaml: filter group is missing an id");
+  if (!group.label) fail(`src/_data/toolFilters.yaml: filter group "${group.id || "unknown"}" is missing a label`);
+  if (!Array.isArray(group.filters) || group.filters.length === 0) {
+    fail(`src/_data/toolFilters.yaml: filter group "${group.id || "unknown"}" must include filters`);
+    continue;
+  }
+
+  for (const filter of group.filters) {
+    if (!filter.id) fail(`src/_data/toolFilters.yaml: filter in group "${group.id}" is missing an id`);
+    if (!filter.label) fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" is missing a label`);
+    if (!filterTypes.has(filter.type)) {
+      fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" has unsupported type "${filter.type}"`);
+    }
+    if (filter.id) {
+      if (filterIds.has(filter.id)) {
+        fail(`src/_data/toolFilters.yaml: duplicate filter id "${filter.id}" also found in group "${filterIds.get(filter.id)}"`);
+      }
+      filterIds.set(filter.id, group.id);
+    }
+    if (!filter.source || !filterSourceEntities.has(filter.source.entity) || !filter.source.field) {
+      fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" must include a supported source entity and field`);
+    }
+    if (!Array.isArray(filter.options) || filter.options.length === 0) {
+      fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" must include options`);
+      continue;
+    }
+
+    const optionValues = new Set();
+    for (const option of filter.options) {
+      if (typeof option.value === "undefined" || option.value === null || option.value === "") {
+        fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" has an option without a value`);
+      }
+      if (!option.label) {
+        fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" has an option without a label`);
+      }
+      const optionValueKey = String(option.value);
+      if (optionValues.has(optionValueKey)) {
+        fail(`src/_data/toolFilters.yaml: filter "${filter.id || "unknown"}" has duplicate option value "${optionValueKey}"`);
+      }
+      optionValues.add(optionValueKey);
+    }
+  }
+}
+
+if (!Array.isArray(toolFilters.filter_groups) || toolFilters.filter_groups.length === 0) {
+  fail("src/_data/toolFilters.yaml: missing filter_groups");
+}
+
 function requireId(item, field) {
   const value = item[field];
   if (value && !ids.has(value)) {
@@ -84,10 +181,37 @@ function requireIdList(item, field) {
   }
 }
 
+function requireKnownId(file, field, value) {
+  if (value && !ids.has(value)) {
+    fail(`${file}: "${field}" references missing id "${value}"`);
+  }
+}
+
 for (const tool of data.tools) {
   requireId(tool, "vendor_id");
   requireId(tool, "primary_category_id");
   requireIdList(tool, "secondary_category_ids");
+  if (tool.license && !licenseValues.has(tool.license)) {
+    fail(`${tool.__file}: license "${tool.license}" is not an allowed value`);
+  }
+  if (tool.launch_year !== "unknown" && (!Number.isInteger(tool.launch_year) || tool.launch_year < 1970 || tool.launch_year > 2100)) {
+    fail(`${tool.__file}: launch_year must be a four-digit year or "unknown"`);
+  }
+  if (!tool.non_profit_discount || !availabilityValues.has(tool.non_profit_discount.available)) {
+    fail(`${tool.__file}: non_profit_discount.available must be true, false, or "unknown"`);
+  }
+  if (tool.non_profit_discount?.source_id) {
+    requireKnownId(tool.__file, "non_profit_discount.source_id", tool.non_profit_discount.source_id);
+  }
+  if (!tool.adoption || !adoptionSignals.has(tool.adoption.signal)) {
+    fail(`${tool.__file}: adoption.signal must be one of ${Array.from(adoptionSignals).join(", ")}`);
+  }
+  if (typeof tool.adoption?.claimed_customer_count !== "undefined" && tool.adoption.claimed_customer_count !== null && (!Number.isInteger(tool.adoption.claimed_customer_count) || tool.adoption.claimed_customer_count < 1)) {
+    fail(`${tool.__file}: adoption.claimed_customer_count must be a positive integer when present`);
+  }
+  if (tool.adoption?.source_id) {
+    requireKnownId(tool.__file, "adoption.source_id", tool.adoption.source_id);
+  }
 }
 
 for (const useCase of data["use-cases"]) {
@@ -128,6 +252,12 @@ for (const [dirName, items] of Object.entries(data)) {
 for (const scorecard of data.scorecards) {
   requireId(scorecard, "entity_id");
   requireId(scorecard, "review_id");
+
+  for (const dimension of requiredScoreDimensions) {
+    if (!scorecard.scores?.[dimension]) {
+      fail(`${scorecard.__file}: missing required score "${dimension}"`);
+    }
+  }
 
   for (const [dimension, score] of Object.entries(scorecard.scores || {})) {
     if (!Number.isInteger(score.value) || score.value < 1 || score.value > 5) {

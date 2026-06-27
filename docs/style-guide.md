@@ -39,14 +39,13 @@ The product is a practical decision system for European SMBs choosing workspace 
 
 Every page should make the European SMB lens visible:
 
-- GDPR clarity
-- EU fit
+- GDPR conformity
+- Directory rating
 - Implementation complexity
 - Maintenance burden
 - AI readiness
-- Automation fit
 - Lock-in risk
-- Cost fit
+- Costs
 - Small-team usability
 
 European tools should be preferred when they are genuinely strong. Mainstream tools should still be recommended when they are the better practical choice. Do not turn geography into ideology.
@@ -131,7 +130,7 @@ Common intents:
 | "HubSpot alternative" | Alternative page | Replacement options and trade-offs |
 | "HubSpot vs Pipedrive" | Comparison page | Decision between named tools |
 | "GDPR compliant CRM" | Compliance guide | Risk-aware shortlist |
-| "n8n vs Make" | Comparison page | Automation fit by team type |
+| "n8n vs Make" | Comparison page | Automation needs by team type |
 | "best knowledge base software" | Category guide | Best tool by workflow |
 
 ## Answer-First Structure
@@ -285,7 +284,7 @@ Use source language carefully:
 - Say "the product documentation states" for documented feature behavior.
 - Say "we found" only when the team has directly reviewed or tested something.
 - Say "appears to" when evidence is incomplete.
-- Do not overstate GDPR compliance. Prefer specific claims about DPA availability, EU hosting options, subprocessors, SCCs, data residency, and admin controls.
+- Do not certify GDPR compliance. Prefer specific claims about DPA availability, EU hosting options, subprocessors, SCCs, data residency, admin controls, and where buyer configuration or legal review is still needed.
 
 ## Recommendations
 
@@ -320,11 +319,11 @@ Recommended columns:
 - Avoid if
 - Setup effort
 - Admin burden
-- GDPR clarity
-- Automation fit
+- GDPR conformity
+- Integration needs
 - AI readiness
 - Lock-in risk
-- Cost fit
+- Costs
 
 Keep table cells short. Add explanation below the table for nuance.
 
@@ -350,7 +349,7 @@ Required sections:
 - GDPR and data handling
 - Setup and maintenance burden
 - AI and automation fit
-- Pricing and cost fit
+- Pricing and cost level
 - Alternatives
 - Sources
 - Last reviewed

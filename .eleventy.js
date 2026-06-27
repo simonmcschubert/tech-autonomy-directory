@@ -35,6 +35,18 @@ module.exports = function(eleventyConfig) {
   });
 
   eleventyConfig.addFilter("labelize", function(value) {
+    const labels = {
+      ai_readiness: "AI readiness",
+      costs: "Costs",
+      complexity: "Complexity",
+      directory_rating: "Directory rating",
+      ease_of_use: "Ease of use",
+      gdpr_conformity: "GDPR conformity",
+      lock_in_risk: "Lock-in risk",
+      modern_ui: "Modern UI"
+    };
+    if (labels[value]) return labels[value];
+
     return String(value || "")
       .replace(/_/g, " ")
       .replace(/\b\w/g, (letter) => letter.toUpperCase());

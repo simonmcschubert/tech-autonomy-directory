@@ -43,13 +43,13 @@ If those questions feel tedious, that is the point. CRM success is mostly made o
 
 ## European SMB Buying Criteria
 
-### GDPR clarity
+### GDPR conformity
 
-For European teams, GDPR clarity should be assessed before the team starts importing customer history. Look for a public privacy policy, DPA, subprocessor list, data-region information, export options, and clear account-level controls. This directory scores GDPR clarity as practical buyer confidence, not legal advice.
+For European teams, GDPR suitability should be assessed before the team starts importing customer history. Look for a public privacy policy, DPA, subprocessor list, data-region information, export options, and clear account-level controls. This directory scores GDPR conformity as practical suitability for GDPR-conscious use, not legal certification.
 
-### EU fit
+### European buyer context
 
-EU fit is broader than vendor headquarters. A European vendor can still be a weak operational fit, and a US vendor can be the pragmatic choice. Consider jurisdiction, data hosting options, European customer relevance, legal-document maturity, billing, local partner ecosystem, and whether the tool matches how small European teams actually operate.
+European buyer context is broader than vendor headquarters. A European vendor can still be a weak practical choice, and a US vendor can be the pragmatic option. Consider jurisdiction, data hosting options, European customer relevance, legal-document maturity, billing, local partner ecosystem, and whether the tool matches how small European teams actually operate.
 
 ### Complexity
 

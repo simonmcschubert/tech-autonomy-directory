@@ -76,6 +76,17 @@ secondary_category_ids:
   - category_customer_support
 homepage_url: https://www.hubspot.com/products/crm
 pricing_url: https://...
+license: proprietary
+launch_year: unknown
+non_profit_discount:
+  available: unknown
+  details:
+  source_id:
+adoption:
+  signal: unknown
+  claimed_customer_count:
+  source_id:
+  notes: Replace with sourced evidence before publishing as a factual claim.
 ```
 
 Recommended fields:
@@ -88,6 +99,7 @@ hosting_regions:
   - eu_optional
 open_source: false
 self_hostable: false
+free_plan: true
 target_customer_size:
   min_employees: 1
   max_employees: 200
@@ -102,6 +114,81 @@ data_export:
   api: true
   notes: Export depth depends on object type and plan.
 ```
+
+License values should use stable option IDs:
+
+- `proprietary`
+- `MIT`
+- `Apache-2.0`
+- `GPL-2.0-only`
+- `GPL-2.0-or-later`
+- `GPL-3.0-only`
+- `GPL-3.0-or-later`
+- `LGPL-2.1-only`
+- `LGPL-2.1-or-later`
+- `LGPL-3.0-only`
+- `LGPL-3.0-or-later`
+- `AGPL-3.0-only`
+- `AGPL-3.0-or-later`
+- `BSD-2-Clause`
+- `BSD-3-Clause`
+- `0BSD`
+- `ISC`
+- `MPL-2.0`
+- `EPL-2.0`
+- `EUPL-1.2`
+- `CDDL-1.0`
+- `CDDL-1.1`
+- `Artistic-2.0`
+- `Zlib`
+- `Unlicense`
+- `CC0-1.0`
+
+`launch_year` should be a four-digit year or `unknown`.
+
+`non_profit_discount.available` values:
+
+- `true`
+- `false`
+- `unknown`
+
+`adoption.signal` values:
+
+- `unknown`
+- `niche`
+- `growing`
+- `established`
+- `mainstream`
+- `enterprise_standard`
+
+Popularity claims should be stored as sourced adoption evidence, not unsourced ranking input. Use `adoption.claimed_customer_count` only when a source supports the number.
+
+### Tool Filters
+
+Represents the public browsing contract for the tools directory. Filter definitions live in `src/_data/toolFilters.yaml` so directory templates, client-side enhancements, and future database queries can share the same IDs and option vocabulary.
+
+Each filter should define:
+
+```yaml
+id: hosting_region
+label: Hosting region
+type: multi_select
+source:
+  entity: tool
+  field: hosting_regions
+options:
+  - value: eu
+    label: EU hosting
+```
+
+Initial filter groups:
+
+- Market: category, target team size, launch year, non-profit discount, and adoption signal.
+- Deployment and control: hosting model, hosting region, license, and self-hosting.
+- Integrations: API access.
+- Ratings: directory rating, GDPR conformity, AI readiness, modern UI, ease of use, complexity, lock-in risk, and costs.
+
+Filter option values should stay stable because they are intended for URLs, saved views, analytics, and later search indexes.
 
 ### Category
 
@@ -192,54 +279,54 @@ context:
   use_case_id: usecase_small_service_business_crm
 review_id: review_2026_06_hubspot_crm
 scores:
-  eu_fit:
+  directory_rating:
     value: 3
-    reason: Strong EU customer base, but US vendor and cloud-first hosting.
-  gdpr_clarity:
-    value: 4
-    reason: Public DPA and subprocessor documentation are available, but setup still requires buyer diligence.
-  operational_usefulness:
-    value: 5
-    reason: Strong fit for small teams that want CRM, forms, email, and reporting in one system.
+    reason: Powerful all-in-one CRM suite, but cost, lock-in, and GDPR diligence matter for small European teams.
+  gdpr_conformity:
+    value: 3
+    reason: Public DPA and subprocessor documentation are available, but the US-led cloud platform requires careful setup and data-flow review.
   ai_readiness:
     value: 4
     reason: AI features and integrations are developing quickly, with useful CRM context.
-  automation_fit:
+  modern_ui:
     value: 4
-    reason: Broad integrations and workflow features, though advanced automation can require higher plans.
+    reason: Mature and polished interface, though the breadth of the suite can make screens feel busy.
+  ease_of_use:
+    value: 3
+    reason: Easy to start, but daily usability depends on keeping hubs, properties, lists, and workflows governed.
   complexity:
     value: 3
     reason: Easy to start, but portals can become complex as teams add hubs and automations.
   lock_in_risk:
     value: 4
     reason: Switching cost rises once forms, workflows, reporting, and marketing assets live inside HubSpot.
-  cost_fit:
-    value: 3
+  costs:
+    value: 4
     reason: Entry plans are accessible, but costs can rise materially with contacts, seats, and hubs.
 ```
 
-Use 1-5 scores:
+Use 1-5 scores. For fit dimensions, higher is better. For burden dimensions such as complexity, lock-in risk, and costs, lower is better.
 
 | Score | Meaning |
 |---|---|
-| 1 | Poor fit or high concern |
-| 2 | Weak fit with important caveats |
-| 3 | Usable, but trade-offs matter |
-| 4 | Strong fit for the context |
-| 5 | Excellent fit and clear recommendation |
+| 1 | Lowest fit or lowest burden, depending on dimension |
+| 2 | Weak fit or low burden |
+| 3 | Usable fit or moderate burden |
+| 4 | Strong fit or high burden |
+| 5 | Excellent fit or very high burden |
 
 ### Score Dimensions
 
 | Dimension | Meaning |
 |---|---|
-| EU fit | Vendor, hosting, billing, legal clarity, and DACH/EU relevance |
-| GDPR clarity | Practical compliance confidence based on public documentation |
-| Operational usefulness | Real-world usefulness for small teams |
+| Directory rating | Combined practical recommendation based on the other rating dimensions and the target buyer context |
+| GDPR conformity | Practical suitability for GDPR-conscious use, based on vendor posture, data handling, and public legal material |
 | AI readiness | Ability to support AI workflows, assistants, and knowledge access |
-| Automation fit | APIs, webhooks, integrations, and workflow compatibility |
+| Modern UI | Whether the interface feels current, coherent, responsive, and visually clear |
+| Ease of use | How easy the tool is to learn, use daily, and maintain without specialist admin help |
 | Complexity | Setup, maintenance, and technical burden |
 | Lock-in risk | Switching cost and data portability |
-| Cost fit | Pricing transparency and total cost for small teams |
+| Costs | Expected price level and total operating cost for small teams |
 
 ## Evidence Model
 

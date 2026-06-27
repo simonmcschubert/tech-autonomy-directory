@@ -22,14 +22,13 @@ Practical workspace software decisions for European SMBs.
 
 The product evaluates tools by the things small European teams actually need to know:
 
-- GDPR clarity
-- EU fit
+- GDPR conformity
+- Directory rating
 - Implementation complexity
 - Maintenance burden
 - AI readiness
-- Automation fit
 - Lock-in risk
-- Cost fit
+- Costs
 - Small-team usability
 
 ## Audience
