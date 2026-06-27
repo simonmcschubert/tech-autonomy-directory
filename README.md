@@ -18,5 +18,5 @@ This app is structured for [Cloudflare Workers Static Assets](https://developers
 - [Strategy](docs/strategy.md) - positioning, acquisition, monetization, risks
 - [Design System](docs/design-system.md) - minimal visual and UI foundation
 - [Tech Stack](docs/tech-stack.md) - technical principles and stack choice
-- [Build Plan](project/mvp-plan.md) - sequencing, validation, and future additions
+- [Build Plan](working/mvp-plan.md) - sequencing, validation, and future additions
 - [Competition](docs/research/competition.md) - adjacent products and differentiation
