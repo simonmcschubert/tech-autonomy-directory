@@ -21,7 +21,7 @@ seo:
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Match the Zoho CRM alternative to the switching reason: simplicity (Pipedrive, Capsule), polished suite (HubSpot), European communication fit (Brevo), or relationship-led work (Attio, folk).
+  answer_summary: Match the Zoho CRM alternative to the switching reason — simplicity (Pipedrive, Capsule), polished suite (HubSpot), European communication fit (Brevo), or relationship-led work (Attio, folk).
   follow_up_questions:
     - Which alternative is simplest to administer?
     - Which alternative is best for a European vendor fit?

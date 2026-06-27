@@ -21,7 +21,7 @@ seo:
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Match the Capsule alternative to the switching reason: sales automation (Pipedrive), marketing suite (HubSpot), European communication fit (Brevo), deep configurability (Zoho), or a modern relationship database (Attio).
+  answer_summary: Match the Capsule alternative to the switching reason — sales automation (Pipedrive), marketing suite (HubSpot), European communication fit (Brevo), deep configurability (Zoho), or a modern relationship database (Attio).
   follow_up_questions:
     - Which alternative adds the most sales automation?
     - Which alternative adds marketing capability?

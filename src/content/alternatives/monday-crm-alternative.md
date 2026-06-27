@@ -21,7 +21,7 @@ seo:
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Match the monday CRM alternative to the switching reason: stricter sales discipline (Pipedrive, Capsule), polished suite (HubSpot), European communication fit (Brevo), or relationship-led work (Attio, folk).
+  answer_summary: Match the monday CRM alternative to the switching reason — stricter sales discipline (Pipedrive, Capsule), polished suite (HubSpot), European communication fit (Brevo), or relationship-led work (Attio, folk).
   follow_up_questions:
     - Which alternative enforces stronger sales conventions?
     - Which alternative is best if we still need work management?

@@ -21,7 +21,7 @@ seo:
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Match the Attio alternative to the switching reason: sales conventions (Pipedrive), lighter workspace (folk, Capsule), broad suite (HubSpot), value configurability (Zoho), or a clearer European fit (folk, Brevo, Capsule).
+  answer_summary: Match the Attio alternative to the switching reason — sales conventions (Pipedrive), lighter workspace (folk, Capsule), broad suite (HubSpot), value configurability (Zoho), or a clearer European fit (folk, Brevo, Capsule).
   follow_up_questions:
     - Which alternative has stronger sales conventions?
     - Which alternative is the clearest European fit?
