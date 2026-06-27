@@ -81,7 +81,7 @@ No other conflicts are currently active. The tables below are structured to keep
 | 10 | monday CRM alternative | `/alternatives/monday-crm-alternative/` | AUTHORED (draft) |
 | 11 | Attio alternative | `/alternatives/attio-alternative/` | AUTHORED (draft) |
 | 12 | Capsule CRM alternative | `/alternatives/capsule-crm-alternative/` | AUTHORED (draft) |
-| 13 | Brevo CRM alternative | `/alternatives/brevo-crm-alternative/` | PLANNED |
+| 13 | Brevo CRM alternative | `/alternatives/brevo-crm-alternative/` | AUTHORED (draft) |
 | 14 | folk CRM alternative | `/alternatives/folk-crm-alternative/` | PLANNED |
 | 15 | agency CRM stack | `/stacks/agency-crm-stack/` | PLANNED |
 | 16 | consulting firm CRM stack | `/stacks/consulting-firm-crm-stack/` | PLANNED |
