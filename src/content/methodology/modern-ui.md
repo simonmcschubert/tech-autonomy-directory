@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: methodology_note
 title: Modern UI
 summary: Modern UI measures whether a tool feels current, coherent, responsive, and visually clear in normal daily use.

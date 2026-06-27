@@ -3,6 +3,7 @@ const path = require("path");
 const yaml = require("js-yaml");
 
 const root = path.join(process.cwd(), "src", "_data");
+const contentRoot = path.join(process.cwd(), "src", "content");
 
 const entityDirs = {
   vendors: ["id", "name", "website_url"],
@@ -101,6 +102,7 @@ const licenseValues = new Set([
 ]);
 const availabilityValues = new Set([true, false, "unknown"]);
 const adoptionSignals = new Set(["unknown", "niche", "growing", "established", "mainstream", "enterprise_standard"]);
+const contentStatuses = new Set(["draft", "online", "archive"]);
 const requiredScoreDimensions = [
   "directory_rating",
   "gdpr_conformity",
@@ -184,6 +186,35 @@ function requireIdList(item, field) {
 function requireKnownId(file, field, value) {
   if (value && !ids.has(value)) {
     fail(`${file}: "${field}" references missing id "${value}"`);
+  }
+}
+
+function readMarkdownFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(dir, entry.name);
+
+    if (entry.isDirectory()) return readMarkdownFiles(fullPath);
+    if (!entry.isFile() || !entry.name.endsWith(".md")) return [];
+
+    return [fullPath];
+  });
+}
+
+for (const filePath of readMarkdownFiles(contentRoot)) {
+  const relativePath = path.relative(process.cwd(), filePath);
+  const content = fs.readFileSync(filePath, "utf8");
+  const match = content.match(/^---\n([\s\S]*?)\n---/);
+
+  if (!match) {
+    fail(`${relativePath}: missing frontmatter`);
+    continue;
+  }
+
+  const frontmatter = yaml.load(match[1]) || {};
+  if (!contentStatuses.has(frontmatter.status)) {
+    fail(`${relativePath}: status must be one of ${Array.from(contentStatuses).join(", ")}`);
   }
 }
 

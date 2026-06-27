@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: methodology_note
 title: Costs
 summary: Costs estimate how expensive the tool is likely to be for a small team once seats, contacts, add-ons, and operating effort are included.

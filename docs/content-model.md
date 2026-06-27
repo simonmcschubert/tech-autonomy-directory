@@ -14,6 +14,7 @@ The content model defines publishable page types. It should stay separate from t
 | Alternative page | Capture "X alternative" demand and recommend substitutes | Tool, Category, Comparisons, Scorecards |
 | Comparison page | Help readers choose between named tools | Comparison, Tools, Scorecards |
 | Stack guide | Recommend a coherent tool bundle for a use case | Stack, Use Case, Segment, Tools |
+| Agent workflow guide | Explain which tools can safely support a delegated workflow | Use Case, Segment, Tools, Scorecards, Sources |
 | Methodology page | Explain scoring and editorial principles | Score Dimensions, Review Process |
 | Report page | Package deeper research or paid assets | Tools, Categories, Scores, Editorial Analysis |
 
@@ -28,6 +29,7 @@ English is primary and unprefixed:
 /alternatives/{tool}-alternative/
 /comparisons/{tool-a}-vs-{tool-b}/
 /stacks/{use-case}/
+/agent-workflows/{workflow}/
 /methodology/
 /reports/{report}/
 ```
@@ -51,7 +53,9 @@ Must answer:
 - What is this tool best for?
 - Who should avoid it?
 - How does it score for European SMB use?
-- What are the GDPR, hosting, cost, complexity, automation, AI, and lock-in trade-offs?
+- What are the GDPR, hosting, cost, complexity, automation, agent-readiness, and lock-in trade-offs?
+- What can safely be delegated to an agent in this tool?
+- Which actions need human approval, auditability, or rollback planning?
 - When was it last reviewed?
 - Which sources support factual claims?
 
@@ -61,6 +65,7 @@ Must answer:
 
 - What should a small European team choose in this category?
 - Which tools are best for which use cases?
+- Which tools are best for agent-assisted operations?
 - What trade-offs matter most in this category?
 - Which tools are overkill, risky, or poor fits?
 
@@ -79,7 +84,7 @@ Must answer:
 
 - Which tool should a reader choose, and when?
 - How do the tools compare by use case, not only by features?
-- What are the hidden switching, setup, or maintenance costs?
+- What are the hidden switching, setup, maintenance, or agent-governance costs?
 
 ### Stack Guide
 
@@ -87,8 +92,20 @@ Must answer:
 
 - What complete stack should this organization use?
 - Why do the tools work together?
+- Which parts of the workflow can be delegated to agents?
 - What should be avoided?
 - What is the simplest viable version of the stack?
+
+### Agent Workflow Guide
+
+Must answer:
+
+- What job should the agent help with?
+- Which tools provide the required data, events, and action surfaces?
+- What should the agent be allowed to do automatically?
+- What should require human approval?
+- What can go wrong, and how can the team recover?
+- Which sources support claims about APIs, permissions, logs, integrations, and data handling?
 
 ## Editorial Requirements
 
@@ -98,6 +115,7 @@ Every guide, comparison, alternative, and stack page should include:
 - Clear recommendation
 - Comparison table where useful
 - "Best for" and "avoid if" sections
+- Agent delegation notes where relevant
 - Internal links to relevant tool profiles
 - Visible last-reviewed date
 - Source links for factual claims

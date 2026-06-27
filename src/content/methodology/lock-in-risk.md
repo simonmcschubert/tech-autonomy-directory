@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: methodology_note
 title: Lock-In Risk
 summary: Lock-in risk looks at switching cost, workflow dependency, data portability, and how deeply a tool embeds itself in daily operations.

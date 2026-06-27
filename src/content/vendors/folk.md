@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: vendor_profile
 entity_id: vendor_folk
 title: folk

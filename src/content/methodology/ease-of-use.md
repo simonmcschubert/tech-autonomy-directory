@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: methodology_note
 title: Ease of Use
 summary: Ease of use measures how easy a tool is to learn, use daily, and maintain without specialist administration.

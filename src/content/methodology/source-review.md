@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: methodology_note
 title: Source Review
 summary: Source review keeps recommendations auditable by tying claims to vendor documentation, pricing pages, legal material, and review dates.

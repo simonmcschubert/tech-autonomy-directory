@@ -1,10 +1,11 @@
 ---
+status: online
 content_type: methodology_note
-title: AI Readiness
-summary: AI readiness measures whether a tool has clean context, useful integrations, accessible data, and workflows that can support AI-assisted operations.
+title: Agent Readiness
+summary: Agent readiness measures whether a tool has clean context, stable action surfaces, useful integrations, governable permissions, and recovery paths for AI-assisted operations.
 permalink: false
 ---
 
-AI readiness starts with boring data quality.
+Agent readiness starts with boring data quality.
 
-A CRM with clear fields, reliable history, and accessible APIs is more useful for AI workflows than a flashy assistant sitting on top of messy records.
+A CRM with clear fields, reliable history, accessible APIs, scoped permissions, audit trails, and recoverable workflows is more useful for agent-assisted operations than a flashy assistant sitting on top of messy records.

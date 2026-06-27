@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: methodology_note
 title: European Buyer Context
 summary: European buyer context weighs vendor jurisdiction, European relevance, hosting options, billing, legal material, and practical buyer confidence.

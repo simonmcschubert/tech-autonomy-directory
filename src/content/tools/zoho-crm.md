@@ -1,4 +1,5 @@
 ---
+status: online
 tags:
   - toolContent
 entity_id: tool_zoho_crm

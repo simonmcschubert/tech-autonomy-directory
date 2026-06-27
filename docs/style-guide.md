@@ -35,7 +35,7 @@ Assume the human reader is busy, practical, and skeptical. They do not want vend
 
 ## Editorial Position
 
-The product is a practical decision system for European SMBs choosing workspace software.
+The product is a practical decision system for European SMBs choosing workspace software that can support human-plus-agent operations.
 
 Every page should make the European SMB lens visible:
 
@@ -43,7 +43,10 @@ Every page should make the European SMB lens visible:
 - Directory rating
 - Implementation complexity
 - Maintenance burden
-- AI readiness
+- Agent readiness
+- Agent governance
+- Agent actionability
+- Recovery from agent mistakes
 - Lock-in risk
 - Costs
 - Small-team usability
@@ -259,7 +262,11 @@ Rules:
 - Use "European SMBs" as the default audience phrase.
 - Use "small European teams" when the sentence should feel more natural.
 - Use "GDPR" in English pages, not "DSGVO", unless discussing German-language search intent.
-- Use "AI readiness" for a tool's ability to support AI-enabled workflows.
+- Use "agent readiness" for a tool's ability to support delegated or semi-delegated work.
+- Use "agent governance" for permissions, approvals, audit logs, and supervision.
+- Use "agent actionability" for whether agents can take useful actions through stable APIs, workflows, or integrations.
+- Use "agent recovery" for the ability to detect, reverse, or clean up mistaken agent actions.
+- Use "AI features" only for native assistants, copilots, generation, summarization, or model-backed features inside a product.
 - Use "automation fit" for workflow automation suitability.
 - Use "lock-in risk" for migration and dependency concerns.
 
@@ -321,7 +328,8 @@ Recommended columns:
 - Admin burden
 - GDPR conformity
 - Integration needs
-- AI readiness
+- Agent readiness
+- Agent governance
 - Lock-in risk
 - Costs
 
@@ -336,7 +344,9 @@ Must answer:
 - What is this tool best for?
 - Who should avoid it?
 - How does it score for European SMB use?
-- What are the GDPR, hosting, cost, complexity, automation, AI, and lock-in trade-offs?
+- What are the GDPR, hosting, cost, complexity, automation, agent-readiness, and lock-in trade-offs?
+- What can safely be delegated to agents?
+- Which actions require approval, auditability, or rollback planning?
 - What changed since the last review?
 - Which sources support factual claims?
 
@@ -348,7 +358,8 @@ Required sections:
 - Score summary
 - GDPR and data handling
 - Setup and maintenance burden
-- AI and automation fit
+- Agent fit and automation surfaces
+- Approval and recovery notes
 - Pricing and cost level
 - Alternatives
 - Sources
@@ -360,6 +371,7 @@ Must answer:
 
 - What should a small European team choose in this category?
 - Which tools fit which use cases?
+- Which tools are strongest for agent-assisted operations?
 - Which trade-offs matter most?
 - Which tools are overkill, risky, or poor fits?
 
@@ -420,6 +432,7 @@ Must answer:
 
 - What complete stack should this organization use?
 - Why do these tools work together?
+- Which parts of the workflow can be delegated to agents?
 - What should be avoided?
 - What is the simplest viable version?
 

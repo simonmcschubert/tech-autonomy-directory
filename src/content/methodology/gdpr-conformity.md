@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: methodology_note
 title: GDPR Conformity
 summary: GDPR conformity estimates whether a tool is suitable for GDPR-conscious use based on vendor posture, data handling, and public legal material.

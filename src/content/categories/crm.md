@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: category_guide
 tags:
   - categoryContent

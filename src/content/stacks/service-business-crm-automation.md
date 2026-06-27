@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: stack
 tags:
   - stackContent

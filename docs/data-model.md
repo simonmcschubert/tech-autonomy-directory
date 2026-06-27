@@ -31,6 +31,7 @@ The core asset is not the website. It is the maintained dataset plus the editori
 | Source | Evidence used for factual claims |
 | Review | Point-in-time review event and freshness signal |
 | Stack | Recommended bundle of tools for a use case |
+| Agent Workflow | Delegated or semi-delegated operating workflow |
 | Comparison | Structured evaluation of two or more tools |
 | Page | Publishable URL generated from data and editorial content |
 | Disclosure | Affiliate, sponsorship, or commercial relationship |
@@ -113,6 +114,25 @@ data_export:
   csv: true
   api: true
   notes: Export depth depends on object type and plan.
+agent_operability:
+  api_quality: strong
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: partial
+  audit_logs: true
+  sandbox_environment: false
+  bulk_actions: true
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: partial
+  mcp_support: unknown
+  automation_surfaces:
+    - api
+    - webhooks
+    - native_workflows
+    - zapier
+    - make
+    - n8n
 ```
 
 License values should use stable option IDs:
@@ -163,6 +183,31 @@ License values should use stable option IDs:
 
 Popularity claims should be stored as sourced adoption evidence, not unsourced ranking input. Use `adoption.claimed_customer_count` only when a source supports the number.
 
+`agent_operability` stores factual and sourceable signals about whether agents can perceive, act, and be governed inside a tool. It is separate from scorecard judgment.
+
+Stable values for quality-like fields:
+
+- `unknown`
+- `none`
+- `weak`
+- `partial`
+- `strong`
+
+Boolean-like fields should use `true`, `false`, `partial`, or `unknown` when public evidence is incomplete.
+
+Automation surface values:
+
+- `api`
+- `webhooks`
+- `native_workflows`
+- `zapier`
+- `make`
+- `n8n`
+- `mcp`
+- `browser_only`
+
+Agent-operability claims should be sourced from official API documentation, product documentation, security documentation, permission documentation, changelogs, or first-party testing notes.
+
 ### Tool Filters
 
 Represents the public browsing contract for the tools directory. Filter definitions live in `src/_data/toolFilters.yaml` so directory templates, client-side enhancements, and future database queries can share the same IDs and option vocabulary.
@@ -186,7 +231,7 @@ Initial filter groups:
 - Market: category, target team size, launch year, non-profit discount, and adoption signal.
 - Deployment and control: hosting model, hosting region, license, and self-hosting.
 - Integrations: API access.
-- Ratings: directory rating, GDPR conformity, AI readiness, modern UI, ease of use, complexity, lock-in risk, and costs.
+- Ratings: directory rating, GDPR conformity, agent readiness, agent governance, agent actionability, agent recovery, modern UI, ease of use, complexity, lock-in risk, and costs.
 
 Filter option values should stay stable because they are intended for URLs, saved views, analytics, and later search indexes.
 
@@ -223,6 +268,11 @@ Examples:
 - API access
 - Knowledge base
 - AI assistant
+- Agent workflow support
+- Human approval workflow
+- Audit logs
+- Granular permissions
+- Sandbox environment
 - Role-based permissions
 - Data export
 - EU data residency
@@ -285,9 +335,18 @@ scores:
   gdpr_conformity:
     value: 3
     reason: Public DPA and subprocessor documentation are available, but the US-led cloud platform requires careful setup and data-flow review.
-  ai_readiness:
+  agent_readiness:
     value: 4
-    reason: AI features and integrations are developing quickly, with useful CRM context.
+    reason: Rich CRM context, APIs, workflows, and integrations make it a strong base for agent-assisted operations.
+  agent_governance:
+    value: 3
+    reason: Permissioning and audit surfaces are available, but small teams need deliberate setup before allowing agents to act broadly.
+  agent_actionability:
+    value: 4
+    reason: Agents can create, update, route, and enrich many CRM records through structured interfaces and workflow tools.
+  agent_recovery:
+    value: 3
+    reason: Export and history features help, but mistaken workflow actions can still require manual cleanup.
   modern_ui:
     value: 4
     reason: Mature and polished interface, though the breadth of the suite can make screens feel busy.
@@ -321,7 +380,10 @@ Use 1-5 scores. For fit dimensions, higher is better. For burden dimensions such
 |---|---|
 | Directory rating | Combined practical recommendation based on the other rating dimensions and the target buyer context |
 | GDPR conformity | Practical suitability for GDPR-conscious use, based on vendor posture, data handling, and public legal material |
-| AI readiness | Ability to support AI workflows, assistants, and knowledge access |
+| Agent readiness | Overall suitability as an operating environment for human-plus-agent work |
+| Agent governance | Ability to constrain, approve, audit, and supervise agent actions |
+| Agent actionability | Ability for agents to take useful actions through stable APIs, workflows, or integrations |
+| Agent recovery | Ability to detect, reverse, or clean up mistaken agent actions |
 | Modern UI | Whether the interface feels current, coherent, responsive, and visually clear |
 | Ease of use | How easy the tool is to learn, use daily, and maintain without specialist admin help |
 | Complexity | Setup, maintenance, and technical burden |
@@ -414,6 +476,45 @@ avoid_if:
   - You need advanced permissioning across a larger organization.
 ```
 
+### Agent Workflow
+
+An agent workflow describes a job that can be partially delegated to an AI agent across one or more tools.
+
+```yaml
+id: agent_workflow_crm_lead_enrichment
+name: Agent-assisted CRM lead enrichment
+segment_id: segment_service_business
+use_case_id: usecase_small_service_business_crm
+trigger:
+  event: new_qualified_lead
+  source_tool_id: tool_pipedrive
+required_surfaces:
+  - api
+  - webhooks
+  - audit_logs
+  - human_approval
+recommended_tools:
+  crm:
+    tool_id: tool_attio
+    reason: Flexible data model and API access support structured enrichment.
+delegation_boundary:
+  agent_can:
+    - Research company context.
+    - Draft CRM field updates.
+    - Suggest next actions.
+  human_approval_required:
+    - Sending outbound email.
+    - Changing deal stage.
+    - Deleting or merging records.
+failure_modes:
+  - Incorrect enrichment data.
+  - Duplicate CRM records.
+  - Unapproved follow-up messages.
+recovery_notes: Keep field history, exports, and manual review queues available before broadening automation.
+```
+
+Agent workflows should make delegation boundaries explicit. They are not promises of autonomous operation.
+
 ### Comparison
 
 A comparison evaluates tools against a buyer decision.
@@ -460,6 +561,7 @@ Page types:
 - comparison
 - alternative
 - stack_guide
+- agent_workflow_guide
 - methodology
 - report
 

@@ -1,4 +1,5 @@
 ---
+status: online
 content_type: comparison
 tags:
   - comparisonContent
