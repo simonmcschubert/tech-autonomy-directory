@@ -11,6 +11,7 @@ eleventyComputed:
 ---
 
 {% set tools = directory.tools | where("primary_category_id", category.id) %}
+{% set categoryContent = collections.categoryContent | findContentForEntity(category.id) %}
 
 <section class="section">
   <div class="section-inner">
@@ -22,7 +23,13 @@ eleventyComputed:
 
     <p class="eyebrow">Category guide</p>
     <h1>{{ category.buyer_question }}</h1>
-    <p class="lead">{{ category.summary }}</p>
+    <p class="lead">{{ categoryContent.data.summary if categoryContent else category.summary }}</p>
+
+    {% if categoryContent and categoryContent.templateContent %}
+      <div class="article">
+        {{ categoryContent.templateContent | safe }}
+      </div>
+    {% endif %}
 
     {% set callout_label = "Current recommendation" %}
     {% set callout_title = "Add the first researched recommendation here." %}

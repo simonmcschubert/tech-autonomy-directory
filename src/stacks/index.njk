@@ -8,11 +8,12 @@ description: Recommended workspace software stacks for European SMB use cases.
   <div class="section-inner">
     <p class="eyebrow">Recommended bundles</p>
     <h1>Stacks</h1>
-    {% if directory.stacks.length %}
+    {% if collections.stackContent.length %}
       <div class="grid">
-        {% for stack in directory.stacks %}
-          <a class="card" href="/stacks/{{ stack.slug or stack.id | replace('stack_', '') | replace('_', '-') }}/">
-            <h2>{{ stack.name }}</h2>
+        {% for stack in collections.stackContent %}
+          <a class="card" href="{{ stack.url }}">
+            <h2>{{ stack.data.title }}</h2>
+            <p>{{ stack.data.summary }}</p>
           </a>
         {% endfor %}
       </div>

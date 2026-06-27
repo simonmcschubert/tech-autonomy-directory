@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+---
+
+<article class="section">
+  <div class="section-inner section-inner--reading article">
+    {% if breadcrumbs %}
+      {% include "components/breadcrumbs.njk" %}
+    {% endif %}
+    {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+    {{ content | safe }}
+  </div>
+</article>

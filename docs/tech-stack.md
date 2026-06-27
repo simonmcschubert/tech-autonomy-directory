@@ -32,7 +32,7 @@ The site should follow [Design System](design-system.md). The design system is i
 | Styling | Plain CSS |
 | JavaScript | Vanilla JS only for optional filters/search |
 | Hosting | Cloudflare Workers Static Assets |
-| Analytics | Plausible or Cloudflare Web Analytics |
+| Analytics | Plausible or Cloudflare Web Analytics | https://github.com/plausible/analytics
 | Search | Static filters first; Pagefind only if needed |
 
 ## Performance Budget

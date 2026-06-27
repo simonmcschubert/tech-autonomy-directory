@@ -8,11 +8,12 @@ description: Tool-vs-tool decision pages for European SMBs.
   <div class="section-inner">
     <p class="eyebrow">Decisions</p>
     <h1>Comparisons</h1>
-    {% if directory.comparisons.length %}
+    {% if collections.comparisonContent.length %}
       <div class="grid">
-        {% for comparison in directory.comparisons %}
-          <a class="card" href="/comparisons/{{ comparison.slug or comparison.id | replace('comparison_', '') | replace('_', '-') }}/">
-            <h2>{{ comparison.primary_question }}</h2>
+        {% for comparison in collections.comparisonContent %}
+          <a class="card" href="{{ comparison.url }}">
+            <h2>{{ comparison.data.title }}</h2>
+            <p>{{ comparison.data.summary }}</p>
           </a>
         {% endfor %}
       </div>
