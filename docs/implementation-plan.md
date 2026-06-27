@@ -43,7 +43,7 @@ Do not include reports, German pages, paid database access, vendor submissions, 
 7. Add comparison, alternative, stack, methodology, and homepage templates.
 8. Add sitemap, canonical URLs, basic schema markup, and robots configuration.
 9. Add lightweight QA commands for build, validation, link checks, and CSS/JS budget checks.
-10. Deploy to Cloudflare Pages after the static build is reproducible locally.
+10. Deploy to Cloudflare Workers Static Assets after the static build is reproducible locally.
 
 ## Starting File Structure
 

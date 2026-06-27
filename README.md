@@ -14,6 +14,10 @@ It is not a generic software directory. It is a structured decision system: tool
 - Directory data is the durable asset; content is the distribution layer.
 - Recommendations must be opinionated, sourced, and explainable.
 
+## Hosting
+
+This app is structured for [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). See [Deployment](docs/deployment.md) for the build command and output directory.
+
 ## Documentation
 
 - [Product](docs/product.md) - product concept, audience, boundaries, language strategy

@@ -31,7 +31,7 @@ The site should follow [Design System](design-system.md). The design system is i
 | Structured data | YAML |
 | Styling | Plain CSS |
 | JavaScript | Vanilla JS only for optional filters/search |
-| Hosting | Cloudflare Pages |
+| Hosting | Cloudflare Workers Static Assets |
 | Analytics | Plausible or Cloudflare Web Analytics |
 | Search | Static filters first; Pagefind only if needed |
 
