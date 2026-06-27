@@ -78,7 +78,7 @@ No other conflicts are currently active. The tables below are structured to keep
 | 7 | HubSpot vs monday CRM | `/comparisons/hubspot-vs-monday-crm/` | AUTHORED (draft) |
 | 8 | Brevo CRM vs HubSpot | `/comparisons/brevo-crm-vs-hubspot-crm/` | AUTHORED (draft) |
 | 9 | Zoho CRM alternative | `/alternatives/zoho-crm-alternative/` | AUTHORED (draft) |
-| 10 | monday CRM alternative | `/alternatives/monday-crm-alternative/` | PLANNED |
+| 10 | monday CRM alternative | `/alternatives/monday-crm-alternative/` | AUTHORED (draft) |
 | 11 | Attio alternative | `/alternatives/attio-alternative/` | PLANNED |
 | 12 | Capsule CRM alternative | `/alternatives/capsule-crm-alternative/` | PLANNED |
 | 13 | Brevo CRM alternative | `/alternatives/brevo-crm-alternative/` | PLANNED |
