@@ -73,7 +73,7 @@ No other conflicts are currently active. The tables below are structured to keep
 | 2 | GDPR compliant CRM | `/guides/gdpr-compliant-crm/` | PLANNED |
 | 3 | HubSpot vs Zoho CRM | → `/comparisons/zoho-crm-vs-hubspot-crm/` | ALIAS |
 | 4 | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | AUTHORED (draft) |
-| 5 | Pipedrive vs Capsule | `/comparisons/pipedrive-vs-capsule/` | PLANNED |
+| 5 | Pipedrive vs Capsule | `/comparisons/pipedrive-vs-capsule/` | AUTHORED (draft) |
 | 6 | Attio vs folk | `/comparisons/attio-vs-folk/` | PLANNED |
 | 7 | HubSpot vs monday CRM | `/comparisons/hubspot-vs-monday-crm/` | PLANNED |
 | 8 | Brevo CRM vs HubSpot | `/comparisons/brevo-crm-vs-hubspot-crm/` | PLANNED |
