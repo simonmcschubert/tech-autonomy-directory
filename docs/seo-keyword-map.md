@@ -26,7 +26,9 @@ This register is durable documentation. It pairs with the editorial backlog in [
 | `ALIAS` | Not its own page; canonical/301 to the owning URL. |
 | `NONE` | Intentionally targets no search query. |
 
-> **Build note (2026-06-27):** no content page currently carries the SEO/AEO frontmatter contract from `docs/content-model.md`. As each page is published, add its `seo.primary_query` from this register. Most non-comparison pages are still `AUTHORED` (`permalink: false`).
+> **Routing reality (corrected 2026-06-27):** `permalink: false` does **not** mean a page is unpublished. Tool, vendor, and category pages are rendered by pagination templates (`src/tools/tool.njk`, `src/categories/category.njk`) that pull each page's editorial fragment in by id, so they are **LIVE** despite `permalink: false`. Only self-permalinked editorial pages (comparisons, alternatives, stacks) publish from their own file. Caveat: there is no `src/vendors/` route template, so vendor fragments are authored but not yet routed.
+>
+> **SEO frontmatter note:** earlier CRM pages predate the SEO/AEO frontmatter contract in `docs/content-model.md`. Backfill `seo.primary_query` from this register as each page is next edited; new pages must include it from the start.
 
 ## Active Cannibalization Conflicts To Resolve
 
@@ -34,8 +36,11 @@ These are the live or imminent collisions. Resolve each before publishing the se
 
 | Keyword | Pages competing | Resolution |
 |---|---|---|
-| best CRM software for small business | `categories/crm` (AUTHORED) **and** plan item 1 | **Merge into one page.** Upgrade `categories/crm` in place; item 1 is not a new URL. |
 | HubSpot vs Zoho CRM | `comparisons/zoho-crm-vs-hubspot-crm` (LIVE) **and** plan item 3 | **Alias.** 301 the reversed order to the live page; item 3 is not a new URL. |
+
+Resolved:
+
+- ~~best CRM software for small business — `categories/crm` and plan item 1~~ → **Resolved (2026-06-27):** item 1 was delivered by enriching `categories/crm` in place (answer-first hub + SEO/AEO frontmatter + spoke links). No second URL was created.
 
 No other conflicts are currently active. The tables below are structured to keep it that way.
 
@@ -47,15 +52,15 @@ No other conflicts are currently active. The tables below are structured to keep
 
 | Primary keyword | Page | Status | Notes |
 |---|---|---|---|
-| best CRM software for small business | `/categories/crm/` | AUTHORED | Cluster **hub** (entity route). Publish (set permalink) + make answer-first. Owns the category head term — item 1 merges here. |
-| HubSpot CRM review | `/tools/hubspot-crm/` | AUTHORED | Tool profile (entity route). Secondary: "is HubSpot good for small business". |
-| Pipedrive review | `/tools/pipedrive/` | AUTHORED | |
-| Zoho CRM review | `/tools/zoho-crm/` | AUTHORED | |
-| monday CRM review | `/tools/monday-crm/` | AUTHORED | |
-| Capsule CRM review | `/tools/capsule/` | AUTHORED | |
-| Attio review | `/tools/attio/` | AUTHORED | |
-| folk CRM review | `/tools/folk/` | AUTHORED | |
-| Brevo CRM review | `/tools/brevo-crm/` | AUTHORED | |
+| best CRM software for small business | `/categories/crm/` | LIVE | Cluster **hub** (entity route). Enriched into an answer-first guide with SEO/AEO frontmatter and spoke links (item 1, 2026-06-27). Owns the category head term. |
+| HubSpot CRM review | `/tools/hubspot-crm/` | LIVE | Tool profile (entity route). Secondary: "is HubSpot good for small business". |
+| Pipedrive review | `/tools/pipedrive/` | LIVE | |
+| Zoho CRM review | `/tools/zoho-crm/` | LIVE | |
+| monday CRM review | `/tools/monday-crm/` | LIVE | |
+| Capsule CRM review | `/tools/capsule/` | LIVE | |
+| Attio review | `/tools/attio/` | LIVE | |
+| folk CRM review | `/tools/folk/` | LIVE | |
+| Brevo CRM review | `/tools/brevo-crm/` | LIVE | |
 | HubSpot alternative | `/alternatives/hubspot-alternative/` | LIVE | |
 | Pipedrive alternative | `/alternatives/pipedrive-alternative/` | LIVE | |
 | HubSpot vs Pipedrive | `/comparisons/hubspot-vs-pipedrive/` | LIVE | |
@@ -69,7 +74,7 @@ No other conflicts are currently active. The tables below are structured to keep
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 1 | best CRM software for small business | `/categories/crm/` (upgrade) | PLANNED — merge, see conflicts |
+| 1 | best CRM software for small business | `/categories/crm/` (enriched in place) | DONE (live hub) |
 | 2 | GDPR compliant CRM | `/guides/gdpr-compliant-crm/` | PLANNED |
 | 3 | HubSpot vs Zoho CRM | → `/comparisons/zoho-crm-vs-hubspot-crm/` | ALIAS |
 | 4 | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | AUTHORED (draft) |
