@@ -2,7 +2,13 @@
 
 ## Purpose
 
-The content model defines publishable page types. It should stay separate from the data model: data entities describe tools and evaluations; content pages package that data for reader intent and search demand.
+The content model defines publishable page types. It should stay separate from the data model: data entities describe tools and evaluations; content pages package that data for reader intent, search demand, and answer-engine extraction.
+
+Every publishable page should be useful to three readers at once:
+
+- A human operator deciding what to choose or avoid.
+- A search engine deciding what query the page satisfies.
+- An answer engine deciding whether the page can be quoted, summarized, and trusted.
 
 ## Page Types
 
@@ -17,6 +23,58 @@ The content model defines publishable page types. It should stay separate from t
 | Agent workflow guide | Explain which tools can safely support a delegated workflow | Use Case, Segment, Tools, Scorecards, Sources |
 | Methodology page | Explain scoring and editorial principles | Score Dimensions, Review Process |
 | Report page | Package deeper research or paid assets | Tools, Categories, Scores, Editorial Analysis |
+
+## SEO/AEO Content Contract
+
+Every online content page should map to a specific answerable question, not only a broad keyword. The best answer should appear near the top of the page in visible, server-rendered HTML.
+
+Required page-level fields for editorial content:
+
+```yaml
+seo:
+  primary_query: best CRM for small European business
+  secondary_queries:
+    - GDPR compliant CRM for small business
+    - agent-ready CRM
+  search_intent: comparison
+  target_question: What is the best CRM for a small European service business?
+  direct_answer: Pipedrive is usually the simplest CRM choice for sales-led service teams, while Attio is stronger when the team wants cleaner relationship data for agent-assisted workflows.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Start with the CRM your team can keep clean, then add automation or agents only once records, ownership, and approval points are reliable.
+  follow_up_questions:
+    - Which CRM is best for agent-assisted lead enrichment?
+    - Which CRM has the lowest implementation burden?
+    - What CRM data should an AI agent be allowed to update?
+```
+
+`direct_answer` should usually be 40-70 words. It should answer the target question directly before nuance, caveats, or supporting detail.
+
+Recommended `search_intent` values:
+
+- `best_tools`
+- `comparison`
+- `alternative`
+- `how_to`
+- `checklist`
+- `definition`
+- `pricing`
+- `methodology`
+- `troubleshooting`
+
+Recommended `schema_type` values:
+
+- `Article`
+- `FAQPage`
+- `HowTo`
+- `ItemList`
+- `SoftwareApplication`
+- `Review`
+- `BreadcrumbList`
+
+Schema must match visible page content. Do not add FAQ schema unless the questions and answers are visible on the page. Do not add review schema unless the visible page includes the rating and review context.
 
 ## Route Model
 
@@ -50,6 +108,7 @@ German routes are selective and live under `/de/`:
 
 Must answer:
 
+- Is this tool a good choice for the target buyer?
 - What is this tool best for?
 - Who should avoid it?
 - How does it score for European SMB use?
@@ -58,6 +117,13 @@ Must answer:
 - Which actions need human approval, auditability, or rollback planning?
 - When was it last reviewed?
 - Which sources support factual claims?
+
+SEO/AEO requirements:
+
+- Start with a direct answer to "Is [tool] a good [category] for European SMBs?"
+- Include extractable best-for and avoid-if statements.
+- Include visible score, review date, source, and vendor signals.
+- Use `SoftwareApplication`, `Review`, and `BreadcrumbList` schema where truthful.
 
 ### Category Guide
 
@@ -69,6 +135,13 @@ Must answer:
 - What trade-offs matter most in this category?
 - Which tools are overkill, risky, or poor fits?
 
+SEO/AEO requirements:
+
+- Start with a direct answer to the category buyer question.
+- Include a concise recommendation table by use case.
+- Include follow-up questions covering agent readiness, GDPR, setup burden, cost, lock-in, and alternatives.
+- Use `Article`, `ItemList`, `FAQPage`, and `BreadcrumbList` schema where truthful.
+
 ### Alternative Page
 
 Must answer:
@@ -78,6 +151,13 @@ Must answer:
 - Which alternative is best for European SMBs?
 - What does the original tool still do better?
 
+SEO/AEO requirements:
+
+- Start with a direct answer naming the best alternatives by reason for switching.
+- Include a table that maps switching reason to shortlist.
+- Include follow-up questions about migration, cost, lock-in, GDPR, and agent-readiness trade-offs.
+- Use `Article`, `FAQPage`, and `BreadcrumbList` schema where truthful.
+
 ### Comparison Page
 
 Must answer:
@@ -85,6 +165,13 @@ Must answer:
 - Which tool should a reader choose, and when?
 - How do the tools compare by use case, not only by features?
 - What are the hidden switching, setup, maintenance, or agent-governance costs?
+
+SEO/AEO requirements:
+
+- Start with a direct choose-this-if answer.
+- Include a decision table near the top.
+- Include follow-up questions for "which is better for..." variants.
+- Use `Article`, `FAQPage`, and `BreadcrumbList` schema where truthful.
 
 ### Stack Guide
 
@@ -95,6 +182,13 @@ Must answer:
 - Which parts of the workflow can be delegated to agents?
 - What should be avoided?
 - What is the simplest viable version of the stack?
+
+SEO/AEO requirements:
+
+- Start with the recommended stack in one direct answer.
+- Include a stack-layer table.
+- Include implementation steps or a first-30-days sequence when useful.
+- Use `Article`, `HowTo`, `FAQPage`, and `BreadcrumbList` schema where truthful.
 
 ### Agent Workflow Guide
 
@@ -107,15 +201,40 @@ Must answer:
 - What can go wrong, and how can the team recover?
 - Which sources support claims about APIs, permissions, logs, integrations, and data handling?
 
+SEO/AEO requirements:
+
+- Start with the workflow's job, tool shortlist, and approval boundary.
+- Include extractable "agent can" and "human approval required" lists.
+- Include failure modes and recovery notes.
+- Use `Article`, `HowTo`, `FAQPage`, and `BreadcrumbList` schema where truthful.
+
+### Methodology Page
+
+Must answer:
+
+- What does this score, process, or principle mean?
+- How should readers interpret the score?
+- What does the score not claim?
+- What evidence is used?
+
+SEO/AEO requirements:
+
+- Start with a short definition.
+- Include a scannable checklist or score interpretation table where useful.
+- Link to pages where the methodology is applied.
+- Use `Article`, `FAQPage`, and `BreadcrumbList` schema where truthful.
+
 ## Editorial Requirements
 
 Every guide, comparison, alternative, and stack page should include:
 
 - Answer-first introduction
+- Target question and direct answer in visible HTML
 - Clear recommendation
 - Comparison table where useful
 - "Best for" and "avoid if" sections
 - Agent delegation notes where relevant
+- Related follow-up questions
 - Internal links to relevant tool profiles
 - Visible last-reviewed date
 - Source links for factual claims
@@ -126,9 +245,13 @@ Every guide, comparison, alternative, and stack page should include:
 Pages should be easy for search engines and answer engines to parse:
 
 - One clear H1
+- A direct answer block near the top
 - Question-shaped H2/H3 sections
 - Short paragraphs
 - Tables for comparisons
+- Visible author, reviewer, or review-date signals
+- Visible sources for factual claims
+- Related questions answered on-page or linked internally
 - Structured data where appropriate
 - Canonical URL
 - `hreflang` links when localized versions exist
@@ -141,6 +264,20 @@ Recommended schema types:
 - FAQPage
 - BreadcrumbList
 - SoftwareApplication where appropriate and truthful
+
+## Standard Page Pattern
+
+Use this sequence for most SEO/AEO-focused pages:
+
+1. H1 that names the decision or question.
+2. Direct answer block of roughly 40-70 words.
+3. Recommendation, decision table, or shortlist.
+4. Supporting explanation and trade-offs.
+5. Agent-readiness notes where relevant.
+6. GDPR/EU considerations where relevant.
+7. Related follow-up questions.
+8. Sources, review date, and disclosure.
+9. Internal links to supporting pages.
 
 ## Content Principles
 

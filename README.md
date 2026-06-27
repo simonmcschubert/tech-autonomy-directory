@@ -6,14 +6,6 @@ The product helps founders, operators, RevOps owners, and small-team IT generali
 
 It is not a generic software directory or AI tools list. It is a structured decision system: tool data, editorial judgment, comparisons, agent workflow guidance, and stack recommendations in one lightweight website.
 
-## Core Direction
-
-- English first, German second.
-- One website, not separate directory and content properties.
-- Static, ultrafast, and low-maintenance by default.
-- Directory data is the durable asset; content is the distribution layer.
-- Recommendations must be opinionated, sourced, and explainable.
-
 ## Hosting
 
 This app is structured for [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). See [Deployment](docs/deployment.md) for the build command and output directory.
