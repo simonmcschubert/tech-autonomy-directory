@@ -26,7 +26,7 @@ This register is durable documentation. It pairs with the editorial backlog in [
 | `ALIAS` | Not its own page; canonical/301 to the owning URL. |
 | `NONE` | Intentionally targets no search query. |
 
-> **Routing reality (corrected 2026-06-27):** `permalink: false` does **not** mean a page is unpublished. Tool, vendor, and category pages are rendered by pagination templates (`src/tools/tool.njk`, `src/categories/category.njk`) that pull each page's editorial fragment in by id, so they are **LIVE** despite `permalink: false`. Only self-permalinked editorial pages (comparisons, alternatives, stacks) publish from their own file. Caveat: there is no `src/vendors/` route template, so vendor fragments are authored but not yet routed.
+> **Routing reality (corrected 2026-06-27):** `permalink: false` does **not** mean a page is unpublished. Tool, vendor, and category pages are rendered by pagination templates (`src/tools/tool.njk`, `src/categories/category.njk`) that pull each page's editorial fragment in by id, so they are **LIVE** despite `permalink: false`. Only self-permalinked editorial pages (comparisons, alternatives, stacks, and guides under `/guides/`) publish from their own file. `/guides/` has no index-listing template yet — guide pages are reachable by URL but not yet linked from a hub page. Caveat: there is no `src/vendors/` route template, so vendor fragments are authored but not yet routed.
 >
 > **SEO frontmatter note:** earlier CRM pages predate the SEO/AEO frontmatter contract in `docs/content-model.md`. Backfill `seo.primary_query` from this register as each page is next edited; new pages must include it from the start.
 
@@ -75,7 +75,7 @@ No other conflicts are currently active. The tables below are structured to keep
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
 | 1 | best CRM software for small business | `/categories/crm/` (enriched in place) | DONE (live hub) |
-| 2 | GDPR compliant CRM | `/guides/gdpr-compliant-crm/` | PLANNED |
+| 2 | GDPR compliant CRM | `/guides/gdpr-compliant-crm/` | AUTHORED (draft) |
 | 3 | HubSpot vs Zoho CRM | → `/comparisons/zoho-crm-vs-hubspot-crm/` | ALIAS |
 | 4 | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | AUTHORED (draft) |
 | 5 | Pipedrive vs Capsule | `/comparisons/pipedrive-vs-capsule/` | AUTHORED (draft) |
