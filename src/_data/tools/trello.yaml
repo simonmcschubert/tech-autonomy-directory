@@ -3,26 +3,25 @@ vendor_id: vendor_atlassian
 name: Trello
 slug: trello
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://trello.com
 pricing_url: https://trello.com/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2011
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Trello reported 50 million users in 2019 and is a mainstream Kanban tool; exact current count not independently confirmed.
 hosting_model:
   - cloud
 hosting_regions:
-  - eu
   - global
 open_source: false
 self_hostable: false
@@ -38,7 +37,15 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Boards export via JSON and API; CSV export depends on plan.
+  notes: Boards export via JSON and the REST API; CSV export depends on plan.
+sovereignty:
+  data_residency_notes: Atlassian offers data residency for several products, but Trello is not currently in the supported product list; Trello data is hosted in Atlassian cloud with no Trello-specific EU residency control. Confirm region handling during diligence.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Board structure exports as JSON and via the REST API; Power-Up configuration and automation rules are platform-bound and may need manual rebuild when moving off Trello.
+  sovereignty_notes: Practical fit when fast adoption and low admin burden matter more than EU data residency; vendor is Australian-founded and US-listed, so jurisdiction is non-EU.
 agent_operability:
   api_quality: partial
   webhook_support: true
