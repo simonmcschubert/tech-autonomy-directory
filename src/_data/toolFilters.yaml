@@ -18,20 +18,14 @@ filter_groups:
             label: Customer support
           - value: category_project_management
             label: Project management
-          - value: category_workflow_automation
+          - value: category_automation
             label: Workflow automation
-          - value: category_knowledge_management
-            label: Knowledge management
+          - value: category_knowledge_base
+            label: Knowledge base
           - value: category_ai_productivity
             label: AI productivity
-          - value: category_accounting
-            label: Accounting
-          - value: category_hr
-            label: HR
-          - value: category_internal_communication
-            label: Internal communication
-          - value: category_worksace
-            label: Workspace
+          - value: category_workspace_suites
+            label: Workspace suites
 
       - id: team_size
         label: Team size
@@ -108,6 +102,20 @@ filter_groups:
           - value: unknown
             label: Unknown
 
+      - id: free_plan
+        label: Free plan
+        type: tri_state
+        source:
+          entity: tool
+          field: free_plan
+        options:
+          - value: true
+            label: Yes
+          - value: false
+            label: No
+          - value: unknown
+            label: Unknown
+
       - id: adoption_signal
         label: Popularity
         type: multi_select
@@ -125,6 +133,42 @@ filter_groups:
             label: Mainstream
           - value: enterprise_standard
             label: Enterprise standard
+          - value: unknown
+            label: Unknown
+
+  - id: vendor
+    label: Vendor and jurisdiction
+    description: Company location signals that support, but do not replace, sovereignty diligence.
+    filters:
+      - id: vendor_region
+        label: Vendor region
+        type: multi_select
+        source:
+          entity: vendor
+          field: legal_region
+        options:
+          - value: eu_eea
+            label: EU or EEA
+          - value: uk
+            label: United Kingdom
+          - value: us
+            label: United States
+          - value: other
+            label: Other non-EU
+          - value: unknown
+            label: Unknown
+
+      - id: eu_presence
+        label: EU presence
+        type: tri_state
+        source:
+          entity: vendor
+          field: eu_presence
+        options:
+          - value: true
+            label: Yes
+          - value: false
+            label: No
           - value: unknown
             label: Unknown
 
@@ -226,6 +270,20 @@ filter_groups:
           - value: CC0-1.0
             label: Creative Commons Zero v1.0 Universal
 
+      - id: open_source
+        label: Open source
+        type: tri_state
+        source:
+          entity: tool
+          field: open_source
+        options:
+          - value: true
+            label: Open source
+          - value: false
+            label: Not open source
+          - value: unknown
+            label: Unknown
+
       - id: self_hosting
         label: Self-hosting
         type: multi_select
@@ -241,6 +299,74 @@ filter_groups:
             label: Managed SaaS only
             match:
               self_hostable: false
+
+      - id: dpa_status
+        label: DPA status
+        type: multi_select
+        source:
+          entity: tool
+          field: sovereignty.dpa_status
+        options:
+          - value: public
+            label: Public DPA
+          - value: on_request
+            label: On request
+          - value: not_found
+            label: Not found
+          - value: unknown
+            label: Unknown
+
+      - id: subprocessor_status
+        label: Subprocessors
+        type: multi_select
+        source:
+          entity: tool
+          field: sovereignty.subprocessor_status
+        options:
+          - value: public
+            label: Public list
+          - value: on_request
+            label: On request
+          - value: not_found
+            label: Not found
+          - value: unknown
+            label: Unknown
+
+      - id: export_depth
+        label: Export depth
+        type: multi_select
+        source:
+          entity: tool
+          field: sovereignty.export_depth
+        options:
+          - value: strong
+            label: Strong
+          - value: standard
+            label: Standard
+          - value: basic
+            label: Basic
+          - value: none
+            label: None found
+          - value: unknown
+            label: Unknown
+
+      - id: backup_recovery_signal
+        label: Backup and recovery
+        type: multi_select
+        source:
+          entity: tool
+          field: sovereignty.backup_recovery_signal
+        options:
+          - value: strong
+            label: Strong
+          - value: partial
+            label: Partial
+          - value: weak
+            label: Weak
+          - value: none
+            label: None found
+          - value: unknown
+            label: Unknown
 
   - id: integrations
     label: Agent surfaces
@@ -275,6 +401,30 @@ filter_groups:
             label: No
           - value: unknown
             label: Unknown
+
+      - id: automation_surfaces
+        label: Automation surfaces
+        type: multi_select
+        source:
+          entity: tool
+          field: agent_operability.automation_surfaces
+        options:
+          - value: api
+            label: API
+          - value: webhooks
+            label: Webhooks
+          - value: native_workflows
+            label: Native workflows
+          - value: zapier
+            label: Zapier
+          - value: make
+            label: Make
+          - value: n8n
+            label: n8n
+          - value: mcp
+            label: MCP
+          - value: browser_only
+            label: Browser only
 
       - id: audit_logs
         label: Audit logs

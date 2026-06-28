@@ -73,7 +73,7 @@ for (const [dirName, items] of Object.entries(data)) {
 }
 
 const filterTypes = new Set(["multi_select", "boolean", "tri_state", "minimum_score", "maximum_score"]);
-const filterSourceEntities = new Set(["tool", "scorecard"]);
+const filterSourceEntities = new Set(["tool", "vendor", "scorecard"]);
 const filterIds = new Map();
 const licenseValues = new Set([
   "proprietary",
@@ -140,13 +140,22 @@ const clientHandledFilterIds = new Set([
   "team_size",
   "launch_year",
   "non_profit_discount",
+  "free_plan",
   "adoption_signal",
+  "vendor_region",
+  "eu_presence",
   "hosting_model",
   "hosting_region",
   "license",
+  "open_source",
   "self_hosting",
+  "dpa_status",
+  "subprocessor_status",
+  "export_depth",
+  "backup_recovery_signal",
   "api_access",
   "webhook_support",
+  "automation_surfaces",
   "audit_logs"
 ]);
 

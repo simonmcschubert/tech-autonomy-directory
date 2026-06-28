@@ -76,6 +76,21 @@
     return listValue(card.dataset[key]).includes(String(value));
   }
 
+  function vendorRegion(countryCode) {
+    const country = String(countryCode || "unknown").toUpperCase();
+    const euEeaCountries = new Set([
+      "AT", "BE", "BG", "HR", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR",
+      "GR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MT", "NL", "NO",
+      "PL", "PT", "RO", "SE", "SI", "SK"
+    ]);
+
+    if (!country || country === "UNKNOWN") return "unknown";
+    if (euEeaCountries.has(country)) return "eu_eea";
+    if (country === "GB" || country === "UK") return "uk";
+    if (country === "US") return "us";
+    return "other";
+  }
+
   function matchScore(card, filter, value) {
     const option = optionFor(filter, value);
     if (option && option.match && option.match.free_plan === true) {
@@ -106,15 +121,24 @@
       if (filterId === "team_size") return matchEmployeeRange(card, option);
       if (filterId === "launch_year") return matchLaunchYear(card, option);
       if (filterId === "non_profit_discount") return matchSimple(card, "nonProfitDiscount", value);
+      if (filterId === "free_plan") return matchSimple(card, "freePlan", value);
       if (filterId === "adoption_signal") return matchSimple(card, "adoptionSignal", value);
+      if (filterId === "vendor_region") return vendorRegion(card.dataset.vendorCountry) === String(value);
+      if (filterId === "eu_presence") return matchSimple(card, "euPresence", value);
       if (filterId === "hosting_model") return matchList(card, "hostingModel", value);
       if (filterId === "hosting_region") return matchList(card, "hostingRegion", value);
       if (filterId === "license") return matchSimple(card, "license", value);
+      if (filterId === "open_source") return matchSimple(card, "openSource", value);
       if (filterId === "self_hosting") return value === "self_hostable"
         ? card.dataset.selfHostable === "true"
         : card.dataset.selfHostable === "false";
+      if (filterId === "dpa_status") return matchSimple(card, "dpaStatus", value);
+      if (filterId === "subprocessor_status") return matchSimple(card, "subprocessorStatus", value);
+      if (filterId === "export_depth") return matchSimple(card, "exportDepth", value);
+      if (filterId === "backup_recovery_signal") return matchSimple(card, "backupRecoverySignal", value);
       if (filterId === "api_access") return matchSimple(card, "apiAccess", value);
       if (filterId === "webhook_support") return matchSimple(card, "webhookSupport", value);
+      if (filterId === "automation_surfaces") return matchList(card, "automationSurfaces", value);
       if (filterId === "audit_logs") return matchSimple(card, "auditLogs", value);
 
       return matchScore(card, filter, value);

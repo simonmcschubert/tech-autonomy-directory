@@ -37,6 +37,127 @@ The core asset is not the website. It is the maintained dataset plus the editori
 | Disclosure | Affiliate, sponsorship, or commercial relationship |
 | Localization | Language-specific labels, summaries, and page content |
 
+## Taxonomy Model
+
+European-alternative directories usually expose many product categories because category pages are their main acquisition surface. This project should keep categories more controlled and use aliases, tags, use cases, and filters for breadth.
+
+### Category Group
+
+Represents a broad navigation cluster. Category groups are optional in the data layer but should become the main directory navigation structure once the category list grows.
+
+```yaml
+id: group_workspace_docs_knowledge
+name: Workspace, Docs, and Knowledge
+slug: workspace-docs-knowledge
+description: Tools for everyday collaboration, files, documents, notes, wikis, and shared knowledge.
+sort_order: 10
+```
+
+Recommended category groups:
+
+| Group ID | Navigation Label | Initial Stable Categories | Incorporation Guidance |
+|---|---|---|---|
+| `group_workspace_docs_knowledge` | Workspace, Docs, and Knowledge | Workspace Suites, Knowledge Base | Merge "Workspace, Files, Docs" and "Knowledge Base, Wiki, Notes" into one group. Keep file storage, docs, wiki, notes, and office suites as separate categories only when there is enough tool coverage. |
+| `group_customer_operations` | Customer Operations | CRM, Customer Support | Use for CRM, customer support, live chat, service desk, and later ERP/business operations. ERP should not become a category until there is evaluated SMB coverage. |
+| `group_finance_commerce` | Finance and Commerce | none initially | Future group for accounting, invoicing, payments, commerce, subscriptions, and e-signature. High SMB value, but add after sourced tool coverage exists. |
+| `group_work_management` | Work Management | Project Management | Use for project, product, task, roadmap, work management, and delivery tools. Product management can start as an alias unless it has dedicated coverage. |
+| `group_automation_low_code` | Automation, Integration, and Low-Code | Workflow Automation | Strong fit for the agent-first positioning. Use for automation, iPaaS, low-code, no-code, internal tools, forms, and lightweight databases. |
+| `group_communications` | Communication, Meetings, and Community | none initially | Future group for team chat, meetings, community platforms, calendar/contact tools, and async communication. Keep email/calendar separate when it becomes foundational stack content. |
+| `group_marketing_growth` | Marketing, Analytics, and Growth | none initially | Future group for email marketing, web analytics, marketing automation, SEO, forms, landing pages, and growth tools. Separate BI/data dashboards when the buyer intent is internal reporting rather than marketing measurement. |
+| `group_data_internal_tools` | Data, BI, and Internal Tools | none initially | Future group for BI, dashboards, internal databases, search, storage, internal tools, and operational reporting. Use carefully; this can become too technical for the core SMB audience. |
+| `group_developer_platforms` | Developer Platforms | none initially | Future technical group for Git, CI, developer platforms, package/deployment workflows, and app development. Lower priority unless developer-tool coverage grows. |
+| `group_security_resilience` | Security and Resilience | none initially | High strategic fit. Use for identity, access, password management, backup, sync, resilience, privacy tooling, and security operations. |
+| `group_infrastructure_ops` | Infrastructure and Ops | none initially | Future technical group for hosting, infrastructure, monitoring, logs, uptime, observability, and ops tooling. Keep narrowly SMB-operable. |
+| `group_ai_agents` | AI, LLM Ops, and Agents | AI Productivity | Separate user-facing AI productivity tools from LLM operations, agent frameworks, evaluation, observability, and governance tools. |
+| `group_public_web_publishing` | Public Web and Publishing | none initially | Future group for CMS, website builders, public publishing, forms, public analytics, and privacy-friendly public web tooling. Do not mix all privacy tools into this group. |
+
+Initial stable category hubs should remain limited:
+
+- CRM
+- Workflow Automation
+- Knowledge Base
+- Customer Support
+- Project Management
+- Workspace Suites
+- AI Productivity
+
+Near-term expansion candidates:
+
+- Identity and Access
+- Backup and Resilience
+- Accounting and Invoicing
+- Email, Calendar, and Contacts
+- Email Marketing
+- Web Analytics
+- Forms
+- Internal Tools
+- File Storage
+
+Later expansion candidates:
+
+- ERP
+- Commerce
+- BI and Dashboards
+- Databases
+- Search
+- Developer Platforms
+- Git and CI
+- Infrastructure Hosting
+- Monitoring and Logs
+- LLM Ops
+- Agent Platforms
+- CMS and Publishing
+
+Category groups may be broad. Categories should stay narrow, publishable, and backed by enough evaluated tools to support a useful guide.
+
+### Category Alias and External Mapping
+
+Categories should store common synonyms and external directory labels without turning every synonym into a new category.
+
+```yaml
+id: category_workspace_suites
+name: Workspace Suites
+slug: workspace-suites
+group_id: group_workspace_docs_knowledge
+aliases:
+  - workspace
+  - office suite
+  - email and docs
+  - document collaboration
+external_category_mappings:
+  - source_id: source_europe_alternatives_directory_2026_06
+    label: Workspace
+  - source_id: source_builtineu_directory_2026_06
+    label: Productivity
+buyer_question: Which workspace suite should a small European team use?
+```
+
+Use external mappings for competitor review, SEO research, and coverage gap analysis. Do not use them as primary navigation labels unless the category has enough evaluated tools and a publishable guide.
+
+Future categories can be tracked without publishing a guide:
+
+```yaml
+id: category_accounting_invoicing
+name: Accounting and Invoicing
+slug: accounting-invoicing
+group_id: group_finance_commerce
+aliases:
+  - accounting
+  - invoicing
+  - billing
+  - payments
+buyer_question: What is the best accounting and invoicing software for a small European business?
+published: false
+coverage_status: planned
+```
+
+Recommended `coverage_status` values:
+
+- `active`: enough data and content to publish a category guide.
+- `building`: tools exist in the dataset, but the guide is not ready.
+- `planned`: useful taxonomy node, but not enough evaluated coverage yet.
+- `archived`: no longer part of active directory development.
+
 ## Core Entities
 
 ### Vendor
@@ -59,6 +180,26 @@ subprocessor_url: https://...
 
 Why it exists: vendor facts often apply across multiple tools and should not be duplicated on every tool profile.
 
+Recommended fields:
+
+```yaml
+legal_region: us
+contracting_entity:
+  name: HubSpot Ireland Limited
+  country: IE
+  source_id: source_hubspot_legal_2026_06
+eu_eea_vendor: false
+country_confidence: sourced
+```
+
+Recommended values:
+
+- `legal_region`: `eu_eea`, `uk`, `us`, `other`, `unknown`
+- `eu_eea_vendor`: `true`, `false`, `unknown`
+- `country_confidence`: `sourced`, `inferred`, `unknown`
+
+Country and jurisdiction filters are useful discovery shortcuts, but they are not sovereignty scores. A tool can be EU-based and still have poor portability or weak governance; a non-EU vendor can still be a practical fit when data residency, contractual terms, export, and operating controls are strong enough for the use case.
+
 ### Tool
 
 Represents one software product.
@@ -71,6 +212,7 @@ vendor_id: vendor_hubspot
 name: HubSpot CRM
 slug: hubspot-crm
 status: active
+published: true
 primary_category_id: category_crm
 secondary_category_ids:
   - category_marketing_automation
@@ -78,6 +220,7 @@ secondary_category_ids:
 homepage_url: https://www.hubspot.com/products/crm
 pricing_url: https://...
 license: proprietary
+source_model: proprietary
 launch_year: unknown
 non_profit_discount:
   available: unknown
@@ -101,6 +244,9 @@ hosting_regions:
 open_source: false
 self_hostable: false
 free_plan: true
+featured: false
+recommended_badges:
+  - best_for_simple_sales_crm
 target_customer_size:
   min_employees: 1
   max_employees: 200
@@ -171,6 +317,16 @@ License values should use stable option IDs:
 - `Zlib`
 - `Unlicense`
 - `CC0-1.0`
+
+`source_model` should separate legal license strings from buyer-facing control posture.
+
+Recommended values:
+
+- `proprietary`
+- `source_available`
+- `open_core`
+- `open_source`
+- `community_project`
 
 `launch_year` should be a four-digit year or `unknown`.
 
@@ -247,12 +403,15 @@ options:
 
 Initial filter groups:
 
-- Market: category, target team size, launch year, non-profit discount, and adoption signal.
-- Deployment and control: hosting model, hosting region, license, and self-hosting.
-- Integrations: API access.
-- Ratings: directory rating, GDPR conformity, agent readiness, agent governance, agent actionability, agent recovery, modern UI, ease of use, complexity, lock-in risk, and costs.
+- Market: category, target team size, launch year, non-profit discount, free plan, and adoption signal.
+- Vendor and jurisdiction: EU/EEA vendor, vendor region, and country where evidence is strong enough.
+- Deployment and control: hosting model, hosting region, source model, license, open-source signal, self-hosting, DPA status, subprocessor status, export depth, and backup/recovery signal.
+- Agent surfaces: API access, webhooks, automation surfaces, audit logs, permissions, sandbox support, and MCP support where evidence exists.
+- Ratings: directory rating, GDPR conformity, sovereignty fit, agent readiness, agent governance, agent actionability, agent recovery, modern UI, ease of use, complexity, lock-in risk, and costs.
 
 Filter option values should stay stable because they are intended for URLs, saved views, analytics, and later search indexes.
+
+Public filters should be factual where possible and editorial where useful, but the UI should not blur the two. "EU vendor", "self-hostable", "open source", "DPA public", and "API access" are factual filters. "Directory rating", "GDPR conformity", "sovereignty fit", and "agent readiness" are editorial score filters and need score explanations.
 
 ### Category
 

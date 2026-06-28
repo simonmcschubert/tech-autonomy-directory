@@ -28,6 +28,30 @@ Automation content has an extra burden: it must distinguish true FOSS/open-sourc
 | Methodology page | Explain scoring and editorial principles | Score Dimensions, Review Process |
 | Report page | Package deeper research or paid assets | Tools, Categories, Scores, Editorial Analysis |
 
+## Directory Discovery Model
+
+The competitive set shows that category browsing and simple control filters are the main discovery surface for European-alternative directories. This site should use that pattern, but keep the product promise narrower: help a European SMB decide what is sovereign enough for a concrete operating stack.
+
+Use three distinct discovery layers:
+
+- **Category hubs:** stable software markets such as CRM, workflow automation, knowledge base, project management, customer support, workspace suites, and AI productivity.
+- **Use-case paths:** practical buyer jobs such as "sales CRM for a service business", "self-hostable automation", "agent-assisted support triage", or "knowledge base for AI retrieval".
+- **Control filters:** factual and sourceable signals such as EU/EEA vendor, EU hosting, self-hosting, open-source status, DPA availability, subprocessors, export depth, API/webhooks, audit logs, and agent governance.
+
+Do not create a new category for every competitor keyword. If a label is mainly a search synonym or competitor-market label, store it as a category alias, tag, or external category mapping and route readers into the nearest stable category hub.
+
+Recommended first category hubs:
+
+- CRM
+- Workflow Automation
+- Knowledge Base
+- Customer Support
+- Project Management
+- Workspace Suites
+- AI Productivity
+
+Later category expansion should be driven by content depth and SMB stack relevance, not only by competitor category count. Good next candidates are analytics, accounting, email marketing, forms, identity/access, file storage, password management, e-signature, appointment scheduling, and no-code/internal tools.
+
 ## Sovereignty Content Contract
 
 Pages that recommend tools for European SMBs should distinguish three things:
@@ -170,6 +194,7 @@ Must answer:
 - What trade-offs matter most in this category?
 - Which tools are overkill, risky, or poor fits?
 - For automation categories, which options are FOSS/open-source, source-available/self-hostable, or proprietary hosted?
+- Which public filters matter most in this category, and which ones are misleading shortcuts?
 
 SEO/AEO requirements:
 
@@ -177,6 +202,7 @@ SEO/AEO requirements:
 - Include a concise recommendation table by use case.
 - Include follow-up questions covering agent readiness, GDPR, setup burden, cost, lock-in, and alternatives.
 - For automation hubs, include a visible license/control column and avoid treating source-available tools as equivalent to FOSS tools.
+- Include a short "how to filter this category" section for high-intent directory users.
 - Use `Article`, `ItemList`, `FAQPage`, and `BreadcrumbList` schema where truthful.
 
 ### Alternative Page
