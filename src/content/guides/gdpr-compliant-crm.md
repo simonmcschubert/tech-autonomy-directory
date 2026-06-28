@@ -48,21 +48,21 @@ aeo:
     - What CRM data should an AI agent be allowed to touch under GDPR?
 ---
 
-> This is practical buying guidance, not legal advice or certification. Confirm specifics against each vendor's current Data Processing Agreement, subprocessor list, security documentation, and your own data-protection advice before relying on any setup.
+> This is practical buying guidance, not legal advice and not a certification. This directory does not certify GDPR compliance for any CRM. Confirm specifics against each vendor's current Data Processing Agreement, subprocessor list, security documentation, and your own data-protection advice before relying on any setup.
 
 ## Short Answer
 
 No CRM is GDPR-compliant by itself. A small European business should choose a CRM with a clear DPA, public subprocessors, usable export and deletion paths, appropriate data residency options, and access controls, then operate it with data minimisation, retention rules, consent handling, and human approval for risky automation.
 
-The strongest practical shortlist depends on workflow:
+The strongest practical shortlist depends on workflow. Treat vendor jurisdiction and hosting region as two separate facts, because a CRM can host in the EU while its vendor is based elsewhere:
 
-| Need | CRM shortlist | GDPR diligence note |
-|---|---|---|
-| Focused sales pipeline | Pipedrive, Capsule | Easier to govern because the CRM surface is narrower. |
-| Communication-led CRM | Brevo CRM | European vendor posture helps, but still verify DPA, subprocessors, consent, and exports. |
-| Broad value suite | Zoho CRM | Check EU data-center setup and data spread across connected Zoho apps. |
-| Mature commercial suite | HubSpot CRM | Review EU hosting scope, transfer terms, subprocessors, and workflow data flows. |
-| Relationship-led workspace | folk, Attio | Verify hosting, DPA, subprocessors, export depth, and permission model. |
+| Need | CRM shortlist | Jurisdiction / EU hosting | GDPR diligence note |
+|---|---|---|---|
+| Focused sales pipeline | Pipedrive, Capsule | Pipedrive: US vendor, EU/US hosting. Capsule: UK vendor, EU/US hosting | Narrow surface is easier to govern; confirm account region and run the transfer review for the US/UK home. |
+| Communication-led CRM | Brevo CRM | French vendor, EU hosting | Strongest EU posture here, but still verify DPA, subprocessors, consent handling, and exports. |
+| Broad value suite | Zoho CRM | India vendor, EU/US hosting | Check EU data-center selection, the transfer basis, and data spread across connected Zoho apps. |
+| Mature commercial suite | HubSpot CRM | US vendor, EU hosting optional | Confirm the EU region covers your objects and plan; review transfer terms, subprocessors, and workflow data flows. |
+| Relationship-led workspace | folk, Attio | folk: French vendor, EU hosting. Attio: UK vendor, US hosting | folk keeps data in the EU; Attio needs a transfer review. Verify DPA, subprocessors, export depth, and permissions for both. |
 
 ## What "GDPR-Compliant CRM" Actually Means
 
@@ -109,6 +109,8 @@ A strong vendor setup can still be undermined by sloppy fields, overbroad permis
 
 EU hosting or data residency can reduce transfer concerns and simplify review, but it is not a complete answer. You still need the DPA, subprocessor review, transfer terms, access controls, deletion/export support, and internal operating rules.
 
+Keep vendor jurisdiction and hosting region apart in your head. Pipedrive, HubSpot, and Attio are US- or UK-based vendors; Brevo and folk are French; Capsule is UK; Zoho is Indian. Several offer EU hosting, but the vendor's home jurisdiction still shapes the transfer assessment under the EDPB's guidance on supplementary measures. EU hosting narrows the risk; it does not remove the need to document a transfer basis when the controlling vendor sits outside the EEA.
+
 The reverse is also true: a non-EU vendor is not automatically unusable. Some US-led vendors have mature privacy documentation and EU hosting options. The question is whether the specific plan, configuration, and data flow are acceptable for your risk level.
 
 ## Automation And Agent Boundaries
@@ -134,9 +136,11 @@ Keep logs and exports so the team can reconstruct and reverse bad changes.
 
 ## Recommendation
 
-Do not shop for a CRM with a GDPR badge. Shop for a CRM whose evidence and controls make responsible operation realistic for your team.
+Do not shop for a CRM with a GDPR badge. Shop for a CRM whose evidence and controls make responsible operation realistic for your team, then back it with a transfer review for any vendor based outside the EEA.
 
-For a small sales-led team, start with **Pipedrive** because the surface is focused and easier to govern. For communication-led teams, compare **Brevo CRM**. For capability-per-cost with an owner, compare **Zoho CRM**. For a broad commercial suite, **HubSpot CRM** can be workable, but only if the team accepts the suite lock-in and reviews the EU hosting, DPA, subprocessors, and data flows carefully.
+For a small sales-led team, start with **Pipedrive** because the surface is focused and easier to govern; note the US jurisdiction and document the transfer basis. If you want the EU vendor and EU hosting in one decision, **Brevo CRM** (French, EU-hosted) is the cleanest starting point for communication-led teams, and **folk** suits lean relationship-led work. For capability-per-cost with a clear admin owner, compare **Zoho CRM**. For a broad commercial suite, **HubSpot CRM** can be workable, but only if the team accepts the platform lock-in and reviews the EU hosting scope, DPA, subprocessors, and data flows carefully.
+
+Once you have a shortlist, run each candidate through the [software sovereignty checklist for European SMBs](/guides/software-sovereignty-checklist-smb/) before importing real contacts.
 
 ## Related Questions
 
