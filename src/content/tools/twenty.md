@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Twenty CRM is worth shortlisting for technical European SMBs evaluating a modern open-source CRM for contacts, companies, opportunities, and custom workflows. It is a weaker fit for teams needing mature CRM ecosystem depth today. Its agent-readiness trade-off is maturity: duplicate checks and draft records help, but merges and outreach need approval.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Twenty is a control-oriented crm option, but buyers must count hosting, maintenance, export testing, and agent-governance work.
@@ -36,13 +35,13 @@ aeo:
 
 ## Short Answer
 
-Twenty is a good draft candidate for European SMBs that want more control than a purely proprietary SaaS tool usually gives. The practical trade-off is operational: open-source self-hosting plus hosted/commercial options; cost depends on users, support, and technical ownership, and the team must own backups, upgrades, permissions, and recovery unless a managed provider takes that work.
+Twenty is the strongest fit for technical European SMBs that want a modern, AGPL-licensed open-source CRM they can self-host and shape, rather than a polished but closed SaaS. The practical trade-off is operational: self-hosting gives you data control and a free licence, but your team owns backups, upgrades, permissions, and recovery unless you pay for the managed cloud. It is the fastest-growing open-source CRM of 2026, which means momentum and active development, but also a younger product than the incumbents.
 
 ## Best For
 
 Technical SMBs evaluating an open-source CRM for contacts, companies, opportunities, and custom operating workflows. It is most useful when the buyer can document where data is hosted, who has access, how exports work, and who reviews risky automated actions.
 
-Pricing signal: open-source self-hosting plus hosted/commercial options; cost depends on users, support, and technical ownership. Treat the license and hosting model as control signals, not as proof that the tool is automatically cheaper or safer.
+Pricing signal: the self-hosted core is free under AGPL-3.0 — you pay only for a server (a small VPS is enough) and your own admin time. The managed Cloud plan starts around $9 per user per month, with an Organization tier for SSO and row-level permissions. Treat the free licence as a control signal, not proof the tool is automatically cheaper once you count operations.
 
 ## Avoid If
 
@@ -62,12 +61,16 @@ Agent readiness verdict: promising for agent-assisted CRM, but maturity and reco
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: Twenty, France signal to confirm during vendor diligence. EU data region: self-hosting can control residency; hosted data region should be confirmed on plan. DPA status: confirm on hosted plan. Subprocessor list: confirm on hosted plan.
+- **Vendor jurisdiction:** the commercial entity is a US Delaware public benefit corporation, despite Twenty's French founding and Paris engineering team. Treat it as a US-jurisdiction vendor for the managed cloud, not an EU one.
+- **EU data region:** self-hosting lets you keep all data in an EU environment you control; for the managed Cloud, confirm the data region before you commit.
+- **DPA:** no public Data Processing Agreement was found for the Cloud offering at review time — request it before signing.
+- **Subprocessor list:** not published; ask for the current list for the Cloud plan.
+- **Most important diligence action:** if data residency matters, self-host in your own EU infrastructure; if you use the managed Cloud, get the DPA, subprocessor list, and data-region commitment in writing first.
 
-Diligence action: before using Twenty with personal data, verify the exact hosting model, DPA or processor terms, subprocessor list, backup location, export format, and who is responsible for security patches. This is not legal advice or GDPR certification.
+This is not legal advice and does not certify GDPR compliance. The self-hosted path puts residency and access in your hands, but it also makes you the data controller and processor for hosting, so backups, patching, and access reviews become your responsibility.
 
 ## Alternatives
 
-- Pipedrive
-- EspoCRM
-- SuiteCRM
+- [Pipedrive](/tools/pipedrive/) — a focused, low-admin managed sales CRM if you do not want to run infrastructure.
+- Other open-source CRMs such as EspoCRM and SuiteCRM if you want self-hosting with a longer track record and a deeper, if less modern, feature set.
+- See the [CRM category guide](/categories/crm/) for the full European SMB shortlist and the [scoring methodology](/methodology/) behind these judgments.
