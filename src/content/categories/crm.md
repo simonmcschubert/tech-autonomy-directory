@@ -51,9 +51,9 @@ aeo:
 
 ## Short Answer
 
-For most privacy-conscious European SMBs, **Pipedrive** is the safest first CRM because it is focused, exportable, and easier to govern than a broad suite. Choose **Brevo CRM** when communication and European vendor posture matter more than sales depth. Choose **Zoho CRM** when value and configurability justify admin work. Choose **HubSpot CRM** only when the suite replaces enough tools to offset lock-in.
+For most privacy-conscious European SMBs, start with [Pipedrive](/tools/pipedrive/): it is focused, exportable, and easier to govern than a broad suite, which keeps fields clean and automation boundaries clear. Choose [Brevo CRM](/tools/brevo-crm/) when customer communication, not sales forecasting, sits at the centre of the relationship and EU vendor posture matters. Choose [Zoho CRM](/tools/zoho-crm/) when you need capability-per-euro and can assign an owner. Choose [HubSpot CRM](/tools/hubspot-crm/) only when its suite genuinely replaces several tools, because its forms, workflows, and reports raise switching cost.
 
-No CRM is automatically GDPR-compliant. This page is not legal advice or certification. Treat each option as a processor that needs vendor diligence, careful configuration, data minimisation, access control, export planning, and review of any automation touching personal data.
+No CRM is automatically GDPR-compliant. This page is not legal advice or certification. Treat each option as a processor that needs vendor diligence, careful configuration, data minimisation, access control, export planning, and review of any automation touching personal data. The scores behind these picks come from the [directory methodology](/methodology/).
 
 ## Best CRM By Sovereignty Trade-Off
 
@@ -63,7 +63,7 @@ No CRM is automatically GDPR-compliant. This page is not legal advice or certifi
 | Communication-led CRM with stronger European posture | Brevo CRM | Good EU-oriented signal, lighter sales CRM depth. |
 | Broad capability at controlled software cost | Zoho CRM | Strong value and EU data-center signal, higher configuration and suite-sprawl risk. |
 | One commercial platform for sales, marketing, forms, and reporting | HubSpot CRM | Mature controls and documentation, but high platform gravity. |
-| Relationship-led outreach and networks | folk, Attio | Flexible relationship context, but verify hosting, export, and governance details. |
+| Relationship-led outreach and networks | folk, Attio | Flexible relationship context; note folk signals EU hosting while Attio signals US hosting, so check residency before committing. |
 | Sales-to-delivery handoff | monday CRM | Workflow flexibility, but boards and automations need ownership. |
 
 ## What Sovereignty Means In CRM
@@ -84,13 +84,15 @@ The goal is not perfect autonomy. For most SMBs, the realistic goal is a CRM tha
 
 ## Recommended Starting Point
 
-Start with **Pipedrive** if your core job is pipeline discipline. It gives a small team a narrow surface: contacts, organizations, deals, activities, and follow-up. That makes fields easier to keep clean, exports easier to reason about, and agent or automation boundaries easier to define.
+Start with [Pipedrive](/tools/pipedrive/) if your core job is pipeline discipline. It gives a small team a narrow surface: contacts, organizations, deals, activities, and follow-up. That makes fields easier to keep clean, exports easier to reason about, and agent or automation boundaries easier to define. [Capsule](/tools/capsule/) is a close alternative if you want an even lighter contact-led CRM.
 
-Pick **Brevo CRM** if email, forms, SMS, and lifecycle communication sit closer to the customer relationship than sales forecasting. Its European orientation is a useful signal, but you still need to check the DPA, subprocessors, data region, consent handling, and export paths.
+Pick [Brevo CRM](/tools/brevo-crm/) if email, forms, SMS, and lifecycle communication sit closer to the customer relationship than sales forecasting. Its EU hosting signal is useful, but you still need to check the DPA, subprocessors, data region, consent handling, and export paths.
 
-Pick **Zoho CRM** if you need capability-per-euro and can assign an owner. Zoho can be a strong sovereign-enough choice because of breadth and data-center options, but that breadth can spread personal data across modules and connected apps if nobody governs it.
+Pick [Zoho CRM](/tools/zoho-crm/) if you need capability-per-euro and can assign an owner. Zoho can be a strong sovereign-enough choice because of breadth and data-center options, but that breadth can spread personal data across modules and connected apps if nobody governs it.
 
-Pick **HubSpot CRM** when the suite genuinely replaces several tools. It has mature documentation and a strong operating surface, but forms, lists, workflows, reporting, and marketing assets create meaningful switching cost.
+Pick [HubSpot CRM](/tools/hubspot-crm/) when the suite genuinely replaces several tools. It has mature documentation and a strong operating surface, but forms, lists, workflows, reporting, and marketing assets create meaningful switching cost.
+
+The non-obvious part: the CRM record itself is rarely what locks you in. Contacts and deals export cleanly almost everywhere. Lock-in accumulates in the surrounding assets - forms, automations, email history, lists, and reports - which is why HubSpot and a heavily customised Zoho carry the highest switching cost in this set even though their raw data exports are fine. Decide early which of those assets you are willing to depend on.
 
 ## Common Mistakes
 
@@ -122,17 +124,3 @@ If the team cannot answer these questions, choose the simpler CRM and postpone b
 - [Pipedrive vs Zoho CRM](/comparisons/pipedrive-vs-zoho-crm/) - focused CRM with lower governance burden versus broad value suite.
 - [HubSpot vs Pipedrive](/comparisons/hubspot-vs-pipedrive/) - all-in-one platform versus focused pipeline discipline.
 - [Zoho CRM vs HubSpot CRM](/comparisons/zoho-crm-vs-hubspot-crm/) - configurable suite value versus polished commercial platform.
-
-## Related Questions
-
-### Which CRM is the best sovereign-enough default for European SMBs?
-
-Pipedrive is usually the best sovereign-enough default for small sales-led teams because it is focused, exportable, and easier to govern. Brevo is stronger when communication and European vendor posture matter more. Zoho and HubSpot can be good choices when the team accepts more admin burden for broader capability.
-
-### Does a CRM need EU hosting to be a good privacy choice?
-
-Not always. EU hosting can simplify the review, but it does not replace a signed DPA, subprocessor review, transfer safeguards, access controls, retention rules, and export planning. A non-EU vendor with mature documentation can be workable; an EU vendor with weak controls can still be a poor fit.
-
-### Which CRM is safest for agent-assisted sales workflows?
-
-The safest CRM for agents is the one with clean data, scoped permissions, useful APIs or webhooks, visible history, and a recovery path. Let agents draft and suggest. Keep outbound messages, deletions, merges, deal-stage changes, and bulk edits human-approved.
