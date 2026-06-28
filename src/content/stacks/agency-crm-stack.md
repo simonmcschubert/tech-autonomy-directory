@@ -1,8 +1,15 @@
 ---
-status: draft
+status: online
 content_type: stack
 tags:
   - stackContent
+source_ids:
+  - source_pipedrive_overview_2026_06
+  - source_hubspot_crm_overview_2026_06
+  - source_monday_crm_overview_2026_06
+  - source_make_overview_2026_06
+  - source_n8n_overview_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
 stack_id: stack_agency_crm
 layout: layouts/article.njk
 eyebrow: Stack Guide
@@ -17,14 +24,14 @@ seo:
   search_intent: how_to
   target_question: What CRM stack should a small European agency use?
   direct_answer: >-
-    A five-person agency should start with a focused sales CRM such as Pipedrive
-    for new business, a light automation layer for handoffs and reminders, and a
-    shared place for client context that delivery already checks. Add HubSpot or
-    monday only when inbound marketing or delivery-connected accounts genuinely
-    require it.
+    A five-person agency should run one focused sales CRM such as Pipedrive for
+    new business, a thin automation layer for the won-deal handoff and stale-deal
+    reminders, and a shared place for client context delivery already checks.
+    Switch to HubSpot only if growth is inbound-led, and add monday only when CRM
+    must sit on delivery boards.
   schema_type: HowTo
   reviewed_by: Simon
-  last_updated: 2026-06-27
+  last_updated: 2026-06-28
 aeo:
   answer_summary: >-
     Build the agency stack around new-business pipeline, a clean sales-to-
@@ -59,11 +66,13 @@ The goal is not a full revenue-operations system. It is to ensure every opportun
 
 ## CRM Layer
 
-Choose **Pipedrive** as the default. Agencies run a recognisable pipeline — lead, qualified, proposal, negotiation, won — and Pipedrive keeps that discipline without suite overhead. It is the strongest fit when new-business follow-up is the weak point.
+Choose [Pipedrive](/tools/pipedrive/) as the default. Agencies run a recognisable pipeline — lead, qualified, proposal, negotiation, won — and Pipedrive keeps that discipline without suite overhead. In our scoring it rates highest of the three on ease of use and lowest on complexity, which is exactly what a team that sells between client work needs: a CRM they update without thinking about it. It is the strongest fit when new-business follow-up is the weak point.
 
-Choose **HubSpot CRM** instead when the agency's own growth is inbound-led: content, forms, and email nurture feed the pipeline, and the team wants marketing and sales on one contact record. Expect more setup and a cost path that climbs with hubs and contacts.
+Choose [HubSpot CRM](/tools/hubspot-crm/) instead when the agency's own growth is inbound-led: content, forms, and email nurture feed the pipeline, and the team wants marketing and sales on one contact record. It scores higher than Pipedrive on agent governance and actionability — mature permissions, audit surfaces, and broad action APIs — but also highest here on lock-in and cost, and that switching cost climbs once forms, workflows, and email assets live inside it. Expect more setup before the suite earns its keep.
 
-Consider **monday CRM** only if the agency wants sales and delivery boards on one flexible platform and has someone to govern them. For most five-person agencies, that is premature.
+Consider [monday CRM](/tools/monday-crm/) only if the agency genuinely wants sales and delivery on the same boards and has someone to govern the customization. It rates as high as HubSpot on lock-in once CRM, dashboards, and automations are all built as monday workflows, and its CRM semantics need deliberate modelling to stay clean. For most five-person agencies, that is premature: it solves a delivery-coordination problem the team probably does not have yet.
+
+The non-obvious trade-off: the CRM that is easiest to keep clean is the one with the thinner agent and automation surface. Pipedrive wins on adoption and low admin; HubSpot and monday win on action depth but ask for governance the team has to staff. At five people, adoption beats action surface — an agent can only act on records the team actually keeps current.
 
 ## Automation Layer
 
@@ -93,13 +102,29 @@ It can live in the CRM, a shared doc, or a project board. What matters is that n
 
 Agencies make much of their margin on retained and repeat work, so the stack must surface renewals and upsell moments. Keep a simple view of active accounts, retainer end dates, and the next account-management touch. At five people this can be a CRM filter or a single board — not a dedicated customer-success tool.
 
-## Agent-Readiness Notes
+## Agent Delegation Boundaries
 
-If the agency wants to delegate work to agents later, the groundwork is clean records and clear boundaries now. Agents can usefully draft enrichment, summarise discovery calls into handoff notes, and prepare follow-up tasks from approved data. Keep client-facing communication, proposal sending, and record deletion human-approved, and make sure the CRM has API access, webhooks, and a recovery path before automating anything that touches client data.
+If the agency wants to delegate work to agents later, the groundwork is clean records and clear boundaries now. Keep agent readiness separate from any native AI features the CRM ships — the question is what a delegated workflow should be allowed to touch on its own.
+
+Safe to delegate without approval:
+
+- Draft contact enrichment and summarise discovery calls into handoff notes for review.
+- Create follow-up and handoff tasks from a clear trigger, such as a won deal.
+- Flag stale deals and missing next actions for the owner.
+- Tag a contact's lead source from a form submission.
+
+Needs human approval, audit, or a rollback plan first:
+
+- Any message sent to a client, especially AI-drafted text, and proposal sending.
+- Bulk edits or imports, which are reversible only with care.
+- Automatic stage changes that trigger other automations.
+- Deleting or merging contacts and deals.
+
+Recovery is the backstop. Before automating anything that touches client data, confirm the CRM has API access, webhooks, and a working export, then keep a regular export so a bad bulk run can be reconstructed. Keep automations few enough that one person can read every active one, and prefer triggers that create a reviewable task over actions that quietly change records.
 
 ## GDPR And Data Hygiene
 
-Agencies accumulate personal data quickly: prospect lists, call notes, client contacts, and creative feedback. Keep the CRM lean — import contacts only with a reason, limit who sees sensitive notes, set retention for dead leads, and document where form and automation data flows. Good hygiene now is cheaper than a cleanup project when a client asks what you hold.
+Agencies accumulate personal data quickly: prospect lists, call notes, client contacts, and creative feedback. Keep the CRM lean — import contacts only with a reason, limit who sees sensitive notes, set retention for dead leads, and document where form and automation data flows. The EDPB's SME guidance frames this as the practical baseline: know what you hold, why, and for how long. This page describes diligence, not legal advice, and does not certify any vendor as compliant; before signing, check each CRM's DPA, subprocessor list, and EU data-region options for your plan. Good hygiene now is cheaper than a cleanup project when a client asks what you hold.
 
 ## First 30 Days
 
@@ -121,17 +146,3 @@ The best stack for a five-person agency is the one that still makes sense when t
 - Related stack: [Simple CRM and Automation Stack for a Service Business](/stacks/service-business-crm-automation/).
 - Tool profiles: [Pipedrive](/tools/pipedrive/) and [HubSpot CRM](/tools/hubspot-crm/).
 - Comparison: [HubSpot vs Pipedrive](/comparisons/hubspot-vs-pipedrive/).
-
-## Related Questions
-
-### Which CRM is best for a small agency?
-
-Pipedrive for most: it keeps new-business pipeline and follow-up disciplined without suite overhead. Choose HubSpot instead if the agency's own growth is inbound- and content-led.
-
-### How should an agency connect sales to delivery?
-
-With a mandatory, easy-to-find handoff that records scope, buyer, the real problem, deadlines, risks, and assets. Trigger a handoff task automatically when a deal is won; keep the brief itself in a place delivery already checks.
-
-### What is the simplest viable agency CRM stack?
-
-One focused CRM, one light automation for the won-deal handoff and stale-deal reminders, and a shared place for client context. Add nothing else until account management or marketing genuinely requires it.
