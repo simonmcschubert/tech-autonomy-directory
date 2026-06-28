@@ -3,26 +3,27 @@ vendor_id: vendor_asana
 name: Asana
 slug: asana
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://asana.com
 pricing_url: https://asana.com/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2008
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Widely adopted mainstream work-management platform used across SMB and enterprise teams; vendor is a US public company. Add a source record before publishing a specific customer-count claim.
 hosting_model:
   - cloud
 hosting_regions:
   - us
+  - eu
   - global
 open_source: false
 self_hostable: false
@@ -38,7 +39,15 @@ integrations:
 data_export:
   csv: true
   api: true
-  notes: Projects export to CSV and via API; cross-tool structure may need rework on migration.
+  notes: Projects export to CSV and JSON and through the API; cross-tool structure, rules, and portfolios may need rework on migration.
+sovereignty:
+  data_residency_notes: EU (Frankfurt, AWS) data region is available as an Enterprise add-on and is included in Enterprise+; lower tiers are hosted in the US. Some profile and authentication data remains in the US even when EU residency is enabled. Confirm the data region for your plan.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Tasks, projects, and comments export to CSV/JSON and via the API, but rules, portfolios, and custom field structure are Asana-specific and need rebuilding when migrating.
+  sovereignty_notes: US public company with a public DPA (SCCs plus EU-US Data Privacy Framework) and a public subprocessor list; EU data residency is a paid Enterprise option, not a default.
 agent_operability:
   api_quality: strong
   webhook_support: true
