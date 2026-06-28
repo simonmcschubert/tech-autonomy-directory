@@ -210,6 +210,7 @@ All tools in this backlog are `Open`. Bucket order is the working priority for d
 | 23 | P2 | Open | Ops Expansion And Hosting Simplicity | Proxmox Backup Server, Bareos, Coolify, YunoHost, Postal, Stalwart Mail Server, OhMyForm, LimeSurvey |
 | 24 | P3 | Open | Developer Quality And Observability Expansion | SonarQube Community, Sentry Self-Hosted, OpenObserve, SigNoz, Mautic, LangChain, LlamaIndex, Solidus |
 | 25 | P3 | Open | Workspace And Knowledge Expansion | AppFlowy, AFFiNE, Trilium Notes, SilverBullet, Mailtrain, OroCRM, CiviCRM, WooCommerce |
+| 26 | P3 | Open | Individual Endpoint Security And Diagnostics | [ClamAV](https://www.clamav.net/), [TaskExplorer](https://xanasoft.com/TaskExplorer/) ([GitHub](https://github.com/DavidXanatos/TaskExplorer)), [KnockKnock](https://objective-see.org/products/knockknock.html), [LuLu](https://github.com/objective-see/LuLu) |
 
 ## P3: Later Expansion
 
@@ -221,6 +222,7 @@ Defer these until the first sovereignty clusters prove demand through search imp
 - HR and accounting software, because legal sensitivity and source-review burden are higher.
 - German/DACH pages, unless query demand or English-page performance justifies localized intent.
 - Reports and paid assets.
+- Individual endpoint security and diagnostics tools, unless framed clearly as founder, freelancer, or technical-user resilience rather than default SMB stack infrastructure.
 
 These topics are not deleted. They are no longer default next steps.
 
