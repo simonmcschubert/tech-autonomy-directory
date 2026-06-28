@@ -1,5 +1,7 @@
 # Sovereignty Content Backlog
 
+> Deprecated: this file has been merged into `working/content-plan.md` and moved to `working/done/` for history. Do not use it for new content planning.
+
 ## Purpose
 
 This file replaces the old broad "next 100 pieces" backlog. The pivot is now digital sovereignty, privacy, and resilience for European SMB software stacks.
@@ -21,11 +23,35 @@ As of 2026-06-28, the repo already has useful foundations:
 - CRM category and CRM tool profiles.
 - CRM comparisons and alternatives.
 - A GDPR CRM guide.
+- The three initial sovereignty guides: digital sovereignty stack, software sovereignty checklist, and resilient software stack checklist.
+- Source records, review records, scorecards, and sovereignty notes for n8n, Make, Zapier, and Activepieces.
 - Automation, knowledge, project, support, workspace, and AI productivity tool records.
 - Methodology pages for GDPR conformity, lock-in risk, source review, costs, complexity, ease of use, modern UI, European context, and AI readiness.
 - Agent workflow data for CRM lead triage, data cleanup, lead enrichment, and follow-up drafting.
 
-The issue is not missing raw material. The issue is positioning. Many existing pages mention GDPR, EU fit, lock-in, and agent governance, but the site still reads primarily as an agent-ready workspace directory. The new content job is to make sovereignty, privacy, and resilience the first decision lens.
+The initial pivot positioning has been implemented. The next content job is to deepen the sovereignty, privacy, and resilience lens beyond CRM, starting with methodology/checklist pages and the automation cluster.
+
+## Status As Of 2026-06-28
+
+Completed P0 work:
+
+- CRM category guide reframed and live.
+- GDPR CRM guide reframed and live.
+- Brevo CRM vs HubSpot CRM published with sovereignty/privacy trade-off.
+- Pipedrive vs Zoho CRM published with governance/recovery trade-off.
+- HubSpot and Pipedrive alternatives revised around lock-in, privacy posture, and control trade-offs.
+- Digital sovereignty stack, software sovereignty checklist, and resilient stack checklist created and live.
+- Product/docs/site positioning moved to software sovereignty.
+- `npm run check` passes.
+
+Open P0/P1 work:
+
+- Public sovereignty scoring explainer.
+- Data residency vs vendor jurisdiction explainer.
+- Vendor diligence checklist.
+- CRM data export and migration checklist.
+- Automation category guide.
+- n8n vs Make comparison.
 
 ## Editorial Rules For The Pivot
 
@@ -46,22 +72,22 @@ The fastest path is to revise the CRM cluster because it already has data, pages
 
 | Priority | State | Page | Route | Action |
 |---|---|---|---|---|
-| P0 | Existing | CRM category guide | `/categories/crm/` | Reframe as "best CRM for privacy-conscious European SMBs" while still capturing the broader CRM query. |
-| P0 | Existing | GDPR-compliant CRM guide | `/guides/gdpr-compliant-crm/` | Expand from compliance to buyer diligence: DPA, subprocessors, hosting, export, automation risk, and legal review caveat. |
-| P0 | Existing | Brevo CRM vs HubSpot CRM | `/comparisons/brevo-crm-vs-hubspot-crm/` | Make the sovereignty trade-off explicit: EU-oriented communication suite vs broad US-led growth platform. |
-| P0 | Existing | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | Emphasize focused European footprint vs broader suite and data-sprawl governance. |
-| P0 | Existing | HubSpot alternatives | `/alternatives/hubspot-alternative/` | Rework around teams leaving for cost, lock-in, privacy posture, or simpler governance. |
-| P0 | Existing | Pipedrive alternatives | `/alternatives/pipedrive-alternative/` | Rework around teams needing stronger EU/data-control signals or broader operating stack needs. |
+| P0 | Live | CRM category guide | `/categories/crm/` | Reframed as the first sovereignty-aware CRM hub. |
+| P0 | Live | GDPR-compliant CRM guide | `/guides/gdpr-compliant-crm/` | Expanded into practical buyer diligence with legal caveat. |
+| P0 | Live | Brevo CRM vs HubSpot CRM | `/comparisons/brevo-crm-vs-hubspot-crm/` | Published with EU-oriented communication layer vs broad US-led suite dependency. |
+| P0 | Live | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | Published with focused governable CRM vs configurable value suite. |
+| P0 | Live | HubSpot alternatives | `/alternatives/hubspot-alternative/` | Reworked around cost, lock-in, privacy posture, and simpler governance. |
+| P0 | Live | Pipedrive alternatives | `/alternatives/pipedrive-alternative/` | Reworked around changed operating needs and control trade-offs. |
 
 ### P0: Create The Sovereignty Pillar
 
 | Priority | State | Page | Route | Action |
 |---|---|---|---|---|
-| P0 | New | Digital Sovereignty Software Stack For European SMBs | `/guides/digital-sovereignty-software-stack-smb/` | Create the primary pillar: practical stack layers, recommended defaults, acceptable compromises, and avoid-if guidance. |
-| P0 | New | Software Sovereignty Checklist For European SMBs | `/guides/software-sovereignty-checklist-smb/` | Create a reusable diligence checklist that tool pages and comparisons can link to. |
-| P0 | New | Resilient SMB Software Stack Checklist | `/guides/resilient-software-stack-smb/` | Define export, backup, recovery, vendor concentration, admin ownership, and incident response basics. |
-| P0 | Existing methodology | GDPR conformity | `/methodology/gdpr-conformity/` or methodology index section | Decide whether methodology notes should become routable public pages; if yes, publish with caveats. |
-| P0 | Existing methodology | Lock-in risk | `/methodology/lock-in-risk/` or methodology index section | Make lock-in a first-class sovereignty dimension. |
+| P0 | Live | Digital Sovereignty Software Stack For European SMBs | `/guides/digital-sovereignty-software-stack-smb/` | Primary pillar is live; refine as more cluster data is published. |
+| P0 | Live | Software Sovereignty Checklist For European SMBs | `/guides/software-sovereignty-checklist-smb/` | Reusable diligence checklist is live. |
+| P0 | Live | Resilient SMB Software Stack Checklist | `/guides/resilient-software-stack-smb/` | Resilience checklist is live. |
+| P0 | Live | Methodology index | `/methodology/` | Main methodology page now covers sovereignty fit, privacy posture, resilience, lock-in, and agent governance. |
+| P0 | Planned | Software sovereignty score explainer | `/guides/software-sovereignty-score/` | Create a public scoring explainer before expanding into more categories. |
 
 ### P1: Automation And Agent Governance
 

@@ -4,7 +4,7 @@
 
 The single source of truth that maps **every content piece to exactly one primary keyword — or to `none`**. Its job is to prevent keyword cannibalization: two URLs competing for the same query, splitting click-through and ranking signals.
 
-This register is durable documentation. It pairs with the editorial backlog in [../working/content-plan-100.md](../working/content-plan-100.md): the plan decides *what to publish and when*; this file decides *what query each page is allowed to own*.
+This register is durable documentation. It pairs with the evergreen editorial backlog in [../working/content-plan.md](../working/content-plan.md): the plan decides *what to publish and when*; this file decides *what query each page is allowed to own*.
 
 ## The Rules
 

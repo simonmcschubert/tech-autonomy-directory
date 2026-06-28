@@ -1,5 +1,7 @@
 # New Content Plan: Sovereignty, Privacy, And Resilience
 
+> Deprecated: this file has been merged into `working/content-plan.md` and moved to `working/done/` for history. Do not use it for new content planning.
+
 ## Purpose
 
 This plan defines the next content to add after the sovereignty pivot. It is separate from the implementation plan and the old backlog: this file is the forward editorial roadmap for pages that should be created next, with SEO keywords, target routes, strategic fit, and publishing gates.
@@ -7,6 +9,24 @@ This plan defines the next content to add after the sovereignty pivot. It is sep
 The strategy is to capture existing software-search demand first, then differentiate with the practical European SMB sovereignty lens: vendor jurisdiction, data residency, DPA/subprocessor evidence, exportability, recovery, lock-in, and governed automation.
 
 Keyword rows are hypotheses until validated in Search Console, keyword tooling, or SERP review. Do not treat this as a volume report.
+
+## Status As Of 2026-06-28
+
+Implemented foundations:
+
+- The three P0 sovereignty guides are live: digital sovereignty stack, software sovereignty checklist, and resilient SMB software stack checklist.
+- The CRM hub, GDPR CRM guide, Brevo vs HubSpot, Pipedrive vs Zoho, HubSpot alternatives, and Pipedrive alternatives are live with the sovereignty lens.
+- Automation source records, review records, scorecards, sovereignty notes, and use-case data exist for n8n, Make, Zapier, and Activepieces.
+- Keyword ownership for the next sprint pages is registered in `docs/seo-keyword-map.md`.
+
+Next content to create:
+
+- `/guides/software-sovereignty-score/`
+- `/guides/data-residency-vs-vendor-jurisdiction/`
+- `/guides/vendor-diligence-checklist-european-smb/`
+- `/guides/crm-data-export-migration-checklist/`
+- `/categories/automation/`
+- `/comparisons/n8n-vs-make/`
 
 ## Strategic Content Pillars
 
@@ -133,7 +153,7 @@ Avoid these until the sovereignty clusters are working:
 3. Create `/guides/data-residency-vs-vendor-jurisdiction/`.
 4. Create `/guides/vendor-diligence-checklist-european-smb/`.
 5. Create `/guides/crm-data-export-migration-checklist/`.
-6. Source-refresh n8n, Make, Zapier, Activepieces.
+6. Confirm the existing n8n, Make, Zapier, and Activepieces source refresh is still current.
 7. Publish the automation category hub.
 8. Publish `n8n vs Make`.
 9. Add internal links from CRM, stack, and checklist pages to the new methodology/diligence pages.

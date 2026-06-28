@@ -1,8 +1,30 @@
 # Current Content Sprint: Sovereignty Core And Automation
 
+> Deprecated: this file has been merged into `working/content-plan.md` and moved to `working/done/` for history. Do not use it for sprint planning.
+
 ## Purpose
 
 This sprint is the first content-production slice after the sovereignty pivot. It assumes the product positioning is committed and the automation data has been source-refreshed.
+
+## Status As Of 2026-06-28
+
+Preparation is complete. Content production is still open.
+
+Completed:
+
+- Keyword ownership for the sprint pages is registered in `docs/seo-keyword-map.md`.
+- Automation data has been source-refreshed for n8n, Make, Zapier, and Activepieces.
+- Source records, review records, scorecards, sovereignty notes, and the automation use case exist for those four tools.
+- `npm run check` passed after the preparation work.
+
+Not implemented yet:
+
+- `/guides/software-sovereignty-score/`
+- `/guides/data-residency-vs-vendor-jurisdiction/`
+- `/guides/vendor-diligence-checklist-european-smb/`
+- `/guides/crm-data-export-migration-checklist/`
+- `/categories/automation/`
+- `/comparisons/n8n-vs-make/`
 
 ## Sprint Order
 
