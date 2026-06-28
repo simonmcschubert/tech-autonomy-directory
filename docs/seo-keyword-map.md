@@ -139,12 +139,12 @@ No other conflicts are currently active. The tables below are structured to keep
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
 | 51 | best knowledge base software | `/categories/knowledge-base/` | PLANNED — cluster hub (entity route) |
-| 52 | Notion review | `/tools/notion/` | PLANNED |
-| 53 | Confluence review | `/tools/confluence/` | PLANNED |
-| 54 | Slite review | `/tools/slite/` | PLANNED |
-| 55 | Nuclino review | `/tools/nuclino/` | PLANNED |
-| 56 | Guru review | `/tools/guru/` | PLANNED |
-| 57 | Document360 review | `/tools/document360/` | PLANNED |
+| 52 | Notion review | `/tools/notion/` | AUTHORED (draft) |
+| 53 | Confluence review | `/tools/confluence/` | AUTHORED (draft) |
+| 54 | Slite review | `/tools/slite/` | AUTHORED (draft) |
+| 55 | Nuclino review | `/tools/nuclino/` | AUTHORED (draft) |
+| 56 | Guru review | `/tools/guru/` | AUTHORED (draft) |
+| 57 | Document360 review | `/tools/document360/` | AUTHORED (draft) |
 | 58 | Notion vs Confluence | `/comparisons/notion-vs-confluence/` | PLANNED |
 | 59 | Notion vs Slite | `/comparisons/notion-vs-slite/` | PLANNED |
 | 60 | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | PLANNED |
