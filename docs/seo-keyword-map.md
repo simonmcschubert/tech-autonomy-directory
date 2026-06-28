@@ -90,7 +90,7 @@ No other conflicts are currently active. The tables below are structured to keep
 | 14 | folk CRM alternative | `/alternatives/folk-crm-alternative/` | AUTHORED (draft) |
 | 15 | agency CRM stack | `/stacks/agency-crm-stack/` | AUTHORED (draft) |
 | 16 | consulting firm CRM stack | `/stacks/consulting-firm-crm-stack/` | AUTHORED (draft) |
-| 17 | B2B SaaS startup CRM stack | `/stacks/b2b-saas-startup-crm-stack/` | PLANNED |
+| 17 | B2B SaaS startup CRM stack | `/stacks/b2b-saas-startup-crm-stack/` | AUTHORED (draft) |
 | 18 | CRM lead triage automation | `/agent-workflows/crm-lead-triage-automation/` | PLANNED |
 | 19 | CRM data cleanup agent | `/agent-workflows/crm-data-cleanup-agent/` | PLANNED |
 | 20 | AI sales follow-up CRM | `/agent-workflows/ai-sales-follow-up-crm/` | PLANNED |
