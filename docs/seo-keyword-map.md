@@ -73,6 +73,10 @@ No other conflicts are currently active. The tables below are structured to keep
 | digital sovereignty software stack SMB | `/guides/digital-sovereignty-software-stack-smb/` | LIVE | New sovereignty pillar. |
 | software sovereignty checklist SMB | `/guides/software-sovereignty-checklist-smb/` | LIVE | Reusable vendor/control diligence checklist. |
 | resilient software stack SMB | `/guides/resilient-software-stack-smb/` | LIVE | Resilience and recovery checklist. |
+| software sovereignty score | `/guides/software-sovereignty-score/` | PLANNED | Next sprint methodology page. |
+| data residency vs jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | PLANNED | Next sprint definition page. |
+| software vendor diligence checklist Europe | `/guides/vendor-diligence-checklist-european-smb/` | PLANNED | Next sprint diligence checklist. |
+| CRM data export checklist | `/guides/crm-data-export-migration-checklist/` | PLANNED | Next sprint CRM resilience page. |
 | service business CRM stack | `/stacks/service-business-crm-automation/` | LIVE | |
 | _none_ | `/vendors/{hubspot,pipedrive,zoho,monday,capsule,attio,folk,brevo}/` | NONE | Company profiles. No search target — must not compete with tool profiles. |
 | _none_ | `/methodology/{ai-readiness,complexity,costs,ease-of-use,european-context,gdpr-conformity,lock-in-risk,modern-ui,source-review}/` | NONE | Internal scoring notes. Public-facing keyword versions live as items 26–29. |
