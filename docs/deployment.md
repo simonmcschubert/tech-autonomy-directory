@@ -4,6 +4,12 @@
 
 The app is structured for Cloudflare Workers Static Assets.
 
+Production domain:
+
+```text
+https://tech-autonomy.eu
+```
+
 Build output:
 
 ```text
@@ -41,7 +47,13 @@ _site
 - Node.js 20 or newer
 - pnpm 10.34.4, activated by Corepack or another pinned pnpm install
 
-No runtime environment variables are required for the static site.
+Production builds should set:
+
+```sh
+SITE_URL=https://tech-autonomy.eu
+```
+
+`SITE_URL` is used for canonical URLs, Open Graph URLs, `robots.txt`, and `sitemap.xml`. No runtime environment variables are required after the static site is built.
 
 ## Dependency Install
 

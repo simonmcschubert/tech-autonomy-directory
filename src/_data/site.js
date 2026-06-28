@@ -1,5 +1,5 @@
 // Global site data. Set SITE_URL at build time for the production/preview origin.
-// No real production domain is committed here on purpose; absolute URLs
+// Production uses https://tech-autonomy.eu. Absolute URLs
 // (canonical, Open Graph, sitemap) are only correct when SITE_URL is provided.
 // Local builds fall back to the dev server origin so output stays valid.
 const url = (process.env.SITE_URL || "http://localhost:8080").replace(/\/+$/, "");

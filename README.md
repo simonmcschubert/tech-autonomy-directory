@@ -2,6 +2,8 @@
 
 A practical sovereignty-aware software stack decision guide for European SMBs.
 
+Public domain: `https://tech-autonomy.eu`
+
 The product helps founders, operators, RevOps owners, and small-team IT generalists choose CRM, automation, knowledge management, AI, and workspace tooling with clear trade-offs around GDPR diligence, vendor jurisdiction, data residency, export, recovery, implementation complexity, agent governance, lock-in, and cost.
 
 It is not a generic software directory, European-only alternatives list, or AI tools list. It is a structured decision system: tool data, editorial judgment, comparisons, governed automation guidance, and stack recommendations in one lightweight website.
