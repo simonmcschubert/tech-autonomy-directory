@@ -441,9 +441,19 @@ Source types:
 - subprocessor_list
 - product_documentation
 - independent_review
+- official_guidance
+- official_regulation
 - first_party_testing
 - user_interview
 - changelog
+
+Source files are grouped by evidence role under `src/_data/sources/`:
+
+- `provider-sites/`: first-party vendor or provider pages for one vendor or tool. Use these for product, pricing, privacy, DPA, subprocessor, hosting, export, API, and license claims about a specific provider.
+- `directories-review-sites/`: directories, catalogues, and review/reference sites that can support discovery and market-reference claims across multiple tools or categories.
+- `official-guidance/`: regulator, public authority, and standards-body sources used for reusable GDPR, security, resilience, processor, transfer, and diligence guidance.
+
+Directory/review-site sources should help identify and cross-check tool coverage. They should not replace provider-site records for plan-specific features, legal pages, pricing, hosting, export, or API claims.
 
 ### Review
 

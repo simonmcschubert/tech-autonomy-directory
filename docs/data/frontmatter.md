@@ -337,7 +337,7 @@ Score values are integers from `1` to `5`.
 
 ## Source Data
 
-File: `src/_data/sources/{source}.yaml`
+File: `src/_data/sources/{source-group}/{source}.yaml`
 
 ```yaml
 id: source_example_pricing_2026_06
@@ -361,9 +361,17 @@ claim_types:
 - `subprocessor_list`
 - `product_documentation`
 - `independent_review`
+- `official_guidance`
+- `official_regulation`
 - `first_party_testing`
 - `user_interview`
 - `changelog`
+
+Source groups:
+
+- `provider-sites`: single-provider evidence for a vendor or tool.
+- `directories-review-sites`: directories, catalogues, and review/reference sites useful across multiple tools or categories.
+- `official-guidance`: regulator, public authority, and standards-body material for reusable diligence guidance.
 
 ## Review Data
 
