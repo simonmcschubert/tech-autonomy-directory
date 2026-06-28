@@ -66,3 +66,40 @@
     "mainEntityOfPage": site.url + page.url
   } | json | safe }}</script>
 {%- endif %}
+
+{%- if aeo and aeo.follow_up_questions and aeo.follow_up_questions.length %}
+  {%- set questionItems = [] %}
+  {%- for question in aeo.follow_up_questions %}
+    {%- set questionItems = questionItems.concat([{
+      "@type": "Question",
+      "name": question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": aeo.answer_summary or seo.direct_answer
+      } if (aeo.answer_summary or seo.direct_answer) else undefined
+    }]) %}
+  {%- endfor %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": questionItems
+  } | json | safe }}</script>
+{%- endif %}
+
+{%- if category and tools and tools.length %}
+  {%- set listItems = [] %}
+  {%- for listedTool in tools %}
+    {%- set listItems = listItems.concat([{
+      "@type": "ListItem",
+      "position": loop.index,
+      "name": listedTool.name,
+      "url": site.url + "/tools/" + listedTool.slug + "/"
+    }]) %}
+  {%- endfor %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": category.name,
+    "itemListElement": listItems
+  } | json | safe }}</script>
+{%- endif %}

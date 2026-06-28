@@ -10,10 +10,18 @@ layout: layouts/base.njk
     {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
     <h1>{{ title }}</h1>
     {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+    {% if source_ids and directory and directory.sources %}
+      {% set sources = directory.sources | whereIdIn(source_ids) %}
+    {% endif %}
     {% include "components/review-meta.njk" %}
     {% include "components/direct-answer.njk" %}
     {{ content | safe }}
+    {% include "components/related-questions.njk" %}
+    {% include "components/source-list.njk" %}
     {% set articleSchema = true %}
+    {% if seo and seo.schema_type %}
+      {% set articleSchemaType = seo.schema_type %}
+    {% endif %}
     {% include "components/structured-data.njk" %}
   </div>
 </article>

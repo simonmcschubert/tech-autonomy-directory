@@ -12,6 +12,31 @@ tools:
   - tool_hubspot_crm
   - tool_pipedrive
 permalink: /comparisons/hubspot-vs-pipedrive/
+seo:
+  primary_query: HubSpot vs Pipedrive
+  secondary_queries:
+    - HubSpot CRM vs Pipedrive
+    - Pipedrive vs HubSpot for small business
+    - HubSpot or Pipedrive CRM
+  search_intent: comparison
+  target_question: Should a small business choose HubSpot or Pipedrive?
+  direct_answer: >-
+    Choose HubSpot if your CRM must also cover marketing, forms, email,
+    reporting, and broader customer workflows. Choose Pipedrive if the main
+    need is focused sales pipeline discipline with lower setup burden. For
+    sovereignty and resilience, Pipedrive is easier to govern narrowly, while
+    HubSpot centralizes more data and workflows.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-28
+aeo:
+  answer_summary: >-
+    HubSpot is better for a broader commercial suite; Pipedrive is better for a
+    focused, easier-to-govern sales pipeline.
+  follow_up_questions:
+    - Is HubSpot or Pipedrive better for a small sales team?
+    - Which CRM has lower lock-in risk, HubSpot or Pipedrive?
+    - When should a European SMB avoid HubSpot?
 ---
 
 ## Short Answer

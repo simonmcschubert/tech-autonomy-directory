@@ -1,0 +1,10 @@
+{% if aeo and aeo.follow_up_questions and aeo.follow_up_questions.length %}
+  <section class="related-questions" aria-labelledby="related-questions-heading">
+    <h2 id="related-questions-heading">Related Questions</h2>
+    <ul>
+      {% for question in aeo.follow_up_questions %}
+        <li>{{ question }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

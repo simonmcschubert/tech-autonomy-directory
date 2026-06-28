@@ -9,6 +9,30 @@ eyebrow: Stack Guide
 title: Simple CRM and Automation Stack for a Service Business
 summary: A small service business should usually start with a focused CRM, a lightweight automation layer, and a clear owner for data hygiene.
 permalink: /stacks/service-business-crm-automation/
+seo:
+  primary_query: CRM automation stack for service business
+  secondary_queries:
+    - service business CRM automation
+    - small business CRM automation stack
+    - CRM stack for consulting business
+  search_intent: how_to
+  target_question: What CRM and automation stack should a small service business start with?
+  direct_answer: >-
+    A small service business should usually start with a focused CRM such as
+    Pipedrive or Capsule, add only simple automation for stable handoffs, and
+    keep delivery notes in a place the team already checks. The resilient choice
+    is the stack the team can export, audit, recover, and maintain.
+  schema_type: HowTo
+  reviewed_by: Simon
+  last_updated: 2026-06-28
+aeo:
+  answer_summary: >-
+    Start with a focused CRM, automate only stable handoffs, and keep ownership,
+    export, and recovery simple.
+  follow_up_questions:
+    - Which CRM is best for a small service business?
+    - When should a service business automate CRM handoffs?
+    - How can a small team keep CRM automation recoverable?
 ---
 
 ## Short Answer

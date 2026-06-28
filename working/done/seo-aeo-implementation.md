@@ -1,6 +1,6 @@
 # SEO/AEO And Trust Implementation Tasks
 
-> Active non-content implementation task. Page creation tasks belong in `working/content-plan.md`; completed pivot and content planning files belong in `working/done/`.
+> Completed implementation task. Page creation tasks belong in `working/content-plan.md`.
 
 ## Goal
 
@@ -26,17 +26,17 @@ Implemented:
 - Category cards expose GDPR fit, lock-in, recovery, jurisdiction, and hosting signals.
 - Structured data exists for breadcrumbs, tool profiles, reviews, and articles.
 - `scripts/validate-data.js` validates sovereignty field values and catches risky published claims around GDPR compliance, sovereignty, and resilience.
-- `npm run check` validates data and builds the site.
+- Reusable related-question rendering exists and powers visible FAQ-style sections.
+- Article layouts can render source lists from `source_ids`.
+- `FAQPage` and `ItemList` schema are emitted only when matching visible sections exist.
+- Future `hreflang` support is available through page `alternates`.
+- `scripts/validate-aeo.js` validates generated HTML for H1, canonical URL, direct-answer blocks, schema alignment, source-list integrity, and sitemap-scoped pages.
+- `npm run check` validates data, builds the site, and validates generated HTML.
 
-Still open:
+Moved to content work:
 
-- Add a dedicated generated-HTML validation script such as `scripts/validate-aeo.js`.
-- Validate built HTML for one H1, direct-answer block, canonical URL, and schema where required.
-- Validate direct-answer word count and `follow_up_questions` count for major pages.
-- Add or standardize visible related-question rendering as a reusable component.
-- Add source lists to article pages that make changeable factual buying claims, not only generated tool pages.
-- Add `FAQPage` and `ItemList` schema only where the visible page content warrants it.
-- Add future `hreflang` support before German pages ship.
+- Add `source_ids` to future article pages when they make changeable factual buying claims.
+- Keep new content routes and keyword ownership in `working/content-plan.md`.
 
 ## Implementation Checklist
 

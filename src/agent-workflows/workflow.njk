@@ -12,6 +12,8 @@ eleventyComputed:
 
 {% set segment = directory.segments | findById(workflow.segment_id) %}
 {% set useCase = directory.useCases | findById(workflow.use_case_id) %}
+{% set seo = workflow.seo %}
+{% set aeo = workflow.aeo %}
 
 <section class="section">
   <div class="section-inner section-inner--reading">
@@ -24,6 +26,8 @@ eleventyComputed:
     <p class="eyebrow">Agent workflow</p>
     <h1>{{ workflow.name }}</h1>
     <p class="lead">{{ workflow.summary }}</p>
+    {% include "components/review-meta.njk" %}
+    {% include "components/direct-answer.njk" %}
 
     <dl class="metadata">
       {% if segment %}<div><dt>Segment</dt><dd>{{ segment.name }}</dd></div>{% endif %}
@@ -82,5 +86,11 @@ eleventyComputed:
 
     <h2>Recovery Notes</h2>
     <p>{{ workflow.recovery_notes }}</p>
+    {% include "components/related-questions.njk" %}
+    {% set articleSchema = true %}
+    {% if seo and seo.schema_type %}
+      {% set articleSchemaType = seo.schema_type %}
+    {% endif %}
+    {% include "components/structured-data.njk" %}
   </div>
 </section>

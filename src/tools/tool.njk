@@ -26,13 +26,14 @@ eleventyComputed:
       { label: tool.name }
     ] %}
     {% include "components/breadcrumbs.njk" %}
-    {% include "components/structured-data.njk" %}
 
     <p class="eyebrow">{{ category.name if category else "Tool profile" }}</p>
     <h1>{{ tool.name }}</h1>
     <p class="lead">{{ editorial.summary or "This profile is ready for editorial content." }}</p>
     {% if editorial.seo and editorial.seo.direct_answer %}
       {% set seo = editorial.seo %}
+      {% set aeo = editorial.aeo %}
+      {% include "components/review-meta.njk" %}
       {% include "components/direct-answer.njk" %}
     {% endif %}
 
@@ -108,6 +109,11 @@ eleventyComputed:
       <p class="empty-state">No scorecard has been added yet.</p>
     {% endif %}
 
+    {% if editorial.aeo and editorial.aeo.follow_up_questions %}
+      {% set aeo = editorial.aeo %}
+      {% include "components/related-questions.njk" %}
+    {% endif %}
     {% include "components/source-list.njk" %}
+    {% include "components/structured-data.njk" %}
   </div>
 </section>

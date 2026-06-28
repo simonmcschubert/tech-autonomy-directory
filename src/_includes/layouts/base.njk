@@ -6,6 +6,11 @@
     <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
     <meta name="description" content="{{ description or site.description }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {% if alternates and alternates.length %}
+      {% for alternate in alternates %}
+        <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ site.url }}{{ alternate.url }}">
+      {% endfor %}
+    {% endif %}
     {% set pageTitle = title + " | " + site.name if title else site.name %}
     {% set ogImage = site.url + (image or site.ogImage) %}
     <meta property="og:type" content="{{ ogType or 'website' }}">

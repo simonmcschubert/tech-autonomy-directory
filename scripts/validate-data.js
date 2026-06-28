@@ -112,6 +112,8 @@ const recoverySignalValues = new Set(["none", "weak", "partial", "strong", "unkn
 const automationSurfaces = new Set(["api", "webhooks", "native_workflows", "zapier", "make", "n8n", "mcp", "browser_only"]);
 const adoptionSignals = new Set(["unknown", "niche", "growing", "established", "mainstream", "enterprise_standard"]);
 const contentStatuses = new Set(["draft", "online", "archive"]);
+const supportedSchemaTypes = new Set(["Article", "FAQPage", "HowTo", "SoftwareApplication"]);
+const majorContentTypes = new Set(["alternative", "category_guide", "comparison", "guide", "stack"]);
 const requiredScoreDimensions = [
   "directory_rating",
   "gdpr_conformity",
@@ -249,6 +251,44 @@ function readMarkdownFiles(dir) {
   });
 }
 
+function countWords(value) {
+  return String(value || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+function validateSeoAeoContract(file, contentType, seo = {}, aeo = {}) {
+  const requiredSeoFields = [
+    "primary_query",
+    "secondary_queries",
+    "search_intent",
+    "target_question",
+    "direct_answer",
+    "schema_type",
+    "reviewed_by",
+    "last_updated"
+  ];
+  for (const field of requiredSeoFields) {
+    if (typeof seo[field] === "undefined" || seo[field] === null || seo[field] === "" || (Array.isArray(seo[field]) && seo[field].length === 0)) {
+      fail(`${file}: online ${contentType} content must include seo.${field}`);
+    }
+  }
+  if (seo.schema_type && !supportedSchemaTypes.has(seo.schema_type)) {
+    fail(`${file}: seo.schema_type must be one of ${Array.from(supportedSchemaTypes).join(", ")}`);
+  }
+  const directAnswerWords = countWords(seo.direct_answer);
+  if (seo.direct_answer && (directAnswerWords < 40 || directAnswerWords > 80)) {
+    fail(`${file}: seo.direct_answer should be 40-80 words, found ${directAnswerWords}`);
+  }
+  if (!aeo.answer_summary) {
+    fail(`${file}: online ${contentType} content must include aeo.answer_summary`);
+  }
+  if (!Array.isArray(aeo.follow_up_questions) || aeo.follow_up_questions.length < 3) {
+    fail(`${file}: online ${contentType} content must include at least 3 aeo.follow_up_questions`);
+  }
+}
+
 for (const filePath of readMarkdownFiles(contentRoot)) {
   const relativePath = path.relative(process.cwd(), filePath);
   const content = fs.readFileSync(filePath, "utf8");
@@ -276,6 +316,16 @@ for (const filePath of readMarkdownFiles(contentRoot)) {
   }
 
   if (frontmatter.status === "online") {
+    if (majorContentTypes.has(frontmatter.content_type)) {
+      validateSeoAeoContract(relativePath, frontmatter.content_type, frontmatter.seo || {}, frontmatter.aeo || {});
+    }
+
+    if (Array.isArray(frontmatter.source_ids)) {
+      for (const sourceId of frontmatter.source_ids) {
+        requireKnownId(relativePath, "source_ids", sourceId);
+      }
+    }
+
     const normalizedContent = content.toLowerCase();
     const visibleText = content
       .replace(match[0], "")
@@ -396,6 +446,9 @@ for (const comparison of data.comparisons) {
 for (const workflow of data["agent-workflows"]) {
   if (!contentStatuses.has(workflow.status)) {
     fail(`${workflow.__file}: status must be one of ${Array.from(contentStatuses).join(", ")}`);
+  }
+  if (workflow.status === "online") {
+    validateSeoAeoContract(workflow.__file, "agent-workflow", workflow.seo || {}, workflow.aeo || {});
   }
   requireId(workflow, "segment_id");
   requireId(workflow, "use_case_id");

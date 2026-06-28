@@ -12,6 +12,7 @@ eleventyComputed:
 
 {% set tools = directory.tools | where("primary_category_id", category.id) %}
 {% set categoryContent = collections.categoryContent | findContentForEntity(category.id) %}
+{% set categoryEditorial = categoryContent.data if categoryContent else {} %}
 
 <section class="section">
   <div class="section-inner">
@@ -20,13 +21,13 @@ eleventyComputed:
       { label: category.name }
     ] %}
     {% include "components/breadcrumbs.njk" %}
-    {% include "components/structured-data.njk" %}
 
     <p class="eyebrow">Category guide</p>
     <h1>{{ category.buyer_question }}</h1>
-    <p class="lead">{{ categoryContent.data.summary if categoryContent else category.summary }}</p>
+    <p class="lead">{{ categoryEditorial.summary or category.summary }}</p>
     {% if categoryContent and categoryContent.data.seo and categoryContent.data.seo.direct_answer %}
       {% set seo = categoryContent.data.seo %}
+      {% set aeo = categoryContent.data.aeo %}
       {% include "components/review-meta.njk" %}
       {% include "components/direct-answer.njk" %}
     {% endif %}
@@ -71,5 +72,11 @@ eleventyComputed:
     {% else %}
       <p class="empty-state">No tools have been added for this category yet.</p>
     {% endif %}
+
+    {% if categoryEditorial.aeo and categoryEditorial.aeo.follow_up_questions %}
+      {% set aeo = categoryEditorial.aeo %}
+      {% include "components/related-questions.njk" %}
+    {% endif %}
+    {% include "components/structured-data.njk" %}
   </div>
 </section>

@@ -8,7 +8,8 @@
     "build": "eleventy",
     "build:worker": "npm run check",
     "validate:data": "node scripts/validate-data.js",
-    "check": "npm run validate:data && npm run build"
+    "validate:aeo": "node scripts/validate-aeo.js",
+    "check": "npm run validate:data && npm run build && npm run validate:aeo"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
