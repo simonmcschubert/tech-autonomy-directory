@@ -1,11 +1,12 @@
 <!doctype html>
+{% set currentUrl = page.url if page.url else "" %}
 <html lang="{{ site.language }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
     <meta name="description" content="{{ description or site.description }}">
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {% if currentUrl %}<link rel="canonical" href="{{ site.url }}{{ currentUrl }}">{% endif %}
     {% if alternates and alternates.length %}
       {% for alternate in alternates %}
         <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ site.url }}{{ alternate.url }}">
@@ -17,7 +18,7 @@
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:title" content="{{ pageTitle }}">
     <meta property="og:description" content="{{ description or site.description }}">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    {% if currentUrl %}<meta property="og:url" content="{{ site.url }}{{ currentUrl }}">{% endif %}
     <meta property="og:image" content="{{ ogImage }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ pageTitle }}">
@@ -32,7 +33,7 @@
         <a class="site-brand" href="/">{{ site.name }}</a>
         <nav class="site-nav" aria-label="Main navigation">
           {% for item in site.navigation %}
-            <a href="{{ item.url }}" {% if page.url.startsWith(item.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
+            <a href="{{ item.url }}" {% if currentUrl and currentUrl.startsWith(item.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
           {% endfor %}
         </nav>
       </div>
