@@ -15,6 +15,7 @@ The stronger position is:
 | Europe Alternatives | https://europealternatives.com/en/ | Broad category coverage and alternative-to-X navigation | Go deeper on SMB stack decisions, privacy evidence, portability, resilience, and implementation burden |
 | European Alternatives | https://european-alternatives.eu/ | Bilingual angle, GDPR/VAT/legal rationale, sponsorship model | Move beyond EU replacement logic into stack-level diligence and governed automation guidance |
 | EU Alternative | https://eualternative.eu/ | Category metrics, EU cloud comparison, sponsor placement | Focus narrowly on CRM, automation, knowledge, workspace foundations, and practical sovereignty trade-offs |
+| EU OSS Catalogue | https://interoperable-europe.ec.europa.eu/eu-oss-catalogue/solutions | European Commission catalogue of open-source software solutions for public-sector interoperability | Use as a source and discovery reference for open-source options, while keeping SMB suitability, maintenance burden, and buying workflow as the differentiator |
 | BuiltInEu | https://builtineu.eu/ | Rich directory, newsletter, affiliate disclosures, product submissions | Avoid broad consumer/product sprawl |
 
 ## Content Quality Reference
