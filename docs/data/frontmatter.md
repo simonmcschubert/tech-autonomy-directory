@@ -13,19 +13,19 @@ seo:
   primary_query: best CRM for small European business
   secondary_queries:
     - GDPR compliant CRM for small business
-    - agent-ready CRM
+    - privacy conscious CRM Europe
   search_intent: comparison
-  target_question: What is the best CRM for a small European service business?
-  direct_answer: Pipedrive is usually the simplest CRM choice for sales-led service teams, while Attio is stronger when the team wants cleaner relationship data for agent-assisted workflows.
+  target_question: What is the best CRM for a privacy-conscious small European service business?
+  direct_answer: Pipedrive is usually the safest first CRM for sales-led service teams that need a focused, exportable system they can govern. Brevo is stronger when communication and European vendor posture matter more, while Zoho and HubSpot need clearer admin ownership because their broader suites increase lock-in.
   schema_type: Article
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Start with the CRM your team can keep clean, then add automation or agents only once records, ownership, and approval points are reliable.
+  answer_summary: Start with the CRM your team can keep clean, export, govern, and recover before adding broad automation.
   follow_up_questions:
-    - Which CRM is best for agent-assisted lead enrichment?
     - Which CRM has the lowest implementation burden?
-    - What CRM data should an AI agent be allowed to update?
+    - Which CRM has the clearest data-export path?
+    - What CRM data should an automation or agent be allowed to update?
 ```
 
 `seo.direct_answer` should usually be 40-70 words and should answer `seo.target_question` directly. It should name the recommendation, audience, and main caveat before adding nuance.
@@ -98,6 +98,14 @@ data_export:
   csv: true
   api: true
   notes: Check object coverage and plan limits before migration.
+sovereignty:
+  data_residency_notes: Confirm exact hosting and processing regions on the selected plan.
+  dpa_status: unknown
+  subprocessor_status: unknown
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Data exports are available, but workflow configuration may need manual rebuild.
+  sovereignty_notes: Treat this as a practical control signal, not compliance certification.
 agent_operability:
   api_quality: partial
   webhook_support: partial
@@ -582,19 +590,19 @@ seo:
   secondary_queries:
     - best CRM for small business
     - GDPR compliant CRM
-    - agent-ready CRM
+    - privacy conscious CRM Europe
   search_intent: best_tools
-  target_question: What is the best CRM for a small European team?
-  direct_answer: The best CRM for a small European team is usually the one the team can keep clean and governed. Pipedrive fits simple sales pipelines, HubSpot fits broader commercial workflows, and Attio fits teams that want cleaner relationship data for agent-assisted operations.
+  target_question: What is the best CRM for a privacy-conscious small European team?
+  direct_answer: The best CRM for a privacy-conscious small European team is usually the one the team can keep clean, export, and govern. Pipedrive fits simple sales pipelines, Brevo fits communication-led teams with stronger European posture, and HubSpot or Zoho need clearer ownership because broader suites increase lock-in.
   schema_type: Article
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Choose CRM by operating problem, data hygiene, governance, and agent-readiness needs.
+  answer_summary: Choose CRM by operating problem, data hygiene, privacy evidence, exportability, and governance needs.
   follow_up_questions:
-    - Which CRM is best for agent-assisted operations?
     - Which CRM has the lowest setup burden?
     - Which CRM is safest for GDPR-conscious teams?
+    - Which CRM has the clearest export path?
 ---
 ```
 
@@ -621,15 +629,15 @@ seo:
     - Example competitor
   search_intent: alternative
   target_question: What is the best alternative to Example for European SMBs?
-  direct_answer: The best Example alternative depends on why the team is switching. Choose a simpler CRM for lower admin burden, a suite for broader workflows, or a more agent-ready workspace when clean data, approvals, and recovery matter most.
+  direct_answer: The best Example alternative depends on why the team is switching. Choose a simpler CRM for lower admin burden, a suite for broader workflows, or a more privacy-conscious tool when exportability, approvals, and recovery matter most.
   schema_type: Article
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Match the alternative to the switching reason: cost, complexity, governance, GDPR posture, or agent readiness.
+  answer_summary: Match the alternative to the switching reason: cost, complexity, governance, privacy posture, lock-in, or recovery.
   follow_up_questions:
     - Which alternative is best for lower cost?
-    - Which alternative is better for agent-assisted workflows?
+    - Which alternative is easier to govern?
     - When should a team stay with Example?
 ---
 ```
@@ -660,14 +668,14 @@ seo:
     - Example compared with Other
   search_intent: comparison
   target_question: Should a small European team choose Example or Other?
-  direct_answer: Choose Example if the team needs the first operating model and can manage its setup burden. Choose Other if the team needs the second operating model, lower complexity, or stronger governance for agent-assisted workflows.
+  direct_answer: Choose Example if the team needs the first operating model and can manage its setup burden. Choose Other if the team needs the second operating model, lower complexity, clearer export paths, or stronger governance for automation.
   schema_type: Article
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: The better choice depends on operating model, setup burden, governance, and agent-readiness trade-offs.
+  answer_summary: The better choice depends on operating model, setup burden, privacy evidence, exportability, governance, and lock-in trade-offs.
   follow_up_questions:
-    - Which tool is better for agent-assisted workflows?
+    - Which tool is easier to govern?
     - Which tool is easier to implement?
     - Which tool has lower lock-in risk?
 ---
@@ -692,16 +700,16 @@ permalink: /stacks/example-stack/
 seo:
   primary_query: best example software stack for small business
   secondary_queries:
-    - agent-ready software stack
-    - GDPR software stack small business
+    - privacy conscious software stack
+    - resilient software stack small business
   search_intent: how_to
   target_question: What software stack should a small European team use for this workflow?
-  direct_answer: A small European team should start with the simplest stack that keeps records clean, handoffs visible, and agent actions reviewable. Add automation only after ownership, required fields, approvals, and recovery paths are clear.
+  direct_answer: A small European team should start with the simplest stack that keeps records clean, exports available, handoffs visible, and automation reviewable. Add automation only after ownership, required fields, approvals, and recovery paths are clear.
   schema_type: HowTo
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Build the stack around clean data, visible handoffs, and supervised delegation before adding automation depth.
+  answer_summary: Build the stack around clean data, visible handoffs, exports, approvals, and recovery before adding automation depth.
   follow_up_questions:
     - What is the simplest viable version of this stack?
     - Which parts can be delegated to agents?

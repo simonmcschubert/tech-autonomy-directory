@@ -105,6 +105,10 @@ const licenseValues = new Set([
 ]);
 const availabilityValues = new Set([true, false, "unknown"]);
 const operabilityValues = new Set([true, false, "unknown", "none", "weak", "partial", "strong"]);
+const dpaStatusValues = new Set(["public", "on_request", "not_found", "unknown"]);
+const subprocessorStatusValues = new Set(["public", "on_request", "not_found", "unknown"]);
+const exportDepthValues = new Set(["none", "basic", "standard", "strong", "unknown"]);
+const recoverySignalValues = new Set(["none", "weak", "partial", "strong", "unknown"]);
 const automationSurfaces = new Set(["api", "webhooks", "native_workflows", "zapier", "make", "n8n", "mcp", "browser_only"]);
 const adoptionSignals = new Set(["unknown", "niche", "growing", "established", "mainstream", "enterprise_standard"]);
 const contentStatuses = new Set(["draft", "online", "archive"]);
@@ -270,6 +274,32 @@ for (const filePath of readMarkdownFiles(contentRoot)) {
   if (!contentStatuses.has(frontmatter.status)) {
     fail(`${relativePath}: status must be one of ${Array.from(contentStatuses).join(", ")}`);
   }
+
+  if (frontmatter.status === "online") {
+    const normalizedContent = content.toLowerCase();
+    const visibleText = content
+      .replace(match[0], "")
+      .replace(/\]\([^)]+\)/g, "]")
+      .replace(/\bhref=(["']).*?\1/g, "")
+      .toLowerCase();
+    const hasGdprComplianceClaim = /\bgdpr[- ]compliant\b|\bgdpr compliance\b/.test(visibleText);
+    const hasGdprCaveat = /not legal advice|not legal certification|not as legal certification|does not certify|not certify|not a certification/.test(normalizedContent);
+    if (hasGdprComplianceClaim && !hasGdprCaveat) {
+      fail(`${relativePath}: GDPR compliance language must include a visible non-certification/legal-advice caveat`);
+    }
+
+    const hasSovereigntyClaim = /\bsovereign\b|\bsovereignty\b/.test(visibleText);
+    const hasSovereigntyBasis = /\bcontrol\b|\bjurisdiction\b|\bdata residency\b|\bexport\b|\bportability\b|\block-in\b|\bvendor dependency\b/.test(visibleText);
+    if (hasSovereigntyClaim && !hasSovereigntyBasis) {
+      fail(`${relativePath}: sovereignty language must explain the practical basis such as control, jurisdiction, data residency, export, portability, or lock-in`);
+    }
+
+    const hasResilienceClaim = /\bresilient\b|\bresilience\b/.test(visibleText);
+    const hasResilienceBasis = /\bexport\b|\bbackup\b|\brecovery\b|\brecover\b|\baudit\b|\brollback\b|\bportability\b/.test(visibleText);
+    if (hasResilienceClaim && !hasResilienceBasis) {
+      fail(`${relativePath}: resilience language must explain the practical basis such as export, backup, recovery, auditability, rollback, or portability`);
+    }
+  }
 }
 
 for (const tool of data.tools) {
@@ -326,6 +356,20 @@ for (const tool of data.tools) {
           fail(`${tool.__file}: agent_operability.automation_surfaces includes unsupported value "${surface}"`);
         }
       }
+    }
+  }
+  if (tool.sovereignty) {
+    if (tool.sovereignty.dpa_status && !dpaStatusValues.has(tool.sovereignty.dpa_status)) {
+      fail(`${tool.__file}: sovereignty.dpa_status must be one of ${Array.from(dpaStatusValues).join(", ")}`);
+    }
+    if (tool.sovereignty.subprocessor_status && !subprocessorStatusValues.has(tool.sovereignty.subprocessor_status)) {
+      fail(`${tool.__file}: sovereignty.subprocessor_status must be one of ${Array.from(subprocessorStatusValues).join(", ")}`);
+    }
+    if (tool.sovereignty.export_depth && !exportDepthValues.has(tool.sovereignty.export_depth)) {
+      fail(`${tool.__file}: sovereignty.export_depth must be one of ${Array.from(exportDepthValues).join(", ")}`);
+    }
+    if (tool.sovereignty.backup_recovery_signal && !recoverySignalValues.has(tool.sovereignty.backup_recovery_signal)) {
+      fail(`${tool.__file}: sovereignty.backup_recovery_signal must be one of ${Array.from(recoverySignalValues).join(", ")}`);
     }
   }
 }

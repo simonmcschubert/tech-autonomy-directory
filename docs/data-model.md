@@ -110,10 +110,18 @@ integrations:
   zapier: true
   make: true
   n8n: partial
-data_export:
-  csv: true
-  api: true
-  notes: Export depth depends on object type and plan.
+  data_export:
+    csv: true
+    api: true
+    notes: Export depth depends on object type and plan.
+sovereignty:
+  data_residency_notes: EU region may require plan or account configuration.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Data exports are available, but workflow configuration may need manual rebuild.
+  sovereignty_notes: Strong practical fit when the buyer accepts a managed cloud dependency.
 agent_operability:
   api_quality: strong
   webhook_support: true
@@ -207,6 +215,17 @@ Automation surface values:
 - `browser_only`
 
 Agent-operability claims should be sourced from official API documentation, product documentation, security documentation, permission documentation, changelogs, or first-party testing notes.
+
+`sovereignty` stores practical control signals. It should not be used to imply legal certification.
+
+Recommended values:
+
+- `dpa_status`: `public`, `on_request`, `not_found`, `unknown`
+- `subprocessor_status`: `public`, `on_request`, `not_found`, `unknown`
+- `export_depth`: `none`, `basic`, `standard`, `strong`, `unknown`
+- `backup_recovery_signal`: `none`, `weak`, `partial`, `strong`, `unknown`
+
+Use notes fields for buyer caveats, plan dependence, and migration realities. A visible "confirm during diligence" note is better than an unsourced confidence claim.
 
 ### Tool Filters
 
@@ -380,6 +399,7 @@ Use 1-5 scores. For fit dimensions, higher is better. For burden dimensions such
 |---|---|
 | Directory rating | Combined practical recommendation based on the other rating dimensions and the target buyer context |
 | GDPR conformity | Practical suitability for GDPR-conscious use, based on vendor posture, data handling, and public legal material |
+| Sovereignty fit | Practical control over jurisdiction, hosting/data residency, portability, admin controls, recovery, and vendor dependency |
 | Agent readiness | Overall suitability as an operating environment for human-plus-agent work |
 | Agent governance | Ability to constrain, approve, audit, and supervise agent actions |
 | Agent actionability | Ability for agents to take useful actions through stable APIs, workflows, or integrations |

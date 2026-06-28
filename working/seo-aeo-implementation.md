@@ -1,43 +1,46 @@
-# SEO/AEO Implementation Tasks
+# SEO/AEO And Trust Implementation Tasks
 
 ## Goal
 
-Make SEO and Answer Engine Optimization a first-class publishing layer for the agent-first software directory.
+Make SEO and Answer Engine Optimization support the sovereignty pivot.
 
-The app should generate pages that are answerable, extractable, crawlable, source-backed, and schema-ready by default.
+The site should generate pages that are answerable, extractable, crawlable, source-backed, and careful with privacy/compliance claims. Answer engines should be able to quote the recommendation without stripping away the important caveat.
 
 ## Scope
 
-- Add SEO/AEO metadata fields to content frontmatter and generated data pages.
-- Render direct-answer, related-question, review-meta, and source-trust components.
-- Add JSON-LD schema that matches visible page content.
-- Validate that online pages meet the minimum SEO/AEO contract.
-- Keep all important content server-rendered and included in the sitemap.
+- Keep the existing SEO/AEO metadata contract.
+- Add visible trust and diligence signals for sovereignty, privacy, and resilience.
+- Validate that published pages do not make unsupported compliance, hosting, privacy, resilience, or agent-safety claims.
+- Render direct answers, related questions, review metadata, source lists, and structured data.
+- Keep important content server-rendered and included in the sitemap.
 
 ## Implementation Checklist
 
-1. Add content frontmatter support
-   - Add `seo.primary_query`, `seo.secondary_queries`, `seo.search_intent`, `seo.target_question`, `seo.direct_answer`, `seo.schema_type`, `seo.reviewed_by`, and `seo.last_updated`.
-   - Add `aeo.answer_summary` and `aeo.follow_up_questions`.
-   - Update existing online content files incrementally.
+1. Keep content frontmatter support
+   - Require `seo.primary_query`, `seo.secondary_queries`, `seo.search_intent`, `seo.target_question`, `seo.direct_answer`, `seo.schema_type`, `seo.reviewed_by`, and `seo.last_updated`.
+   - Require `aeo.answer_summary` and `aeo.follow_up_questions`.
+   - Ensure direct answers include the caveat when the page discusses GDPR, sovereignty, hosting, self-hosting, or agent delegation.
 
-2. Add reusable components
-   - `src/_includes/components/direct-answer.njk`
-   - `src/_includes/components/related-questions.njk`
-   - `src/_includes/components/review-meta.njk`
-   - `src/_includes/components/structured-data.njk`
+2. Add sovereignty trust components
+   - Add or extend components for direct answer, related questions, review metadata, source lists, and structured data.
+   - Add a visible "Sovereignty signals" block for relevant tool/category/comparison pages.
+   - Include fields such as jurisdiction, EU hosting/data residency, DPA, subprocessor list, self-hosting, open-source status, export path, backup/recovery signal, and lock-in note where data exists.
+   - Show `unknown` or "confirm during diligence" honestly rather than hiding gaps.
 
-3. Add schema generation
+3. Add schema generation carefully
    - Add `Article` schema for editorial pages.
    - Add `SoftwareApplication` and truthful `Review` schema for tool profiles.
    - Add `FAQPage` schema only when visible follow-up questions exist.
    - Add `BreadcrumbList` schema for nested pages.
    - Add `ItemList` schema for category/tool list pages where useful.
+   - Do not add schema claims for GDPR compliance, certification, or security posture unless the visible page and sources support the exact claim.
 
 4. Update templates
-   - Add direct-answer blocks near the top of tool, category, comparison, alternative, stack, methodology, and agent workflow pages.
+   - Add direct-answer blocks near the top of tool, category, comparison, alternative, stack, methodology, guide, and agent workflow pages.
+   - Add visible review metadata near the direct answer or source area.
    - Add related-question sections before sources/disclosures.
-   - Add visible review metadata near the top or near sources.
+   - Add source lists to pages that include changeable factual buying claims.
+   - Update tool/category/comparison templates so sovereignty signals are visible rather than buried in prose.
    - Ensure generated tool and agent workflow pages have equivalent SEO/AEO fields from structured data.
 
 5. Extend validation
@@ -46,27 +49,32 @@ The app should generate pages that are answerable, extractable, crawlable, sourc
    - Validate `schema_type` is one of the supported values.
    - Validate `follow_up_questions` has at least 3 items for major guide/comparison/alternative pages.
    - Validate generated HTML includes one H1, one direct-answer block, canonical URL, and schema when required.
+   - Add claim-discipline checks for risky phrases such as "GDPR compliant", "sovereign", "secure", "EU hosted", "self-hosted", "open source", and "resilient" so published pages require a source record or explicit caveat.
+   - Validate every published tool page with a sovereignty block has sourceable vendor/privacy URLs or visible unknowns.
 
 6. Add QA command
-   - Add a script such as `scripts/validate-aeo.js`.
+   - Add or extend a script such as `scripts/validate-aeo.js`.
    - Include it in `npm run check`.
    - Check generated HTML, not only source frontmatter.
+   - Fail on schema that describes content not visible on the page.
 
 7. Crawlability and sitemap
-   - Confirm `/agent-workflows/` and workflow detail pages are included in the sitemap.
+   - Confirm `/guides/`, `/agent-workflows/`, and workflow detail pages are included in the sitemap when published.
    - Confirm canonical URLs are correct.
    - Review `robots.njk` for relevant crawler access.
-   - Prepare future `hreflang` support for German pages.
+   - Prepare future `hreflang` support for German pages, but do not create German pages until the content plan gate is met.
 
 8. Measurement hooks
-   - Define fields for target question, primary query, and page type so Search Console and analytics work can be mapped back to content.
-   - Add a future reporting note for tracking snippets, AI Overview visibility, AI referral traffic, impressions, and conversions.
+   - Keep target question, primary query, page type, and cluster fields available for Search Console and analytics mapping.
+   - Add a future reporting note for tracking snippets, AI Overview visibility, AI referral traffic, impressions, internal clicks into tool profiles, and conversions.
+   - Track sovereignty-intent pages separately from general software-intent pages.
 
 ## Acceptance Criteria
 
 - `npm run check` validates data, build, and SEO/AEO page contracts.
 - Every online guide/comparison/alternative/stack/workflow page has a direct answer and target question.
-- Tool pages expose agent-first verdicts in visible HTML.
+- Tool pages expose sovereignty/privacy/resilience signals in visible HTML where relevant.
 - JSON-LD is present only when it matches visible content.
+- No published page makes an unsupported GDPR, hosting, self-hosting, open-source, security, or resilience claim.
 - The site remains fully usable without client-side JavaScript.
 - Mobile pages have no horizontal overflow after the new components are added.

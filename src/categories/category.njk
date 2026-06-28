@@ -25,10 +25,15 @@ eleventyComputed:
     <p class="eyebrow">Category guide</p>
     <h1>{{ category.buyer_question }}</h1>
     <p class="lead">{{ categoryContent.data.summary if categoryContent else category.summary }}</p>
+    {% if categoryContent and categoryContent.data.seo and categoryContent.data.seo.direct_answer %}
+      {% set seo = categoryContent.data.seo %}
+      {% include "components/review-meta.njk" %}
+      {% include "components/direct-answer.njk" %}
+    {% endif %}
 
-    <section class="agent-band" aria-labelledby="agent-category-fit">
-      <h2 id="agent-category-fit">Agent Fit In This Category</h2>
-      <p>For CRM, agent fit depends less on a native AI button and more on clean records, stable APIs, webhooks, approval points, auditability, and a recovery path when an automated update is wrong.</p>
+    <section class="agent-band" aria-labelledby="category-sovereignty-fit">
+      <h2 id="category-sovereignty-fit">Sovereignty Fit In This Category</h2>
+      <p>For CRM, sovereignty fit depends on more than vendor origin. Check jurisdiction, data residency, DPA and subprocessor evidence, export depth, access controls, automation boundaries, and whether the team can recover from bad imports or automated updates.</p>
     </section>
 
     {% if categoryContent and categoryContent.templateContent %}
@@ -48,15 +53,18 @@ eleventyComputed:
         {% for tool in tools %}
           {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
           {% set scorecard = (directory.scorecards | where("entity_id", tool.id))[0] %}
+          {% set vendor = directory.vendors | findById(tool.vendor_id) %}
           <a class="card" href="/tools/{{ tool.slug }}/">
             <h3>{{ tool.name }}</h3>
             <p>{{ toolContent.data.summary if toolContent else "Profile in progress." }}</p>
             {% if scorecard %}
               <dl class="mini-score-list">
-                <div><dt>Agent readiness</dt><dd>{{ scorecard.scores.agent_readiness | scoreLabel }}</dd></div>
+                <div><dt>GDPR fit</dt><dd>{{ scorecard.scores.gdpr_conformity | scoreLabel }}</dd></div>
+                <div><dt>Lock-in</dt><dd>{{ scorecard.scores.lock_in_risk | scoreLabel }}</dd></div>
                 <div><dt>Recovery</dt><dd>{{ scorecard.scores.agent_recovery | scoreLabel }}</dd></div>
               </dl>
             {% endif %}
+            <p class="card-meta">Jurisdiction: {{ vendor.jurisdiction if vendor else "Unknown" }} · Hosting: {{ tool.hosting_regions | formatValue }}</p>
           </a>
         {% endfor %}
       </div>

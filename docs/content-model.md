@@ -2,13 +2,15 @@
 
 ## Purpose
 
-The content model defines publishable page types. It should stay separate from the data model: data entities describe tools and evaluations; content pages package that data for reader intent, search demand, and answer-engine extraction.
+The content model defines publishable page types. It should stay separate from the data model: data entities describe tools and evaluations; content pages package that data for reader intent, search demand, answer-engine extraction, and sovereignty-aware decision making.
 
 Every publishable page should be useful to three readers at once:
 
 - A human operator deciding what to choose or avoid.
 - A search engine deciding what query the page satisfies.
 - An answer engine deciding whether the page can be quoted, summarized, and trusted.
+
+After the sovereignty pivot, every substantive page should make the relevant control trade-off explicit: vendor jurisdiction, hosting or data residency, privacy evidence, export and migration path, resilience, lock-in, and agent/automation governance where relevant.
 
 ## Page Types
 
@@ -24,6 +26,16 @@ Every publishable page should be useful to three readers at once:
 | Methodology page | Explain scoring and editorial principles | Score Dimensions, Review Process |
 | Report page | Package deeper research or paid assets | Tools, Categories, Scores, Editorial Analysis |
 
+## Sovereignty Content Contract
+
+Pages that recommend tools for European SMBs should distinguish three things:
+
+- **Evidence:** source-backed vendor facts such as jurisdiction, DPA, subprocessors, hosting/data residency, export, API, and self-hosting.
+- **Editorial judgment:** whether those facts are good enough for the use case.
+- **Buyer diligence:** what the reader must still verify before signing or migrating.
+
+Do not certify GDPR compliance, sovereignty, security, or legal suitability. Use "sovereign enough" when the recommendation is pragmatic rather than absolute.
+
 ## SEO/AEO Content Contract
 
 Every online content page should map to a specific answerable question, not only a broad keyword. The best answer should appear near the top of the page in visible, server-rendered HTML.
@@ -35,19 +47,19 @@ seo:
   primary_query: best CRM for small European business
   secondary_queries:
     - GDPR compliant CRM for small business
-    - agent-ready CRM
+    - privacy conscious CRM Europe
   search_intent: comparison
-  target_question: What is the best CRM for a small European service business?
-  direct_answer: Pipedrive is usually the simplest CRM choice for sales-led service teams, while Attio is stronger when the team wants cleaner relationship data for agent-assisted workflows.
+  target_question: What is the best CRM for a privacy-conscious small European service business?
+  direct_answer: Pipedrive is usually the safest first CRM for sales-led service teams that need a focused, exportable system they can govern. Brevo is stronger when communication and European vendor posture matter more, while Zoho and HubSpot need clearer admin ownership because their broader suites increase lock-in.
   schema_type: Article
   reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
-  answer_summary: Start with the CRM your team can keep clean, then add automation or agents only once records, ownership, and approval points are reliable.
+  answer_summary: Start with the CRM your team can keep clean, export, govern, and recover before adding broad automation.
   follow_up_questions:
-    - Which CRM is best for agent-assisted lead enrichment?
     - Which CRM has the lowest implementation burden?
-    - What CRM data should an AI agent be allowed to update?
+    - Which CRM has the clearest export path?
+    - What CRM data should an automation or agent be allowed to update?
 ```
 
 `direct_answer` should usually be 40-70 words. It should answer the target question directly before nuance, caveats, or supporting detail.

@@ -10,6 +10,8 @@ layout: layouts/base.njk
     {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
     <h1>{{ title }}</h1>
     {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+    {% include "components/review-meta.njk" %}
+    {% include "components/direct-answer.njk" %}
     {{ content | safe }}
     {% set articleSchema = true %}
     {% include "components/structured-data.njk" %}

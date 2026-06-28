@@ -1,14 +1,14 @@
 ---
 layout: layouts/base.njk
 title: Tools
-description: Software tools evaluated for European SMB agent-ready workspace decisions.
+description: Software tools evaluated for European SMB sovereignty, privacy, resilience, and governed automation decisions.
 ---
 
 <section class="section">
   <div class="section-inner">
     <p class="eyebrow">Directory</p>
     <h1>Tools</h1>
-    <p class="lead">A structured directory of workspace tools, starting with CRM systems evaluated for human use, agent readiness, governance, actionability, and recovery.</p>
+    <p class="lead">A structured directory of business software, starting with CRM systems evaluated for vendor jurisdiction, privacy evidence, hosting, exportability, lock-in, recovery, and governed automation.</p>
 
     {% if directory.tools.length %}
       <section class="directory" data-tool-directory>
@@ -105,8 +105,8 @@ description: Software tools evaluated for European SMB agent-ready workspace dec
                     {% if scorecard %}
                       <dl class="tool-card__scores">
                         {% if scorecard.scores.directory_rating %}<div><dt>Rating</dt><dd>{{ scorecard.scores.directory_rating.value }}/5</dd></div>{% endif %}
-                        {% if scorecard.scores.agent_readiness %}<div><dt>Agent</dt><dd>{{ scorecard.scores.agent_readiness.value }}/5</dd></div>{% endif %}
-                        {% if scorecard.scores.agent_governance %}<div><dt>Governance</dt><dd>{{ scorecard.scores.agent_governance.value }}/5</dd></div>{% endif %}
+                        {% if scorecard.scores.gdpr_conformity %}<div><dt>GDPR</dt><dd>{{ scorecard.scores.gdpr_conformity.value }}/5</dd></div>{% endif %}
+                        {% if scorecard.scores.lock_in_risk %}<div><dt>Lock-in</dt><dd>{{ scorecard.scores.lock_in_risk.value }}/5</dd></div>{% endif %}
                       </dl>
                     {% endif %}
                   </div>

@@ -1,225 +1,152 @@
-# Content Plan: Next 100 Pieces
+# Sovereignty Content Backlog
 
 ## Purpose
 
-This plan turns the directory strategy into a publishable editorial backlog. The next pieces should deepen the CRM cluster first, then expand into workflow automation, knowledge management, project/work management, AI productivity, support, workspace, HR, accounting, and stack-level operating guides.
+This file replaces the old broad "next 100 pieces" backlog. The pivot is now digital sovereignty, privacy, and resilience for European SMB software stacks.
 
-**100 is a backlog ceiling, not a quota.** The strategy principle is "fewer pages with strong judgment over many thin pages." Treat every item below as a hypothesis that must earn publication by clearing the QA checklist and the cannibalization guardrail. A cluster that reaches its goal in 12 strong pages should not be padded to a fixed count.
+The backlog should build topical authority around practical control:
 
-**Keyword ownership lives in [docs/seo-keyword-map.md](../docs/seo-keyword-map.md).** That register is the source of truth for which query each page owns and which slug it gets. Every item in this plan must have a matching row there before it ships; the two files must never disagree on a keyword or slug.
+- Can the team understand where data goes?
+- Can it export, back up, migrate, and recover?
+- Can it govern automation and agents without hidden blast radius?
+- Is the privacy posture source-backed enough for a European SMB buyer to shortlist the tool?
+- Is the tool worth the sovereignty trade-off compared with a more local, open, or self-hostable option?
 
-## Reality Check: What Is Actually Live
+The number of pages is deliberately smaller. Fewer strong pages with sourced judgment are better than 100 thin entries.
 
-Before counting any "seeded" page as done, confirm it is published, not just authored. Several existing CRM-cluster files carry `permalink: false` (for example `src/content/categories/crm.md` and `src/content/methodology/ai-readiness.md`), which means the data exists but the page is **not routed or indexable**. The published comparisons (e.g. `comparisons/zoho-crm-vs-hubspot-crm.md`) do have real permalinks.
+## Reality Check: Existing Assets
 
-Current authored CRM base:
+As of 2026-06-28, the repo already has useful foundations:
 
-- 8 tool profiles: attio, brevo-crm, capsule, folk, hubspot-crm, monday-crm, pipedrive, zoho-crm (+ matching vendor profiles)
-- 1 category guide: crm (`permalink: false` — not live)
-- 3 comparisons (live): hubspot-vs-pipedrive, pipedrive-vs-monday-crm, zoho-crm-vs-hubspot-crm
-- 2 alternatives (live): hubspot-alternative, pipedrive-alternative
-- 1 stack: service-business-crm-automation
-- 9 methodology notes (several `permalink: false`)
-- `agent-workflows/` route exists but has no published content
+- CRM category and CRM tool profiles.
+- CRM comparisons and alternatives.
+- A GDPR CRM guide.
+- Automation, knowledge, project, support, workspace, and AI productivity tool records.
+- Methodology pages for GDPR conformity, lock-in risk, source review, costs, complexity, ease of use, modern UI, European context, and AI readiness.
+- Agent workflow data for CRM lead triage, data cleanup, lead enrichment, and follow-up drafting.
 
-**Pre-sprint task (blocks item 1 onward):** audit `permalink` across the CRM base and publish what is meant to be live. Do not author new pages on top of an unpublished base.
+The issue is not missing raw material. The issue is positioning. Many existing pages mention GDPR, EU fit, lock-in, and agent governance, but the site still reads primarily as an agent-ready workspace directory. The new content job is to make sovereignty, privacy, and resilience the first decision lens.
 
-## Editorial Rules For Every Piece
+## Editorial Rules For The Pivot
 
-- Lead with the answer, not background.
-- Fill the SEO/AEO frontmatter contract for real, not as decoration: `primary_query`, `secondary_queries`, `search_intent`, `target_question`, a 40–70 word `direct_answer`, `schema_type`, `reviewed_by`, `last_updated`, plus `aeo.answer_summary` and `aeo.follow_up_questions`. The visible page must mirror these fields, and schema must match visible content.
-- Use the European SMB lens: GDPR, implementation effort, maintenance burden, cost path, lock-in, agent readiness, governance, actionability, and recovery.
-- Publish only when the page has a real recommendation, avoid-if guidance, source links, and a review date.
-- Treat tool data as the durable asset; use content pages to package that data for a search intent.
-- Use "agent-ready" as an operability and governance lens, not as AI-feature hype.
+- Start with the practical answer.
+- Use "sovereign enough" framing where appropriate; avoid absolutist claims.
+- Do not certify GDPR compliance.
+- Prefer sourced evidence over trust language.
+- Treat open source, self-hosting, EU headquarters, and EU hosting as signals, not automatic wins.
+- Name the operational cost of control: maintenance, admin skill, backup responsibility, upgrade burden, and security ownership.
+- Treat resilience as a buying criterion: export depth, backup options, auditability, recovery, vendor concentration, and workflow portability.
+- Keep agent readiness, but frame it as governance: safe actions, approvals, logs, rollback, and narrow blast radius.
 
-## Priorities Are Hypotheses, Not Facts
+## Priority Clusters
 
-The P0–P3 labels encode strategic sequencing, not validated demand. Before committing a P0/P1 page, sanity-check that the `primary_query` has real, winnable search volume (a quick keyword/SERP look is enough at this stage). Demote, merge, or drop items whose query turns out to be near-zero volume or dominated by entrenched incumbents where the EU-SMB angle adds nothing. Record any demotion inline so the backlog stays honest.
+### P0: Reposition Existing CRM Cluster
 
-## Sequencing Logic
+The fastest path is to revise the CRM cluster because it already has data, pages, and search-intent coverage.
 
-1. Finish the CRM topic cluster because it already has data and templates.
-2. Add automation because it connects naturally to agent-assisted workflows.
-3. Add knowledge management because agents need reliable context.
-4. Add project/work management and support because these are where CRM handoffs become operational.
-5. Add workspace, AI productivity, HR, and accounting only after the core operating-stack categories have enough depth.
-6. Add German pages selectively after English winners have proven search or editorial value.
+| Priority | State | Page | Route | Action |
+|---|---|---|---|---|
+| P0 | Existing | CRM category guide | `/categories/crm/` | Reframe as "best CRM for privacy-conscious European SMBs" while still capturing the broader CRM query. |
+| P0 | Existing | GDPR-compliant CRM guide | `/guides/gdpr-compliant-crm/` | Expand from compliance to buyer diligence: DPA, subprocessors, hosting, export, automation risk, and legal review caveat. |
+| P0 | Existing | Brevo CRM vs HubSpot CRM | `/comparisons/brevo-crm-vs-hubspot-crm/` | Make the sovereignty trade-off explicit: EU-oriented communication suite vs broad US-led growth platform. |
+| P0 | Existing | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | Emphasize focused European footprint vs broader suite and data-sprawl governance. |
+| P0 | Existing | HubSpot alternatives | `/alternatives/hubspot-alternative/` | Rework around teams leaving for cost, lock-in, privacy posture, or simpler governance. |
+| P0 | Existing | Pipedrive alternatives | `/alternatives/pipedrive-alternative/` | Rework around teams needing stronger EU/data-control signals or broader operating stack needs. |
 
-### Expansion Gate Between Clusters
+### P0: Create The Sovereignty Pillar
 
-Do not open a new category cluster on momentum alone. A cluster earns the next one when **at least one** of the strategy's success signals appears for its published pages:
+| Priority | State | Page | Route | Action |
+|---|---|---|---|---|
+| P0 | New | Digital Sovereignty Software Stack For European SMBs | `/guides/digital-sovereignty-software-stack-smb/` | Create the primary pillar: practical stack layers, recommended defaults, acceptable compromises, and avoid-if guidance. |
+| P0 | New | Software Sovereignty Checklist For European SMBs | `/guides/software-sovereignty-checklist-smb/` | Create a reusable diligence checklist that tool pages and comparisons can link to. |
+| P0 | New | Resilient SMB Software Stack Checklist | `/guides/resilient-software-stack-smb/` | Define export, backup, recovery, vendor concentration, admin ownership, and incident response basics. |
+| P0 | Existing methodology | GDPR conformity | `/methodology/gdpr-conformity/` or methodology index section | Decide whether methodology notes should become routable public pages; if yes, publish with caveats. |
+| P0 | Existing methodology | Lock-in risk | `/methodology/lock-in-risk/` or methodology index section | Make lock-in a first-class sovereignty dimension. |
 
-- Search impressions are trending up for its category/alternative/comparison pages, **or**
-- Readers are clicking from its editorial pages into tool profiles, **or**
-- An editorial reason (a stack guide or agent workflow) genuinely needs the next cluster's data to be complete.
+### P1: Automation And Agent Governance
 
-If none holds after a fair window, deepen the current cluster (more comparisons, better internal links, refreshed reviews) instead of starting a new one. This keeps the maintenance burden — a named strategic risk — proportional to proven value.
+Automation is the first bridge from privacy theory to operational risk.
 
-## Topical Authority: Hub And Spoke
+| Priority | State | Page | Route | Action |
+|---|---|---|---|---|
+| P1 | Existing draft/data | Automation category guide | `/categories/automation/` | Publish only after adding source-backed sovereignty fields for Make, n8n, Zapier, Power Automate, Relay.app, and Activepieces. |
+| P1 | Existing draft | n8n profile | `/tools/n8n/` | Prioritize because self-hosting/control is central to the pivot. |
+| P1 | Existing draft | Activepieces profile | `/tools/activepieces/` | Prioritize open-source/self-hostable automation angle, with license and maintenance caveats. |
+| P1 | Existing draft | Make profile | `/tools/make/` | Use as pragmatic EU-cloud benchmark, not a sovereignty-perfect option. |
+| P1 | Planned | n8n vs Make | `/comparisons/n8n-vs-make/` | Compare control/maintenance vs hosted usability. |
+| P1 | Planned | Zapier alternatives | `/alternatives/zapier-alternative/` | Reframe around cost, US-cloud reliance, governance, and self-hostable alternatives. |
+| P1 | Existing workflow | CRM lead enrichment with human approval | `/agent-workflows/lead-enrichment-automation-crm/` | Make approval, audit, and recovery boundaries the center of the page. |
 
-Each category cluster is a hub-and-spoke, not a flat list of pages:
+### P1: Knowledge, Documentation, And Retrieval Resilience
 
-- **Hub:** the category guide (the pillar). It links down to every tool profile, comparison, alternative, and stack in the cluster.
-- **Spokes:** tool profiles, comparisons, alternatives, agent workflows, stacks. Each spoke links **up** to the hub and **sideways** to its most relevant siblings (e.g. a tool profile links to its own alternatives page and its top two comparisons).
-- **Cross-cluster bridges:** stack guides and agent workflows are the connective tissue between clusters (CRM → automation → project management). Use them deliberately to pass authority between hubs.
+Agents and operators both need reliable internal knowledge. This cluster should focus on ownership, export, source review, permissions, and stale-content recovery.
 
-Every new page must declare its hub and at least two sibling links before it ships. This is what turns 100 pages into a ranking system rather than 100 orphans.
+| Priority | State | Page | Route | Action |
+|---|---|---|---|---|
+| P1 | Existing draft/data | Knowledge base category guide | `/categories/knowledge-base/` | Publish as "best knowledge base software for privacy-conscious European teams". |
+| P1 | Existing draft | Slite profile | `/tools/slite/` | Prioritize European-friendly focused knowledge base angle. |
+| P1 | Existing draft | Nuclino profile | `/tools/nuclino/` | Prioritize lightweight European option and export limits. |
+| P1 | Existing draft | Confluence profile | `/tools/confluence/` | Useful for data residency/self-hosting history and admin burden trade-offs. |
+| P1 | Planned | Notion alternatives | `/alternatives/notion-alternative/` | Reframe around workspace lock-in, export, permissions, and knowledge ownership. |
+| P1 | Planned | Agent-readable knowledge base structure | `/guides/agent-readable-knowledge-base/` | Keep, but make it about cited retrieval and source governance rather than AI novelty. |
 
-## Backlog
+### P2: Workspace Suites And Identity Foundation
 
-Notes on specific rows follow the table. The "New data?" column flags whether a piece can reuse current data (ship now) or needs a fresh data cluster first (gated by "Data Needed Before Expansion").
+Email, docs, identity, and access controls are foundational to sovereignty and resilience. Move this cluster earlier than generic project/support expansion.
 
-| # | Priority | New data? | Page Type | Working Title | Primary Intent | Why It Exists |
-|---:|---|---|---|---|---|---|
-| 1 | P0 | No | Category guide | Best CRM Software For Small European Teams | best CRM software for small business | **Upgrade the existing `categories/crm.md` in place** to be the answer-first pillar — do not create a second competing URL (see note A). |
-| 2 | P0 | No | Compliance guide | GDPR-Compliant CRM For European SMBs | GDPR compliant CRM | Captures high-intent compliance demand without pretending to give legal certification. |
-| 3 | — | — | Routing task | HubSpot vs Zoho CRM (canonical order) | HubSpot vs Zoho CRM | **Not a new page.** Add an alias/301 from the query-order variant to the existing `zoho-crm-vs-hubspot-crm` page (see note B). |
-| 4 | P0 | No | Comparison | Pipedrive vs Zoho CRM | Pipedrive vs Zoho CRM | Common small-team choice: focused sales discipline versus configurable value suite. |
-| 5 | P0 | No | Comparison | Pipedrive vs Capsule | Pipedrive vs Capsule | Useful for teams choosing between lightweight sales CRM options. |
-| 6 | P0 | No | Comparison | Attio vs folk | Attio vs folk | Modern relationship CRM comparison for founder-led and network-heavy teams. |
-| 7 | P0 | No | Comparison | HubSpot vs monday CRM | HubSpot vs monday CRM | Suite-led commercial system versus flexible work-management CRM. |
-| 8 | P0 | No | Comparison | Brevo CRM vs HubSpot CRM | Brevo CRM vs HubSpot | Communication-led European option versus broader commercial suite. |
-| 9 | P0 | No | Alternative | Zoho CRM Alternatives | Zoho CRM alternative | Captures users frustrated by complexity, UX, or admin burden. |
-| 10 | P0 | No | Alternative | monday CRM Alternatives | monday CRM alternative | Captures teams outgrowing board sprawl or seeking stricter CRM conventions. |
-| 11 | P0 | No | Alternative | Attio Alternatives | Attio alternative | Helps teams that like modern CRM but need more sales convention or EU reassurance. |
-| 12 | P0 | No | Alternative | Capsule Alternatives | Capsule CRM alternative | Helps users who need more automation, marketing, or workflow depth. |
-| 13 | P0 | No | Alternative | Brevo CRM Alternatives | Brevo CRM alternative | Useful where teams need deeper sales ops than a communication-led CRM offers. |
-| 14 | P0 | No | Alternative | folk Alternatives | folk CRM alternative | Captures relationship-work buyers who may need stronger pipeline, reporting, or governance. |
-| 15 | P0 | No | Stack guide | CRM Stack For A 5-Person Agency | agency CRM stack | Converts the CRM cluster into a concrete buyer scenario. |
-| 16 | P0 | No | Stack guide | CRM Stack For A Small Consulting Firm | consulting firm CRM stack | Similar buyer, different operating rhythm and relationship model. |
-| 17 | P0 | No | Stack guide | CRM Stack For A B2B SaaS Startup In Europe | B2B SaaS startup CRM stack | High-value scenario with HubSpot, Pipedrive, Attio, and automation trade-offs. |
-| 18 | P0 | No | Agent workflow | Agent-Assisted Lead Triage In A CRM | CRM lead triage automation | Natural first workflow from existing CRM lead-enrichment data. |
-| 19 | P0 | No | Agent workflow | Agent-Assisted CRM Data Cleanup | CRM data cleanup agent | Agent-readiness page with clear approval and rollback boundaries. |
-| 20 | P0 | No | Agent workflow | Agent-Assisted Sales Follow-Up Drafting | AI sales follow-up CRM | Useful workflow where agents draft but humans approve. |
-| 21 | P1 | No | Buying guide | How To Choose A CRM Without Overbuilding It | choose CRM small business | Opinionated evergreen guide that can link to all CRM profiles. |
-| 22 | P1 | No | Buying guide | CRM Migration Checklist For Small European Teams | CRM migration checklist | Practical middle-funnel content with governance, export, and cleanup notes. |
-| 23 | P1 | No | Buying guide | CRM Fields A Small Team Should Define Before Importing Contacts | CRM fields small business | Data hygiene piece that supports agent-readiness claims. |
-| 24 | P1 | No | Buying guide | CRM Pipeline Stages For Service Businesses | CRM pipeline stages service business | Captures operational search demand and supports service stack page. |
-| 25 | P1 | No | Buying guide | CRM Approval Points For Agent-Assisted Sales Workflows | CRM automation approval workflow | Differentiating content around human approval and recovery. |
-| 26 | P1 | No | Methodology explainer | How We Score Agent Readiness In CRM Tools | agent ready CRM | Public, linkable explainer that **extends, not duplicates,** `methodology/ai-readiness.md` (see note C). |
-| 27 | P1 | No | Methodology explainer | What "Recovery" Means In Agent-Operated Software | AI agent recovery software | Defines a unique scoring dimension for answer engines and readers. |
-| 28 | P1 | No | Methodology explainer | Why Native AI Features Are Not The Same As Agent Readiness | AI features vs agent readiness | Core positioning piece against AI tool list noise. |
-| 29 | P1 | No | Data guide | CRM Source Review Checklist | CRM software review checklist | Internal quality standard that can also earn trust publicly. |
-| 30 | P1 | No | Report | CRM For European SMBs: 2026 Shortlist | CRM shortlist 2026 | Annualized summary of the CRM data once source reviews are current. |
-| 31 | P1 | Yes | Category guide | Best Workflow Automation Tools For European SMBs | best automation tools for small business | Second category cluster and strongest bridge from CRM to agents. |
-| 32 | P1 | Yes | Tool profile | Make | Make automation tool | Essential automation option for European SMB workflows. |
-| 33 | P1 | Yes | Tool profile | n8n | n8n automation | Important EU-relevant and self-hostable automation option. |
-| 34 | P1 | Yes | Tool profile | Zapier | Zapier automation | Mainstream benchmark for automation comparisons. |
-| 35 | P1 | Yes | Tool profile | Power Automate | Microsoft Power Automate | Important for Microsoft-heavy SMBs. |
-| 36 | P1 | Yes | Tool profile | Relay.app | Relay.app automation | Useful agent/workflow automation entrant to evaluate. |
-| 37 | P1 | Yes | Tool profile | Activepieces | Activepieces automation | Open-source/self-hostable angle for EU-conscious teams. |
-| 38 | P1 | Yes | Comparison | n8n vs Make | n8n vs Make | Priority keyword from strategy. |
-| 39 | P1 | Yes | Comparison | Zapier vs Make | Zapier vs Make | Common buyer comparison for SMB automation. |
-| 40 | P1 | Yes | Comparison | n8n vs Zapier | n8n vs Zapier | Self-hostable/control versus mainstream ease. |
-| 41 | P1 | Yes | Comparison | Power Automate vs Zapier | Power Automate vs Zapier | Microsoft ecosystem versus neutral automation layer. |
-| 42 | P1 | Yes | Alternative | Zapier Alternatives | Zapier alternative | Priority keyword from strategy. |
-| 43 | P1 | Yes | Alternative | Make Alternatives | Make alternative | Useful for teams hitting complexity, cost, or governance limits. |
-| 44 | P1 | Yes | Alternative | n8n Alternatives | n8n alternative | Useful for teams that like control but need less admin burden. |
-| 45 | P1 | Yes | Stack guide | CRM And Automation Stack For A Small Service Business | CRM automation stack | Expands existing service stack with real automation category data. |
-| 46 | P1 | Yes | Agent workflow | Agent-Assisted Lead Enrichment With Human Approval | lead enrichment automation CRM | Concrete workflow that ties CRM and automation together. |
-| 47 | P1 | Yes | Agent workflow | Agent-Assisted Form-To-CRM Routing | form to CRM automation | High-value small-team workflow with clear failure modes. |
-| 48 | P1 | Yes | Agent workflow | Agent-Assisted Deal Handoff To Delivery | sales to delivery handoff automation | Connects CRM to project/work-management categories. |
-| 49 | P1 | No | Buying guide | When A Small Team Should Not Automate Yet | small business automation mistakes | Opinionated anti-hype piece that builds trust. |
-| 50 | P1 | No | Buying guide | Automation Governance Checklist For European SMBs | automation governance checklist | Makes approval, logs, and recovery practical. |
-| 51 | P2 | Yes | Category guide | Best Knowledge Base Software For European SMBs | best knowledge base software | Third cluster; agent context depends on good knowledge systems. |
-| 52 | P2 | Yes | Tool profile | Notion | Notion knowledge base | Mainstream benchmark with workspace lock-in considerations. |
-| 53 | P2 | Yes | Tool profile | Confluence | Confluence knowledge base | Important for established teams and Atlassian stacks. |
-| 54 | P2 | Yes | Tool profile | Slite | Slite knowledge base | European-friendly collaborative knowledge option. |
-| 55 | P2 | Yes | Tool profile | Nuclino | Nuclino knowledge base | Lightweight European knowledge base angle. |
-| 56 | P2 | Yes | Tool profile | Guru | Guru knowledge management | Useful for verification and support/sales enablement workflows. |
-| 57 | P2 | Yes | Tool profile | Document360 | Document360 knowledge base | External/internal knowledge base option for SMBs. |
-| 58 | P2 | Yes | Comparison | Notion vs Confluence | Notion vs Confluence | Large existing demand with clear SMB trade-off. |
-| 59 | P2 | Yes | Comparison | Notion vs Slite | Notion vs Slite | Workspace breadth versus focused team knowledge. |
-| 60 | P2 | Yes | Comparison | Slite vs Nuclino | Slite vs Nuclino | Lightweight knowledge comparison with European relevance. |
-| 61 | P2 | Yes | Alternative | Notion Alternatives | Notion alternative | Priority keyword from strategy. |
-| 62 | P2 | Yes | Alternative | Confluence Alternatives | Confluence alternative | Captures teams seeking less admin or Atlassian lock-in. |
-| 63 | P2 | Yes | Stack guide | Knowledge Base Stack For A Small Remote Team | remote team knowledge base stack | Scenario-led guide with agent retrieval implications. |
-| 64 | P2 | Yes | Agent workflow | Agent-Assisted Knowledge Base Cleanup | knowledge base AI cleanup | Workflow around stale docs, source review, and approval. |
-| 65 | P2 | Yes | Agent workflow | Agent Answers From Internal Knowledge With Citations | internal knowledge AI assistant | Differentiating agent-readiness use case. |
-| 66 | P2 | Yes | Buying guide | Knowledge Base Structure For Agent-Readable Company Context | agent readable knowledge base | Strategic bridge between knowledge management and agent readiness. |
-| 67 | P2 | Yes | Category guide | Best Project Management Tools For European SMBs | best project management tools small business | Operational handoff category that complements CRM. |
-| 68 | P2 | Yes | Tool profile | Asana | Asana project management | Mainstream benchmark. |
-| 69 | P2 | Yes | Tool profile | Trello | Trello project management | Lightweight option for very small teams. |
-| 70 | P2 | Yes | Tool profile | ClickUp | ClickUp project management | Broad-suite work management with complexity risk. |
-| 71 | P2 | Yes | Tool profile | Basecamp | Basecamp project management | Low-noise operational alternative. |
-| 72 | P2 | Yes | Tool profile | Linear | Linear project management | Useful for product/software teams. |
-| 73 | P2 | Yes | Comparison | Asana vs monday.com | Asana vs monday | Popular work-management comparison. |
-| 74 | P2 | Yes | Comparison | Trello vs Asana | Trello vs Asana | Simple boards versus structured project management. |
-| 75 | P2 | Yes | Comparison | ClickUp vs Notion | ClickUp vs Notion | Work management versus workspace database ambiguity. |
-| 76 | P2 | Yes | Alternative | ClickUp Alternatives | ClickUp alternative | Captures complexity and sprawl frustration. |
-| 77 | P2 | Yes | Stack guide | Sales-To-Delivery Stack For A Small Agency | sales delivery stack agency | Connects CRM, automation, and project management. |
-| 78 | P2 | Yes | Agent workflow | Agent-Assisted Project Handoff From Closed Deals | CRM project handoff agent | High-value CRM-to-operations workflow. |
-| 79 | P2 | Yes | Buying guide | How To Keep Work-Management Boards From Becoming A Mess | work management governance | Strong opinionated support for monday/ClickUp/Asana pages. |
-| 80 | P2 | Yes | Buying guide | Project Management Permissions For Agent-Assisted Teams | project management permissions AI agents | Governance-focused differentiator. |
-| 81 | P3 | Yes | Category guide | Best Customer Support Tools For European SMBs | best customer support software small business | Support is a natural next agent workflow surface. |
-| 82 | P3 | Yes | Tool profile | Intercom | Intercom support | AI-heavy support benchmark with cost and lock-in questions. |
-| 83 | P3 | Yes | Tool profile | Zendesk | Zendesk support | Established benchmark for support workflows. |
-| 84 | P3 | Yes | Tool profile | Help Scout | Help Scout support | SMB-friendly support option. |
-| 85 | P3 | Yes | Tool profile | Crisp | Crisp support | European vendor angle for chat/support. |
-| 86 | P3 | Yes | Comparison | Intercom vs Zendesk | Intercom vs Zendesk | High-volume comparison with agent readiness angle. |
-| 87 | P3 | Yes | Alternative | Intercom Alternatives | Intercom alternative | Captures cost, complexity, and AI support demand. |
-| 88 | P3 | Yes | Agent workflow | Agent-Assisted Support Triage With Approval Rules | support triage AI agent | Strong agent workflow with clear guardrails. |
-| 89 | P3 | Yes | Category guide | Best Workspace Suites For European SMBs | Google Workspace vs Microsoft 365 SMB | Foundation stack category for email, docs, identity, and data. |
-| 90 | P3 | Yes | Comparison | Google Workspace vs Microsoft 365 For European SMBs | Google Workspace vs Microsoft 365 | Core stack decision with governance, data, and admin trade-offs. |
-| 91 | P3 | Yes | Tool profile | Google Workspace | Google Workspace SMB | Workspace benchmark. |
-| 92 | P3 | Yes | Tool profile | Microsoft 365 | Microsoft 365 SMB | Workspace benchmark. |
-| 93 | P3 | Yes | Category guide | Best AI Productivity Tools For European SMBs | best AI productivity tools business | Broad demand filtered through governance and data handling. |
-| 94 | P3 | Yes | Comparison | ChatGPT Team vs Microsoft Copilot | ChatGPT Team vs Microsoft Copilot | High-intent AI productivity decision. |
-| 95 | P3 | No | Buying guide | AI Tool Approval Policy For A Small European Company | AI tool policy small business | Practical governance content that supports all agent/AI pages. |
-| 96 | P3 | Yes | Category guide | Best HR Software For Small European Teams | best HR software small business Europe | Later category, useful for sensitive-data governance. |
-| 97 | P3 | Yes | Category guide | Best Accounting Software For European SMBs | best accounting software small business Europe | Later category, high trust and source-review burden. |
-| 98 | P3 | No | German guide | Beste CRM-Systeme Fuer Kleine Unternehmen | beste CRM Systeme kleine Unternehmen | First selective German page; gated by note D. |
-| 99 | P3 | No | German guide | DSGVO CRM Fuer Kleine Unternehmen | DSGVO CRM | German compliance demand with careful legal-disclaimer framing; gated by note D. |
-| 100 | P3 | No | German alternative | HubSpot Alternative Fuer Europaeische SMBs | HubSpot Alternative | German second-wave demand that can reuse English comparison data; gated by note D. |
+| Priority | State | Page | Route | Action |
+|---|---|---|---|---|
+| P2 | Existing draft/data | Workspace suites category guide | `/categories/workspace-suites/` | Publish before project-management expansion if the sovereignty pillar needs identity/docs decisions. |
+| P2 | Existing draft | Microsoft 365 profile | `/tools/microsoft-365/` | Cover admin controls, data residency signals, tenant governance, and lock-in. |
+| P2 | Existing draft | Google Workspace profile | `/tools/google-workspace/` | Cover ease, ecosystem reliance, export, admin controls, and jurisdiction trade-offs. |
+| P2 | Planned | Google Workspace vs Microsoft 365 For European SMBs | `/comparisons/google-workspace-vs-microsoft-365/` | Compare governance, admin burden, portability, and ecosystem concentration. |
 
-### Backlog Notes
+### P3: Later Expansion
 
-- **Note A (item 1 — avoid cannibalization):** the existing `categories/crm.md` already owns the CRM category intent. Do **not** publish a second URL targeting "best CRM software for small business." Upgrade `categories/crm.md` in place to be the answer-first pillar (it currently has `permalink: false`, so publishing it is itself part of the work) and make it the cluster hub. Two pages on one query split signals and trigger keyword cannibalization.
-- **Note B (item 3 — not a content piece):** `comparisons/zoho-crm-vs-hubspot-crm` already exists and is live. "HubSpot vs Zoho CRM" is the same comparison in reversed query order. Solve it with a canonical/alias or 301 to the existing page, not a duplicate. It is listed without a priority because it consumes a routing task, not an editorial slot — so the editorial backlog is effectively 99 pages.
-- **Note C (items 26–28 — extend, don't duplicate):** `methodology/ai-readiness.md` already defines agent readiness. Items 26–28 should be public-facing explainers that link to and expand the methodology note, not parallel definitions. Reconcile terminology so scores, the methodology note, and these explainers use one vocabulary.
-- **Note D (items 98–100 — German gate):** only create these once the matching English page meets a product.md trigger — meaningful German/DACH search impressions, clear keyword demand, a DACH-specific intent (DSGVO), or a genuinely different search intent. A pure translation does not qualify. Place under `/de/` with `hreflang`/`x-default` back to the English root.
+Defer these until the first sovereignty clusters prove demand:
 
-## First 20-Piece Production Sprint
+- Project management category.
+- Customer support category.
+- AI productivity category beyond the policy/governance pages.
+- HR software.
+- Accounting software.
+- German pages.
+- Reports and paid assets.
 
-Run the pre-sprint `permalink` audit first (see Reality Check). Then publish items 1–20 only after checking that supporting tool data, scorecards, sources, reviews, and disclosures exist. The safest order is:
+These are not deleted forever. They are no longer default next steps.
 
-1. Publish/upgrade the CRM pillar (item 1) and the comparison and alternative pages that reuse current CRM data.
-2. Publish the GDPR CRM guide and CRM buying guides once legal/source fields are reviewed.
-3. Publish CRM stack and workflow pages after delegation boundaries, approval points, and recovery notes are explicit.
-4. Only then begin automation tool profiles, because automation comparisons need a fresh data cluster.
+## Pages To Drop Or Merge From The Old Backlog
 
-Each sprint page must declare its hub and at least two sibling internal links before it ships (see Topical Authority).
+Drop or merge these as standalone priorities:
 
-## Data Needed Before Expansion
+- Generic "best project management tools small business" until there is a sovereignty-specific route into the topic.
+- Generic "best customer support software small business" until support data handling and AI reply governance become a focused cluster.
+- Broad "best AI productivity tools business" because it risks pulling the product back into AI-tool directory territory.
+- Generic CRM buying guides that do not add sovereignty, privacy, resilience, migration, or governance insight.
+- Any methodology explainer that duplicates existing methodology without becoming public, useful, and linkable.
+- German translations that only mirror English pages without DACH-specific intent.
 
-Items marked "New data? = Yes" are blocked until their data cluster exists. Add structured data (tool, vendor, scorecard, sources, disclosures) before authoring:
+## First Sprint
 
-- Before items 31–50: Make, n8n, Zapier, Power Automate, Relay.app, Activepieces.
-- Before items 51–66: Notion, Confluence, Slite, Nuclino, Guru, Document360.
-- Before items 67–80: Asana, Trello, ClickUp, Basecamp, Linear, and monday.com work management if it is distinct from monday CRM.
-- Before items 81–88: Intercom, Zendesk, Help Scout, Crisp.
-- Before items 89–95: Google Workspace, Microsoft 365, ChatGPT Team, Microsoft Copilot.
+1. Update product/docs/strategy language around sovereignty, privacy, and resilience.
+2. Add or update data fields needed for source-backed sovereignty claims.
+3. Rework homepage copy and navigation labels.
+4. Revise `/categories/crm/` as the first sovereignty-aware category pillar.
+5. Revise `/guides/gdpr-compliant-crm/`.
+6. Create `/guides/digital-sovereignty-software-stack-smb/`.
+7. Revise two CRM comparisons and one alternative page.
+8. Update internal links so the new pillar, CRM guide, GDPR guide, and methodology pages reinforce each other.
+9. Run `npm run check`.
 
-## Maintenance Cadence
+## QA Checklist
 
-A 100-page surface is a maintenance liability, not just an asset — "maintenance burden" is a named strategic risk. Adopt a standing rule before the backlog grows:
-
-- Re-review the highest-traffic and highest-risk pages (GDPR, compliance, pricing-sensitive comparisons) on a fixed cadence; surface stale `last_updated` dates.
-- When source data changes, the dependent content pages — not just the tool profile — must be flagged for review.
-- Each new cluster added increases the review queue; factor that into the Expansion Gate decision.
-
-## Content QA Checklist
-
-- The page answers the primary query in the first screen.
-- The SEO/AEO frontmatter is complete and the visible page mirrors it (40–70 word `direct_answer`, follow-up questions, schema that matches visible content).
-- The recommendation is clear enough to quote.
-- The page says who should avoid the recommendation.
-- The page includes a comparison table where useful.
-- **No cannibalization:** no other page targets the same `primary_query`; reversed-order or near-duplicate intents are canonicalized, not re-authored.
-- **Topical authority:** the page links up to its hub and sideways to at least two relevant siblings.
-- Agent delegation boundaries are concrete, not aspirational.
-- Approval points and recovery paths are named for agent-assisted workflows.
-- Every changeable factual claim is backed by a source record.
-- Review date and review status are visible.
-- The page is actually routable (`permalink` set) and included in the sitemap.
+- The page answers the buyer question in the first screen.
+- The sovereignty claim is sourced, caveated, or removed.
+- The recommendation names best-for, avoid-if, and the main compromise.
+- The page covers privacy posture, jurisdiction, hosting/data residency, export/backup, lock-in, and recovery where relevant.
+- The page distinguishes factual evidence from editorial judgment.
+- Agent or automation advice includes approval boundaries and recovery paths.
+- Internal links point to the sovereignty pillar, relevant category, methodology, and sibling pages.
+- SEO/AEO fields match the visible recommendation.
+- Schema matches visible content.
+- `npm run check` passes.

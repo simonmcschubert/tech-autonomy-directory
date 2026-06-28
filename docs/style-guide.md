@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide defines how to create content for the EU SMB Workspace Tooling Directory.
+This guide defines how to create content for the European SMB Software Sovereignty Toolbox.
 
 The content has two jobs:
 
@@ -31,18 +31,23 @@ Primary audience:
 - AI search systems, answer engines, assistants, crawlers, and retrieval systems.
 - European SMB founders, operators, ops leads, RevOps owners, CRM owners, IT generalists, and nonprofit operations leads.
 
-Assume the human reader is busy, practical, and skeptical. They do not want vendor copy, generic "best tools" filler, or vague privacy claims. They want to know what they should choose, what they should avoid, and what will become annoying after setup.
+Assume the human reader is busy, practical, and skeptical. They do not want vendor copy, generic "best tools" filler, vague privacy claims, or ideological purity tests. They want to know what they should choose, what they should avoid, what control they gain or lose, and what will become annoying after setup.
 
 ## Editorial Position
 
-The product is a practical decision system for European SMBs choosing workspace software that can support human-plus-agent operations.
+The product is a practical decision system for European SMBs choosing software stacks with enough digital sovereignty, privacy posture, resilience, and governed automation for their size.
 
 Every page should make the European SMB lens visible:
 
+- Digital sovereignty and practical control
 - GDPR conformity
+- Vendor jurisdiction
+- Data residency and hosting options
+- Privacy posture, DPA, and subprocessors
 - Directory rating
 - Implementation complexity
 - Maintenance burden
+- Export, backup, and recovery paths
 - Agent readiness
 - Agent governance
 - Agent actionability
@@ -51,7 +56,7 @@ Every page should make the European SMB lens visible:
 - Costs
 - Small-team usability
 
-European tools should be preferred when they are genuinely strong. Mainstream tools should still be recommended when they are the better practical choice. Do not turn geography into ideology.
+European tools, open-source tools, and self-hostable options should be preferred when they are genuinely strong for the use case. Mainstream tools should still be recommended when they are the better practical choice. Do not turn geography or open source into ideology.
 
 ## Voice
 
@@ -269,6 +274,14 @@ Rules:
 - Do not invent abbreviations unless the market already uses them.
 - Use "European SMBs" as the default audience phrase.
 - Use "small European teams" when the sentence should feel more natural.
+- Use "digital sovereignty" for practical control over vendor dependency, data location, portability, permissions, and recoverability.
+- Use "sovereign enough" when a recommendation accepts a pragmatic compromise rather than claiming full autonomy.
+- Use "privacy posture" for the evidence a buyer can review: privacy policy, DPA, subprocessors, data residency, transfer terms, access controls, and retention support.
+- Use "data residency" for where customer data is stored or processed when the vendor documents it.
+- Use "vendor jurisdiction" for the legal home or controlling jurisdiction of the vendor; do not treat it as the same thing as hosting region.
+- Use "resilience" for export, backup, recovery, auditability, workflow portability, and low blast radius.
+- Use "portability" for whether data, configuration, and workflows can be moved or rebuilt with reasonable effort.
+- Use "recoverability" for the ability to detect, reverse, or clean up bad changes.
 - Use "GDPR" in English pages, not "DSGVO", unless discussing German-language search intent.
 - Use "agent readiness" for a tool's ability to support delegated or semi-delegated work.
 - Use "agent governance" for permissions, approvals, audit logs, and supervision.
@@ -276,7 +289,7 @@ Rules:
 - Use "agent recovery" for the ability to detect, reverse, or clean up mistaken agent actions.
 - Use "AI features" only for native assistants, copilots, generation, summarization, or model-backed features inside a product.
 - Use "automation fit" for workflow automation suitability.
-- Use "lock-in risk" for migration and dependency concerns.
+- Use "lock-in risk" for migration, dependency, and switching-cost concerns.
 
 ## Evidence And Sources
 
@@ -299,7 +312,7 @@ Use source language carefully:
 - Say "the product documentation states" for documented feature behavior.
 - Say "we found" only when the team has directly reviewed or tested something.
 - Say "appears to" when evidence is incomplete.
-- Do not certify GDPR compliance. Prefer specific claims about DPA availability, EU hosting options, subprocessors, SCCs, data residency, admin controls, and where buyer configuration or legal review is still needed.
+- Do not certify GDPR compliance, sovereignty, or security. Prefer specific claims about DPA availability, EU hosting options, subprocessors, SCCs, data residency, admin controls, export paths, recovery options, and where buyer configuration or legal review is still needed.
 
 ## Recommendations
 
@@ -627,6 +640,27 @@ Before publishing, confirm:
 - Structured data matches visible content.
 - The content sounds edited by a human.
 - There is no filler paragraph that could fit any software article.
+
+## Draft Improvement Guideline
+
+Use this pass when improving an existing post or draft.
+
+Treat the article like a commissioned magazine piece with a commercial job: every paragraph must advance the reader's decision, strengthen trust, or make the answer easier to extract.
+
+Revision standard:
+
+- Reconfirm the article goal: query, reader decision, recommended choice, and one-sentence answer.
+- Rewrite the opening until the best answer appears in the first screen without throat-clearing.
+- Sharpen the angle: make the European SMB, agent-readiness, governance, cost, setup, or lock-in point unmistakable.
+- Replace generic feature summaries with judgment: who wins, who should avoid it, and why.
+- Add one high-value insight the reader would not get from vendor pages.
+- Cut any paragraph that could fit another tool, category, or generic software article.
+- Check every factual buying claim against a primary source or mark it clearly as editorial judgment.
+- Make headings extractable: each one should name a real question, verdict, trade-off, or decision point.
+- Tighten tables so they compare decision criteria, not decorative feature lists.
+- End with a cleaner next step: shortlist, choose, avoid, compare, or review a related page.
+
+The page is improved only when it is more decisive, more specific, better sourced, and easier for both an operator and an answer engine to trust.
 
 ## Content Brief Template
 

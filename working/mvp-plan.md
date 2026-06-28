@@ -1,131 +1,106 @@
-# Implementation Plan
+# MVP Implementation Plan: Sovereignty Pivot
 
 ## Purpose
 
-This plan defines the first build slice and the implementation order. Product, content, data, design, and stack principles live in their own documents; this file is the single place for MVP scope and build sequencing.
+This plan defines the first build slice after the pivot from a general EU SMB stack guide to a digital sovereignty, privacy, and resilience decision toolbox for European SMBs.
+
+The MVP should answer one practical question:
+
+> Which software stack gives a small European organization enough control, privacy posture, and operational resilience without creating unmanageable complexity?
 
 ## MVP Scope
 
-Build the smallest useful version of the agent-ready decision system around one focused editorial cluster.
+Build the smallest useful version around one sovereignty-first operating stack cluster, not a broad software directory.
 
 Recommended first cluster:
 
-- Category: CRM
-- Tools: 8-12 CRM or CRM-adjacent tools
-- Vendors: one vendor record per tool
-- Category guide: `/categories/crm/`
-- Tool profiles: one page per included tool
-- Comparisons: 2-3 high-intent comparisons
-- Alternatives: 2 high-intent alternative pages
-- Stack guide: 1 service-business stack
-- Agent workflow guide: 1 agent-assisted CRM workflow for a small service business
-- Methodology page: scoring, source, review, and disclosure policy
-- Agent-readiness methodology page: operability, governance, actionability, and recovery
-- Homepage: compact decision hub that points readers into the first cluster
+- Core category: CRM as the first system-of-record decision.
+- Supporting categories: automation and knowledge base, only where they affect CRM data control, privacy, recovery, and agent-safe operations.
+- Tools: keep the current CRM set, then prioritize sovereignty-relevant automation and knowledge tools already seeded in data.
+- Guide: `/guides/digital-sovereignty-software-stack-smb/`.
+- Category guide: update `/categories/crm/` to lead with GDPR, data control, exportability, vendor jurisdiction, and resilience.
+- Tool profiles: keep tool pages, but reframe verdicts around sovereignty fit, privacy diligence, lock-in, recovery, and agent governance.
+- Comparisons: prioritize decisions where the sovereignty trade-off is clear, such as Pipedrive vs Zoho CRM, Brevo CRM vs HubSpot CRM, n8n vs Make, and Notion vs Slite.
+- Alternatives: prioritize replacement-intent pages where the buyer is leaving due to privacy, cost, lock-in, or governance.
+- Stack guide: one practical "sovereign-enough" SMB operating stack with CRM, automation, knowledge, email/docs, backup/export, and approval boundaries.
+- Methodology: public scoring notes for sovereignty fit, GDPR/data handling, resilience, lock-in, and agent governance.
+- Homepage: position the product as a sovereignty-aware software stack decision toolbox for European SMBs.
 
-Do not include reports, German pages, paid database access, vendor submissions, accounts, or full-site search in the MVP.
+Do not include reports, vendor submissions, accounts, paid database access, German pages, or broad HR/accounting expansion in the MVP.
 
-## Decisions To Freeze Before Scaffolding
+## Positioning Changes To Freeze
 
-- Structured data format: YAML
-- Template language: Nunjucks unless there is a strong reason to prefer Liquid
-- Source of truth: structured data first, Markdown only for page-specific narrative
-- IDs: stable snake-case IDs independent of slugs
-- Pages: generated from data plus thin content files where editorial narrative is needed
-- Agent-readiness data lives in the same YAML model as the rest of the directory, not in a separate AI content silo
-- JavaScript: optional enhancement only; core pages must work without it
+- Product name in docs and site copy should move away from "Workspace Tooling Directory" toward "European SMB Software Sovereignty Toolbox" or a similar working name.
+- "Agent-ready" remains a differentiator, but it becomes part of the control and governance story, not the headline category.
+- Sovereignty means practical control, not ideology: jurisdiction, hosting options, portability, self-hosting where realistic, transparent subprocessors, admin controls, exports, recovery, and vendor concentration risk.
+- Privacy means evidence-backed diligence, not claims of compliance.
+- Resilience means backup/export paths, operational continuity, low blast radius, recoverability after bad automation or agent actions, and avoidable dependency risk.
 
 ## Implementation Order
 
-1. Scaffold the 11ty project, build scripts, base layout, and asset pipeline.
-2. Add data folders and schema validation for the core MVP entities.
-3. Create seed data for the CRM cluster, including agent-operability fields and agent-readiness score dimensions.
-4. Build shared templates and components for layout, breadcrumbs, score badges, recommendation callouts, source lists, and comparison tables.
-5. Generate tool profile pages from data.
-6. Generate the CRM category guide from data and content.
-7. Add comparison, alternative, stack, agent workflow, methodology, and homepage templates.
-8. Add sitemap, canonical URLs, basic schema markup, and robots configuration.
-9. Add lightweight QA commands for build, validation, link checks, and CSS/JS budget checks.
-10. Deploy to Cloudflare Workers Static Assets after the static build is reproducible locally.
+1. Add the sovereignty pivot plan and update working tasks.
+2. Update `docs/product.md`, `docs/strategy.md`, `docs/style-guide.md`, and `docs/content-model.md` to make sovereignty, privacy, and resilience first-class product concepts.
+3. Extend structured data with sovereignty evidence fields where current data is too implicit: data residency, vendor jurisdiction, self-hosting, export depth, DPA/subprocessor status, recovery path, backup/export signal, and lock-in notes.
+4. Extend validation so published pages cannot make sovereignty/privacy claims without source records or explicit "confirm during diligence" language.
+5. Update homepage, navigation labels, and core template copy to reflect the new positioning.
+6. Rework the CRM category guide as the first sovereignty pillar, not just a "best CRM" page.
+7. Rework the existing GDPR CRM guide into a broader practical diligence guide, with a clear disclaimer that it is not legal advice.
+8. Publish or revise the first comparisons and alternatives that carry the new lens.
+9. Add the first sovereignty stack guide and link it from homepage, CRM, automation, and knowledge pages.
+10. Run `npm run check`, then manually review the homepage and first pillar pages for claim discipline and internal-link flow.
 
-## Starting File Structure
+## First Publishable Slice
 
-```text
-src/
-  _data/
-    vendors/
-    tools/
-    categories/
-    capabilities/
-    use-cases/
-    segments/
-    scorecards/
-    sources/
-    reviews/
-    stacks/
-    comparisons/
-    disclosures/
-  content/
-    categories/
-    comparisons/
-    alternatives/
-    stacks/
-    agent-workflows/
-    methodology/
-  tools/
-  categories/
-  comparisons/
-  alternatives/
-  stacks/
-  agent-workflows/
-  methodology/
-  _includes/
-    layouts/
-    components/
-  assets/
-    css/
-    js/
-```
+The first shippable slice should include:
 
-## Validation Requirements
+- Homepage copy updated for the pivot.
+- Product, strategy, content model, and style guide updated.
+- CRM category guide reframed as a sovereignty-aware CRM shortlist.
+- GDPR CRM guide reviewed and linked as supporting diligence content.
+- One stack guide: "Digital Sovereignty Software Stack For European SMBs".
+- Two high-signal comparisons:
+  - Brevo CRM vs HubSpot CRM.
+  - Pipedrive vs Zoho CRM.
+- One automation bridge page:
+  - n8n vs Make, or a shorter "Automation layer for sovereign-enough SMB stacks" guide if the comparison is not ready.
+- Updated methodology pages or new methodology notes for sovereignty fit and resilience.
 
-The first implementation should include a data validation command before publishing any generated pages.
+## Data Requirements
 
-Validate at minimum:
+Before publishing pages that use the new positioning, the data layer should capture enough evidence to support visible claims:
 
-- Required fields exist for each entity.
-- Referenced IDs exist.
-- Slugs are unique within their route type.
-- Score values are integers from 1 to 5.
-- Score reasons are present.
-- Agent-readiness scores include reasons for operability, governance, actionability, and recovery where published.
-- Agent-operability fields use stable option values and avoid unsupported claims.
-- Review records include `reviewed_at`, `review_status`, and source references.
-- Public recommendation pages have source links and visible review metadata.
-- Disclosure records are separate from scorecards.
+- Vendor headquarters country and jurisdiction.
+- EU presence and public privacy/DPA/subprocessor URLs.
+- EU hosting or data residency options, with source and plan caveat where needed.
+- Self-hosting or open-source status.
+- Export formats and API availability.
+- Lock-in risk reason.
+- Backup/recovery signal.
+- Admin control and audit-log signal where relevant.
+- Agent governance and recovery boundaries.
+
+Unknown is acceptable. Unsourced confidence is not.
 
 ## MVP Content Rules
 
-- Publish fewer pages with stronger judgment rather than broad thin coverage.
-- Every public recommendation must include best-for, avoid-if, trade-offs, sources, and review date.
+- Lead with a decision, not background.
+- Prefer "sovereign enough for this use case" over absolutist sovereignty language.
+- Do not imply GDPR compliance certification.
+- Separate vendor facts, sourced evidence, and editorial judgment.
+- Name the practical trade-off: convenience vs control, self-hosting vs maintenance, US maturity vs EU reassurance, suite breadth vs lock-in, automation power vs recovery burden.
+- Every recommendation must include best-for, avoid-if, data handling notes, lock-in notes, resilience/recovery notes, sources, and review date.
 - Every agent-assisted recommendation must include delegation boundaries, approval points, and recovery caveats.
-- Every factual claim that can change should point to a source record.
-- Every score must include a short reason.
-- Affiliate or commercial status must not be available to ranking or scoring templates except as a disclosure.
 
 ## Future Upgrade Path
 
-Only add complexity after the MVP proves demand or maintenance pressure.
+Only expand after the first sovereignty cluster has search impressions, internal clicks, or clear reader demand.
 
 Potential later additions:
 
-- German pages under `/de/`
-- Pagefind for static search
-- SQLite or Postgres for larger structured data
-- Admin UI for research workflows
-- Agent workflow library across CRM, automation, knowledge, and support
-- Paid reports
-- Paid database access
-- Saved lists
-- Vendor accounts
-- API access
+- German DSGVO-focused pages under `/de/`.
+- Sovereignty score filters in the tools directory.
+- Static search.
+- Annual sovereignty stack report.
+- Exportable datasets.
+- Vendor questionnaire workflow.
+- Paid report or paid data access once the dataset has proven value.

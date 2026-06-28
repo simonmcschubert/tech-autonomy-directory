@@ -5,8 +5,8 @@
 const url = (process.env.SITE_URL || "http://localhost:8080").replace(/\/+$/, "");
 
 module.exports = {
-  name: "EU SMB Workspace Tooling Directory",
-  description: "A practical agent-ready software stack decision guide for European SMBs.",
+  name: "European SMB Software Sovereignty Toolbox",
+  description: "A practical sovereignty-aware software stack decision guide for European SMBs.",
   url,
   ogImage: "/assets/og-default.svg",
   language: "en",
@@ -15,7 +15,7 @@ module.exports = {
     { label: "Categories", url: "/categories/" },
     { label: "Comparisons", url: "/comparisons/" },
     { label: "Alternatives", url: "/alternatives/" },
-    { label: "Agent Workflows", url: "/agent-workflows/" },
+    { label: "Governed Agents", url: "/agent-workflows/" },
     { label: "Stacks", url: "/stacks/" },
     { label: "Methodology", url: "/methodology/" }
   ]

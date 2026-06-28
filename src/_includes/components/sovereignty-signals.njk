@@ -1,0 +1,91 @@
+{% if tool %}
+  {% set hostingRegions = tool.hosting_regions or [] %}
+  {% set dataExport = tool.data_export or {} %}
+  {% set sovereignty = tool.sovereignty or {} %}
+  <section class="sovereignty-signals" aria-labelledby="sovereignty-signals-heading">
+    <h2 id="sovereignty-signals-heading">Sovereignty Signals</h2>
+    <p class="section-note">These signals are buyer-diligence inputs, not compliance certification. Confirm plan-specific details before signing or migrating.</p>
+    <dl class="metadata metadata--compact">
+      <div>
+        <dt>Vendor jurisdiction</dt>
+        <dd>{{ vendor.jurisdiction if vendor and vendor.jurisdiction else "Unknown" }}</dd>
+      </div>
+      <div>
+        <dt>EU presence</dt>
+        <dd>{{ vendor.eu_presence | formatValue if vendor else "Unknown" }}</dd>
+      </div>
+      <div>
+        <dt>Hosting model</dt>
+        <dd>{{ tool.hosting_model | formatValue }}</dd>
+      </div>
+      <div>
+        <dt>Data residency signal</dt>
+        <dd>
+          {% if sovereignty.data_residency_notes %}
+            {{ sovereignty.data_residency_notes }}
+          {% elif hostingRegions.length %}
+            {{ hostingRegions | formatValue }}
+          {% else %}
+            Unknown
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt>DPA</dt>
+        <dd>
+          {% if sovereignty.dpa_status %}
+            {{ sovereignty.dpa_status | formatValue }}
+          {% elif vendor and vendor.dpa_url %}
+            Public or linked
+          {% else %}
+            Confirm during diligence
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt>Subprocessors</dt>
+        <dd>
+          {% if sovereignty.subprocessor_status %}
+            {{ sovereignty.subprocessor_status | formatValue }}
+          {% elif vendor and vendor.subprocessor_url %}
+            Public or linked
+          {% else %}
+            Confirm during diligence
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt>Self-hosting</dt>
+        <dd>{{ tool.self_hostable | formatValue }}</dd>
+      </div>
+      <div>
+        <dt>Open source</dt>
+        <dd>{{ tool.open_source | formatValue }}</dd>
+      </div>
+      <div>
+        <dt>Export path</dt>
+        <dd>
+          {% if sovereignty.export_depth %}
+            {{ sovereignty.export_depth | formatValue }}
+          {% elif dataExport.notes %}
+            {{ dataExport.notes }}
+          {% elif dataExport.csv or dataExport.api %}
+            CSV: {{ dataExport.csv | formatValue }}, API: {{ dataExport.api | formatValue }}
+          {% else %}
+            Unknown
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt>Recovery signal</dt>
+        <dd>{{ sovereignty.backup_recovery_signal | formatValue if sovereignty.backup_recovery_signal else "Confirm backup and rollback path" }}</dd>
+      </div>
+    </dl>
+    {% if sovereignty.portability_notes or sovereignty.sovereignty_notes %}
+      <div class="sovereignty-notes">
+        {% if sovereignty.portability_notes %}<p><strong>Portability:</strong> {{ sovereignty.portability_notes }}</p>{% endif %}
+        {% if sovereignty.sovereignty_notes %}<p><strong>Editorial note:</strong> {{ sovereignty.sovereignty_notes }}</p>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endif %}

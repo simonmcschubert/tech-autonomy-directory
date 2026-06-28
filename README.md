@@ -1,10 +1,10 @@
-# EU SMB Workspace Tooling Directory
+# European SMB Software Sovereignty Toolbox
 
-A practical agent-ready software stack decision guide for European SMBs.
+A practical sovereignty-aware software stack decision guide for European SMBs.
 
-The product helps founders, operators, RevOps owners, and small-team IT generalists choose CRM, automation, knowledge management, AI, and workspace tooling with clear trade-offs around GDPR, EU fit, implementation complexity, automation, agent readiness, governance, lock-in, and cost.
+The product helps founders, operators, RevOps owners, and small-team IT generalists choose CRM, automation, knowledge management, AI, and workspace tooling with clear trade-offs around GDPR diligence, vendor jurisdiction, data residency, export, recovery, implementation complexity, agent governance, lock-in, and cost.
 
-It is not a generic software directory or AI tools list. It is a structured decision system: tool data, editorial judgment, comparisons, agent workflow guidance, and stack recommendations in one lightweight website.
+It is not a generic software directory, European-only alternatives list, or AI tools list. It is a structured decision system: tool data, editorial judgment, comparisons, governed automation guidance, and stack recommendations in one lightweight website.
 
 ## Hosting
 

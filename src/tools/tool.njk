@@ -31,13 +31,20 @@ eleventyComputed:
     <p class="eyebrow">{{ category.name if category else "Tool profile" }}</p>
     <h1>{{ tool.name }}</h1>
     <p class="lead">{{ editorial.summary or "This profile is ready for editorial content." }}</p>
+    {% if editorial.seo and editorial.seo.direct_answer %}
+      {% set seo = editorial.seo %}
+      {% include "components/direct-answer.njk" %}
+    {% endif %}
 
     <dl class="metadata">
       {% if vendor %}<div><dt>Vendor</dt><dd>{{ vendor.name }}</dd></div>{% endif %}
+      {% if vendor %}<div><dt>Jurisdiction</dt><dd>{{ vendor.jurisdiction or "Unknown" }}</dd></div>{% endif %}
       <div><dt>Status</dt><dd>{{ tool.status }}</dd></div>
       {% if review %}<div><dt>Last reviewed</dt><dd>{{ review.reviewed_at | readableDate }}</dd></div>{% endif %}
       {% if tool.homepage_url %}<div><dt>Homepage</dt><dd><a href="{{ tool.homepage_url }}">{{ tool.homepage_url }}</a></dd></div>{% endif %}
     </dl>
+
+    {% include "components/sovereignty-signals.njk" %}
 
     {% if editorial.best_for or editorial.avoid_if %}
       <div class="decision-grid">

@@ -22,6 +22,7 @@ This register is durable documentation. It pairs with the editorial backlog in [
 |---|---|
 | `LIVE` | Routed (`permalink` set) and indexable now. |
 | `AUTHORED` | File exists but `permalink: false` — not routed yet. |
+| `DATA` | Category data YAML seeded (`published: false`) but no editorial content page yet; category route not rendering. |
 | `PLANNED` | In the backlog, not authored. |
 | `ALIAS` | Not its own page; canonical/301 to the owning URL. |
 | `NONE` | Intentionally targets no search query. |
@@ -65,7 +66,13 @@ No other conflicts are currently active. The tables below are structured to keep
 | Pipedrive alternative | `/alternatives/pipedrive-alternative/` | LIVE | |
 | HubSpot vs Pipedrive | `/comparisons/hubspot-vs-pipedrive/` | LIVE | |
 | Pipedrive vs monday CRM | `/comparisons/pipedrive-vs-monday-crm/` | LIVE | |
+| Brevo CRM vs HubSpot | `/comparisons/brevo-crm-vs-hubspot-crm/` | LIVE | Published with sovereignty/privacy trade-off angle, 2026-06-28. |
+| Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | LIVE | Published with governance/recovery angle, 2026-06-28. |
 | Zoho CRM vs HubSpot | `/comparisons/zoho-crm-vs-hubspot-crm/` | LIVE | Owns the "HubSpot vs Zoho CRM" alias too. |
+| GDPR compliant CRM | `/guides/gdpr-compliant-crm/` | LIVE | Practical privacy diligence guide; not legal advice or certification. |
+| digital sovereignty software stack SMB | `/guides/digital-sovereignty-software-stack-smb/` | LIVE | New sovereignty pillar. |
+| software sovereignty checklist SMB | `/guides/software-sovereignty-checklist-smb/` | LIVE | Reusable vendor/control diligence checklist. |
+| resilient software stack SMB | `/guides/resilient-software-stack-smb/` | LIVE | Resilience and recovery checklist. |
 | service business CRM stack | `/stacks/service-business-crm-automation/` | LIVE | |
 | _none_ | `/vendors/{hubspot,pipedrive,zoho,monday,capsule,attio,folk,brevo}/` | NONE | Company profiles. No search target — must not compete with tool profiles. |
 | _none_ | `/methodology/{ai-readiness,complexity,costs,ease-of-use,european-context,gdpr-conformity,lock-in-risk,modern-ui,source-review}/` | NONE | Internal scoring notes. Public-facing keyword versions live as items 26–29. |
@@ -75,13 +82,13 @@ No other conflicts are currently active. The tables below are structured to keep
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
 | 1 | best CRM software for small business | `/categories/crm/` (enriched in place) | DONE (live hub) |
-| 2 | GDPR compliant CRM | `/guides/gdpr-compliant-crm/` | AUTHORED (draft) |
+| 2 | GDPR compliant CRM | `/guides/gdpr-compliant-crm/` | DONE (live guide) |
 | 3 | HubSpot vs Zoho CRM | → `/comparisons/zoho-crm-vs-hubspot-crm/` | ALIAS |
-| 4 | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | AUTHORED (draft) |
+| 4 | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | DONE (live comparison) |
 | 5 | Pipedrive vs Capsule | `/comparisons/pipedrive-vs-capsule/` | AUTHORED (draft) |
 | 6 | Attio vs folk | `/comparisons/attio-vs-folk/` | AUTHORED (draft) |
 | 7 | HubSpot vs monday CRM | `/comparisons/hubspot-vs-monday-crm/` | AUTHORED (draft) |
-| 8 | Brevo CRM vs HubSpot | `/comparisons/brevo-crm-vs-hubspot-crm/` | AUTHORED (draft) |
+| 8 | Brevo CRM vs HubSpot | `/comparisons/brevo-crm-vs-hubspot-crm/` | DONE (live comparison) |
 | 9 | Zoho CRM alternative | `/alternatives/zoho-crm-alternative/` | AUTHORED (draft) |
 | 10 | monday CRM alternative | `/alternatives/monday-crm-alternative/` | AUTHORED (draft) |
 | 11 | Attio alternative | `/alternatives/attio-alternative/` | AUTHORED (draft) |
@@ -111,7 +118,7 @@ No other conflicts are currently active. The tables below are structured to keep
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 31 | best automation tools for small business | `/categories/automation/` | PLANNED — cluster hub (entity route) |
+| 31 | best automation tools for small business | `/categories/automation/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
 | 32 | Make review | `/tools/make/` | AUTHORED (draft) |
 | 33 | n8n review | `/tools/n8n/` | AUTHORED (draft) |
 | 34 | Zapier review | `/tools/zapier/` | AUTHORED (draft) |
@@ -138,7 +145,7 @@ No other conflicts are currently active. The tables below are structured to keep
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 51 | best knowledge base software | `/categories/knowledge-base/` | PLANNED — cluster hub (entity route) |
+| 51 | best knowledge base software | `/categories/knowledge-base/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
 | 52 | Notion review | `/tools/notion/` | AUTHORED (draft) |
 | 53 | Confluence review | `/tools/confluence/` | AUTHORED (draft) |
 | 54 | Slite review | `/tools/slite/` | AUTHORED (draft) |
@@ -161,7 +168,7 @@ No other conflicts are currently active. The tables below are structured to keep
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 67 | best project management tools small business | `/categories/project-management/` | PLANNED — cluster hub (entity route) |
+| 67 | best project management tools small business | `/categories/project-management/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
 | 68 | Asana review | `/tools/asana/` | AUTHORED (draft) |
 | 69 | Trello review | `/tools/trello/` | AUTHORED (draft) |
 | 70 | ClickUp review | `/tools/clickup/` | AUTHORED (draft) |
@@ -182,7 +189,7 @@ No other conflicts are currently active. The tables below are structured to keep
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 81 | best customer support software small business | `/categories/customer-support/` | PLANNED — cluster hub (entity route) |
+| 81 | best customer support software small business | `/categories/customer-support/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
 | 82 | Intercom review | `/tools/intercom/` | AUTHORED (draft) |
 | 83 | Zendesk review | `/tools/zendesk/` | AUTHORED (draft) |
 | 84 | Help Scout review | `/tools/help-scout/` | AUTHORED (draft) |
@@ -197,11 +204,11 @@ No other conflicts are currently active. The tables below are structured to keep
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 89 | best workspace suite for small business | `/categories/workspace-suites/` | PLANNED — hub (entity route). Distinct from #90. |
+| 89 | best workspace suite for small business | `/categories/workspace-suites/` | DATA — category YAML seeded (`published: false`); editorial content page still needed. Distinct from #90. |
 | 90 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | PLANNED |
 | 91 | Google Workspace review | `/tools/google-workspace/` | AUTHORED (draft) |
 | 92 | Microsoft 365 review | `/tools/microsoft-365/` | AUTHORED (draft) |
-| 93 | best AI productivity tools business | `/categories/ai-productivity/` | PLANNED — cluster hub (entity route) |
+| 93 | best AI productivity tools business | `/categories/ai-productivity/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
 | 94 | ChatGPT Team vs Microsoft Copilot | `/comparisons/chatgpt-team-vs-microsoft-copilot/` | PLANNED |
 | — | ChatGPT Team review | `/tools/chatgpt-team/` | AUTHORED (draft) — tool profile to support item 94 |
 | — | Microsoft Copilot review | `/tools/microsoft-copilot/` | AUTHORED (draft) — tool profile to support item 94 |
