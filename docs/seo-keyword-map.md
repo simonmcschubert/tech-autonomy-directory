@@ -112,12 +112,12 @@ No other conflicts are currently active. The tables below are structured to keep
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
 | 31 | best automation tools for small business | `/categories/automation/` | PLANNED — cluster hub (entity route) |
-| 32 | Make review | `/tools/make/` | PLANNED |
-| 33 | n8n review | `/tools/n8n/` | PLANNED |
-| 34 | Zapier review | `/tools/zapier/` | PLANNED |
-| 35 | Power Automate review | `/tools/power-automate/` | PLANNED |
-| 36 | Relay.app review | `/tools/relay-app/` | PLANNED |
-| 37 | Activepieces review | `/tools/activepieces/` | PLANNED |
+| 32 | Make review | `/tools/make/` | AUTHORED (draft) |
+| 33 | n8n review | `/tools/n8n/` | AUTHORED (draft) |
+| 34 | Zapier review | `/tools/zapier/` | AUTHORED (draft) |
+| 35 | Power Automate review | `/tools/power-automate/` | AUTHORED (draft) |
+| 36 | Relay.app review | `/tools/relay-app/` | AUTHORED (draft) |
+| 37 | Activepieces review | `/tools/activepieces/` | AUTHORED (draft) |
 | 38 | n8n vs Make | `/comparisons/n8n-vs-make/` | PLANNED |
 | 39 | Zapier vs Make | `/comparisons/zapier-vs-make/` | PLANNED |
 | 40 | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | PLANNED |

@@ -17,4 +17,17 @@ if (Array.isArray(directory.agentWorkflows)) {
   directory.agentWorkflows = directory.agentWorkflows.filter((workflow) => workflow.status === "online");
 }
 
+// Tools and categories render from data via tool.njk and category.njk with no
+// markdown status gate of their own. Their `status` field is a lifecycle value
+// (active/beta/...), not a publish flag, so use an explicit `published: false`
+// to withhold a record from the rendered site and listings. This keeps
+// incomplete directory entries (e.g. tools without a scorecard yet) out of the
+// live site until reviewed. Records without the field stay published, and the
+// validator reads each folder directly, so drafts are still validated.
+for (const key of ["tools", "categories"]) {
+  if (Array.isArray(directory[key])) {
+    directory[key] = directory[key].filter((record) => record.published !== false);
+  }
+}
+
 module.exports = directory;
