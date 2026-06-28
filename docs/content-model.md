@@ -12,6 +12,8 @@ Every publishable page should be useful to three readers at once:
 
 After the sovereignty pivot, every substantive page should make the relevant control trade-off explicit: vendor jurisdiction, hosting or data residency, privacy evidence, export and migration path, resilience, lock-in, and agent/automation governance where relevant.
 
+Automation content has an extra burden: it must distinguish true FOSS/open-source tools, source-available/self-hostable tools, and proprietary hosted services. A sovereignty-aware automation hub should not imply that n8n, Make, Zapier, and Activepieces cover the whole control spectrum. It should include credible open-source options such as Node-RED, Huginn, Windmill, Automatisch, Kestra, and Activepieces where source review supports the claim.
+
 ## Page Types
 
 | Page Type | Primary Job | Data Used |
@@ -35,6 +37,23 @@ Pages that recommend tools for European SMBs should distinguish three things:
 - **Buyer diligence:** what the reader must still verify before signing or migrating.
 
 Do not certify GDPR compliance, sovereignty, security, or legal suitability. Use "sovereign enough" when the recommendation is pragmatic rather than absolute.
+
+## Source ID Contract
+
+Editorial pages can include `source_ids` in frontmatter. Each ID must reference a record in `src/_data/sources/`; `scripts/validate-data.js` validates the reference and `layouts/article.njk` renders a visible source list.
+
+Use `source_ids` whenever a page makes changeable factual claims about:
+
+- vendor jurisdiction, headquarters, or EU presence
+- DPA availability, subprocessors, privacy documentation, or security documentation
+- hosting regions, data residency, cloud/self-hosted differences, or vendor jurisdiction
+- open-source/FOSS license, source-available status, self-hosting, or enterprise/community boundaries
+- pricing, plan thresholds, usage limits, or cost cliffs
+- export formats, API/webhook support, audit logs, backup, recovery, or workflow portability
+- AI, agent, automation, MCP, or integration capabilities
+- adoption, ecosystem breadth, market position, or repository popularity
+
+`source_ids` are not required for pure editorial judgment, but the judgment must be visibly framed as judgment and not as a factual vendor claim.
 
 ## SEO/AEO Content Contract
 
@@ -60,6 +79,9 @@ aeo:
     - Which CRM has the lowest implementation burden?
     - Which CRM has the clearest export path?
     - What CRM data should an automation or agent be allowed to update?
+source_ids:
+  - source_example_vendor_privacy_2026_06
+  - source_example_export_docs_2026_06
 ```
 
 `direct_answer` should usually be 40-70 words. It should answer the target question directly before nuance, caveats, or supporting detail.
@@ -101,6 +123,7 @@ English is primary and unprefixed:
 /stacks/{use-case}/
 /agent-workflows/{workflow}/
 /methodology/
+/guides/{topic}/
 /reports/{report}/
 ```
 
@@ -146,12 +169,14 @@ Must answer:
 - Which tools are best for agent-assisted operations?
 - What trade-offs matter most in this category?
 - Which tools are overkill, risky, or poor fits?
+- For automation categories, which options are FOSS/open-source, source-available/self-hostable, or proprietary hosted?
 
 SEO/AEO requirements:
 
 - Start with a direct answer to the category buyer question.
 - Include a concise recommendation table by use case.
 - Include follow-up questions covering agent readiness, GDPR, setup burden, cost, lock-in, and alternatives.
+- For automation hubs, include a visible license/control column and avoid treating source-available tools as equivalent to FOSS tools.
 - Use `Article`, `ItemList`, `FAQPage`, and `BreadcrumbList` schema where truthful.
 
 ### Alternative Page
@@ -177,6 +202,7 @@ Must answer:
 - Which tool should a reader choose, and when?
 - How do the tools compare by use case, not only by features?
 - What are the hidden switching, setup, maintenance, or agent-governance costs?
+- If either tool is open-source, source-available, or self-hostable, what license, hosting, maintenance, upgrade, and backup burden comes with that control?
 
 SEO/AEO requirements:
 
@@ -236,6 +262,25 @@ SEO/AEO requirements:
 - Link to pages where the methodology is applied.
 - Use `Article`, `FAQPage`, and `BreadcrumbList` schema where truthful.
 
+### Open-Source Automation Guide
+
+Must answer:
+
+- Which automation tools are genuinely FOSS/open-source, source-available/self-hostable, or proprietary hosted?
+- Which tools are realistic for European SMBs without dedicated platform engineering?
+- What maintenance, security, backup, upgrade, and workflow-recovery burden comes with more control?
+- Which tools are better for operator-friendly workflows versus technical event-driven automation or orchestration?
+- Which source records support license, repository, hosting, and product-boundary claims?
+
+SEO/AEO requirements:
+
+- Primary route: `/guides/open-source-automation-tools-smb/`
+- Primary query: `open source automation tools`
+- Include a table separating FOSS/open-source, source-available, and proprietary hosted tools.
+- Include n8n as the dominant source-available/self-hostable benchmark, but do not label it as clean FOSS unless the source record supports that exact claim.
+- Include credible FOSS/open-source candidates such as Activepieces, Node-RED, Huginn, Windmill, Automatisch, and Kestra where source records are present.
+- Use `Article`, `FAQPage`, and `BreadcrumbList` schema where truthful.
+
 ## Editorial Requirements
 
 Every guide, comparison, alternative, and stack page should include:
@@ -250,6 +295,7 @@ Every guide, comparison, alternative, and stack page should include:
 - Internal links to relevant tool profiles
 - Visible last-reviewed date
 - Source links for factual claims
+- `source_ids` in frontmatter when factual buying claims are changeable or vendor-specific
 - Commercial disclosure where relevant
 
 ## SEO/AEO Requirements

@@ -40,12 +40,13 @@ As of 2026-06-28, the repo already has the first sovereignty foundation live or 
 - `/guides/resilient-software-stack-smb/`
 - Methodology notes for GDPR conformity, lock-in risk, source review, costs, complexity, ease of use, modern UI, European context, and AI readiness.
 - Automation source records, review records, scorecards, sovereignty notes, and use-case data for n8n, Make, Zapier, and Activepieces.
+- The automation cluster still needs more true FOSS/open-source tools before the category hub should publish as sovereignty-aware. n8n is source-available rather than cleanly FOSS; Make and Zapier are proprietary hosted benchmarks. Add popular open-source options such as Huginn, Node-RED, Activepieces, Windmill, Automatisch, and Kestra before treating the hub as credible for open-source/control intent.
 
 The main content job is no longer breadth. The job is to make sovereignty, privacy, resilience, portability, and governed automation the first decision lens across the highest-value clusters.
 
 ## Active Production Sprint
 
-This sprint is the next content-production slice. It assumes product positioning is committed and automation data has been source-refreshed for n8n, Make, Zapier, and Activepieces.
+This sprint is the next content-production slice. It assumes product positioning is committed and automation data has been source-refreshed for n8n, Make, Zapier, and Activepieces. Before publishing the automation hub, add source records and tool records for the most relevant FOSS/open-source automation options.
 
 These are the content tasks moved out of completed implementation plans. Do not reopen the archived sprint, backlog, or MVP plan files for page creation.
 
@@ -55,8 +56,10 @@ These are the content tasks moved out of completed implementation plans. Do not 
 | 2 | Data Residency vs Vendor Jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | `data residency vs jurisdiction` | Explain a recurring buyer confusion used across privacy and sovereignty pages. | GDPR CRM guide, sovereignty checklist, vendor diligence checklist |
 | 3 | Vendor Diligence Checklist For European SMB Software | `/guides/vendor-diligence-checklist-european-smb/` | `software vendor diligence checklist Europe` | Give buyers a reusable procurement checklist for privacy, portability, and resilience. | Software sovereignty checklist, source-review methodology, data residency explainer |
 | 4 | CRM Data Export And Migration Checklist | `/guides/crm-data-export-migration-checklist/` | `CRM data export checklist` | Support the CRM hub with portability, migration, and recovery content. | CRM hub, GDPR CRM guide, resilient stack checklist |
-| 5 | Best Automation Tools For Privacy-Conscious European SMBs | `/categories/automation/` | `best automation tools for small business` | Publish the automation category through the sovereignty lens. | Sovereignty checklist, automation governance checklist, n8n vs Make |
-| 6 | n8n vs Make For European SMBs | `/comparisons/n8n-vs-make/` | `n8n vs Make` | Compare self-hostable control and maintenance burden with hosted usability. | Automation hub, software sovereignty checklist, managed cloud vs self-hosted guide when created |
+| 5 | Open Source Automation Tools For European SMBs | `/guides/open-source-automation-tools-smb/` | `open source automation tools` | Create the FOSS/source-available bridge before the broader automation hub. Distinguish true FOSS, source-available, and proprietary hosted tools. | Software sovereignty checklist, managed cloud vs self-hosted guide when created, automation hub |
+| 6 | Best Automation Tools For Privacy-Conscious European SMBs | `/categories/automation/` | `best automation tools for small business` | Publish the automation category through the sovereignty lens only after adding the open-source shortlist. | Sovereignty checklist, automation governance checklist, n8n vs Activepieces |
+| 7 | n8n vs Activepieces For European SMBs | `/comparisons/n8n-vs-activepieces/` | `n8n vs Activepieces` | Compare dominant source-available automation with a more open-source automation platform. | Automation hub, open-source automation guide, software sovereignty checklist |
+| 8 | n8n vs Make For European SMBs | `/comparisons/n8n-vs-make/` | `n8n vs Make` | Keep as a hosted-usability benchmark, but publish after the FOSS/open-source angle is covered. | Automation hub, software sovereignty checklist, managed cloud vs self-hosted guide when created |
 
 ### Sprint Gate
 
@@ -73,7 +76,7 @@ Before each sprint page goes live:
 - Link to at least one hub and two sibling or supporting pages.
 - Run `npm run check`.
 
-Open sprint decision: publish the automation hub as a focused four-tool shortlist with n8n, Make, Zapier, and Activepieces, or source-refresh Power Automate and Relay.app first. Default to the focused four-tool shortlist if the page clearly says Microsoft-heavy and AI-native workflow options will be reviewed next.
+Automation hub scope decision: do not publish the hub as only n8n, Make, Zapier, and Activepieces. That mix overweights proprietary SaaS and underweights the open-source/control promise. The first automation hub should include n8n as the dominant source-available/self-hostable benchmark, proprietary hosted benchmarks Make and Zapier, and a real FOSS/open-source shortlist: Activepieces, Node-RED, Huginn, Windmill, Automatisch, and Kestra. Power Automate and Relay.app can wait.
 
 ## Not Content Work
 
@@ -121,8 +124,16 @@ Automation is the strongest next cluster because it moves data between systems a
 | P1 | Data ready | Best Automation Tools For Privacy-Conscious European SMBs | `/categories/automation/` | `best automation tools for small business` | Publish as a sovereignty-aware shortlist: self-hostable control, hosted convenience, logs, approvals, data flows, and rollback. |
 | P1 | Draft/data ready | n8n profile | `/tools/n8n/` | `n8n review` | Prioritize because self-hosting and workflow ownership are central to the pivot. |
 | P1 | Draft/data ready | Activepieces profile | `/tools/activepieces/` | `Activepieces review` | Cover open-source/self-hostable automation with license, hosting, and maintenance caveats. |
+| P1 | New data needed | Node-RED profile | `/tools/node-red/` | `Node-RED review` | Popular Apache-2.0 low-code/event-driven automation option; useful FOSS benchmark for teams that can handle more technical setup. |
+| P1 | New data needed | Huginn profile | `/tools/huginn/` | `Huginn review` | Popular MIT-licensed agent/workflow automation project; useful for self-hosted monitoring and event automation caveats. |
+| P1 | New data needed | Windmill profile | `/tools/windmill/` | `Windmill review` | Popular developer-oriented open-source workflow/internal-tool platform; useful when scripts, workflows, and approval UIs matter. |
+| P1 | New data needed | Automatisch profile | `/tools/automatisch/` | `Automatisch review` | Open-source Zapier alternative; useful SMB-friendly FOSS comparison point if license/cloud boundary checks out. |
+| P1 | New data needed | Kestra profile | `/tools/kestra/` | `Kestra review` | Popular Apache-2.0 orchestration platform; include as a more technical workflow/orchestration option, not a simple Zapier replacement. |
 | P1 | Draft/data ready | Make profile | `/tools/make/` | `Make review` | Use as a pragmatic EU-cloud benchmark, not a sovereignty-perfect option. |
 | P1 | Draft/data ready | Zapier profile | `/tools/zapier/` | `Zapier review` | Cover ecosystem reach, US-cloud reliance, governance burden, and export/workflow portability limits. |
+| P1 | Planned | Open Source Automation Tools For European SMBs | `/guides/open-source-automation-tools-smb/` | `open source automation tools` | Explain true FOSS vs source-available vs proprietary hosted automation, and shortlist n8n, Activepieces, Node-RED, Huginn, Windmill, Automatisch, and Kestra with caveats. |
+| P1 | Planned | n8n vs Activepieces For European SMBs | `/comparisons/n8n-vs-activepieces/` | `n8n vs Activepieces` | Compare source-available dominance with a more open-source automation platform and practical maintenance trade-offs. |
+| P1 | Planned | Activepieces vs Node-RED | `/comparisons/activepieces-vs-node-red/` | `Activepieces vs Node-RED` | Compare SMB-friendly workflow automation with technical event-driven automation. |
 | P1 | Planned | n8n vs Make For European SMBs | `/comparisons/n8n-vs-make/` | `n8n vs Make` | Compare control and maintenance burden against hosted usability. |
 | P1 | Planned | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | `n8n vs Zapier` | Compare self-hostable control against the largest hosted ecosystem. |
 | P1 | Planned | Zapier Alternatives For Privacy-Conscious Teams | `/alternatives/zapier-alternative/` | `Zapier alternative` | Reframe around cost, US-cloud reliance, data-flow governance, and self-hostable alternatives. |

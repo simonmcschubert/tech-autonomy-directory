@@ -57,10 +57,12 @@ Confirmed on 2026-06-28: each active sprint page in `working/content-plan.md` ha
 | data residency vs jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | PLANNED |
 | software vendor diligence checklist Europe | `/guides/vendor-diligence-checklist-european-smb/` | PLANNED |
 | CRM data export checklist | `/guides/crm-data-export-migration-checklist/` | PLANNED |
+| open source automation tools | `/guides/open-source-automation-tools-smb/` | PLANNED |
 | best automation tools for small business | `/categories/automation/` | DATA |
+| n8n vs Activepieces | `/comparisons/n8n-vs-activepieces/` | PLANNED |
 | n8n vs Make | `/comparisons/n8n-vs-make/` | PLANNED |
 
-No keyword conflict blocks the first content sprint. The automation hub can publish as a focused four-tool shortlist if the page clearly states that Microsoft-heavy and AI-native workflow options will be reviewed next.
+No keyword conflict blocks the first content sprint. Scope update: the automation hub should not publish as only n8n, Make, Zapier, and Activepieces. Reserve open-source automation intent first, then publish the broader automation hub with true FOSS/open-source options represented.
 
 ---
 
@@ -146,19 +148,27 @@ No keyword conflict blocks the first content sprint. The automation hub can publ
 | 35 | Power Automate review | `/tools/power-automate/` | AUTHORED (draft) |
 | 36 | Relay.app review | `/tools/relay-app/` | AUTHORED (draft) |
 | 37 | Activepieces review | `/tools/activepieces/` | AUTHORED (draft) |
-| 38 | n8n vs Make | `/comparisons/n8n-vs-make/` | PLANNED |
-| 39 | Zapier vs Make | `/comparisons/zapier-vs-make/` | PLANNED |
-| 40 | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | PLANNED |
-| 41 | Power Automate vs Zapier | `/comparisons/power-automate-vs-zapier/` | PLANNED |
-| 42 | Zapier alternative | `/alternatives/zapier-alternative/` | PLANNED |
-| 43 | Make alternative | `/alternatives/make-alternative/` | PLANNED |
-| 44 | n8n alternative | `/alternatives/n8n-alternative/` | PLANNED |
-| 45 | CRM automation stack | `/stacks/crm-automation-stack/` | PLANNED — distinct from #15 / service stack |
-| 46 | lead enrichment automation CRM | `/agent-workflows/lead-enrichment-automation-crm/` | PLANNED |
-| 47 | form to CRM automation | `/agent-workflows/form-to-crm-automation/` | PLANNED |
-| 48 | sales to delivery handoff automation | `/agent-workflows/sales-to-delivery-handoff-automation/` | PLANNED |
-| 49 | small business automation mistakes | `/guides/small-business-automation-mistakes/` | PLANNED |
-| 50 | automation governance checklist | `/guides/automation-governance-checklist/` | PLANNED |
+| 38 | Node-RED review | `/tools/node-red/` | PLANNED — add data/source records first |
+| 39 | Huginn review | `/tools/huginn/` | PLANNED — add data/source records first |
+| 40 | Windmill review | `/tools/windmill/` | PLANNED — add data/source records first |
+| 41 | Automatisch review | `/tools/automatisch/` | PLANNED — add data/source records first |
+| 42 | Kestra review | `/tools/kestra/` | PLANNED — add data/source records first |
+| 43 | open source automation tools | `/guides/open-source-automation-tools-smb/` | PLANNED — owns FOSS/source-available automation intent |
+| 44 | n8n vs Activepieces | `/comparisons/n8n-vs-activepieces/` | PLANNED |
+| 45 | Activepieces vs Node-RED | `/comparisons/activepieces-vs-node-red/` | PLANNED |
+| 46 | n8n vs Make | `/comparisons/n8n-vs-make/` | PLANNED |
+| 47 | Zapier vs Make | `/comparisons/zapier-vs-make/` | PLANNED |
+| 48 | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | PLANNED |
+| 49 | Power Automate vs Zapier | `/comparisons/power-automate-vs-zapier/` | PLANNED |
+| 50 | Zapier alternative | `/alternatives/zapier-alternative/` | PLANNED |
+| 51 | Make alternative | `/alternatives/make-alternative/` | PLANNED |
+| 52 | n8n alternative | `/alternatives/n8n-alternative/` | PLANNED |
+| 53 | CRM automation stack | `/stacks/crm-automation-stack/` | PLANNED — distinct from #15 / service stack |
+| 54 | lead enrichment automation CRM | `/agent-workflows/lead-enrichment-automation-crm/` | PLANNED |
+| 55 | form to CRM automation | `/agent-workflows/form-to-crm-automation/` | PLANNED |
+| 56 | sales to delivery handoff automation | `/agent-workflows/sales-to-delivery-handoff-automation/` | PLANNED |
+| 57 | small business automation mistakes | `/guides/small-business-automation-mistakes/` | PLANNED |
+| 58 | automation governance checklist | `/guides/automation-governance-checklist/` | PLANNED |
 
 ---
 
@@ -166,22 +176,22 @@ No keyword conflict blocks the first content sprint. The automation hub can publ
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 51 | best knowledge base software | `/categories/knowledge-base/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
-| 52 | Notion review | `/tools/notion/` | AUTHORED (draft) |
-| 53 | Confluence review | `/tools/confluence/` | AUTHORED (draft) |
-| 54 | Slite review | `/tools/slite/` | AUTHORED (draft) |
-| 55 | Nuclino review | `/tools/nuclino/` | AUTHORED (draft) |
-| 56 | Guru review | `/tools/guru/` | AUTHORED (draft) |
-| 57 | Document360 review | `/tools/document360/` | AUTHORED (draft) |
-| 58 | Notion vs Confluence | `/comparisons/notion-vs-confluence/` | PLANNED |
-| 59 | Notion vs Slite | `/comparisons/notion-vs-slite/` | PLANNED |
-| 60 | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | PLANNED |
-| 61 | Notion alternative | `/alternatives/notion-alternative/` | PLANNED |
-| 62 | Confluence alternative | `/alternatives/confluence-alternative/` | PLANNED |
-| 63 | remote team knowledge base stack | `/stacks/remote-team-knowledge-base-stack/` | PLANNED |
-| 64 | knowledge base AI cleanup | `/agent-workflows/knowledge-base-ai-cleanup/` | PLANNED |
-| 65 | internal knowledge AI assistant | `/agent-workflows/internal-knowledge-ai-assistant/` | PLANNED |
-| 66 | agent readable knowledge base | `/guides/agent-readable-knowledge-base/` | PLANNED |
+| 59 | best knowledge base software | `/categories/knowledge-base/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 60 | Notion review | `/tools/notion/` | AUTHORED (draft) |
+| 61 | Confluence review | `/tools/confluence/` | AUTHORED (draft) |
+| 62 | Slite review | `/tools/slite/` | AUTHORED (draft) |
+| 63 | Nuclino review | `/tools/nuclino/` | AUTHORED (draft) |
+| 64 | Guru review | `/tools/guru/` | AUTHORED (draft) |
+| 65 | Document360 review | `/tools/document360/` | AUTHORED (draft) |
+| 66 | Notion vs Confluence | `/comparisons/notion-vs-confluence/` | PLANNED |
+| 67 | Notion vs Slite | `/comparisons/notion-vs-slite/` | PLANNED |
+| 68 | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | PLANNED |
+| 69 | Notion alternative | `/alternatives/notion-alternative/` | PLANNED |
+| 70 | Confluence alternative | `/alternatives/confluence-alternative/` | PLANNED |
+| 71 | remote team knowledge base stack | `/stacks/remote-team-knowledge-base-stack/` | PLANNED |
+| 72 | knowledge base AI cleanup | `/agent-workflows/knowledge-base-ai-cleanup/` | PLANNED |
+| 73 | internal knowledge AI assistant | `/agent-workflows/internal-knowledge-ai-assistant/` | PLANNED |
+| 74 | agent readable knowledge base | `/guides/agent-readable-knowledge-base/` | PLANNED |
 
 ---
 
@@ -189,20 +199,20 @@ No keyword conflict blocks the first content sprint. The automation hub can publ
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 67 | best project management tools small business | `/categories/project-management/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
-| 68 | Asana review | `/tools/asana/` | AUTHORED (draft) |
-| 69 | Trello review | `/tools/trello/` | AUTHORED (draft) |
-| 70 | ClickUp review | `/tools/clickup/` | AUTHORED (draft) |
-| 71 | Basecamp review | `/tools/basecamp/` | AUTHORED (draft) |
-| 72 | Linear review | `/tools/linear/` | AUTHORED (draft) |
-| 73 | Asana vs monday | `/comparisons/asana-vs-monday/` | PLANNED |
-| 74 | Trello vs Asana | `/comparisons/trello-vs-asana/` | PLANNED |
-| 75 | ClickUp vs Notion | `/comparisons/clickup-vs-notion/` | PLANNED — cross-cluster (Notion is #52) |
-| 76 | ClickUp alternative | `/alternatives/clickup-alternative/` | PLANNED |
-| 77 | sales delivery stack agency | `/stacks/sales-delivery-stack-agency/` | PLANNED |
-| 78 | CRM project handoff agent | `/agent-workflows/crm-project-handoff-agent/` | PLANNED |
-| 79 | work management governance | `/guides/work-management-governance/` | PLANNED |
-| 80 | project management permissions AI agents | `/guides/project-management-permissions-ai-agents/` | PLANNED |
+| 75 | best project management tools small business | `/categories/project-management/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 76 | Asana review | `/tools/asana/` | AUTHORED (draft) |
+| 77 | Trello review | `/tools/trello/` | AUTHORED (draft) |
+| 78 | ClickUp review | `/tools/clickup/` | AUTHORED (draft) |
+| 79 | Basecamp review | `/tools/basecamp/` | AUTHORED (draft) |
+| 80 | Linear review | `/tools/linear/` | AUTHORED (draft) |
+| 81 | Asana vs monday | `/comparisons/asana-vs-monday/` | PLANNED |
+| 82 | Trello vs Asana | `/comparisons/trello-vs-asana/` | PLANNED |
+| 83 | ClickUp vs Notion | `/comparisons/clickup-vs-notion/` | PLANNED — cross-cluster (Notion is #60) |
+| 84 | ClickUp alternative | `/alternatives/clickup-alternative/` | PLANNED |
+| 85 | sales delivery stack agency | `/stacks/sales-delivery-stack-agency/` | PLANNED |
+| 86 | CRM project handoff agent | `/agent-workflows/crm-project-handoff-agent/` | PLANNED |
+| 87 | work management governance | `/guides/work-management-governance/` | PLANNED |
+| 88 | project management permissions AI agents | `/guides/project-management-permissions-ai-agents/` | PLANNED |
 
 ---
 
@@ -210,14 +220,14 @@ No keyword conflict blocks the first content sprint. The automation hub can publ
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 81 | best customer support software small business | `/categories/customer-support/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
-| 82 | Intercom review | `/tools/intercom/` | AUTHORED (draft) |
-| 83 | Zendesk review | `/tools/zendesk/` | AUTHORED (draft) |
-| 84 | Help Scout review | `/tools/help-scout/` | AUTHORED (draft) |
-| 85 | Crisp review | `/tools/crisp/` | AUTHORED (draft) |
-| 86 | Intercom vs Zendesk | `/comparisons/intercom-vs-zendesk/` | PLANNED |
-| 87 | Intercom alternative | `/alternatives/intercom-alternative/` | PLANNED |
-| 88 | support triage AI agent | `/agent-workflows/support-triage-ai-agent/` | PLANNED |
+| 89 | best customer support software small business | `/categories/customer-support/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 90 | Intercom review | `/tools/intercom/` | AUTHORED (draft) |
+| 91 | Zendesk review | `/tools/zendesk/` | AUTHORED (draft) |
+| 92 | Help Scout review | `/tools/help-scout/` | AUTHORED (draft) |
+| 93 | Crisp review | `/tools/crisp/` | AUTHORED (draft) |
+| 94 | Intercom vs Zendesk | `/comparisons/intercom-vs-zendesk/` | PLANNED |
+| 95 | Intercom alternative | `/alternatives/intercom-alternative/` | PLANNED |
+| 96 | support triage AI agent | `/agent-workflows/support-triage-ai-agent/` | PLANNED |
 
 ---
 
@@ -225,19 +235,19 @@ No keyword conflict blocks the first content sprint. The automation hub can publ
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 89 | best workspace suite for small business | `/categories/workspace-suites/` | DATA — category YAML seeded (`published: false`); editorial content page still needed. Distinct from #90. |
-| 90 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | PLANNED |
-| 91 | Google Workspace review | `/tools/google-workspace/` | AUTHORED (draft) |
-| 92 | Microsoft 365 review | `/tools/microsoft-365/` | AUTHORED (draft) |
-| 93 | best AI productivity tools business | `/categories/ai-productivity/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
-| 94 | ChatGPT Team vs Microsoft Copilot | `/comparisons/chatgpt-team-vs-microsoft-copilot/` | PLANNED |
-| — | ChatGPT Team review | `/tools/chatgpt-team/` | AUTHORED (draft) — tool profile to support item 94 |
-| — | Microsoft Copilot review | `/tools/microsoft-copilot/` | AUTHORED (draft) — tool profile to support item 94 |
-| 95 | AI tool policy small business | `/guides/ai-tool-policy-small-business/` | PLANNED |
-| 96 | best HR software small business Europe | `/categories/hr-software/` | PLANNED — cluster hub (entity route) |
-| 97 | best accounting software small business Europe | `/categories/accounting-software/` | PLANNED — cluster hub (entity route) |
+| 97 | best workspace suite for small business | `/categories/workspace-suites/` | DATA — category YAML seeded (`published: false`); editorial content page still needed. Distinct from #98. |
+| 98 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | PLANNED |
+| 99 | Google Workspace review | `/tools/google-workspace/` | AUTHORED (draft) |
+| 100 | Microsoft 365 review | `/tools/microsoft-365/` | AUTHORED (draft) |
+| 101 | best AI productivity tools business | `/categories/ai-productivity/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 102 | ChatGPT Team vs Microsoft Copilot | `/comparisons/chatgpt-team-vs-microsoft-copilot/` | PLANNED |
+| — | ChatGPT Team review | `/tools/chatgpt-team/` | AUTHORED (draft) — tool profile to support item 102 |
+| — | Microsoft Copilot review | `/tools/microsoft-copilot/` | AUTHORED (draft) — tool profile to support item 102 |
+| 103 | AI tool policy small business | `/guides/ai-tool-policy-small-business/` | PLANNED |
+| 104 | best HR software small business Europe | `/categories/hr-software/` | PLANNED — cluster hub (entity route) |
+| 105 | best accounting software small business Europe | `/categories/accounting-software/` | PLANNED — cluster hub (entity route) |
 
-> **#89 vs #90 watch:** the backlog's stated intent for item 89 was "Google Workspace vs Microsoft 365 SMB," which collides with item 90. Resolved here by giving the **category guide (89)** the head term "best workspace suite for small business" and the **comparison (90)** the head-to-head term. Keep them distinct or merge into one.
+> **#97 vs #98 watch:** the backlog's stated intent for item 97 was "Google Workspace vs Microsoft 365 SMB," which collides with item 98. Resolved here by giving the **category guide (97)** the head term "best workspace suite for small business" and the **comparison (98)** the head-to-head term. Keep them distinct or merge into one.
 
 ---
 
@@ -247,9 +257,9 @@ German pages target German queries — they do **not** cannibalize their English
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 98 | beste CRM Systeme kleine Unternehmen | `/de/kategorien/crm/` | PLANNED — gated (entity route) |
-| 99 | DSGVO CRM | `/de/ratgeber/dsgvo-crm/` | PLANNED — gated |
-| 100 | HubSpot Alternative | `/de/alternativen/hubspot-alternative/` | PLANNED — gated |
+| 106 | beste CRM Systeme kleine Unternehmen | `/de/kategorien/crm/` | PLANNED — gated (entity route) |
+| 107 | DSGVO CRM | `/de/ratgeber/dsgvo-crm/` | PLANNED — gated |
+| 108 | HubSpot Alternative | `/de/alternativen/hubspot-alternative/` | PLANNED — gated |
 
 ---
 
