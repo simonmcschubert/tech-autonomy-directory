@@ -3,7 +3,7 @@ vendor_id: vendor_wekan
 name: Wekan
 slug: wekan
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://wekan.github.io
@@ -15,12 +15,11 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_wekan_overview_2026_06
+  notes: Long-running self-hosted kanban with roughly 21,000 GitHub stars and frequent releases, but development is concentrated on a single lead maintainer (xet7), which is a longevity signal to weigh.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,34 +29,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Boards export to JSON via the REST API (/api/boards/{board}/export) and through the board menu; there is no native CSV export. The underlying MongoDB database is the backup unit, so dumps and restores are an operator responsibility.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Wekan is self-hosted only with no vendor cloud, so data residency is entirely buyer-controlled and can be kept in the EU when the chosen infrastructure is EU-based.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Boards export to JSON via REST API and the board menu; full migration depends on a MongoDB dump plus attachments. No native CSV export. Configuration and plugins must be rebuilt by hand on a new instance.
+  sovereignty_notes: Self-hosting makes the buyer the data controller and processor, so jurisdiction, backups, patching, and access reviews are operator-owned. There is no commercial vendor to sign a DPA with; any third-party host or commercial-support provider becomes the entity to vet.
 agent_operability:
-  api_quality: partial
+  api_quality: strong
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
-  reversible_actions: partial
+  reversible_actions: weak
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: none
   mcp_support: unknown
   automation_surfaces:
     - api

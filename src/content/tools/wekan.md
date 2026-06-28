@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,76 @@ entity_id: tool_wekan
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Wekan
-summary: A draft profile for open-source Kanban board, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams wanting Trello-like boards they can self-host.
-avoid_if: Teams needing deep reporting and portfolio controls.
+summary: A self-hosted, MIT-licensed Trello-style Kanban board for teams that want full control over project data, with the longevity caveat of a single lead maintainer.
+best_for: Small European teams that want a self-hosted, exportable Trello-style Kanban board and have someone to own hosting and backups.
+avoid_if: Teams that need reporting, portfolio views, or a managed service with no infrastructure to run.
 permalink: false
 source_ids:
   - source_wekan_overview_2026_06
 seo:
   primary_query: Wekan review
   secondary_queries:
-    - Wekan open source review
+    - Wekan self hosted kanban
+    - Wekan open source Trello alternative
     - Wekan for small business
-    - Wekan self hosted
   search_intent: comparison
   target_question: Is Wekan a good project management tool for European SMBs?
   direct_answer: >-
-    Wekan is a draft shortlist candidate for European SMBs evaluating project management with more operational control. It can fit teams wanting Trello-like boards they can self-host, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Wekan is a good fit for small European teams that want a self-hosted, MIT-licensed Trello-style Kanban board and have someone to own hosting and backups. The software is free, data residency is fully buyer-controlled, and boards export to JSON. It is a poor fit if you need reporting, portfolio views, or a managed service, and its single-maintainer model is a longevity risk to weigh.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: Wekan is a draft project management candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Wekan is a free, self-hosted Kanban board with full data control and JSON export, but you own hosting, backups, and patching, and development is concentrated on one lead maintainer.
   follow_up_questions:
     - What is Wekan best for?
-    - Is Wekan self-hostable and suitable for European SMBs?
+    - Is Wekan self-hostable and good for European SMBs?
+    - Can agents act on Wekan boards through an API?
     - What should a buyer verify before using Wekan with personal data?
 ---
 
+## Practical Take
+
+Wekan is the right call for a small European team that wants a Trello-style Kanban board it fully controls, and the wrong call for a team that wants reporting dashboards or a service it never has to run. It is a community open-source project under the MIT license, built on Node.js, Meteor, and MongoDB, with no vendor-operated cloud. You host it yourself, so where the data lives is your decision. The honest caveat sits in the governance: development is concentrated on one lead maintainer, Lauri Ojansivu (xet7), who describes himself as a benevolent dictator over the project.
+
 ## Short Answer
 
-Wekan is a useful draft candidate for teams that want more control over project management than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
-
-For a small European operator, the practical question is whether Wekan is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Wekan wins when the job is simple, visual task tracking — boards, lists, cards, swimlanes, checklists — on infrastructure you own, and when keeping project data off third-party SaaS matters more than polish. It bites when a team expects Gantt charts, portfolio rollups, time tracking, or a hosted product with a support contract. The interface is functional rather than refined, and you are signing up to run a Meteor and MongoDB stack, not to log into someone else's.
 
 ## Best For
 
-Teams wanting Trello-like boards they can self-host. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Small European teams and IT generalists who want self-hosted Kanban and have one person who can own where it runs, who has access, and how it is backed up. It suits privacy-conscious workflows where the appeal is keeping cards and attachments inside your own environment rather than a vendor's cloud.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the software is free under MIT. There are no seats, tiers, or per-board fees. Your real cost is hosting plus operating time — a small VPS is enough to start, which keeps the cash cost low and the operational cost real. Commercial support is available separately through wekan.fi if internal ownership is thin.
 
 ## Avoid If
 
-Teams needing deep reporting and portfolio controls. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need reporting, portfolio management, resource planning, or a managed service with vendor-handled compliance paperwork. There is no DPA to sign and no subprocessor list to review, because there is no vendor cloud — that paperwork is yours to produce. Also avoid it when nobody is accountable for security patching: Wekan only supports the newest release, and stale Node.js or MongoDB versions are a real exposure.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden needs admin ownership: install and secure the stack, configure authentication, and keep it patched. Lock-in is low on data — boards export to JSON through the REST API and the board menu — but there is no native CSV export, and a full migration means a MongoDB dump plus attachments. The non-obvious trade-off is maintainer concentration: frequent releases are a strength, but a project leaning heavily on one person carries longevity and bus-factor risk that a multi-vendor stack does not. Weigh that before standardizing a whole team on it.
 
 ## Agent Fit
 
-Delegatable actions: an agent can create draft tasks from approved notes and summarize overdue work by owner when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can create cards on a triage board from incoming requests, and move or label cards based on rules, through the REST API, which covers boards, lists, cards, checklists, swimlanes, and custom fields with token authentication. Keep those writes scoped to a dedicated board and prefer a review column over silent updates to live work.
 
-Human approval trigger: require approval before changing due dates for client commitments or deleting projects. That boundary keeps Wekan useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require approval before deleting boards or cards, or before changing due dates on client commitments. Wekan has no native undo or version history, so a destructive automated action is not cleanly reversible from inside the product.
 
-Audit and recovery: review activity history, project exports, task changes, and permissions. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: after a bad run, check card activity history and outgoing webhook logs to see what changed, then restore from a recent MongoDB backup if records were deleted or corrupted. Make a tested database backup the prerequisite before widening any agent's permissions, because recovery lives in the database dump, not in the app.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate for technical agent use — the REST API is broad enough to drive boards programmatically — but reversibility and auditability are weak, so recovery depends on your backup discipline rather than the tool.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Wekan is a community open-source project, not a commercial vendor. It is lead-maintained by Lauri Ojansivu (xet7) with community contributors; commercial support runs separately through wekan.fi. There is no corporate entity behind the software itself.
+- **EU data region:** entirely buyer-controlled. Wekan is self-hosted with no vendor cloud, so EU residency is whatever your deployment chooses.
+- **DPA:** not found, and not applicable to the project — self-hosting makes you the data controller, so there is no upstream processor agreement to sign. Get a DPA from any managed-hosting or support provider you contract.
+- **Subprocessor list:** not found, for the same reason; the project operates no cloud subprocessors. Confirm subprocessors with any third-party host.
+- **Most important diligence action:** decide and document the hosting location, backup schedule, restore test, and who owns security patching before any personal data goes onto a board.
 
-Diligence action: before using Wekan with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands, but it also makes you the controller and processor, so backups, patching, and access reviews are your responsibility.
 
 ## Alternatives
 
-- Compare with other project management tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Wekan adds more platform surface than the workflow needs.
+- Compare with other project management tools in the directory once that category hub is published.
+- Consider a managed SaaS board when no one can own the infrastructure and patching.
+- See the [scoring methodology](/methodology/) behind these judgments.
