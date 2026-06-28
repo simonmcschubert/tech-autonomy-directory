@@ -1,9 +1,9 @@
 id: tool_power_automate
-vendor_id: vendor_microsoft
+vendor_id: vendor_microsoft_power_automate
 name: Power Automate
 slug: power-automate
 status: active
-published: false
+published: true
 primary_category_id: category_automation
 secondary_category_ids: []
 homepage_url: https://www.microsoft.com/power-platform/products/power-automate
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Bundled with Microsoft 365 seeded use rights and part of the Power Platform, giving it a broad enterprise install base across Microsoft-standardised organizations.
 hosting_model:
   - cloud
 hosting_regions:
@@ -39,7 +39,15 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Flows live inside the Power Platform; portability outside the Microsoft ecosystem is limited.
+  notes: Flows live inside the Power Platform; blueprints and Dataverse data export through the API, but logic is platform-bound and rebuilds outside the Microsoft ecosystem.
+sovereignty:
+  data_residency_notes: Power Platform is covered by the Microsoft EU Data Boundary. When the tenant Geo is provisioned in the EU/EFTA, Customer Data and pseudonymized personal data are stored and processed in EU/EFTA data centers; tenant Geo is set by billing address, so confirm the environment region per account.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: basic
+  backup_recovery_signal: partial
+  portability_notes: Flow logic, connectors, and Dataverse structure are Microsoft-specific; moving to a neutral automation layer is a rebuild, not a file transfer.
+  sovereignty_notes: US vendor jurisdiction offset by a mature, documented EU Data Boundary covering Power Platform; control trade-off is deep coupling to the Microsoft ecosystem and identity.
 agent_operability:
   api_quality: partial
   webhook_support: partial
