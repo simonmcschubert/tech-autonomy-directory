@@ -358,6 +358,13 @@ Keep table cells short. Add explanation below the table for nuance.
 
 ## Page Type Rules
 
+The canonical H2 structure for each page type is the matching template in
+`.agents/skills/create-post-draft/assets/templates/`. The section lists below mirror
+those templates; if they ever disagree, the template wins. Pages may add sections
+(e.g. Migration Notes, Selection Checklist) where the content needs them. Sourcing is
+carried in `source_ids` and `last_updated` frontmatter, not a standalone Sources
+section. See `docs/quality-checklist.md` for the enforced quality gate.
+
 ### Tool Profile
 
 Must answer:
@@ -371,20 +378,17 @@ Must answer:
 - What changed since the last review?
 - Which sources support factual claims?
 
-Required sections:
+Required sections (template: `tool-profile.md`):
 
-- Quick verdict
-- Best for
-- Avoid if
-- Score summary
-- GDPR and data handling
-- Setup and maintenance burden
-- Agent fit and automation surfaces
-- Approval and recovery notes
-- Pricing and cost level
+- Short Answer
+- Best For
+- Avoid If
+- Agent Fit
+- GDPR And Data Handling
 - Alternatives
-- Sources
-- Last reviewed
+
+Pricing/cost level, setup and maintenance burden, and approval/recovery notes belong
+inside Best For, Avoid If, and Agent Fit — not as separate H2 sections.
 
 ### Category Guide
 
@@ -396,17 +400,14 @@ Must answer:
 - Which trade-offs matter most?
 - Which tools are overkill, risky, or poor fits?
 
-Required sections:
+Required sections (template: `category-guide.md`):
 
-- Quick recommendation
-- Best overall
-- Best by use case
-- Comparison table
-- How to choose
-- GDPR and EU considerations
-- Common mistakes
-- Tool profiles
-- Sources
+- Short Answer
+- Best Options By Use Case
+- How To Choose
+- Agent-Readiness Notes
+- GDPR And EU Considerations
+- Related Questions
 
 ### Alternative Page
 
@@ -417,15 +418,16 @@ Must answer:
 - Which alternative is best for European SMBs?
 - What does the original tool still do better?
 
-Required sections:
+Required sections (template: `alternative.md`):
 
-- Quick answer
-- Why teams look for alternatives
-- Best alternatives by use case
-- Comparison table
-- When to stay with the original tool
-- Migration considerations
-- Sources
+- Short Answer (with a switching-reason shortlist table)
+- First Diagnose The Switching Reason
+- Best Alternatives By Use Case
+- When To Stay With The Original Tool
+
+Strong alternative pages also add Migration Notes, a Selection Checklist, a
+Recommendation, Related Pages, and Related Questions — see the Alternative Guide Quality
+Rules in `docs/quality-checklist.md`.
 
 ### Comparison Page
 
@@ -435,17 +437,16 @@ Must answer:
 - When does each tool win?
 - What are the hidden setup, migration, and maintenance costs?
 
-Required sections:
+Required sections (template: `comparison.md`):
 
-- Quick verdict
-- Decision table
-- Choose Tool A if
-- Choose Tool B if
-- Feature and workflow comparison
-- GDPR and admin comparison
-- Pricing comparison
-- Final recommendation
-- Sources
+- Short Answer (with a decision table)
+- When Tool A Wins
+- When Tool B Wins
+- Agent-Readiness Comparison
+- Final Recommendation
+
+Fold GDPR/admin and pricing comparisons into the decision table and the "When ... Wins"
+sections rather than as separate H2s.
 
 ### Stack Guide
 
@@ -457,16 +458,15 @@ Must answer:
 - What should be avoided?
 - What is the simplest viable version?
 
-Required sections:
+Required sections (template: `stack-guide.md`):
 
-- Recommended stack
-- Who this stack fits
-- Tool-by-tool rationale
-- What to avoid
-- Implementation order
-- Simpler version
-- Upgrade path
-- Sources
+- Short Answer (with the recommended stack)
+- Who This Stack Fits
+- Agent Delegation Boundaries
+- First 30 Days
+
+Tool-by-tool rationale, what to avoid, and the simpler/upgrade path belong inside the
+Short Answer stack table and the First 30 Days section.
 
 ## Content Depth
 
