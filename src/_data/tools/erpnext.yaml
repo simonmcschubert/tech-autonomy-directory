@@ -3,22 +3,22 @@ vendor_id: vendor_erpnext
 name: ERPNext
 slug: erpnext
 status: active
-published: false
+published: true
 primary_category_id: category_crm
 secondary_category_ids: []
 homepage_url: https://erpnext.com
-pricing_url: https://erpnext.com
+pricing_url: https://frappe.io/erpnext/pricing
 license: GPL-3.0-only
-launch_year: unknown
+launch_year: 2010
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_erpnext_overview_2026_06
+  notes: Mature open-source ERP first released in 2010; the frappe/erpnext GitHub repository carries roughly 36k stars, indicating an established self-hosting community rather than a niche project.
 hosting_model:
   - cloud
   - on_premise
@@ -30,33 +30,33 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Records export to CSV/Excel from list views, and the Frappe REST API gives full programmatic read/write access; self-hosting also gives direct database and backup access.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted deployment keeps data in EU infrastructure the buyer controls; Frappe Cloud runs on AWS/OCI with region choice, so confirm the EU region on the plan
+  dpa_status: on_request
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: CSV/Excel export plus a full REST API and direct database/backup access on self-host make data portable; business logic in custom DocTypes, scripts, and app customisations does not move to another system.
+  sovereignty_notes: Fully GPL-3.0 with no community/enterprise feature split, so control depends on deployment, maintenance ownership, backup discipline, and support arrangements rather than license tier.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  api_quality: strong
+  webhook_support: strong
+  oauth_support: true
+  granular_permissions: strong
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: strong
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
