@@ -1,5 +1,7 @@
 # SEO/AEO And Trust Implementation Tasks
 
+> Active non-content implementation task. Page creation tasks belong in `working/content-plan.md`; completed pivot and content planning files belong in `working/done/`.
+
 ## Goal
 
 Make SEO and Answer Engine Optimization support the sovereignty pivot.
@@ -13,6 +15,28 @@ The site should generate pages that are answerable, extractable, crawlable, sour
 - Validate that published pages do not make unsupported compliance, hosting, privacy, resilience, or agent-safety claims.
 - Render direct answers, related questions, review metadata, source lists, and structured data.
 - Keep important content server-rendered and included in the sitemap.
+
+## Status As Of 2026-06-28
+
+Implemented:
+
+- Direct-answer component is rendered on article, category, and tool pages where frontmatter/data provides it.
+- Review metadata component is rendered on article and category pages.
+- Tool profiles render a visible `Sovereignty Signals` block.
+- Category cards expose GDPR fit, lock-in, recovery, jurisdiction, and hosting signals.
+- Structured data exists for breadcrumbs, tool profiles, reviews, and articles.
+- `scripts/validate-data.js` validates sovereignty field values and catches risky published claims around GDPR compliance, sovereignty, and resilience.
+- `npm run check` validates data and builds the site.
+
+Still open:
+
+- Add a dedicated generated-HTML validation script such as `scripts/validate-aeo.js`.
+- Validate built HTML for one H1, direct-answer block, canonical URL, and schema where required.
+- Validate direct-answer word count and `follow_up_questions` count for major pages.
+- Add or standardize visible related-question rendering as a reusable component.
+- Add source lists to article pages that make changeable factual buying claims, not only generated tool pages.
+- Add `FAQPage` and `ItemList` schema only where the visible page content warrants it.
+- Add future `hreflang` support before German pages ship.
 
 ## Implementation Checklist
 

@@ -173,7 +173,7 @@ Exit criteria:
 
 ## Phase 5: Content Backlog Reprioritization
 
-Use `working/content-plan-100.md` as the updated backlog source.
+Use `working/content-plan.md` as the evergreen backlog source.
 
 Keep:
 

@@ -1,5 +1,7 @@
 # MVP Implementation Plan: Sovereignty Pivot
 
+> Completed implementation plan: the product, data, template, validation, and initial content pivot work has been implemented. Remaining page-creation work has been moved to `working/content-plan.md`; remaining SEO/AEO implementation work stays in `working/seo-aeo-implementation.md`.
+
 ## Purpose
 
 This plan defines the first build slice after the pivot from a general EU SMB stack guide to a digital sovereignty, privacy, and resilience decision toolbox for European SMBs.
@@ -7,6 +9,26 @@ This plan defines the first build slice after the pivot from a general EU SMB st
 The MVP should answer one practical question:
 
 > Which software stack gives a small European organization enough control, privacy posture, and operational resilience without creating unmanageable complexity?
+
+## Status As Of 2026-06-28
+
+Implemented:
+
+- Product/docs/site positioning now leads with software sovereignty, privacy posture, resilience, and governed automation.
+- Homepage, navigation labels, index pages, OG image, methodology, and core templates have been updated.
+- CRM category guide, GDPR CRM guide, Brevo vs HubSpot, Pipedrive vs Zoho, HubSpot alternatives, and Pipedrive alternatives are live with the sovereignty lens.
+- The three initial sovereignty guides are live:
+  - `/guides/digital-sovereignty-software-stack-smb/`
+  - `/guides/software-sovereignty-checklist-smb/`
+  - `/guides/resilient-software-stack-smb/`
+- Sovereignty signal rendering, direct answers, review metadata, claim-discipline validation, and automation source/scorecard prep are in place.
+
+Still open before calling the MVP fully complete:
+
+- Publish the automation bridge page, preferably `/comparisons/n8n-vs-make/`.
+- Publish the automation category hub or a narrower automation guide based on the refreshed automation data.
+- Add a public sovereignty scoring explainer at `/guides/software-sovereignty-score/`.
+- Decide whether knowledge base content is required for MVP or should move to the next cluster.
 
 ## MVP Scope
 
