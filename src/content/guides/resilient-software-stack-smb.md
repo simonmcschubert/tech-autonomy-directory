@@ -21,18 +21,19 @@ seo:
   search_intent: checklist
   target_question: How should a small business make its software stack more resilient?
   direct_answer: >-
-    A small business makes its software stack resilient by documenting owners,
-    integrations, exports, backups, admin access, recovery steps, and migration
-    risks for core tools. Start with CRM, workspace, knowledge, and automation,
-    because those layers hold customer data, identity, documents, and workflow
-    logic.
+    A resilient SMB stack has clean exports, tested backups, an audit history,
+    reversible actions, a narrow blast radius, and low lock-in. Make it resilient
+    by documenting owners, exports, backups, admin access, and recovery steps for
+    each core tool. Start with CRM, workspace, knowledge, and automation, because
+    those layers hold customer data, identity, documents, and workflow logic.
   schema_type: Article
   reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-
-    Resilience means the team can recover from bad data, failed vendors, broken
-    automations, and staff turnover without losing control of core operations.
+    Resilience means the team can recover from bad imports, broken automations,
+    failed vendors, and staff turnover without losing control of core operations.
+    For most small teams the weak point is recovery, not vendor uptime.
   follow_up_questions:
     - Which tools should be reviewed first?
     - What should be exported?
@@ -41,9 +42,9 @@ aeo:
 
 ## Short Answer
 
-A small business makes its software stack resilient by documenting owners, integrations, exports, backups, admin access, recovery steps, and migration risks for core tools. Start with CRM, workspace, knowledge, and automation, because those layers hold customer data, identity, documents, and workflow logic.
+A resilient SMB stack has six properties: clean exports, tested backups, an audit history, reversible actions, a narrow blast radius, and low lock-in. You make a stack resilient by documenting owners, exports, backups, admin access, and recovery steps for each core tool. Start with CRM, workspace, knowledge, and automation, because those layers hold customer data, identity, documents, and workflow logic.
 
-Resilience is not only uptime. It is the ability to recover from bad imports, mistaken automations, vendor outages, price shocks, account lockout, staff turnover, and migration pressure.
+Resilience is not uptime. Uptime is the vendor's job. Resilience is your ability to recover from bad imports, mistaken automations, account lockout, price shocks, staff turnover, and migration pressure. Prioritise the layers where a single bad change is expensive and hard to undo, not the layers most likely to have a brief outage.
 
 ## Resilience Checklist
 
@@ -59,6 +60,14 @@ Resilience is not only uptime. It is the ability to recover from bad imports, mi
 | Migration | The team knows what would be hard to move. |
 | Incident response | There is a short recovery note for each core tool. |
 
+Work top to bottom, but treat ownership, exports, and rollback as the load-bearing rows. A documented integration map is useless if nobody can restore the records it describes.
+
+## The Resilience Gap Most Small Teams Miss
+
+Small teams plan for the wrong failure. The dramatic risk is a vendor outage, so that gets the attention. The expensive risk is a quiet bad change that nobody notices for days: a botched CSV import that overwrites consent fields, an automation that mis-tags hundreds of contacts, or an agent that bulk-edits records on a wrong assumption. The vendor is up the whole time. The damage is yours.
+
+This reframes the checklist. The most valuable resilience work for a small team is rarely a second hosting region. It is the ability to detect a bad change, see what it touched, and reverse it: a recent export to diff against, an audit log that shows who or what changed a record, and a rehearsed restore. If you only do one thing, make your most data-heavy tool recoverable from a mistake, not just a disaster.
+
 ## What To Export
 
 For each core tool, document whether you can export:
@@ -70,30 +79,25 @@ For each core tool, document whether you can export:
 - Automation rules, forms, templates, reports, and dashboards.
 - Knowledge-base pages and attachments.
 
-If the answer is "only some of it", write that down. Partial export is still useful when the limitation is visible.
+If the answer is "only some of it", write that down. Partial export is still useful when the limitation is visible. A raw contact CSV is rarely enough once routing rules, reports, and email history depend on the tool, so note what the export leaves behind. That gap is also a lock-in signal: the more of your operation lives in formats only the vendor can read, the harder and slower any future migration becomes.
 
 ## Automation And Agent Recovery
 
-Agents and workflow automation can make a stack less resilient if they can change too much too quickly. Keep the blast radius narrow.
+Automation and agents are the layer most likely to widen the blast radius, because they change many records faster than a person would catch. The goal is not to avoid them; it is to keep what they can break small and reversible.
 
-Require human approval for external messages, deletions, merges, bulk edits, consent-field changes, and cross-system transfers. Keep logs. Test how to undo a bad run before giving automation broader access.
+Set the default to low-risk actions agents perform on their own: draft, suggest, classify, flag, and enrich. Route anything irreversible or customer-facing to a human: external messages, deletions, merges, bulk edits, consent-field changes, and cross-system transfers. Behind that boundary, keep the recovery primitives that make a bad run survivable:
 
-## Related Pages
+- A log that shows what ran, when, and which records it touched.
+- A recent export to diff against, so you can see what changed.
+- A rehearsed way to undo or restore, tested before the automation gets broader access.
 
-- [Digital sovereignty software stack for European SMBs](/guides/digital-sovereignty-software-stack-smb/)
-- [Software sovereignty checklist for European SMBs](/guides/software-sovereignty-checklist-smb/)
-- [CRM for privacy-conscious European SMBs](/categories/crm/)
+Grant scope in proportion to how easily you can reverse a mistake. If you cannot answer "how would we undo this?", the agent is not ready for that action yet. This is the practical core of agent recovery, and it is what keeps a faster stack from also being a more fragile one.
 
-## Related Questions
+## Where To Start
 
-### Which tools should be reviewed first?
+Pick your most data-heavy tool, usually the CRM, and make it recoverable from a mistake this week: a tested export, a visible audit history, and a written rollback note. Then repeat for workspace, knowledge, and automation. Resilience compounds tool by tool, not in one project.
 
-Review CRM, workspace/identity, knowledge base, automation, and finance or HR systems first. These tools hold customer data, access control, documents, workflow logic, and sensitive records.
-
-### What should be exported?
-
-Export the data needed to continue operations: customers, deals, documents, notes, files, tasks, consent records, reports, and configuration notes. A raw contact CSV is rarely enough once workflows depend on the tool.
-
-### How do agents affect resilience?
-
-Agents affect resilience by increasing speed and blast radius. They should start with draft, suggest, classify, and flag actions. Any action that sends, deletes, merges, transfers, or bulk-updates data needs approval and recovery planning.
+- See how switching cost is scored in the [lock-in risk methodology](/methodology/), then map it to your core tools.
+- For the CRM layer, start with the [CRM guide for privacy-conscious European SMBs](/categories/crm/) and a focused, exportable system like [Pipedrive](/tools/pipedrive/).
+- For workspace and documents under your own control, review [Nextcloud](/tools/nextcloud/); for workflow logic you can export and version, review [n8n](/tools/n8n/).
+- For the wider control picture, see the [digital sovereignty software stack guide](/guides/digital-sovereignty-software-stack-smb/) and the [software sovereignty checklist](/guides/software-sovereignty-checklist-smb/).
