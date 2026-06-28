@@ -3,22 +3,22 @@ vendor_id: vendor_linear
 name: Linear
 slug: linear
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://linear.app
 pricing_url: https://linear.app/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2019
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Vendor states use by tens of thousands of companies; widely adopted among product and software teams. Treat the headline count as a vendor claim until a sourced figure is added.
 hosting_model:
   - cloud
 hosting_regions:
@@ -38,7 +38,15 @@ integrations:
 data_export:
   csv: true
   api: true
-  notes: Issues export via API and CSV; a clean GraphQL API supports structured access.
+  notes: Issues export via CSV and a documented GraphQL API supports structured access; workspace configuration and view logic stay Linear-specific.
+sovereignty:
+  data_residency_notes: Workspaces can be created with data stored in the European Union or the United States; the region is chosen at workspace creation, so confirm it for your account before migrating data.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Issues, comments, labels, and cycles are reachable via CSV and the GraphQL API, but views, workflows, and automations are Linear-specific and must be rebuilt on migration.
+  sovereignty_notes: Linear is a US-incorporated cloud-only vendor; an EU data region narrows where data is stored but does not change vendor jurisdiction or remove the need to confirm the region and subprocessors for your account.
 agent_operability:
   api_quality: strong
   webhook_support: true
