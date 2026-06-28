@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: comparison
 tags:
   - comparisonContent
@@ -19,33 +19,48 @@ seo:
     - Capsule CRM vs Pipedrive
   search_intent: comparison
   target_question: Should a small European team choose Pipedrive or Capsule?
-  direct_answer: Choose Pipedrive if the team actively manages a sales pipeline and wants stronger follow-up automation and reporting. Choose Capsule if the team mainly needs tidy contacts, relationship history, and light opportunity tracking without the feel of a sales machine. Pipedrive is the sales engine; Capsule is the calm relationship record.
+  direct_answer: >-
+    Choose Pipedrive if the team actively runs a sales pipeline and wants stronger
+    follow-up automation, reporting, and a more capable API. Choose Capsule if the team
+    mainly needs tidy contacts, relationship history, and light opportunity tracking
+    without the feel of a sales machine. Pipedrive is the US-vendor sales engine; Capsule
+    is the calmer UK-vendor relationship record.
   schema_type: Article
   reviewed_by: Simon
-  last_updated: 2026-06-27
+  last_updated: 2026-06-28
 aeo:
-  answer_summary: Pipedrive is the stronger sales-pipeline tool; Capsule is the lighter, calmer relationship CRM. Decide by whether selling or relationship hygiene is the real job.
+  answer_summary: >-
+    Pipedrive is the stronger sales-pipeline tool with a deeper data model and richer
+    automation surface; Capsule is the lighter, calmer relationship CRM. Decide by whether
+    active selling or relationship hygiene is the real job.
   follow_up_questions:
     - Which is simpler to maintain?
     - Which is better for an active sales team?
     - Which is better for agent-assisted workflows?
+    - Does vendor jurisdiction differ between Pipedrive and Capsule?
+source_ids:
+  - source_pipedrive_overview_2026_06
+  - source_capsule_overview_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
 ---
 
 ## Short Answer
 
 Choose **Pipedrive** if the team is actively selling and needs pipeline discipline: stages, activities, follow-up automation, and sales reporting. Choose **Capsule** if the team mainly needs clean contacts, relationship history, and light opportunity tracking without the weight of a dedicated sales system.
 
-Both are lightweight CRMs that small teams can adopt quickly, and both avoid the suite gravity of larger platforms. The difference is emphasis. Pipedrive leans into the sales process. Capsule leans into calm relationship management.
+Both are focused, affordable CRMs that small teams can adopt quickly, and both avoid the suite gravity of larger platforms. The real trade-off is shape, not size. Pipedrive is the more sales-pipeline-driven tool with a deeper data model and a stronger API and automation surface. Capsule is the calmer, simpler option with a deliberately shallower data model. Vendor jurisdiction also differs: Pipedrive is a US vendor, Capsule a UK vendor, and both offer EU and US hosting.
 
 | Decision factor | Pipedrive | Capsule | Practical take |
 |---|---|---|---|
 | Best default use case | Active sales pipeline | Relationship and contact hygiene | Choose by whether selling is the core job. |
+| Data model depth | Deeper: deals, activities, stages, automations | Shallower by design | Pipedrive when the sales process needs structure. |
 | Sales automation | Stronger, pipeline-driven | Lighter, deliberately restrained | Pipedrive for follow-up engines. |
-| Simplicity | Simple, sales-shaped | Even simpler, calmer | Capsule asks less of the team. |
 | Reporting | Sales-focused depth | Basic, sufficient for light use | Pipedrive for weekly sales review. |
-| Cost path | Predictable per seat | Often lower, very predictable | Capsule is usually the cheaper baseline. |
+| API / automation surface | Strong API, webhooks, native Make/n8n/Zapier | Workable API, partial n8n coverage | Pipedrive for richer integrations. |
+| Vendor jurisdiction | US vendor, EU+US hosting | UK vendor, EU+US hosting | Confirm account region on either. |
+| Cost path | Moderate per seat, predictable | Lower baseline, very predictable | Capsule is usually the cheaper baseline. |
 | Lock-in | Moderate | Low | Both export cleanly; Capsule is lightest. |
-| Agent readiness | Clean sales surface | Clean, narrow surface | Both are easy to govern. |
+| Agent readiness | Adequate, sales-shaped surface | Limited, narrow surface | Both are easy to govern. |
 
 ## When Pipedrive Is The Better Choice
 
@@ -75,9 +90,9 @@ The trade-off is depth. Capsule is intentionally restrained. If the team later n
 
 ## GDPR And EU-Fit Considerations
 
-Both tools require the same baseline vendor diligence for European buyers: privacy policy, DPA, subprocessor list, data-region details where relevant, account access controls, and export paths. Both are narrow, well-scoped products, which keeps the buyer review manageable compared with a large suite.
+This page does not certify GDPR compliance; treat the following as diligence, not legal advice. Vendor jurisdiction is the cleanest factual difference. Pipedrive is a US vendor with EU presence, and Capsule is a UK vendor with EU presence. Both currently signal EU and US hosting, so confirm your account's data region and plan-specific terms before signing. Both publish a DPA and subprocessor list, which keeps the review tractable.
 
-As always, a compliant vendor setup can still become risky through configuration: importing unnecessary personal data, granting broad access, or sending sensitive fields into automation without review. With lighter tools like these, the discipline is mostly about what you put in and who can see it.
+The narrower question is what changes for a European buyer. With Pipedrive, the US jurisdiction means transfer terms and subprocessor exposure are worth a closer read, especially if account data lands in US regions. With Capsule, the UK jurisdiction sits under the UK GDPR regime, so confirm the current adequacy basis for your data flows. Either way, a clean vendor setup can still drift through configuration: importing unnecessary personal data, granting broad access, or piping sensitive fields into automation without review. With lighter tools like these, the discipline is mostly about what you put in and who can see it.
 
 ## Cost And Complexity
 
@@ -87,9 +102,11 @@ The honest question is not which is cheaper, but which matches the work. Paying 
 
 ## Agent-Readiness Comparison
 
-Both tools expose APIs and webhooks and present a clean, narrow surface, which makes them straightforward for supervised agent workflows such as contact enrichment, follow-up drafting, and data cleanup. Neither has the sprawling surface that makes governance hard in larger platforms.
+Both tools expose APIs and webhooks and present a narrow surface, which makes them easy to govern for supervised agent workflows such as contact enrichment, follow-up drafting, and data cleanup. Neither has the sprawling surface that makes governance hard in larger platforms. But they are not equal on action surface. Pipedrive has the stronger, more documented API with native Make, n8n, and Zapier coverage, so deal-centric automations are more practical to build and maintain. Capsule's API is workable but thinner, with only partial n8n coverage, so the same automation costs more glue work.
 
 Pipedrive's surface is shaped around the sales pipeline, so agent workflows there naturally target deals, activities, and follow-up. Capsule's surface is shaped around contacts and light opportunities, so agent workflows there target relationship records and tasks. For either tool, keep the same boundary: let agents draft and suggest from approved data, and keep external messages, deletions, and bulk edits human-approved.
+
+One non-obvious point on recovery: Pipedrive exposes partial audit logs, while Capsule's audit-log support is not clearly documented. That sounds like a vote for Pipedrive, and for forensic review it is. But Capsule's shallower data model is itself a recovery advantage: fewer linked objects and automations mean a bad bulk edit has a smaller blast radius and is easier to reason about after the fact. The richer the surface you automate against, the more you should insist on logs and reversible steps before letting an agent write.
 
 ## Common Mistakes
 
@@ -107,17 +124,3 @@ For a European SMB whose weak point is inconsistent sales follow-up, Pipedrive i
 - Tool profiles: [Pipedrive](/tools/pipedrive/) and [Capsule](/tools/capsule/).
 - [Pipedrive alternatives](/alternatives/pipedrive-alternative/) and [Capsule alternatives](/alternatives/capsule-crm-alternative/).
 - Related comparison: [HubSpot vs Pipedrive](/comparisons/hubspot-vs-pipedrive/).
-
-## Related Questions
-
-### Which is simpler to maintain?
-
-Capsule. It is deliberately restrained, so there is less to configure and less to keep coherent over time.
-
-### Which is better for an active sales team?
-
-Pipedrive. Its pipeline structure, activity reminders, follow-up automation, and sales reporting are built for teams that sell every week.
-
-### Which is better for agent-assisted workflows?
-
-Both are easy to govern thanks to clean, narrow surfaces. Pick the one whose data model matches the workflow: Pipedrive for deal-centric automation, Capsule for contact-centric relationship upkeep.
