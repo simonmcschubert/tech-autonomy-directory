@@ -47,6 +47,23 @@ No other conflicts are currently active. The tables below are structured to keep
 
 ---
 
+## First Sovereignty Sprint Ownership Check
+
+Confirmed on 2026-06-28: each active sprint page in `working/content-plan.md` has exactly one primary-keyword owner in this register.
+
+| Primary keyword | Route | Status |
+|---|---|---|
+| software sovereignty score | `/guides/software-sovereignty-score/` | PLANNED |
+| data residency vs jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | PLANNED |
+| software vendor diligence checklist Europe | `/guides/vendor-diligence-checklist-european-smb/` | PLANNED |
+| CRM data export checklist | `/guides/crm-data-export-migration-checklist/` | PLANNED |
+| best automation tools for small business | `/categories/automation/` | DATA |
+| n8n vs Make | `/comparisons/n8n-vs-make/` | PLANNED |
+
+No keyword conflict blocks the first content sprint. The automation hub can publish as a focused four-tool shortlist if the page clearly states that Microsoft-heavy and AI-native workflow options will be reviewed next.
+
+---
+
 ## CRM Cluster
 
 ### Existing pages (authored or live)
