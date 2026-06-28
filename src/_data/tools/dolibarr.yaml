@@ -3,22 +3,22 @@ vendor_id: vendor_dolibarr
 name: Dolibarr
 slug: dolibarr
 status: active
-published: false
+published: true
 primary_category_id: category_crm
 secondary_category_ids: []
 homepage_url: https://www.dolibarr.org
-pricing_url: https://www.dolibarr.org
+pricing_url: https://www.dolicloud.com/en-faq-pricing.php
 license: GPL-3.0-or-later
-launch_year: unknown
+launch_year: 2003
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_dolibarr_overview_2026_06
+  notes: Mature project; v1.0 released September 2003, roughly 7.3k GitHub stars and 3.4k forks, an active DoliStore module marketplace, and a commercial DoliCloud hosting ecosystem.
 hosting_model:
   - cloud
   - on_premise
@@ -30,26 +30,26 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: REST API supports full CRUD over records, a bundled import/export module handles CSV, and DoliCloud grants direct MySQL and SSH access; verify backup scope and restore procedure for the chosen deployment.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting keeps data in EU infrastructure the buyer controls; DoliCloud states hosting is in Europe but does not name a specific region on its public pages
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: REST API exports records as JSON, a bundled import/export module covers CSV, and DoliCloud offers daily backups plus direct MySQL/SSH access; configuration and custom modules still need rebuilding on migration.
+  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; the French project origin is a jurisdiction plus, but the license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
+  api_quality: strong
+  webhook_support: strong
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
@@ -57,7 +57,7 @@ agent_operability:
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: none
   mcp_support: unknown
   automation_surfaces:
     - api
