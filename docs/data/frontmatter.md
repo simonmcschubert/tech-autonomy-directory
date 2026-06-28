@@ -18,7 +18,6 @@ seo:
   target_question: What is the best CRM for a privacy-conscious small European service business?
   direct_answer: Pipedrive is usually the safest first CRM for sales-led service teams that need a focused, exportable system they can govern. Brevo is stronger when communication and European vendor posture matter more, while Zoho and HubSpot need clearer admin ownership because their broader suites increase lock-in.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Start with the CRM your team can keep clean, export, govern, and recover before adding broad automation.
@@ -382,7 +381,6 @@ id: review_2026_06_example
 entity_type: tool
 entity_id: tool_example
 reviewed_at: 2026-06-27
-reviewed_by: Simon
 review_status: current
 next_review_due: 2026-09-27
 source_ids:
@@ -474,7 +472,6 @@ seo:
   target_question: How should a small European team use an agent for this workflow?
   direct_answer: A small European team should use an agent for this workflow only after the data source, allowed actions, approval points, and recovery path are clear. The agent can draft or suggest changes, while risky customer-facing or destructive actions should stay human-approved.
   schema_type: HowTo
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Keep the workflow narrow, supervised, source-backed, and recoverable before expanding automation.
@@ -530,7 +527,6 @@ seo:
   target_question: Is Example Tool a good choice for European SMBs?
   direct_answer: Example Tool is a good fit for small European teams that need a clear operating workflow and can maintain clean data. Avoid it if the team needs a simpler default or lacks the admin time to govern agent-assisted actions.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Example Tool is strongest when its data model, permissions, and integrations support supervised agent workflows.
@@ -568,7 +564,6 @@ seo:
   target_question: What should European SMBs know about Example?
   direct_answer: Example is the vendor behind Example Tool. European SMBs should assess its jurisdiction, privacy documentation, subprocessors, product fit, and whether its tools provide enough control for agent-assisted workflows.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Example should be evaluated by vendor diligence, product fit, and agent-governance needs.
@@ -603,7 +598,6 @@ seo:
   target_question: What is the best CRM for a privacy-conscious small European team?
   direct_answer: The best CRM for a privacy-conscious small European team is usually the one the team can keep clean, export, and govern. Pipedrive fits simple sales pipelines, Brevo fits communication-led teams with stronger European posture, and HubSpot or Zoho need clearer ownership because broader suites increase lock-in.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Choose CRM by operating problem, data hygiene, privacy evidence, exportability, and governance needs.
@@ -639,7 +633,6 @@ seo:
   target_question: What is the best alternative to Example for European SMBs?
   direct_answer: The best Example alternative depends on why the team is switching. Choose a simpler CRM for lower admin burden, a suite for broader workflows, or a more privacy-conscious tool when exportability, approvals, and recovery matter most.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Match the alternative to the switching reason: cost, complexity, governance, privacy posture, lock-in, or recovery.
@@ -678,7 +671,6 @@ seo:
   target_question: Should a small European team choose Example or Other?
   direct_answer: Choose Example if the team needs the first operating model and can manage its setup burden. Choose Other if the team needs the second operating model, lower complexity, clearer export paths, or stronger governance for automation.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: The better choice depends on operating model, setup burden, privacy evidence, exportability, governance, and lock-in trade-offs.
@@ -714,7 +706,6 @@ seo:
   target_question: What software stack should a small European team use for this workflow?
   direct_answer: A small European team should start with the simplest stack that keeps records clean, exports available, handoffs visible, and automation reviewable. Add automation only after ownership, required fields, approvals, and recovery paths are clear.
   schema_type: HowTo
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Build the stack around clean data, visible handoffs, exports, approvals, and recovery before adding automation depth.
@@ -745,7 +736,6 @@ seo:
   target_question: What does this score dimension mean?
   direct_answer: This score dimension explains one practical buying risk or fit factor. It helps European SMBs compare tools by operational reality, not vendor claims, and should be read as editorial guidance rather than certification.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: The score is a practical editorial signal that should be read with its reason, sources, and review date.
@@ -773,7 +763,6 @@ seo:
   target_question: What question does this page answer?
   direct_answer: Replace with a 40-70 word answer that clearly answers the page's target question and names the practical caveat or next step.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

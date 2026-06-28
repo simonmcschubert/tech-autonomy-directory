@@ -37,7 +37,7 @@ Do not update it for routine content additions, content-only rewrites, new tool 
 
 ### SEO And AEO System
 
-- Documented the shared SEO/AEO frontmatter contract across docs and templates, including primary query, search intent, target question, direct answer, schema type, reviewed-by, last-updated, answer summary, and follow-up questions.
+- Documented the shared SEO/AEO frontmatter contract across docs and templates, including primary query, search intent, target question, direct answer, schema type, last-updated, answer summary, and follow-up questions.
 - Added answer-first page expectations so strategic pages lead with direct, extractable answers while keeping caveats and source-backed judgment visible.
 - Added JSON-LD, Open Graph metadata, canonical URL handling through environment-aware site URL configuration, and supporting components for direct answers and review metadata.
 - Improved the content plan with stronger guardrails, quality gates, topical authority sequencing, and a clearer distinction between acquisition content and system changes.

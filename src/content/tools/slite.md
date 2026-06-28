@@ -21,7 +21,6 @@ seo:
     is less suited to teams needing Notion-style databases and flexibility or
     Confluence-style enterprise structure.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

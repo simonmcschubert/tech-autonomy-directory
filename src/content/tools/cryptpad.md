@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     CryptPad is worth shortlisting for European SMBs that need privacy-focused collaborative documents, forms, and files with end-to-end encryption. It is a weaker fit when Microsoft 365 or Google Workspace-level admin and ecosystem depth are required. Its agent-readiness trade-off is intentional constraint: encryption can limit automation, which may be desirable.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: CryptPad is a control-oriented workspace option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

@@ -275,7 +275,6 @@ function validateSeoAeoContract(file, contentType, seo = {}, aeo = {}) {
     "target_question",
     "direct_answer",
     "schema_type",
-    "reviewed_by",
     "last_updated"
   ];
   for (const field of requiredSeoFields) {

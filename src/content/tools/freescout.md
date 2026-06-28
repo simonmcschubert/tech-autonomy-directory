@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     FreeScout is worth shortlisting for small European service teams that need a self-hosted shared inbox and lightweight helpdesk. It is a weaker fit for teams needing live chat, advanced AI support operations, or enterprise analytics. Its agent-readiness trade-off is simplicity: inbox actions are governable, but automation surfaces are limited.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: FreeScout is a control-oriented customer-support option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

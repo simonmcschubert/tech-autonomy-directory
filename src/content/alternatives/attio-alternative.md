@@ -27,7 +27,6 @@ seo:
   target_question: What is the best alternative to Attio for European SMBs?
   direct_answer: The best Attio alternative depends on the reason for leaving. For stronger sales conventions, look at Pipedrive. For a lighter relationship workspace, look at folk or Capsule. For a broader commercial suite, look at HubSpot. For value-heavy configurability, look at Zoho CRM. Several options also offer a clearer European vendor fit.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Match the Attio alternative to the switching reason — sales conventions (Pipedrive), lighter workspace (folk, Capsule), broad suite (HubSpot), value configurability (Zoho), or a clearer European fit (folk, Brevo, Capsule).

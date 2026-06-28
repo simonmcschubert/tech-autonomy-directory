@@ -21,7 +21,6 @@ seo:
     EU data hosting. It is lighter than Zendesk or Intercom, so larger support
     operations needing deep ticketing and reporting may outgrow it.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

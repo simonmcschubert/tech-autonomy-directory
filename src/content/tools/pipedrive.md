@@ -24,7 +24,6 @@ seo:
     is US-headquartered, and teams needing deep marketing or service workflows
     will outgrow it.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

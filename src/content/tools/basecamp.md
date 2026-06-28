@@ -21,7 +21,6 @@ seo:
     omits detailed project structure, dependencies, and deep reporting, and it
     is a cloud-only US vendor to weigh for EU diligence.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

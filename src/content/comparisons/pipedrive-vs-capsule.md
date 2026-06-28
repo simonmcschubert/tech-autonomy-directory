@@ -26,7 +26,6 @@ seo:
     without the feel of a sales machine. Pipedrive is the US-vendor sales engine; Capsule
     is the calmer UK-vendor relationship record.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

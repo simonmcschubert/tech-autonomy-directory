@@ -18,7 +18,6 @@ seo:
   target_question: What software stack should a small European team use for this workflow?
   direct_answer: Replace with a 40-70 word answer naming the recommended stack and caveat.
   schema_type: HowTo
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

@@ -21,7 +21,6 @@ seo:
     compliance, and EU data boundaries. Teams not on Microsoft, or wanting the
     most capable standalone assistant, may prefer ChatGPT Team.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

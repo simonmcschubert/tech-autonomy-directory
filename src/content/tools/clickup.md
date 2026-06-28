@@ -21,7 +21,6 @@ seo:
     breadth is also its risk: without governance it sprawls, and it is a
     cloud-only US vendor to weigh for EU diligence.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

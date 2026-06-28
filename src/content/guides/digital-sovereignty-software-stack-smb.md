@@ -41,7 +41,6 @@ seo:
     export paths, recovery options, and low lock-in, but avoid self-hosting
     unless the team can maintain it responsibly.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

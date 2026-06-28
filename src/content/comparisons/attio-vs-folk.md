@@ -26,7 +26,6 @@ seo:
     team adopts in a day. Note the hosting split: folk runs on EU infrastructure today,
     while Attio's current data region is the US.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

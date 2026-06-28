@@ -33,7 +33,6 @@ seo:
     but carries higher lock-in and needs an owner for boards, automations, and
     naming.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

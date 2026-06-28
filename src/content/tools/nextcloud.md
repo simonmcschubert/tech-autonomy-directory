@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Nextcloud is worth shortlisting for European SMBs with IT ownership or a trusted provider that can manage files, sharing, sync, backups, and identity integration. It is a weaker fit for teams seeking the lowest-admin workspace suite. Its agent-readiness trade-off is scope: file workflows can be governed, but permissions and recovery must be tight.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Nextcloud is a control-oriented workspace option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

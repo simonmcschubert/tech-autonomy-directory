@@ -32,7 +32,6 @@ seo:
     keep delivery notes in a place the team already checks. The resilient choice
     is the stack the team can export, audit, recover, and maintain.
   schema_type: HowTo
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

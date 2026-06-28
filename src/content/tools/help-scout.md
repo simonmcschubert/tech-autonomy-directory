@@ -21,7 +21,6 @@ seo:
     Zendesk and friendlier than Intercom, but it is a US vendor, so confirm data
     handling if EU residency matters.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

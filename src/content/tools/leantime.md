@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Leantime is worth shortlisting for small teams that want open-source project planning, goals, and execution support with self-hosting possible. It is a weaker fit for teams that only need a simple kanban board. Its agent-readiness trade-off is priority control: summaries and draft tasks help, but reprioritization needs approval.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Leantime is a control-oriented project-management option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

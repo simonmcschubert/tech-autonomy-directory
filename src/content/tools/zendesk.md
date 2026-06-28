@@ -21,7 +21,6 @@ seo:
     It is heavier and pricier than lightweight tools, and a US vendor, so very
     small teams may prefer Help Scout or the European option Crisp.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

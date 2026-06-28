@@ -27,7 +27,7 @@ The durable editorial lens is practical control:
 - Keep AI and agent readiness, but frame it as governance: safe actions, approvals, logs, rollback, and limited blast radius.
 - Register every publishable route in `docs/seo-keyword-map.md` before publishing.
 - Keep `seo.primary_query` exactly aligned with the keyword map.
-- Add full SEO/AEO frontmatter, a direct answer near the top, visible reviewed-by and last-updated metadata, at least one decision table, and relevant internal links.
+- Add full SEO/AEO frontmatter, a direct answer near the top, visible last-updated metadata, at least one decision table, and relevant internal links.
 
 ## Current Reality
 
@@ -69,7 +69,7 @@ Before each sprint page goes live:
 - Confirm no other live or planned page owns the same primary keyword.
 - Add full SEO/AEO frontmatter.
 - Render a direct answer near the top.
-- Include visible reviewed-by and last-updated metadata.
+- Include visible last-updated metadata.
 - Include at least one decision table.
 - Include privacy/legal caveats where relevant.
 - Make export, lock-in, recovery, and governance explicit.

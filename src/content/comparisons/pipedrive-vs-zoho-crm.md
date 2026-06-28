@@ -26,7 +26,6 @@ seo:
   target_question: Should a small European team choose Pipedrive or Zoho CRM?
   direct_answer: Choose Pipedrive if a small team wants a focused sales CRM with low admin burden and a small surface to govern. Choose Zoho CRM if you want more capability per euro and someone can own the configuration. Pipedrive is the safer default under 20 people; Zoho rewards an owner but spreads responsibility across more modules.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Pipedrive wins on adoption and a smaller surface to govern; Zoho CRM wins on capability-per-euro when a configuration owner exists to absorb the admin and sprawl cost.

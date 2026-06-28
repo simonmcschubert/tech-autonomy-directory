@@ -35,7 +35,6 @@ seo:
     capability for lower software cost but can govern configuration and data
     spread.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

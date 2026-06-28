@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Automatisch is worth shortlisting for European SMBs that want a self-hostable Zapier-style automation tool without starting from code-first orchestration. It is a weaker fit when the largest connector ecosystem or mature enterprise controls matter most. Its agent-readiness trade-off is ecosystem depth: keep flows narrow, logged, and approval-backed.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Automatisch is a control-oriented automation option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

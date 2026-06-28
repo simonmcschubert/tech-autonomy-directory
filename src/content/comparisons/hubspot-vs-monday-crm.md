@@ -26,7 +26,6 @@ seo:
     to delivery and operations. HubSpot is the commercial system; monday is the adaptable
     operations layer.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

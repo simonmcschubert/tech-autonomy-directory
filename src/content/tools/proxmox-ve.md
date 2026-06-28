@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Proxmox VE is a draft shortlist candidate for European SMBs evaluating infrastructure hosting with more operational control. It can fit teams running local or hosted infrastructure with VM control, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Proxmox VE is a draft infrastructure hosting candidate; verify hosting, license, export, backup, and governance evidence before recommending it.

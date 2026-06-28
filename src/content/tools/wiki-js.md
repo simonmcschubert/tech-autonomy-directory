@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Wiki.js is worth shortlisting for technical European SMBs that want a modern self-hosted wiki with permissions, search, and integration options. It is a weaker fit for teams that want low-admin managed knowledge software. Its agent-readiness trade-off is governance: retrieval can be useful, but publishing, permissions, and cleanup need clear review paths.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Wiki.js is a control-oriented knowledge-base option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

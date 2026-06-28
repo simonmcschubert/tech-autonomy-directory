@@ -23,7 +23,6 @@ seo:
     vendor, look at Brevo. For relationship-led teams, weigh Attio or folk. To
     connect sales to delivery, consider monday CRM.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

@@ -23,7 +23,6 @@ seo:
     main caveat is data residency: the vendor is UK-based and hosting is US, so
     EU teams with strict residency needs must do extra diligence.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

@@ -1,10 +1,5 @@
-{% if seo and (seo.reviewed_by or seo.last_updated) %}
+{% if seo and seo.last_updated %}
   <dl class="review-meta" aria-label="Review metadata">
-    {% if seo.reviewed_by %}
-      <div><dt>Reviewed by</dt><dd>{{ seo.reviewed_by }}</dd></div>
-    {% endif %}
-    {% if seo.last_updated %}
-      <div><dt>Last updated</dt><dd>{{ seo.last_updated | readableDate }}</dd></div>
-    {% endif %}
+    <div><dt>Last updated</dt><dd>{{ seo.last_updated | readableDate }}</dd></div>
   </dl>
 {% endif %}

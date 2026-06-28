@@ -16,7 +16,6 @@ seo:
   target_question: What should European SMBs know about Example Vendor?
   direct_answer: Replace with a 40-70 word answer summarizing vendor relevance, jurisdiction, tools, and diligence caveat.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

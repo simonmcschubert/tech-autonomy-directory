@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Zammad is worth shortlisting for European SMB support teams that want open-source helpdesk control with self-hosting or managed hosting options. It is a weaker fit for teams needing the broadest AI support suite or no-admin SaaS. Its agent-readiness trade-off is customer exposure: triage is suitable, but replies need approval.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Zammad is a control-oriented customer-support option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

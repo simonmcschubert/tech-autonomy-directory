@@ -21,7 +21,6 @@ seo:
     EU data residency, and a self-managed Data Center option. It is heavier than
     lightweight tools and best avoided by very small teams wanting low-admin docs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

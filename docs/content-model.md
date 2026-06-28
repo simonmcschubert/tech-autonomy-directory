@@ -95,7 +95,6 @@ seo:
   target_question: What is the best CRM for a privacy-conscious small European service business?
   direct_answer: Pipedrive is usually the safest first CRM for sales-led service teams that need a focused, exportable system they can govern. Brevo is stronger when communication and European vendor posture matter more, while Zoho and HubSpot need clearer admin ownership because their broader suites increase lock-in.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Start with the CRM your team can keep clean, export, govern, and recover before adding broad automation.
@@ -333,7 +332,7 @@ Pages should be easy for search engines and answer engines to parse:
 - Question-shaped H2/H3 sections
 - Short paragraphs
 - Tables for comparisons
-- Visible author, reviewer, or review-date signals
+- Visible last-reviewed or last-updated date signals
 - Visible sources for factual claims
 - Related questions answered on-page or linked internally
 - Structured data where appropriate

@@ -21,7 +21,6 @@ seo:
   target_question: Should a small European team choose Tool A or Tool B?
   direct_answer: Replace with a 40-70 word answer that says which tool to choose in which situation.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

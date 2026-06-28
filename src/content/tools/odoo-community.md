@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Odoo Community is a draft shortlist candidate for European SMBs evaluating crm with more operational control. It can fit teams willing to own implementation across sales, finance, and operations, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Odoo Community is a draft crm candidate; verify hosting, license, export, backup, and governance evidence before recommending it.

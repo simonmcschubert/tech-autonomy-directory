@@ -19,7 +19,6 @@ seo:
   direct_answer: >-
     Brevo CRM is a good fit for marketing-led European SMBs that want contacts, segmentation, and basic deals living beside their email and SMS, backed by a French vendor with a public DPA, public subprocessor terms, and an EU hosting signal. It is a weaker choice for sales-led teams that need deep pipeline customization, forecasting, or a CRM as their primary workspace.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Brevo CRM suits marketing-led European SMBs that want CRM records next to their email and SMS, with a French vendor, public DPA, and EU hosting signal, but it is thin for sales-led pipeline work.

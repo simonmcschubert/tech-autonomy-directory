@@ -27,7 +27,6 @@ seo:
     each core tool. Start with CRM, workspace, knowledge, and automation, because
     those layers hold customer data, identity, documents, and workflow logic.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

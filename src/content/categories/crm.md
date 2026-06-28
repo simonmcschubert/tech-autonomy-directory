@@ -35,7 +35,6 @@ seo:
     configurability justify admin work, and HubSpot only when its broad suite
     replaces enough tools to offset lock-in.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

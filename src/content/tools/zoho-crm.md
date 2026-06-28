@@ -23,7 +23,6 @@ seo:
     public DPA, and public subprocessors. Avoid it if you need fast adoption and
     low admin, because suite sprawl and configuration depth are the real cost.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

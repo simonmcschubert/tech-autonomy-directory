@@ -13,7 +13,6 @@ seo:
   target_question: What does this methodology score mean?
   direct_answer: Replace with a 40-70 word definition that explains what is measured and what is not claimed.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

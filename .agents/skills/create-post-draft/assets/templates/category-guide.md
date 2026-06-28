@@ -16,7 +16,6 @@ seo:
   target_question: What is the best example software for a small European team?
   direct_answer: Replace with a 40-70 word answer that names the best default choice, the main caveat, and the agent-readiness or European SMB trade-off.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

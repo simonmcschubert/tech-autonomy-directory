@@ -21,7 +21,6 @@ seo:
     deliberately light, so teams needing databases, granular permissions, or
     deep integrations should look at Slite, Notion, or Confluence.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

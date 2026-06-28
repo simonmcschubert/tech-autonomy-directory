@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     BookStack is worth shortlisting for European SMBs that want simple, structured, self-hosted documentation with low product complexity. It is a weaker fit for teams needing a broad collaborative workspace or managed enterprise support. Its agent-readiness trade-off is review: agents can draft and flag stale pages, but publishing and deletion need approval.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: BookStack is a control-oriented knowledge-base option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

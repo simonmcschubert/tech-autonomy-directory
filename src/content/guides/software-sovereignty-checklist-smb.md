@@ -29,7 +29,6 @@ seo:
     approval boundaries for automation. A tool is sovereign enough only when
     those controls match the team's risk and maintenance capacity.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

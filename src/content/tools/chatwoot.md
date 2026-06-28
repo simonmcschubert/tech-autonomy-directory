@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Chatwoot is worth shortlisting for European SMBs that need live chat, inbox workflows, and support automation while keeping self-hosting available. It is a weaker fit for teams needing the deepest enterprise support suite. Its agent-readiness trade-off is customer-facing risk: triage can be delegated, but AI replies need human approval.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Chatwoot is a control-oriented customer-support option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

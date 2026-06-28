@@ -21,7 +21,6 @@ seo:
     analytics, alongside internal docs. It is more than needed for a simple
     internal team wiki, and its vendor operates from the UK with EU hosting.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

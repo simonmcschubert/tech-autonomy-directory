@@ -21,7 +21,6 @@ seo:
     non-technical business project management, and it is a cloud-only US vendor,
     so weigh EU data residency for sensitive use.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

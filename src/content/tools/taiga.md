@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Taiga is worth shortlisting for small European product teams that want open-source agile planning, backlog management, and boards. It is a weaker fit for teams needing all-in-one work management or heavy reporting. Its agent-readiness trade-off is sprint control: drafting and summaries are useful, but committed scope changes need approval.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Taiga is a control-oriented project-management option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

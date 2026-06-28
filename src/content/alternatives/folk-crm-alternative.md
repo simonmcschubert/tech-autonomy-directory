@@ -24,7 +24,6 @@ seo:
     For communication-led work with a European vendor, look at Brevo. Choose the
     one capability the team actually lacks, not the most powerful tool.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

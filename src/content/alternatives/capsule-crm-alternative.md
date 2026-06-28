@@ -24,7 +24,6 @@ seo:
     modern relationship database, choose Attio. Capsule itself stays low-cost and
     easy to export.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

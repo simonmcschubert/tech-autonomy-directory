@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Node-RED is worth shortlisting for technical European SMBs that need self-hosted event automation across devices, APIs, webhooks, and internal systems. It is a weaker fit for non-technical teams that want a polished SaaS connector catalog. Its agent-readiness trade-off is operational: flows are explicit, but permissions, logs, backups, and approvals must be run well.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Node-RED is a control-oriented automation option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

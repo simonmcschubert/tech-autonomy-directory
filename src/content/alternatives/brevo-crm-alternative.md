@@ -23,7 +23,6 @@ seo:
     broad commercial suite, Zoho CRM for configurable depth, and Attio or folk
     for relationship-led work over campaigns.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Match the Brevo CRM alternative to the switching reason — sales depth (Pipedrive, Capsule), broad suite (HubSpot), configurable depth (Zoho), or relationship-led work (Attio, folk).

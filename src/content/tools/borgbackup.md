@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     BorgBackup is a draft shortlist candidate for European SMBs evaluating backup and resilience with more operational control. It can fit technical teams needing efficient encrypted backups, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: BorgBackup is a draft backup and resilience candidate; verify hosting, license, export, backup, and governance evidence before recommending it.

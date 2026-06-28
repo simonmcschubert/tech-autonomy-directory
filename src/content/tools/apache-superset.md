@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Apache Superset is a draft shortlist candidate for European SMBs evaluating bi and dashboards with more operational control. It can fit data-capable teams needing self-hosted dashboards and SQL workflows, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Apache Superset is a draft bi and dashboards candidate; verify hosting, license, export, backup, and governance evidence before recommending it.

@@ -23,7 +23,6 @@ seo:
     list, and simple CSV and API export. The main caveat is limited automation
     and agent depth, so it suits hygiene over heavy go-to-market workflows.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

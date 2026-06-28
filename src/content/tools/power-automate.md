@@ -21,7 +21,6 @@ seo:
     teams not on Microsoft, a neutral layer like Make, n8n, or Zapier is usually
     easier to reason about and less ecosystem-bound.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

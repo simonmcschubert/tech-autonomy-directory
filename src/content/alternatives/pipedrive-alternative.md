@@ -35,7 +35,6 @@ seo:
     vendor posture. Capsule and folk are better when the team wants a lighter,
     easier-to-govern relationship workspace.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

@@ -21,7 +21,6 @@ seo:
     US-based, so confirm maturity, data residency, and portability before
     committing to it for critical workflows.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

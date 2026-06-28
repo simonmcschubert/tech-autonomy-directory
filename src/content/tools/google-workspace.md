@@ -21,7 +21,6 @@ seo:
     and EU data-region options. Microsoft 365 is usually the better fit for
     Windows- and Office-centric organisations.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

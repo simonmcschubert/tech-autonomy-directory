@@ -21,7 +21,6 @@ seo:
     cycles that keep content trusted. It is less suited to teams wanting a
     general wiki or flexible workspace, and it is a US-based vendor.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

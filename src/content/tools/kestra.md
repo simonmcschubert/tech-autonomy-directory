@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Kestra is worth shortlisting for technical European SMBs that need durable workflow orchestration, scheduled jobs, and execution history. It is a weaker fit for non-technical teams seeking lightweight office automation. Its agent-readiness trade-off is complexity: the control surface is strong, but engineering ownership is required for safe operation and recovery.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Kestra is a control-oriented automation option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

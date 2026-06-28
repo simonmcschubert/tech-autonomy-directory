@@ -21,7 +21,6 @@ seo:
     identity, and EU data-region options. Collaboration-first teams that want
     browser-native simplicity and low admin often prefer Google Workspace.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

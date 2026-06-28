@@ -33,7 +33,6 @@ seo:
     data and exports narrow and easy to govern, while HubSpot centralizes more
     workflows and raises switching cost.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

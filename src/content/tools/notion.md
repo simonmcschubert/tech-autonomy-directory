@@ -21,7 +21,6 @@ seo:
     automation. Weigh workspace lock-in and the limits of its permissions and
     search if it becomes the central system of record.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

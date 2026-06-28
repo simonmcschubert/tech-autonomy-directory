@@ -21,7 +21,6 @@ seo:
     and a no-training-on-business-data commitment. Teams needing EU data
     residency or Microsoft-stack integration should weigh Microsoft Copilot.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

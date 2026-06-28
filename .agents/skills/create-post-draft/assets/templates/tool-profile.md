@@ -18,7 +18,6 @@ seo:
   target_question: Is Example Tool a good choice for European SMBs?
   direct_answer: Replace with a 40-70 word answer that states fit, avoid-if, and the main agent-readiness trade-off.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

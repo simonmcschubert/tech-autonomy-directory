@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     AppFlowy is worth shortlisting for European SMBs evaluating a Notion-like workspace with more open-source and self-hosting control. It is a weaker fit for teams that need mature enterprise workspace administration today. Its agent-readiness trade-off is maturity: useful for drafting and organization, but API, export, and permission controls need testing.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: AppFlowy is a control-oriented workspace option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

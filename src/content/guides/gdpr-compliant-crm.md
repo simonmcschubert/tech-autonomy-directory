@@ -35,7 +35,6 @@ seo:
     it with data minimisation, retention rules, consent handling, and human
     approval for risky automation.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

@@ -66,7 +66,7 @@ Before any page goes live:
 - Confirm no other live page owns the same primary keyword.
 - Add full SEO/AEO frontmatter.
 - Render a direct answer near the top.
-- Include visible reviewed-by and last-updated metadata.
+- Include visible last-updated metadata.
 - Add at least one decision table.
 - Include privacy/legal caveats where relevant.
 - Make export, lock-in, recovery, and governance explicit.

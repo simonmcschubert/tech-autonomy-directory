@@ -41,7 +41,7 @@ Moved to content work:
 ## Implementation Checklist
 
 1. Keep content frontmatter support
-   - Require `seo.primary_query`, `seo.secondary_queries`, `seo.search_intent`, `seo.target_question`, `seo.direct_answer`, `seo.schema_type`, `seo.reviewed_by`, and `seo.last_updated`.
+   - Require `seo.primary_query`, `seo.secondary_queries`, `seo.search_intent`, `seo.target_question`, `seo.direct_answer`, `seo.schema_type`, and `seo.last_updated`.
    - Require `aeo.answer_summary` and `aeo.follow_up_questions`.
    - Ensure direct answers include the caveat when the page discusses GDPR, sovereignty, hosting, self-hosting, or agent delegation.
 

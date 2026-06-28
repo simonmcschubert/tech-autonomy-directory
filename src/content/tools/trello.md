@@ -21,7 +21,6 @@ seo:
     teams needing structured projects, dependencies, or reporting will outgrow
     it and should look at Asana, monday, or ClickUp.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

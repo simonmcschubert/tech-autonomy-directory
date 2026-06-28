@@ -24,7 +24,6 @@ seo:
     Israel with EU hosting optional, so residency-sensitive buyers should verify
     before signing.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

@@ -23,7 +23,6 @@ seo:
     and lock-in path: as you add hubs, seats, and contacts, price climbs and the
     forms, workflows, and reports you build become real switching cost.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

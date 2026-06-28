@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Huginn is worth shortlisting for technical European SMBs that want self-hosted monitoring, event collection, and alert workflows. It is a weaker fit for teams that need a modern no-code interface or managed support. Its agent-readiness trade-off is maturity: powerful monitoring logic, but dated UX and technical setup increase governance burden.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Huginn is a control-oriented automation option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

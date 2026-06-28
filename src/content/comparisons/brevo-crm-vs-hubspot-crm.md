@@ -26,7 +26,6 @@ seo:
   target_question: Should a small European team choose Brevo or HubSpot CRM?
   direct_answer: Choose Brevo if customer communication, European vendor posture, and narrower governance matter more than sales-suite depth. Choose HubSpot if one mature commercial platform for sales, marketing, forms, reporting, and automation is worth the extra lock-in. Brevo is easier to contain; HubSpot is broader and heavier to govern.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Brevo is the narrower, more European-oriented communication CRM; HubSpot is the broader commercial suite with more platform dependency.

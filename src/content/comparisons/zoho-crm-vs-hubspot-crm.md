@@ -35,7 +35,6 @@ seo:
     higher cost path. Zoho moves cost into admin work; HubSpot moves risk into
     suite lock-in.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

@@ -23,7 +23,6 @@ seo:
     For relationship-led work, choose Attio or folk. Stay on monday only if connecting
     sales to delivery on one platform is the real value.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

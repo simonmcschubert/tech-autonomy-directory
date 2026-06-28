@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     SuiteCRM is worth shortlisting for organizations that value deep CRM customization and self-hosting more than modern product simplicity. It is a weaker fit for small teams wanting a clean, fast CRM launch. Its agent-readiness trade-off is complexity: the data model is controllable, but customization increases recovery burden.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: SuiteCRM is a control-oriented crm option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Plane is worth shortlisting for product and engineering-oriented SMBs that want a modern open-source issue tracker with self-hosting options. It is a weaker fit for non-technical service teams that need client delivery operations rather than issue tracking. Its agent-readiness trade-off is scope: issue drafting is useful, roadmap changes need review.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Plane is a control-oriented project-management option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

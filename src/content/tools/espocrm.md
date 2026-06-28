@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     EspoCRM is worth shortlisting for European SMBs with technical administration capacity that want a self-hosted CRM instead of a proprietary sales cloud. It is a weaker fit for teams needing the easiest onboarding or broad marketplace. Its agent-readiness trade-off is configuration: agents need strict permissions, logs, and tested backups.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: EspoCRM is a control-oriented crm option, but buyers must count hosting, maintenance, export testing, and agent-governance work.

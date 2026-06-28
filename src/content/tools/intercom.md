@@ -21,7 +21,6 @@ seo:
     offers EU data hosting but is a US vendor, and its pricing and lock-in are
     real considerations as resolution-based AI usage grows.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: >-

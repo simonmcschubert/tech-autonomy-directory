@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     ownCloud is a draft shortlist candidate for European SMBs evaluating file storage with more operational control. It can fit teams that need controlled file storage and can operate server-side collaboration infrastructure, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: ownCloud is a draft file storage candidate; verify hosting, license, export, backup, and governance evidence before recommending it.

@@ -23,7 +23,6 @@ seo:
     low cost, and clean exportable data. The main caveat is depth: skip it if you
     need advanced reporting, strict pipeline governance, or detailed audit logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: >-

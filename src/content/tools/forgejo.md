@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Forgejo is a draft shortlist candidate for European SMBs evaluating developer platforms with more operational control. It can fit teams wanting community-led Git hosting with low operational weight, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Forgejo is a draft developer platforms candidate; verify hosting, license, export, backup, and governance evidence before recommending it.

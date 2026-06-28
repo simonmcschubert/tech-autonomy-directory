@@ -18,7 +18,6 @@ seo:
   target_question: What is the best alternative to Example Tool for European SMBs?
   direct_answer: Replace with a 40-70 word answer naming the best alternatives by switching reason.
   schema_type: Article
-  reviewed_by: Simon
   last_updated: 2026-06-27
 aeo:
   answer_summary: Replace with a concise answer-engine summary.

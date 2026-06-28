@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     StackStorm is a draft shortlist candidate for European SMBs evaluating automation with more operational control. It can fit technical ops teams that want automated runbooks with clear event triggers, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: StackStorm is a draft automation candidate; verify hosting, license, export, backup, and governance evidence before recommending it.

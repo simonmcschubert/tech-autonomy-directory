@@ -24,7 +24,6 @@ seo:
   direct_answer: >-
     Windmill is worth shortlisting for technical European SMBs that can own scripts, scheduled jobs, internal tools, approvals, and production credentials. It is a weaker fit for teams looking for a simple Zapier-style no-code catalog. Its agent-readiness trade-off is ownership: strong logs and code surfaces only help with disciplined secrets, permissions, and review.
   schema_type: SoftwareApplication
-  reviewed_by: Simon
   last_updated: 2026-06-28
 aeo:
   answer_summary: Windmill is a control-oriented automation option, but buyers must count hosting, maintenance, export testing, and agent-governance work.
