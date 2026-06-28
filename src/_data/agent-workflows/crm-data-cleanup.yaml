@@ -1,0 +1,71 @@
+id: agent_workflow_crm_data_cleanup
+status: draft
+name: Agent-Assisted CRM Data Cleanup
+slug: crm-data-cleanup-agent
+segment_id: segment_eu_smb
+use_case_id: usecase_small_service_business_crm
+summary: A supervised workflow where an agent finds duplicates, stale records, and inconsistent fields in the CRM and proposes fixes, while merges, deletions, and bulk changes stay human-approved and reversible.
+trigger:
+  event: scheduled_data_review
+  source_tool_id: tool_attio
+required_surfaces:
+  - api
+  - audit_logs
+  - bulk_actions
+  - human_approval
+recommended_tools:
+  structured_crm:
+    tool_id: tool_attio
+    reason: Structured records, strong API access, and clear history make proposed cleanups easy to review and reverse.
+  simple_sales_crm:
+    tool_id: tool_pipedrive
+    reason: A focused data model keeps duplicate detection and field normalisation straightforward to supervise.
+  suite_crm:
+    tool_id: tool_hubspot_crm
+    reason: Broad data and properties benefit from cleanup, but the larger surface needs stricter approval and auditing.
+delegation_boundary:
+  agent_can:
+    - Detect probable duplicate contacts, companies, and deals.
+    - Flag stale deals, dormant contacts, and records missing required fields.
+    - Suggest field normalisation (formatting, casing, picklist alignment).
+    - Propose merges with a clear before-and-after diff for review.
+    - Draft a cleanup report summarising what it found and recommends.
+  human_approval_required:
+    - Merging records.
+    - Deleting or archiving records.
+    - Any bulk change applied to multiple records at once.
+    - Editing sensitive personal notes or fields.
+    - Changing ownership or pipeline assignments.
+failure_modes:
+  - Incorrect merges that lose data or history.
+  - Deleting or archiving records that are still active.
+  - Over-normalisation that flattens meaningful distinctions.
+  - Bulk changes that are hard to reverse.
+  - Removing data the team is legally required to retain.
+recovery_notes: Export affected records before any bulk operation, require a dry-run diff for merges, cap batch sizes, preserve history and a change log, and start with read-only detection before allowing any applied change.
+seo:
+  primary_query: CRM data cleanup agent
+  secondary_queries:
+    - AI CRM data cleanup
+    - automated CRM deduplication
+  search_intent: how_to
+  target_question: How should a small European team use an agent to clean up CRM data?
+  direct_answer: >-
+    A small European team should let an agent detect duplicates, stale records,
+    and inconsistent fields and propose fixes with a clear diff, while keeping
+    merges, deletions, and bulk changes human-approved and reversible. Export
+    records before bulk operations and start with read-only detection until the
+    proposals are trusted.
+  schema_type: HowTo
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: >-
+    Agent-assisted CRM cleanup is safe when the agent only detects and proposes,
+    every merge or deletion is human-approved with a diff, bulk actions are
+    capped and reversible, and records are exported before changes. Begin
+    read-only.
+  follow_up_questions:
+    - What cleanup can the agent do automatically?
+    - Which cleanup actions need human approval?
+    - How do you recover from a bad automated merge or deletion?
