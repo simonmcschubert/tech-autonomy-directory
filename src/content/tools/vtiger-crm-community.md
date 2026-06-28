@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,73 @@ entity_id: tool_vtiger_crm_community
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Vtiger CRM Community
-summary: A draft profile for community CRM edition for contact, sales, and support workflows, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams evaluating open CRM control with familiar sales objects.
-avoid_if: Buyers that need fully managed vendor compliance and support guarantees.
+summary: A long-running open-source CRM you self-host for contacts, sales, and support, licensed under the MPL-based Vtiger Public License. Distinct from the separate commercial Vtiger Cloud product, and best for teams that can own hosting, upgrades, and backups.
+best_for: Small European teams with admin capacity that want a self-hosted, all-in-one CRM and support tool they control end to end.
+avoid_if: Teams that want easy onboarding, a managed vendor compliance posture, or a polished modern interface without running infrastructure.
 permalink: false
 source_ids:
   - source_vtiger_crm_community_overview_2026_06
 seo:
-  primary_query: Vtiger CRM Community review
+  primary_query: Vtiger CRM Community open source self hosted
   secondary_queries:
-    - Vtiger CRM Community open source review
-    - Vtiger CRM Community for small business
-    - Vtiger CRM Community self hosted
+    - Vtiger open source CRM for small business
+    - is Vtiger Community Edition free
+    - Vtiger CRM Community license
   search_intent: comparison
-  target_question: Is Vtiger CRM Community a good crm tool for European SMBs?
+  target_question: Is Vtiger CRM Community Edition a good CRM for European SMBs?
   direct_answer: >-
-    Vtiger CRM Community is a draft shortlist candidate for European SMBs evaluating crm with more operational control. It can fit teams evaluating open CRM control with familiar sales objects, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Vtiger CRM Community Edition fits small European teams that can self-host and want one tool for sales, contacts, and support without a per-seat SaaS bill. It is free under the MPL-based Vtiger Public License, but you own hosting, upgrades, backups, and security. It is a weak fit if nobody can administer a PHP and MySQL server, or if you need managed vendor compliance.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: Vtiger CRM Community is a draft crm candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: Vtiger CRM Community Edition is a mature, self-hosted open-source CRM that suits technical European teams; the hosted Vtiger Cloud is a separate commercial product with EU regions and a public DPA.
   follow_up_questions:
-    - What is Vtiger CRM Community best for?
-    - Is Vtiger CRM Community self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Vtiger CRM Community with personal data?
+    - What is Vtiger CRM Community Edition best for?
+    - Is Vtiger CRM Community Edition free and self-hostable?
+    - How is the Community Edition different from Vtiger Cloud?
+    - What should European SMBs verify before using Vtiger CRM Community Edition?
 ---
 
 ## Short Answer
 
-Vtiger CRM Community is a useful draft candidate for teams that want more control over crm than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Vtiger CRM Community Edition wins for a small European team that wants one self-hosted system for sales, contacts, and basic support, and is willing to run it. It started in 2004 inside AdventNet (the company that became Zoho), so it is a genuinely old, durable project rather than a fashion. The current open-source release is 8.4.0 on PHP 8.x. It bites when nobody wants to own a PHP and MySQL server, because every part of the platform then becomes your responsibility.
 
-For a small European operator, the practical question is whether Vtiger CRM Community is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Be clear on what you are choosing. This page is about the free, self-hosted open-source edition. Vtiger also sells a separate hosted product, Vtiger Cloud, with its own pricing, data centers, and contracts. They share a name and a lineage, not the same operating model.
 
 ## Best For
 
-Teams evaluating open CRM control with familiar sales objects. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Small European teams with admin capacity that want an all-in-one CRM and light support tool they control end to end, and teams that need to point at exactly where contact data lives. It is most useful when someone can own hosting, upgrades, access reviews, backups, and restore tests.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: freemium, with a free self-hostable core. The software costs nothing to license; you pay for a server, your own admin time, and any third-party support. Vtiger's own documentation is honest that hosting, maintenance, support, and upgrades can push the total cost above a cloud subscription, so do not treat "free" as cheap. If you would rather pay per seat for a managed setup, that is the separate Vtiger Cloud product, not this edition.
 
 ## Avoid If
 
-Buyers that need fully managed vendor compliance and support guarantees. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that want the easiest onboarding, a managed vendor compliance posture, or a polished modern interface. The community edition's UI is functional and dated next to current sales clouds. Avoid it for sensitive workflows until you have tested export, restore, and the permission model, and until a named person owns security updates. Unmanaged self-hosting can carry more risk than a well-governed hosted tool.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden runs from needs-admin to requires-dedicated-ownership. On lock-in, the picture is workable but not free: data exports via CSV and a REST API, and self-hosting gives direct database access, but heavy use of custom modules, workflows, and extensions makes a clean migration harder than the export format alone suggests.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft contact updates from approved notes and queue follow-up tasks for a salesperson when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can draft new leads or contacts from approved web-form submissions through the REST API with a scoped API user, and flag duplicate or incomplete records for a salesperson to review. Webhooks can push CRM events to an external automation that an agent supervises. Keep these narrow and prefer draft or queued changes over direct production writes.
 
-Human approval trigger: require approval before merging contacts, deleting records, or sending outbound customer messages. That boundary keeps Vtiger CRM Community useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require approval before merging or deleting records, reassigning account ownership, or sending outbound customer messages. That boundary keeps automation useful without letting an agent cause a silent data incident.
 
-Audit and recovery: review audit history, changed records, exports, and recent backups. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: after a bad run, check the record change history and audit trail, recent imports, and your database backup. Because you self-host, recovery means restoring from a tested database backup and then narrowing the agent's permissions before re-enabling the workflow. Make sure a recent backup and a rollback checklist exist before you widen anything.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate. The REST API and webhooks give agents a stable action surface, but granular permissions, reversibility, and logging must be configured deliberately, and there is no native MCP support to lean on.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Vtiger is India-based (Vtiger Systems (India) Pvt. Ltd., Bengaluru), with offices in the US (Plano, TX) and the Netherlands. For the community edition you are the controller and processor of your own self-hosted instance.
+- **EU data region:** for self-hosting, you choose the infrastructure, so you can keep all data in an EU environment you control. The separate Vtiger Cloud product runs on AWS with EU regions (Frankfurt and Ireland) assigned by user location; confirm the region in writing if you use it.
+- **DPA:** publicly available. Vtiger publishes a pre-signed DPA that incorporates the EU Controller-to-Processor Standard Contractual Clauses, but it applies only to Vtiger Cloud customers, not to self-hosted deployments.
+- **Subprocessor list:** public, naming providers including AWS, OVH, Google, and Microsoft. This list also covers the hosted product; a self-hosted instance has whatever subprocessors you introduce.
+- **Most important diligence action:** for self-hosting, confirm your hosting region, backup location, export format, and restore procedure before loading personal data, and assign a named owner for patching and access reviews.
 
-Diligence action: before using Vtiger CRM Community with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+A licence note worth understanding: the Community Edition is open source but not under a standard OSI licence. It ships under the Vtiger Public License 1.1, a file-level copyleft licence based on the Mozilla Public License, layered with the older Sugar Public License from its SugarCRM heritage. It is not a clean SPDX identifier, and it explicitly withholds the right to use the Vtiger trademarks. This is more permissive than fully proprietary software but is not interchangeable with MIT, Apache-2.0, or AGPL. This is not legal advice and does not certify GDPR compliance.
 
 ## Alternatives
 
-- Compare with other crm tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Vtiger CRM Community adds more platform surface than the workflow needs.
+- [EspoCRM](/tools/espocrm/) — a cleaner AGPL-3.0 open-source CRM with a managed EU-hosted cloud and public DPA if you want a more modern self-hosted option.
+- [SuiteCRM](/tools/suitecrm/) — another long-running open-source CRM sharing the SugarCRM lineage, if you want deep, if heavier, feature breadth.
+- [Pipedrive](/tools/pipedrive/) — a focused, low-admin managed sales CRM if you do not want to run infrastructure. See the [CRM category guide](/categories/crm/) for the full European SMB shortlist and the [scoring methodology](/methodology/) behind these judgments.

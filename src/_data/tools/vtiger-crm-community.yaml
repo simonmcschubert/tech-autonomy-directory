@@ -3,28 +3,28 @@ vendor_id: vendor_vtiger_crm_community
 name: Vtiger CRM Community
 slug: vtiger-crm-community
 status: active
-published: false
+published: true
 primary_category_id: category_crm
 secondary_category_ids: []
 homepage_url: https://www.vtiger.com/open-source-crm/
 pricing_url: https://www.vtiger.com/open-source-crm/
 license: proprietary
-launch_year: unknown
+launch_year: 2004
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_vtiger_crm_community_overview_2026_06
+  notes: Open-source project since 2004 (originated inside AdventNet/Zoho), long-running with millions of historical downloads via SourceForge; current open-source release is 8.4.0 on PHP 8.x. Active development happens on the GitLab instance at code.vtiger.com; the github.com/vtiger-crm mirror is low-activity. Mature and durable rather than fast-growing.
 hosting_model:
-  - cloud
   - on_premise
+  - cloud
 hosting_regions:
   - eu_optional
-open_source: false
+open_source: true
 self_hostable: true
 target_customer_size:
   min_employees: 1
@@ -38,15 +38,15 @@ integrations:
 data_export:
   csv: partial
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Self-hosted database access plus CSV import/export and a REST API; custom modules, plugins, and scripts make a clean migration harder than the export format alone suggests.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted/on-premise deployment keeps data in EU infrastructure the buyer controls; the separate hosted Vtiger Cloud product runs on AWS with EU regions (Frankfurt, Ireland) selectable by user location
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: CSV export, REST API, and direct database access aid portability; heavy customization (custom modules, workflows, extensions) increases migration effort.
+  sovereignty_notes: For the community edition, control comes from self-hosting; the buyer owns updates, backups, restore tests, patching, and security. The vendor's public DPA and subprocessor list apply to the separate commercial Vtiger Cloud, not to self-hosted deployments.
 agent_operability:
   api_quality: partial
   webhook_support: partial
