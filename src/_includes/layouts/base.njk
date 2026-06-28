@@ -42,8 +42,31 @@
             <a href="{{ item.url }}" {% if currentUrl and currentUrl.startsWith(item.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
           {% endfor %}
         </nav>
+        <button class="site-search-trigger" type="button" data-search-open aria-label="Open site search">
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
       </div>
     </header>
+
+    <div class="site-search" data-site-search hidden>
+      <div class="site-search__overlay" data-search-overlay></div>
+      <section class="site-search__dialog" role="dialog" aria-modal="true" aria-labelledby="site-search-heading">
+        <div class="site-search__bar">
+          <svg class="site-search__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <div>
+            <h2 id="site-search-heading">Search</h2>
+            <input id="site-search-input" type="search" data-search-input placeholder="Find tools, guides, comparisons..." autocomplete="off" aria-controls="site-search-results">
+          </div>
+          <button class="site-search__close" type="button" data-search-close aria-label="Close search">Esc</button>
+        </div>
+        <div class="site-search__results" id="site-search-results" data-search-results role="listbox" aria-label="Search results"></div>
+        <p class="site-search__empty" data-search-empty hidden>No matching pages found.</p>
+      </section>
+    </div>
 
     <main id="main">
       {{ content | safe }}
@@ -54,5 +77,6 @@
         <p>&copy; {% year %} {{ site.name }}. Opinionated, sourced, and practical.</p>
       </div>
     </footer>
+    <script src="/assets/js/site-search.js" defer></script>
   </body>
 </html>
