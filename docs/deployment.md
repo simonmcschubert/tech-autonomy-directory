@@ -24,6 +24,24 @@ wrangler.jsonc
 
 The Worker assets config points Cloudflare at the Eleventy output directory and uses the generated `/404.html` page for missing routes.
 
+## Deployment Script
+
+Deploy from a local checkout with:
+
+```sh
+./scripts/deploy-cloudflare.sh
+```
+
+The script follows the same pattern as the personal website deployment script: it loads `.nvmrc` through nvm when available, then delegates to `npm run deploy`.
+
+`npm run deploy` installs dependencies from the committed pnpm lockfile, builds the production site with `SITE_URL=https://tech-autonomy.eu`, and runs `wrangler deploy`.
+
+Wrangler arguments can be passed through:
+
+```sh
+./scripts/deploy-cloudflare.sh --dry-run
+```
+
 ## Build Command
 
 Use this command in the deployment environment:
@@ -44,8 +62,9 @@ _site
 
 ## Required Environment
 
-- Node.js 20 or newer
+- Node.js 22 or newer
 - pnpm 10.34.4, activated by Corepack or another pinned pnpm install
+- Cloudflare Wrangler, installed from this repo's dev dependencies
 
 Production builds should set:
 

@@ -5,12 +5,13 @@
   "type": "commonjs",
   "packageManager": "pnpm@10.34.4",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
     "build:worker": "pnpm check",
+    "deploy": "pnpm install --frozen-lockfile && SITE_URL=${SITE_URL:-https://tech-autonomy.eu} pnpm build:worker && pnpm exec wrangler deploy",
     "validate:data": "node scripts/validate-data.js",
     "validate:aeo": "node scripts/validate-aeo.js",
     "check": "pnpm validate:data && pnpm build && pnpm validate:aeo"
@@ -19,5 +20,7 @@
     "@11ty/eleventy": "^3.1.2",
     "js-yaml": "^4.1.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "wrangler": "^4.105.0"
+  }
 }
