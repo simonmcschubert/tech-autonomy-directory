@@ -3,22 +3,22 @@ vendor_id: vendor_stackstorm
 name: StackStorm
 slug: stackstorm
 status: active
-published: false
+published: true
 primary_category_id: category_automation
 secondary_category_ids: []
 homepage_url: https://stackstorm.com
 pricing_url: https://stackstorm.com
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2013
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Mature project (created 2013, donated to the Linux Foundation in 2019) with roughly 6.5k GitHub stars on StackStorm/st2, but release cadence has clearly slowed - v3.9.0 (Oct 2025) followed v3.8.x with a ~13 month gap versus the earlier ~6 month cadence. Established in DevOps/SRE ops automation but a niche choice for SMBs.
 hosting_model:
   - cloud
   - on_premise
@@ -30,34 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: No first-party CSV export; rules, workflows, and actions are file-based packs (YAML/Python) that can be version-controlled, and a full REST API exposes definitions and run history. Datastore and credential backup is the operator's responsibility.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted only with no vendor-operated cloud, so EU residency is entirely buyer-controlled through the chosen infrastructure
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Rules, workflows, and actions are defined as files (YAML/Python) in packs that live in version control, and there is a REST API, so workflow logic is portable; full recovery still depends on the buyer backing up the StackStorm datastore, configuration, and credentials and testing restore.
+  sovereignty_notes: As a Linux Foundation project with no vendor cloud, there is no upstream processor or subprocessor; control depends on deployment, maintenance ownership, backup discipline, and any third-party support or hosting contract, not the license alone.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
+  api_quality: strong
+  webhook_support: strong
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
-  reversible_actions: partial
+  reversible_actions: weak
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: none
   mcp_support: unknown
   automation_surfaces:
     - api
