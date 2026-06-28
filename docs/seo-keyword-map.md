@@ -199,10 +199,12 @@ No other conflicts are currently active. The tables below are structured to keep
 |---:|---|---|---|
 | 89 | best workspace suite for small business | `/categories/workspace-suites/` | PLANNED — hub (entity route). Distinct from #90. |
 | 90 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | PLANNED |
-| 91 | Google Workspace review | `/tools/google-workspace/` | PLANNED |
-| 92 | Microsoft 365 review | `/tools/microsoft-365/` | PLANNED |
+| 91 | Google Workspace review | `/tools/google-workspace/` | AUTHORED (draft) |
+| 92 | Microsoft 365 review | `/tools/microsoft-365/` | AUTHORED (draft) |
 | 93 | best AI productivity tools business | `/categories/ai-productivity/` | PLANNED — cluster hub (entity route) |
 | 94 | ChatGPT Team vs Microsoft Copilot | `/comparisons/chatgpt-team-vs-microsoft-copilot/` | PLANNED |
+| — | ChatGPT Team review | `/tools/chatgpt-team/` | AUTHORED (draft) — tool profile to support item 94 |
+| — | Microsoft Copilot review | `/tools/microsoft-copilot/` | AUTHORED (draft) — tool profile to support item 94 |
 | 95 | AI tool policy small business | `/guides/ai-tool-policy-small-business/` | PLANNED |
 | 96 | best HR software small business Europe | `/categories/hr-software/` | PLANNED — cluster hub (entity route) |
 | 97 | best accounting software small business Europe | `/categories/accounting-software/` | PLANNED — cluster hub (entity route) |
