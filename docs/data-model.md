@@ -550,8 +550,22 @@ hreflang:
   en: /tools/hubspot-crm/
   de: /de/tools/hubspot-crm/
   x_default: /tools/hubspot-crm/
+seo:
+  primary_query: HubSpot CRM review
+  search_intent: comparison
+  target_question: Is HubSpot CRM a good CRM for European SMBs?
+  direct_answer: HubSpot CRM is a strong fit for small European teams that want CRM, forms, marketing workflows, reporting, and automation in one platform, but it needs governance because cost, complexity, and lock-in can rise as the portal becomes central.
+  schema_type: SoftwareApplication
+aeo:
+  answer_summary: HubSpot CRM is strongest as an integrated commercial platform, not as the simplest low-admin CRM.
+  follow_up_questions:
+    - Is HubSpot CRM good for agent-assisted workflows?
+    - What are the GDPR diligence points for HubSpot CRM?
+    - Who should avoid HubSpot CRM?
 last_published_at: 2026-06-27
 ```
+
+SEO/AEO fields make page intent explicit for publishing, validation, analytics, and future schema generation. They should not replace visible page content; the direct answer and follow-up questions should also appear in rendered HTML when the page is online.
 
 Page types:
 

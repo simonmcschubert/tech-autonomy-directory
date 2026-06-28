@@ -119,6 +119,10 @@ Before writing, define:
 - Reader problem.
 - Decision the reader is trying to make.
 - Page type.
+- Search intent.
+- Target question.
+- Direct answer.
+- Schema type.
 - Best answer in one sentence.
 - Data required to support the answer.
 - Internal pages the reader should visit next.
@@ -195,6 +199,9 @@ Weak:
 Every indexable page needs:
 
 - One primary keyword or query.
+- One target question.
+- One 40-70 word direct answer.
+- SEO/AEO frontmatter fields matching the visible page.
 - One clear H1.
 - Search-intent-matched title tag.
 - Meta description that states the useful answer, not a teaser.
@@ -230,6 +237,7 @@ Every substantive page should include:
 
 - A direct answer section near the top.
 - A concise verdict or recommendation.
+- Related follow-up questions that are answered on-page or linked internally.
 - Clear entity names: tool, vendor, category, country, hosting region, pricing model, integration ecosystem.
 - "Best for" and "avoid if" sections.
 - Tables for comparisons, scoring, pricing tiers, use cases, and alternatives.

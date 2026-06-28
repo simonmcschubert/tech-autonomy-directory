@@ -2,6 +2,58 @@
 
 Use these templates as the starting point for data records and content pages. Values that point to other records should use stable IDs, not display names.
 
+Content pages should include SEO/AEO frontmatter so each page has a clear search intent, target question, direct answer, schema target, and related follow-up questions. The goal is for every online page to be useful to human operators, search engines, and answer engines.
+
+## Shared SEO/AEO Fields
+
+Use these fields on online editorial content pages: tool profiles, vendor profiles, category guides, alternatives, comparisons, stack guides, methodology notes, and future reports.
+
+```yaml
+seo:
+  primary_query: best CRM for small European business
+  secondary_queries:
+    - GDPR compliant CRM for small business
+    - agent-ready CRM
+  search_intent: comparison
+  target_question: What is the best CRM for a small European service business?
+  direct_answer: Pipedrive is usually the simplest CRM choice for sales-led service teams, while Attio is stronger when the team wants cleaner relationship data for agent-assisted workflows.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Start with the CRM your team can keep clean, then add automation or agents only once records, ownership, and approval points are reliable.
+  follow_up_questions:
+    - Which CRM is best for agent-assisted lead enrichment?
+    - Which CRM has the lowest implementation burden?
+    - What CRM data should an AI agent be allowed to update?
+```
+
+`seo.direct_answer` should usually be 40-70 words and should answer `seo.target_question` directly. It should name the recommendation, audience, and main caveat before adding nuance.
+
+`seo.search_intent` values:
+
+- `best_tools`
+- `comparison`
+- `alternative`
+- `how_to`
+- `checklist`
+- `definition`
+- `pricing`
+- `methodology`
+- `troubleshooting`
+
+`seo.schema_type` values:
+
+- `Article`
+- `FAQPage`
+- `HowTo`
+- `ItemList`
+- `SoftwareApplication`
+- `Review`
+- `BreadcrumbList`
+
+Schema must match visible page content. Do not use `FAQPage` unless the questions and answers appear on the page. Do not use `Review` unless the rating and review context are visible.
+
 ## Tool Data
 
 File: `src/_data/tools/{slug}.yaml`
@@ -362,6 +414,60 @@ recommended_for:
   other: Teams that want the second operating model.
 ```
 
+## Agent Workflow Data
+
+File: `src/_data/agent-workflows/{slug}.yaml`
+
+```yaml
+id: agent_workflow_example
+name: Example agent-assisted workflow
+slug: example-agent-workflow
+segment_id: segment_eu_smb
+use_case_id: usecase_small_service_business_crm
+summary: One-sentence workflow summary.
+trigger:
+  event: new_qualified_lead
+  source_tool_id: tool_example
+required_surfaces:
+  - api
+  - webhooks
+  - audit_logs
+  - human_approval
+recommended_tools:
+  primary:
+    tool_id: tool_example
+    reason: Source-backed reason this tool fits the workflow.
+delegation_boundary:
+  agent_can:
+    - Draft updates from approved sources.
+    - Suggest next actions.
+  human_approval_required:
+    - Sending external communication.
+    - Deleting or merging records.
+failure_modes:
+  - Incorrect data.
+  - Duplicate records.
+  - Unapproved customer communication.
+recovery_notes: Keep drafts in review, preserve history where possible, and start with a narrow rollout.
+seo:
+  primary_query: agent-assisted example workflow
+  secondary_queries:
+    - AI agent example workflow
+    - example workflow human approval
+  search_intent: how_to
+  target_question: How should a small European team use an agent for this workflow?
+  direct_answer: A small European team should use an agent for this workflow only after the data source, allowed actions, approval points, and recovery path are clear. The agent can draft or suggest changes, while risky customer-facing or destructive actions should stay human-approved.
+  schema_type: HowTo
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Keep the workflow narrow, supervised, source-backed, and recoverable before expanding automation.
+  follow_up_questions:
+    - What can the agent do automatically?
+    - Which actions require human approval?
+    - How can the team recover from mistakes?
+```
+
 ## Disclosure Data
 
 File: `src/_data/disclosures/{entity}.yaml`
@@ -399,6 +505,23 @@ summary: One-sentence positioning for the reader.
 best_for: The buyer or workflow where this tool is strongest.
 avoid_if: The buyer or workflow where this tool is a poor fit.
 permalink: false
+seo:
+  primary_query: Example Tool review
+  secondary_queries:
+    - is Example Tool good for small business
+    - Example Tool agent readiness
+  search_intent: comparison
+  target_question: Is Example Tool a good choice for European SMBs?
+  direct_answer: Example Tool is a good fit for small European teams that need a clear operating workflow and can maintain clean data. Avoid it if the team needs a simpler default or lacks the admin time to govern agent-assisted actions.
+  schema_type: SoftwareApplication
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Example Tool is strongest when its data model, permissions, and integrations support supervised agent workflows.
+  follow_up_questions:
+    - What is Example Tool best for?
+    - What should agents be allowed to do in Example Tool?
+    - Who should avoid Example Tool?
 ---
 ```
 
@@ -420,6 +543,23 @@ entity_id: vendor_example
 title: Example
 summary: One-sentence vendor positioning.
 permalink: false
+seo:
+  primary_query: Example vendor
+  secondary_queries:
+    - Example vendor GDPR
+    - Example vendor products
+  search_intent: definition
+  target_question: What should European SMBs know about Example?
+  direct_answer: Example is the vendor behind Example Tool. European SMBs should assess its jurisdiction, privacy documentation, subprocessors, product fit, and whether its tools provide enough control for agent-assisted workflows.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Example should be evaluated by vendor diligence, product fit, and agent-governance needs.
+  follow_up_questions:
+    - Which tools does Example provide?
+    - What GDPR diligence is needed?
+    - Which teams are a good fit?
 ---
 ```
 
@@ -437,6 +577,24 @@ category_id: category_crm
 title: CRM for European SMBs
 summary: One-sentence guide promise.
 permalink: false
+seo:
+  primary_query: best CRM for European SMBs
+  secondary_queries:
+    - best CRM for small business
+    - GDPR compliant CRM
+    - agent-ready CRM
+  search_intent: best_tools
+  target_question: What is the best CRM for a small European team?
+  direct_answer: The best CRM for a small European team is usually the one the team can keep clean and governed. Pipedrive fits simple sales pipelines, HubSpot fits broader commercial workflows, and Attio fits teams that want cleaner relationship data for agent-assisted operations.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Choose CRM by operating problem, data hygiene, governance, and agent-readiness needs.
+  follow_up_questions:
+    - Which CRM is best for agent-assisted operations?
+    - Which CRM has the lowest setup burden?
+    - Which CRM is safest for GDPR-conscious teams?
 ---
 ```
 
@@ -456,6 +614,23 @@ eyebrow: Alternative Guide
 title: Example Alternatives
 summary: One-sentence alternative-page promise.
 permalink: /alternatives/example-alternative/
+seo:
+  primary_query: Example alternative
+  secondary_queries:
+    - best Example alternatives
+    - Example competitor
+  search_intent: alternative
+  target_question: What is the best alternative to Example for European SMBs?
+  direct_answer: The best Example alternative depends on why the team is switching. Choose a simpler CRM for lower admin burden, a suite for broader workflows, or a more agent-ready workspace when clean data, approvals, and recovery matter most.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Match the alternative to the switching reason: cost, complexity, governance, GDPR posture, or agent readiness.
+  follow_up_questions:
+    - Which alternative is best for lower cost?
+    - Which alternative is better for agent-assisted workflows?
+    - When should a team stay with Example?
 ---
 ```
 
@@ -478,6 +653,23 @@ tools:
   - tool_example
   - tool_other
 permalink: /comparisons/example-vs-other/
+seo:
+  primary_query: Example vs Other
+  secondary_queries:
+    - Example or Other
+    - Example compared with Other
+  search_intent: comparison
+  target_question: Should a small European team choose Example or Other?
+  direct_answer: Choose Example if the team needs the first operating model and can manage its setup burden. Choose Other if the team needs the second operating model, lower complexity, or stronger governance for agent-assisted workflows.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: The better choice depends on operating model, setup burden, governance, and agent-readiness trade-offs.
+  follow_up_questions:
+    - Which tool is better for agent-assisted workflows?
+    - Which tool is easier to implement?
+    - Which tool has lower lock-in risk?
 ---
 ```
 
@@ -497,6 +689,23 @@ eyebrow: Stack Guide
 title: Example Stack
 summary: One-sentence stack recommendation.
 permalink: /stacks/example-stack/
+seo:
+  primary_query: best example software stack for small business
+  secondary_queries:
+    - agent-ready software stack
+    - GDPR software stack small business
+  search_intent: how_to
+  target_question: What software stack should a small European team use for this workflow?
+  direct_answer: A small European team should start with the simplest stack that keeps records clean, handoffs visible, and agent actions reviewable. Add automation only after ownership, required fields, approvals, and recovery paths are clear.
+  schema_type: HowTo
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Build the stack around clean data, visible handoffs, and supervised delegation before adding automation depth.
+  follow_up_questions:
+    - What is the simplest viable version of this stack?
+    - Which parts can be delegated to agents?
+    - What should the team avoid automating first?
 ---
 ```
 
@@ -511,6 +720,23 @@ content_type: methodology_note
 title: Score Dimension
 summary: One-sentence explanation of the dimension.
 permalink: false
+seo:
+  primary_query: score dimension meaning
+  secondary_queries:
+    - how software score works
+    - software scoring methodology
+  search_intent: methodology
+  target_question: What does this score dimension mean?
+  direct_answer: This score dimension explains one practical buying risk or fit factor. It helps European SMBs compare tools by operational reality, not vendor claims, and should be read as editorial guidance rather than certification.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: The score is a practical editorial signal that should be read with its reason, sources, and review date.
+  follow_up_questions:
+    - How should readers interpret this score?
+    - What evidence is used?
+    - What does this score not claim?
 ---
 ```
 
@@ -523,5 +749,21 @@ File: `src/{route}/index.md`
 layout: layouts/base.njk
 title: Page Title
 description: Meta description for the page.
+seo:
+  primary_query: page primary query
+  secondary_queries:
+    - related query
+  search_intent: definition
+  target_question: What question does this page answer?
+  direct_answer: Replace with a 40-70 word answer that clearly answers the page's target question and names the practical caveat or next step.
+  schema_type: Article
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: Replace with a concise answer-engine summary.
+  follow_up_questions:
+    - What should the reader do next?
+    - What related decision matters?
+    - Where can the reader go deeper?
 ---
 ```

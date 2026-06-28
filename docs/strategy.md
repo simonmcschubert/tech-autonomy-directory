@@ -47,6 +47,8 @@ The stronger position is not "more European alternatives." It is:
 
 Capture existing demand first, then differentiate inside the answer.
 
+SEO earns discovery; AEO earns extraction and citation. Every strategic content page should map to an answerable question, lead with a direct answer, show trust signals, and make the agent-ready European SMB lens visible inside the answer.
+
 Primary English keyword themes:
 
 | Priority | Keyword Theme | Page Type |
@@ -105,6 +107,7 @@ Potential revenue paths:
 |---|---|
 | Generic directory trap | Publish opinionated recommendations and avoid-if criteria |
 | Thin SEO content | Tie pages to structured data, sources, and real trade-offs |
+| Weak answer-engine extraction | Require direct answers, visible review/source signals, related questions, and schema that matches visible content |
 | Maintenance burden | Review high-traffic and high-risk pages first |
 | Trust loss from monetization | Separate commercial disclosures from editorial scores |
 | Low search volume for concept terms | Target broader demand and apply the EU SMB lens inside the page |

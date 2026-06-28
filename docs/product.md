@@ -10,6 +10,8 @@ It helps operators answer:
 
 The product combines a structured software directory with editorial guidance: tool profiles, category guides, comparisons, alternatives, agent workflow guides, stack recommendations, and methodology pages. The directory data is the core asset. Editorial pages make the asset discoverable and useful.
 
+SEO and Answer Engine Optimization are part of the product surface, not a distribution afterthought. Pages should be answer-first, source-backed, schema-ready, and easy for search engines and answer engines to quote accurately.
+
 ## Product Vision
 
 Become the most trusted practical decision guide for European SMBs choosing workspace software that humans and AI agents can operate together.
@@ -76,7 +78,7 @@ One brand, one website, two surfaces:
 | Surface | Job |
 |---|---|
 | Directory | Structured tool, vendor, category, score, agent-operability, and source data |
-| Editorial | Guides, comparisons, alternatives, agent workflow guides, stack recommendations, reports |
+| Editorial | SEO/AEO-ready guides, comparisons, alternatives, agent workflow guides, stack recommendations, reports |
 
 English is the default language and uses unprefixed root URLs. German content lives under `/de/` when localized pages exist.
 

@@ -14,7 +14,7 @@ This app is structured for [Cloudflare Workers Static Assets](https://developers
 
 - [Product](docs/product.md) - product concept, audience, boundaries, language strategy
 - [Data Model](docs/data-model.md) - durable entities and relationships
-- [Content Model](docs/content-model.md) - page types, routes, and content contracts
+- [Content Model](docs/content-model.md) - page types, routes, SEO/AEO fields, and content contracts
 - [Strategy](docs/strategy.md) - positioning, acquisition, monetization, risks
 - [Design System](docs/design-system.md) - minimal visual and UI foundation
 - [Tech Stack](docs/tech-stack.md) - technical principles and stack choice
