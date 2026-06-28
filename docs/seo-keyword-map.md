@@ -162,11 +162,11 @@ No other conflicts are currently active. The tables below are structured to keep
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
 | 67 | best project management tools small business | `/categories/project-management/` | PLANNED — cluster hub (entity route) |
-| 68 | Asana review | `/tools/asana/` | PLANNED |
-| 69 | Trello review | `/tools/trello/` | PLANNED |
-| 70 | ClickUp review | `/tools/clickup/` | PLANNED |
-| 71 | Basecamp review | `/tools/basecamp/` | PLANNED |
-| 72 | Linear review | `/tools/linear/` | PLANNED |
+| 68 | Asana review | `/tools/asana/` | AUTHORED (draft) |
+| 69 | Trello review | `/tools/trello/` | AUTHORED (draft) |
+| 70 | ClickUp review | `/tools/clickup/` | AUTHORED (draft) |
+| 71 | Basecamp review | `/tools/basecamp/` | AUTHORED (draft) |
+| 72 | Linear review | `/tools/linear/` | AUTHORED (draft) |
 | 73 | Asana vs monday | `/comparisons/asana-vs-monday/` | PLANNED |
 | 74 | Trello vs Asana | `/comparisons/trello-vs-asana/` | PLANNED |
 | 75 | ClickUp vs Notion | `/comparisons/clickup-vs-notion/` | PLANNED — cross-cluster (Notion is #52) |
