@@ -1,8 +1,16 @@
 ---
-status: draft
+status: online
 content_type: stack
 tags:
   - stackContent
+source_ids:
+  - source_capsule_overview_2026_06
+  - source_pipedrive_overview_2026_06
+  - source_attio_overview_2026_06
+  - source_folk_overview_2026_06
+  - source_make_overview_2026_06
+  - source_n8n_overview_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
 stack_id: stack_consulting_firm_crm
 layout: layouts/article.njk
 eyebrow: Stack Guide
@@ -18,13 +26,13 @@ seo:
   target_question: What CRM stack should a small consulting firm use?
   direct_answer: >-
     A small consulting firm should build its stack around relationship history
-    and referrals, not high-velocity sales. Start with a calm CRM such as
-    Capsule, or Pipedrive if pipeline discipline is weak, add light automation
-    for follow-up and engagement handoff, and keep prior-engagement context
-    reusable. Add suite depth only when business development scales.
+    and referrals, not a high-velocity pipeline. Default to Capsule for calm,
+    low-lock-in relationship records; choose Pipedrive when business development
+    needs deal discipline, or Attio or folk when partner networks drive the
+    work. Add light automation for follow-up and engagement handoff only, and
+    keep prior-engagement context reusable in the existing workspace.
   schema_type: HowTo
-  reviewed_by: Simon
-  last_updated: 2026-06-27
+  last_updated: 2026-06-28
 aeo:
   answer_summary: >-
     Consulting firms sell through relationships and referrals over long cycles,
@@ -45,9 +53,9 @@ Recommended default:
 
 | Stack layer | Default choice | Why |
 |---|---|---|
-| CRM | Capsule | Calm relationship history, contacts, and light opportunities suit long cycles. |
-| Pipeline-led variant | Pipedrive | Better when business development needs more deal discipline. |
-| Relationship-network variant | Attio or folk | Better when partner and referral networks drive the firm. |
+| CRM | [Capsule](/tools/capsule/) | Calm relationship history and light opportunities suit long cycles; low cost, low lock-in. |
+| Pipeline-led variant | [Pipedrive](/tools/pipedrive/) | Stronger deal discipline and the best API of the four when handoffs get automated. |
+| Relationship-network variant | [Attio](/tools/attio/) or [folk](/tools/folk/) | Better when partner and referral networks drive the firm. |
 | Automation | Make or n8n, or native CRM rules | Light follow-up and engagement-handoff automation only. |
 | Engagement context | Existing shared workspace | Keep proposals, SOWs, and prior work reusable where the team already looks. |
 
@@ -59,11 +67,11 @@ The goal is to make sure no important relationship goes cold by accident, every 
 
 ## CRM Layer
 
-Choose **Capsule** as the default. Consulting pipelines are low-volume and relationship-heavy, and Capsule's calm contacts, history, and light opportunity tracking match that rhythm without imposing a sales-machine culture.
+Choose [Capsule](/tools/capsule/) as the default. Consulting pipelines are low-volume and relationship-heavy, and Capsule's calm contacts, history, and light opportunity tracking match that rhythm without imposing a sales-machine culture. In our scoring it rates low on cost and low on lock-in, which suits a firm that sells slowly and does not want a switching cost it will resent in two years. The honest catch is its action surface: its API is only partial and its automation depth is thinner than Pipedrive's, so plan modest automation if you start here.
 
-Choose **Pipedrive** when business development is becoming a real discipline — several partners selling, a need for stage clarity, and follow-up that currently slips. It adds pipeline structure while staying approachable.
+Choose [Pipedrive](/tools/pipedrive/) when business development is becoming a real discipline — several partners selling, a need for stage clarity, and follow-up that currently slips. It adds pipeline structure while staying approachable, and it is the stronger substrate if you expect to automate handoffs: its API quality is the best of the four CRMs here, and its DPA and subprocessor list are published rather than supplied on request. The trade-off is moderate cost and a slightly heavier product model than Capsule.
 
-Choose **Attio** or **folk** when the firm is genuinely network-led: partnerships, referral sources, and a web of relationships matter more than a linear pipeline. Attio suits firms that want structured relationship data; folk suits lighter, collaborative relationship maps.
+Choose [Attio](/tools/attio/) or [folk](/tools/folk/) when the firm is genuinely network-led: partnerships, referral sources, and a web of relationships matter more than a linear pipeline. Attio suits firms that will invest in designing a relationship data model and want structured records an agent can read cleanly; the cost is real setup work and deliberate permission design before it feels simple. folk suits lighter, collaborative relationship maps at low cost. Both need GDPR diligence before they hold sensitive client context.
 
 ## Automation Layer
 
@@ -74,7 +82,7 @@ Keep automation gentle and relationship-safe. Consulting clients notice imperson
 - Create an engagement-kickoff checklist when a deal is won.
 - Log referral sources on new opportunities so the firm can thank and nurture them.
 
-Avoid automated client emails, aggressive nurture sequences, and anything that makes a high-trust relationship feel mass-produced.
+What to avoid: automated client emails, aggressive nurture sequences, multi-branch workflows nobody can debug, and anything that makes a high-trust relationship feel mass-produced. Scenario logic is largely platform-bound — moving it later usually means rebuilding it — so keep the workflows few and documented. The simplest viable version skips a dedicated automation tool entirely and uses the CRM's native rules.
 
 ## Engagement Handoff And Knowledge Reuse
 
@@ -86,13 +94,31 @@ A simple discipline — every engagement leaves a one-page summary and links —
 
 Because referrals drive consulting revenue, the stack should surface the relationships that generate work. Keep a simple view of key relationships, referral sources, and the next planned touch. At this size that is a CRM filter or tag, not a dedicated relationship-intelligence tool.
 
-## Agent-Readiness Notes
+## Agent Delegation Boundaries
 
-If the firm wants to delegate to agents later, start with clean records and clear limits. Agents can usefully summarise calls into relationship notes, draft follow-ups, and surface contacts that have gone quiet — all from approved data. Keep client communication, proposal sending, and record changes human-approved, given the trust-sensitivity of consulting relationships, and ensure the CRM offers API access, history, and a recovery path before automating anything personal-data-related.
+Treat agent readiness as a question of data, action surface, approval, and recovery — not whatever native AI features the CRM ships. In consulting the blast radius of a bad action is a damaged relationship, so the boundary should sit tighter than in a high-volume sales team.
+
+Safe to delegate without approval:
+
+- Summarise a call or meeting into a structured relationship note on the right contact.
+- Draft a follow-up message for the relationship owner to review and send.
+- Flag contacts that have gone quiet past a set threshold and surface them to their owner.
+- Tag the referral source on a new opportunity from a clear trigger.
+
+Needs human approval, audit, or a rollback plan first:
+
+- Any message sent to a client or referral partner, including AI-drafted text.
+- Sending a proposal or any commercially sensitive document.
+- Editing, merging, or deleting contact and opportunity records.
+- Bulk changes — reversible only with care, and easy to do quietly across all four CRMs.
+
+Recovery is the backstop. Keep a regular CRM export (CSV or API on Capsule and Pipedrive) so a bad bulk run can be reconstructed, keep automations few enough that one person can read every active one, and prefer agents that create a reviewable draft or task over agents that change records directly. Confirm the CRM offers API access, history, and an export path before delegating anything that touches personal data — Pipedrive's stronger API and partial audit logs make it the more comfortable substrate here, while Capsule's restraint keeps the surface small enough to supervise by hand.
 
 ## GDPR And Data Hygiene
 
-Consulting CRMs hold sensitive relationship and client data: notes on people, organisations, and commercially confidential context. Keep records lean, restrict access to sensitive notes, set retention for dormant relationships, and document where data flows. Confidentiality is part of the consulting product, so treat data hygiene as a client-trust issue, not just compliance.
+Consulting CRMs hold sensitive relationship and client data: notes on people, organisations, and commercially confidential context. Keep records lean, restrict access to sensitive notes, set retention for dormant relationships, and document where data flows between the CRM, automation, and the workspace. Confidentiality is part of the consulting product, so treat data hygiene as a client-trust issue, not just compliance.
+
+Use the evidence, not adjectives. Capsule and Pipedrive both offer EU and US hosting signals; Pipedrive publishes its DPA and subprocessor list, while Attio and folk need GDPR diligence before they hold sensitive context. Choosing any of these does not certify GDPR compliance for your firm — it is a starting point, and this guide is not legal advice. The diligence that matters most before signing: confirm the account's data region and plan-specific terms, get the DPA, and check the subprocessor list, since a referral note about a client's internal politics is exactly the kind of data you do not want flowing through an unexamined subprocessor.
 
 ## First 30 Days
 
@@ -104,9 +130,11 @@ Add richer business-development reporting when several partners sell consistentl
 
 ## Recommendation
 
-Start with **Capsule plus light automation** if relationship history and referrals are the core of the firm. Move to **Pipedrive** if business development needs more deal discipline, or **Attio/folk** if the firm is network-led. Keep the rest simple until partner-led selling scales.
+Start with [Capsule](/tools/capsule/) plus light automation if relationship history and referrals are the core of the firm. Move to [Pipedrive](/tools/pipedrive/) if business development needs more deal discipline, or [Attio](/tools/attio/) or [folk](/tools/folk/) if the firm is network-led. Keep the rest simple until partner-led selling scales.
 
-The best stack for a small consulting firm is the one that protects relationships and reusable knowledge — the two assets the firm actually sells.
+One non-obvious trade-off shapes the choice. The calmest CRM is the weakest automation and agent substrate: Capsule rates lowest on cost and lock-in but only partial on API quality, while Pipedrive's stronger API and published DPA make it the better base if you expect agents to touch records soon. For most consulting firms that is the right tension to leave unresolved — start on Capsule, and let the cost of doing handoffs by hand, not a tooling roadmap, be the signal to move.
+
+The best stack for a small consulting firm is the one that protects relationships and reusable knowledge — the two assets the firm actually sells — and that the team can still export, audit, and recover a year from now.
 
 ## Related Pages
 
@@ -114,17 +142,3 @@ The best stack for a small consulting firm is the one that protects relationship
 - Related stacks: [CRM stack for a 5-person agency](/stacks/agency-crm-stack/) and [Simple CRM and Automation Stack for a Service Business](/stacks/service-business-crm-automation/).
 - Tool profiles: [Capsule](/tools/capsule/), [Pipedrive](/tools/pipedrive/), [Attio](/tools/attio/), [folk](/tools/folk/).
 - Comparison: [Pipedrive vs Capsule](/comparisons/pipedrive-vs-capsule/).
-
-## Related Questions
-
-### Which CRM is best for a consulting firm?
-
-Capsule for most: it suits low-volume, relationship-heavy, long-cycle selling. Choose Pipedrive if business development needs more deal discipline, or Attio/folk if partner and referral networks drive the firm.
-
-### How should consultants track referrals and relationships?
-
-Log referral sources on every opportunity, keep a simple view of key relationships and the next planned touch, and set reminders when an important contact goes quiet. Keep this in the CRM rather than a separate tool at small scale.
-
-### What is the simplest viable consulting CRM stack?
-
-One calm CRM for relationships and opportunities, light automation for reminders and engagement handoff, and reusable engagement context in the existing shared workspace. Add nothing else until partner-led selling scales.
