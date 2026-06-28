@@ -55,19 +55,21 @@ aeo:
 
 ## Short Answer
 
-A European SMB should build a sovereign-enough stack around a focused CRM, a governed automation layer, a maintainable knowledge base, and workspace tools with clear admin controls. Prefer tools with public privacy evidence, export paths, recovery options, and low lock-in, but avoid self-hosting unless the team can maintain it responsibly.
+A sovereign-enough SMB stack is one the team can govern, export, and recover, not one that is fully self-hosted. Build it around a focused CRM, a governed automation layer, a maintainable knowledge base, and workspace tools with clear admin controls. Prioritise public privacy evidence, working export paths, scoped permissions, and low lock-in over vendor geography. Self-host only where the team can maintain it.
 
-The practical goal is control without fragility. A stack that can be exported, audited, recovered, and governed is usually more sovereign than a self-hosted stack nobody patches.
+The practical goal is control without fragility. A stack you can export, audit, recover, and govern is usually more sovereign than a self-hosted stack nobody patches. Treat vendor jurisdiction and EU hosting as inputs to that decision, not as the decision itself.
 
 ## Recommended Stack Layers
 
-| Layer | Default direction | Sovereignty reason |
+The table below sets each layer's default direction and the control criterion that should drive the choice. Pick on export, access control, and recoverability first; treat jurisdiction and hosting as tie-breakers.
+
+| Layer | Default direction | Control criterion that decides it |
 |---|---|---|
-| CRM | Pipedrive, Brevo, Zoho, or HubSpot by use case | Customer data needs clean fields, export, access control, and recovery. |
-| Automation | Start hosted; evaluate n8n or Activepieces when control matters | Automation creates blast radius, so approvals and logs matter more than novelty. |
-| Knowledge base | Slite, Nuclino, Confluence, or Notion by governance need | Agents and humans need source-reviewed, exportable company knowledge. |
-| Workspace suite | Microsoft 365 or Google Workspace by admin fit | Email, identity, docs, and sharing controls are the foundation. |
-| Backup and export | Documented monthly routine | Resilience depends on tested exports, not vendor promises. |
+| CRM | [Pipedrive](/tools/pipedrive/), [Brevo](/tools/brevo-crm/), [Zoho](/tools/zoho-crm/), or [HubSpot](/tools/hubspot-crm/) by use case | Clean exportable fields, scoped access, and a tested path to delete or merge records. Broader suites raise lock-in. |
+| Automation | Start hosted; move to self-hostable [n8n](/tools/n8n/) or open-source [Activepieces](/tools/activepieces/) when sensitive data justifies the maintenance | Workflow logic is where blast radius lives, so approvals, logs, and rollback matter more than the host's address. |
+| Knowledge base | [Slite](/tools/slite/), [Nuclino](/tools/nuclino/), [Confluence](/tools/confluence/), or [Notion](/tools/notion/) by governance need | Source-reviewed, exportable knowledge that humans and agents can trust and rebuild elsewhere. |
+| Workspace suite | [Microsoft 365](/tools/microsoft-365/) or [Google Workspace](/tools/google-workspace/) by admin fit | Identity, sharing, and admin controls are the foundation everything else inherits. |
+| Backup and export | Documented monthly routine | Resilience depends on exports you have actually restored, not vendor backup promises. |
 
 ## What "Sovereign Enough" Means
 
@@ -81,7 +83,13 @@ Sovereign enough means the team can answer practical control questions:
 - What happens when an automation or agent makes a bad change?
 - How painful would migration be?
 
-It does not mean every tool must be European, open source, or self-hosted. Those are useful signals, but they come with maintenance and operational costs.
+It does not mean every tool must be European, open source, or self-hosted. Those are useful signals, but they come with maintenance and operational costs. Note that self-hostable is not the same as open source: [Activepieces](/tools/activepieces/) ships under a permissive open-source licence, while [n8n](/tools/n8n/) is self-hostable but source-available rather than open source, which changes what you may run and modify long term.
+
+## Where Sovereignty Risk Actually Concentrates
+
+The instinct is to fixate on hosting location, but for most SMBs the real exposure sits one layer in: the workflow logic, the integrations wired between tools, and the recovery path when something breaks. A perfectly EU-hosted CRM still locks you in if your forms, routing rules, saved reports, and automations only exist inside it. An automation that fires across five connected services has a blast radius no data-residency clause contains.
+
+So spend diligence where dependency compounds. Keep an integration register, scope each connection's permissions, version or export workflow definitions, and rehearse recovery before you need it. Hosting region matters, but it is rarely the part of the stack that traps you.
 
 ## First 30 Days
 
@@ -103,23 +111,14 @@ Self-hosting is worth considering when automation or knowledge workflows handle 
 
 Do not self-host to feel safer. Self-host when the team can operate it safely.
 
+## The Bottom Line
+
+Choose the CRM first and treat it as the system of record: most small sales-led teams should start with [Pipedrive](/tools/pipedrive/) for a clean, exportable base, weigh [Brevo](/tools/brevo-crm/) when EU vendor posture and messaging matter more, and accept the heavier admin ownership of [Zoho](/tools/zoho-crm/) or [HubSpot](/tools/hubspot-crm/) only when the broader suite is genuinely needed. Keep automation hosted until sensitive data justifies running [n8n](/tools/n8n/) or [Activepieces](/tools/activepieces/) yourself. Then prove the stack is sovereign enough by exporting it, restoring the export, and governing every automation that touches customer data. The scores behind these picks come from our [directory methodology](/methodology/).
+
 ## Related Pages
 
 - [CRM for privacy-conscious European SMBs](/categories/crm/)
 - [CRM privacy diligence guide for European SMBs](/guides/gdpr-compliant-crm/)
 - [Software sovereignty checklist for European SMBs](/guides/software-sovereignty-checklist-smb/)
 - [Resilient SMB software stack checklist](/guides/resilient-software-stack-smb/)
-
-## Related Questions
-
-### What does sovereign enough mean for SMB software?
-
-It means the team has enough control for its risk level: clear vendor evidence, acceptable data residency, export paths, access controls, backup or recovery routines, and a migration path. It is pragmatic, not absolute.
-
-### Which stack layers matter first?
-
-Start with CRM, workspace/identity, knowledge, and automation. These layers hold customer data, documents, permissions, and workflow logic. A weak choice there creates more dependency than a weak choice in a peripheral app.
-
-### When should an SMB avoid self-hosting?
-
-Avoid self-hosting when nobody owns updates, backups, monitoring, security patches, access reviews, and recovery tests. In that case, a well-documented managed cloud tool with tested exports is usually the safer sovereignty choice.
+- [How we score lock-in risk](/methodology/lock-in-risk/)
