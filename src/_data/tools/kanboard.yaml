@@ -3,7 +3,7 @@ vendor_id: vendor_kanboard
 name: Kanboard
 slug: kanboard
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://kanboard.org
@@ -15,12 +15,11 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_kanboard_overview_2026_06
+  notes: Mature, stable open-source project with ~9.7k GitHub stars and 334+ contributors; led by Frederic Guillot and in maintenance mode (small fixes, no major new features).
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,34 +29,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Boards and tasks are exportable via CSV and the JSON-RPC API; full data portability also depends on direct database backup (SQLite/MySQL/PostgreSQL) since you control the deployment.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted only (PHP application), so data residency is whatever the buyer's chosen infrastructure provides; there is no vendor cloud
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Tasks and boards export via CSV and the JSON-RPC API; configuration and full data live in your database, so backup/restore quality is whatever your operations discipline provides.
+  sovereignty_notes: Control is high in principle because the buyer owns the deployment, but real control depends on who owns updates, access reviews, backups, and restore testing; the MIT license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: strong
+  webhook_support: true
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: none
   mcp_support: unknown
   automation_surfaces:
     - api

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_kanboard
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Kanboard
-summary: A draft profile for self-hosted Kanban project management, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams wanting simple controlled task boards.
-avoid_if: Teams needing polished client collaboration and portfolio management.
+summary: A minimalist, self-hosted open-source Kanban tool for small European teams that want a low-maintenance task board they fully control.
+best_for: Small European teams that want a simple, stable, self-hosted Kanban board without SaaS lock-in.
+avoid_if: Teams needing portfolio management, polished client collaboration, or a vendor to sign a DPA with.
 permalink: false
 source_ids:
   - source_kanboard_overview_2026_06
@@ -22,53 +22,67 @@ seo:
   search_intent: comparison
   target_question: Is Kanboard a good project management tool for European SMBs?
   direct_answer: >-
-    Kanboard is a draft shortlist candidate for European SMBs evaluating project management with more operational control. It can fit teams wanting simple controlled task boards, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Kanboard is a strong fit for small European teams that want a simple,
+    self-hosted Kanban board they fully control. It is free, MIT-licensed,
+    and runs as a lightweight PHP app, so data residency is your choice and
+    there is no vendor cloud. It is a poor fit for portfolio management,
+    client collaboration, or teams that need a vendor to sign a DPA.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: Kanboard is a draft project management candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Kanboard is a minimalist, MIT-licensed, self-hosted Kanban tool that wins
+    on low maintenance and full data control, but its deliberate simplicity
+    and single-maintainer model cap its feature ceiling.
   follow_up_questions:
     - What is Kanboard best for?
-    - Is Kanboard self-hostable and suitable for European SMBs?
+    - Is Kanboard self-hostable and good for European SMBs?
+    - Who maintains Kanboard and is it still active?
     - What should a buyer verify before using Kanboard with personal data?
 ---
 
-## Short Answer
+## Practical Take
 
-Kanboard is a useful draft candidate for teams that want more control over project management than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Kanboard is the right call for a small European team that wants a no-frills task board it runs and owns, and the wrong call for anyone expecting Asana-style project management. It is free software under the [MIT License](https://github.com/kanboard/kanboard), a PHP application you self-host, mainly developed by Frédéric Guillot with 334+ contributors. There is no commercial vendor and no official managed cloud, so where the data lives is your decision.
 
-For a small European operator, the practical question is whether Kanboard is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+The defining trait is restraint. Kanboard does one thing — Kanban boards with tasks, swimlanes, subtasks, due dates, and simple automatic actions — and it does it without the surface area that makes bigger tools heavy to administer. That simplicity is the feature, not a limitation to apologize for.
 
 ## Best For
 
-Teams wanting simple controlled task boards. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Small teams and IT generalists who want a visual board for internal work, kept on infrastructure they control. It shines when one person can run a small Linux box with PHP 8.1+ and SQLite or PostgreSQL, and when the team values a tool that stays the same year to year rather than shipping a redesign every quarter.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the software is free, with no seats, tiers, or per-user metering. Your only real cost is hosting plus operating time. A small VPS is more than enough, so cash cost stays low while operational cost stays honest — someone has to own patching and backups.
 
 ## Avoid If
 
-Teams needing polished client collaboration and portfolio management. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need portfolio views, resource planning, Gantt-grade scheduling, or polished external client collaboration. Kanboard is a board, not a project management suite, and pushing it past that is friction. Also avoid it when you want a vendor to sign a data processing agreement and hand you a subprocessor list: there is no vendor cloud and no company to contract with for the software itself.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup needs admin ownership. Installation is genuinely light — copy the files, point it at a database, secure the web server — but keeping it patched, backed up, and access-reviewed is on you. The non-obvious trade-off is the maintenance model: the project is stable and well-tested but in maintenance mode, led mainly by one developer who ships fixes rather than major new features. That is reassuring for stability and a real consideration if you expect the roadmap to expand with your needs.
+
+Lock-in is low. Tasks and boards export via CSV and the JSON-RPC API, and because you hold the database you can back up and migrate the whole instance directly.
 
 ## Agent Fit
 
-Delegatable actions: an agent can create draft tasks from approved notes and summarize overdue work by owner when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: through the [JSON-RPC API](https://docs.kanboard.org/v1/api/), an agent can create tasks from approved intake (for example, turning triaged email or form submissions into cards in a specific column) and move or tag tasks to keep a board current, when the API token, project scope, and destination column are tightly constrained. Prefer creating cards in a review column over writing directly into active work.
 
-Human approval trigger: require approval before changing due dates for client commitments or deleting projects. That boundary keeps Kanboard useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a human before an agent deletes projects or tasks, changes due dates tied to external commitments, or alters user permissions. Those are the actions that turn a helpful automation into a silent operational incident.
 
-Audit and recovery: review activity history, project exports, task changes, and permissions. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: after a bad run, review the project activity stream and task change history to find what the agent touched, then restore from a recent database backup if records were corrupted, and narrow the API token's project scope before re-enabling the workflow. Keep a tested backup; the activity stream tells you what happened, but the database backup is what gets you back.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: strong for technical agent use — the JSON-RPC API covers full task, project, and column operations with token-based auth, and webhooks let flows react to board events — but governance, logging depth, and rollback all depend on how you operate the instance.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** there is no commercial vendor. Kanboard is a community open-source project led by Frédéric Guillot, so there is no company headquartered anywhere to assess. If you buy third-party managed hosting or support, that provider becomes the entity to vet.
+- **EU data region:** entirely buyer-controlled. Because Kanboard is self-hosted only, EU residency is whatever your chosen server and database location provide.
+- **DPA:** not found, and not applicable to the project itself. Self-hosting makes you the data controller, so there is no upstream processor agreement for the software. Get a DPA from any hosting provider you use.
+- **Subprocessor list:** not found, for the same reason — the project runs no cloud and no subprocessors. Confirm subprocessors with any hosting or support vendor you contract.
+- **Most important diligence action:** decide and document the hosting region, backup location, export and restore test, and who owns security patching before you put personal data on a board.
 
-Diligence action: before using Kanboard with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts data residency and access in your hands, but it also makes you both controller and processor, so backups, patching, and access reviews are your responsibility.
 
 ## Alternatives
 
-- Compare with other project management tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Kanboard adds more platform surface than the workflow needs.
+- Compare with other project management tools in the directory once that category hub is published.
+- Consider managed SaaS when admin capacity, not features, is the real bottleneck and you would rather sign a DPA than run a server.
+- See the [scoring methodology](/methodology/) behind these judgments.
