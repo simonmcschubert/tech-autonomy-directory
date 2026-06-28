@@ -3,22 +3,22 @@ vendor_id: vendor_clickup
 name: ClickUp
 slug: clickup
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://clickup.com
 pricing_url: https://clickup.com/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2017
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: ClickUp reports over 100,000 paying customers and more than 10 million users (vendor about page, accessed 2026-06-28); broadly adopted mainstream work-management suite.
 hosting_model:
   - cloud
 hosting_regions:
@@ -39,6 +39,14 @@ data_export:
   csv: partial
   api: true
   notes: Exports via API and CSV on some plans; broad feature surface can complicate clean migration.
+sovereignty:
+  data_residency_notes: EU data residency (AWS Ireland) is available on the Enterprise plan only; lower tiers default to US hosting, and some features such as ClickUp AI process data outside the selected region (vendor security and help docs, accessed 2026-06-28).
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Tasks, docs, and structured data export via CSV and API, but custom views, automations, and the configured workspace structure are ClickUp-specific and need manual rebuild on migration.
+  sovereignty_notes: Proprietary cloud-only US vendor; EU jurisdiction is not available, and EU data residency requires the Enterprise tier.
 agent_operability:
   api_quality: partial
   webhook_support: true
