@@ -3,22 +3,22 @@ vendor_id: vendor_redmine
 name: Redmine
 slug: redmine
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://www.redmine.org
 pricing_url: https://www.redmine.org
-license: GPL-2.0-only
-launch_year: unknown
+license: GPL-2.0-or-later
+launch_year: 2006
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_redmine_overview_2026_06
+  notes: Long-running community open-source PM tool first released in 2006; still actively maintained (releases 6.1.x/6.0.x/5.1.x in June 2026) and widely self-hosted. UI is dated relative to modern SaaS PM tools.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: REST API (JSON/XML) supports CRUD on issues, projects, users, and time entries; issue lists export to CSV. Self-host means the buyer owns the full database backup and restore path.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure or an EU host
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Issues, projects, users, and time entries are reachable through the REST API; issue data exports to CSV. Plugin-specific data and configuration portability vary by plugin and must be checked per deployment.
+  sovereignty_notes: Self-hosting makes the buyer the data controller, so there is no upstream DPA or subprocessor list to review; control depends on deployment, maintenance ownership, backup discipline, and any chosen host or support vendor. Do not treat the license alone as a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: none
+  oauth_support: none
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: none
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
