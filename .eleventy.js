@@ -1,5 +1,6 @@
 module.exports = function(eleventyConfig) {
   const contentStatuses = new Set(["draft", "online", "archive"]);
+  const includeDraftContent = process.env.CONTENT_PREVIEW === "true";
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
 
@@ -10,7 +11,7 @@ module.exports = function(eleventyConfig) {
       throw new Error(`${this.inputPath}: status must be one of draft, online, archive`);
     }
 
-    if (data.status !== "online") return false;
+    if (data.status !== "online" && !(includeDraftContent && data.status === "draft")) return false;
 
     return content;
   });

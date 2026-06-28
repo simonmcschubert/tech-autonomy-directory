@@ -110,6 +110,7 @@ function listen(port, attemptsRemaining) {
 }
 
 console.log("Starting local build for testing...");
+process.env.CONTENT_PREVIEW = "true";
 
 run("Validate directory data", process.execPath, [path.join("scripts", "validate-data.js")]);
 fs.rmSync(outputDir, { recursive: true, force: true });

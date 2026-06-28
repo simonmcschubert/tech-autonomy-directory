@@ -3,6 +3,7 @@ const { entityFolders, readYamlDir } = require("../../lib/entities");
 
 const dataRoot = __dirname;
 const directory = {};
+const includeDraftContent = process.env.CONTENT_PREVIEW === "true";
 
 for (const folder of entityFolders) {
   const key = folder.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
@@ -14,7 +15,9 @@ for (const folder of entityFolders) {
 // through Eleventy's markdown status preprocessor. Keep the same publication
 // rule here: only explicitly online workflow records are routed or listed.
 if (Array.isArray(directory.agentWorkflows)) {
-  directory.agentWorkflows = directory.agentWorkflows.filter((workflow) => workflow.status === "online");
+  directory.agentWorkflows = directory.agentWorkflows.filter((workflow) => (
+    workflow.status === "online" || (includeDraftContent && workflow.status === "draft")
+  ));
 }
 
 // Tools and categories render from data via tool.njk and category.njk with no
@@ -26,7 +29,9 @@ if (Array.isArray(directory.agentWorkflows)) {
 // validator reads each folder directly, so drafts are still validated.
 for (const key of ["tools", "categories"]) {
   if (Array.isArray(directory[key])) {
-    directory[key] = directory[key].filter((record) => record.published !== false);
+    directory[key] = includeDraftContent
+      ? directory[key]
+      : directory[key].filter((record) => record.published !== false);
   }
 }
 
