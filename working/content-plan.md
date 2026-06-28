@@ -179,6 +179,38 @@ These pages should be careful. The point is maintenance capacity and operational
 | P2 | Planned | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | Add to keyword map before publishing | Convert open-source interest into procurement-grade diligence. |
 | P2 | Planned | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | Add to keyword map before publishing | Support automation, knowledge, workspace, and CRM tool profiles. |
 
+## FOSS Tool Candidate Backlog
+
+All tools in this backlog are `Open`. Bucket order is the working priority for data creation, source review, and later profile or category-page decisions. Inclusion here is not a recommendation yet; each tool still needs license verification, source records, vendor/project diligence, export and backup review, maintenance-burden notes, and agent-governance assessment before publishing.
+
+| Bucket | Priority | State | Bucket Name | Tools |
+|---:|---|---|---|---|
+| 1 | P0 | Open | Automation And Agent Control Core | n8n, Activepieces, Node-RED, Huginn, Windmill, Kestra, Automatisch, StackStorm |
+| 2 | P0 | Open | CRM And ERP Operating Systems | Odoo Community, ERPNext, Dolibarr, SuiteCRM, EspoCRM, Twenty, YetiForce, Vtiger CRM Community |
+| 3 | P0 | Open | Files, Workspace, And Docs Control | Nextcloud, ownCloud, Seafile, CryptPad, ONLYOFFICE Docs, Collabora Online, Etherpad, HedgeDoc |
+| 4 | P0 | Open | Knowledge Base And Wiki Ownership | BookStack, Wiki.js, Outline, DokuWiki, XWiki, MediaWiki, Logseq, Joplin Server |
+| 5 | P0 | Open | Support Desk And Customer Conversation Data | Zammad, FreeScout, Chatwoot, Papercups, Helpy, UVdesk Community, osTicket, Mibew Messenger |
+| 6 | P0 | Open | Analytics And Product Telemetry | Matomo, Plausible Community Edition, Umami, PostHog, Countly Community, Open Web Analytics, Keila, Listmonk |
+| 7 | P0 | Open | BI And Operational Reporting | Metabase, Apache Superset, Redash, Grafana, Evidence, Lightdash, Cube, Rill |
+| 8 | P0 | Open | Identity, Access, And Secrets | Keycloak, Authelia, Authentik, Zitadel, OpenLDAP, FreeIPA, Vaultwarden, Passbolt Community |
+| 9 | P1 | Open | Backup, Sync, And Recovery | Restic, BorgBackup, Kopia, Duplicati, UrBackup, Syncthing, Rclone, Velero |
+| 10 | P1 | Open | Self-Hosted Deployment Foundations | Docker, Kubernetes, k3s, Proxmox VE, Ansible, Terraform/OpenTofu, CapRover, Dokku |
+| 11 | P1 | Open | AI Workbench And Agent Runtime | Ollama, LocalAI, Open WebUI, LibreChat, AnythingLLM, Dify, Langfuse, Flowise |
+| 12 | P1 | Open | Project And Delivery Management | OpenProject, Plane, Taiga, Leantime, Kanboard, Redmine, Wekan, Focalboard |
+| 13 | P1 | Open | Communication And Team Chat | Element/Matrix, Synapse, Rocket.Chat, Zulip, Mattermost Team Edition, Jitsi Meet, BigBlueButton, Mumble |
+| 14 | P1 | Open | Email, Calendar, And Contacts | Mailcow, Mailu, Modoboa, iRedMail, Roundcube, SOGo, Radicale, DAViCal |
+| 15 | P1 | Open | Internal Tools And App Builders | Appsmith, Budibase, ToolJet, NocoDB, Baserow, Directus, Strapi, Formbricks |
+| 16 | P1 | Open | Developer Platforms And CI | GitLab Community Edition, Forgejo, Gitea, Gerrit, Jenkins, Woodpecker CI, Drone Community, Buildbot |
+| 17 | P1 | Open | Databases, Search, And Durable Storage | PostgreSQL, MariaDB, MySQL Community, SQLite, Redis/Valkey, MinIO, OpenSearch, Meilisearch |
+| 18 | P1 | Open | Monitoring, Logs, And Uptime | Prometheus, Grafana Loki, VictoriaMetrics, Netdata, Uptime Kuma, Zabbix, Icinga, Graylog Open |
+| 19 | P2 | Open | Commerce, Invoicing, And Finance | Akaunting, Invoice Ninja, Crater, FrontAccounting, Firefly III, Saleor, Medusa, PrestaShop |
+| 20 | P2 | Open | Publishing, CMS, And Public Web | WordPress, Ghost, Drupal, Grav, Directus CMS, Penpot, Matomo Tag Manager, YOURLS |
+| 21 | P2 | Open | Forums, Communities, And Disclosure | Discourse, Flarum, GlobaLeaks, Erxes, PrivateBin, Standard Notes Server, Taskcafe, Vikunja |
+| 22 | P2 | Open | Advanced Orchestration And Data Governance | Temporal, Apache Airflow, OpenMetadata, DataHub, Typesense, Qdrant, OpenCTI, Wazuh |
+| 23 | P2 | Open | Ops Expansion And Hosting Simplicity | Proxmox Backup Server, Bareos, Coolify, YunoHost, Postal, Stalwart Mail Server, OhMyForm, LimeSurvey |
+| 24 | P3 | Open | Developer Quality And Observability Expansion | SonarQube Community, Sentry Self-Hosted, OpenObserve, SigNoz, Mautic, LangChain, LlamaIndex, Solidus |
+| 25 | P3 | Open | Workspace And Knowledge Expansion | AppFlowy, AFFiNE, Trilium Notes, SilverBullet, Mailtrain, OroCRM, CiviCRM, WooCommerce |
+
 ## P3: Later Expansion
 
 Defer these until the first sovereignty clusters prove demand through search impressions, internal clicks, or clear reader need:

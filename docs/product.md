@@ -2,7 +2,7 @@
 
 ## Product Concept
 
-European SMB Software Sovereignty Toolbox is an English-first decision system for small European organizations choosing software stacks with practical control, privacy diligence, and resilience.
+Tech Autonomy is an English-first decision system for small European organizations choosing software stacks with practical control, privacy diligence, and resilience.
 
 The public domain is `https://tech-autonomy.eu`. Treat `tech-autonomy.eu` as the canonical public origin for production builds, links, sitemaps, and indexation.
 

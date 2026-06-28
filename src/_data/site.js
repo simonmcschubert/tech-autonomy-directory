@@ -5,7 +5,7 @@
 const url = (process.env.SITE_URL || "http://localhost:8080").replace(/\/+$/, "");
 
 module.exports = {
-  name: "European SMB Software Sovereignty Toolbox",
+  name: "Tech Autonomy",
   description: "A practical sovereignty-aware software stack decision guide for European SMBs.",
   url,
   ogImage: "/assets/og-default.svg",

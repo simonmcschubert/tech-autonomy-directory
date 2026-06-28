@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide defines how to create content for the European SMB Software Sovereignty Toolbox.
+This guide defines how to create content for Tech Autonomy.
 
 The content has two jobs:
 

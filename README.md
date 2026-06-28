@@ -1,4 +1,4 @@
-# European SMB Software Sovereignty Toolbox
+# Tech Autonomy
 
 A practical sovereignty-aware software stack decision guide for European SMBs.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-This changelog records system-level changes to the European SMB Software Sovereignty Toolbox.
+This changelog records system-level changes to Tech Autonomy.
 
 Update this file when strategy, product direction, information architecture, data contracts, scoring, validation, publishing workflow, design system, build/deployment, or agent workflow guidance changes materially.
 

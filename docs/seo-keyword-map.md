@@ -148,11 +148,11 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 35 | Power Automate review | `/tools/power-automate/` | AUTHORED (draft) |
 | 36 | Relay.app review | `/tools/relay-app/` | AUTHORED (draft) |
 | 37 | Activepieces review | `/tools/activepieces/` | AUTHORED (draft) |
-| 38 | Node-RED review | `/tools/node-red/` | PLANNED — add data/source records first |
-| 39 | Huginn review | `/tools/huginn/` | PLANNED — add data/source records first |
-| 40 | Windmill review | `/tools/windmill/` | PLANNED — add data/source records first |
-| 41 | Automatisch review | `/tools/automatisch/` | PLANNED — add data/source records first |
-| 42 | Kestra review | `/tools/kestra/` | PLANNED — add data/source records first |
+| 38 | Node-RED review | `/tools/node-red/` | AUTHORED (draft) |
+| 39 | Huginn review | `/tools/huginn/` | AUTHORED (draft) |
+| 40 | Windmill review | `/tools/windmill/` | AUTHORED (draft) |
+| 41 | Automatisch review | `/tools/automatisch/` | AUTHORED (draft) |
+| 42 | Kestra review | `/tools/kestra/` | AUTHORED (draft) |
 | 43 | open source automation tools | `/guides/open-source-automation-tools-smb/` | PLANNED — owns FOSS/source-available automation intent |
 | 44 | n8n vs Activepieces | `/comparisons/n8n-vs-activepieces/` | PLANNED |
 | 45 | Activepieces vs Node-RED | `/comparisons/activepieces-vs-node-red/` | PLANNED |
@@ -183,6 +183,9 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 63 | Nuclino review | `/tools/nuclino/` | AUTHORED (draft) |
 | 64 | Guru review | `/tools/guru/` | AUTHORED (draft) |
 | 65 | Document360 review | `/tools/document360/` | AUTHORED (draft) |
+| — | AppFlowy review | `/tools/appflowy/` | AUTHORED (draft) |
+| — | BookStack review | `/tools/bookstack/` | AUTHORED (draft) |
+| — | Wiki.js review | `/tools/wiki-js/` | AUTHORED (draft) |
 | 66 | Notion vs Confluence | `/comparisons/notion-vs-confluence/` | PLANNED |
 | 67 | Notion vs Slite | `/comparisons/notion-vs-slite/` | PLANNED |
 | 68 | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | PLANNED |
@@ -205,6 +208,10 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 78 | ClickUp review | `/tools/clickup/` | AUTHORED (draft) |
 | 79 | Basecamp review | `/tools/basecamp/` | AUTHORED (draft) |
 | 80 | Linear review | `/tools/linear/` | AUTHORED (draft) |
+| — | OpenProject review | `/tools/openproject/` | AUTHORED (draft) |
+| — | Plane review | `/tools/plane/` | AUTHORED (draft) |
+| — | Taiga review | `/tools/taiga/` | AUTHORED (draft) |
+| — | Leantime review | `/tools/leantime/` | AUTHORED (draft) |
 | 81 | Asana vs monday | `/comparisons/asana-vs-monday/` | PLANNED |
 | 82 | Trello vs Asana | `/comparisons/trello-vs-asana/` | PLANNED |
 | 83 | ClickUp vs Notion | `/comparisons/clickup-vs-notion/` | PLANNED — cross-cluster (Notion is #60) |
@@ -225,6 +232,9 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 91 | Zendesk review | `/tools/zendesk/` | AUTHORED (draft) |
 | 92 | Help Scout review | `/tools/help-scout/` | AUTHORED (draft) |
 | 93 | Crisp review | `/tools/crisp/` | AUTHORED (draft) |
+| — | Zammad review | `/tools/zammad/` | AUTHORED (draft) |
+| — | Chatwoot review | `/tools/chatwoot/` | AUTHORED (draft) |
+| — | FreeScout review | `/tools/freescout/` | AUTHORED (draft) |
 | 94 | Intercom vs Zendesk | `/comparisons/intercom-vs-zendesk/` | PLANNED |
 | 95 | Intercom alternative | `/alternatives/intercom-alternative/` | PLANNED |
 | 96 | support triage AI agent | `/agent-workflows/support-triage-ai-agent/` | PLANNED |
@@ -239,10 +249,15 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 98 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | PLANNED |
 | 99 | Google Workspace review | `/tools/google-workspace/` | AUTHORED (draft) |
 | 100 | Microsoft 365 review | `/tools/microsoft-365/` | AUTHORED (draft) |
+| — | CryptPad review | `/tools/cryptpad/` | AUTHORED (draft) |
+| — | Nextcloud review | `/tools/nextcloud/` | AUTHORED (draft) |
 | 101 | best AI productivity tools business | `/categories/ai-productivity/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
 | 102 | ChatGPT Team vs Microsoft Copilot | `/comparisons/chatgpt-team-vs-microsoft-copilot/` | PLANNED |
 | — | ChatGPT Team review | `/tools/chatgpt-team/` | AUTHORED (draft) — tool profile to support item 102 |
 | — | Microsoft Copilot review | `/tools/microsoft-copilot/` | AUTHORED (draft) — tool profile to support item 102 |
+| — | Twenty CRM review | `/tools/twenty/` | AUTHORED (draft) |
+| — | EspoCRM review | `/tools/espocrm/` | AUTHORED (draft) |
+| — | SuiteCRM review | `/tools/suitecrm/` | AUTHORED (draft) |
 | 103 | AI tool policy small business | `/guides/ai-tool-policy-small-business/` | PLANNED |
 | 104 | best HR software small business Europe | `/categories/hr-software/` | PLANNED — cluster hub (entity route) |
 | 105 | best accounting software small business Europe | `/categories/accounting-software/` | PLANNED — cluster hub (entity route) |
