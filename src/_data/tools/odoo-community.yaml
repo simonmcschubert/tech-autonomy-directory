@@ -3,22 +3,22 @@ vendor_id: vendor_odoo_community
 name: Odoo Community
 slug: odoo-community
 status: active
-published: false
+published: true
 primary_category_id: category_crm
 secondary_category_ids: []
 homepage_url: https://www.odoo.com
-pricing_url: https://www.odoo.com
+pricing_url: https://www.odoo.com/pricing
 license: LGPL-3.0-only
-launch_year: unknown
+launch_year: 2005
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_odoo_community_overview_2026_06
+  notes: Odoo reports millions of users across editions (the vendor cites figures in the tens of millions) and over 170,000 enterprise customers; the odoo/odoo GitHub repository has roughly 49,000 stars, indicating mainstream open-source adoption. Community is the free self-hosted edition within this broad ERP/CRM ecosystem.
 hosting_model:
   - cloud
   - on_premise
@@ -30,33 +30,33 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
-  zapier: false
-  make: false
+  zapier: true
+  make: true
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Built-in CSV/Excel export, a full XML-RPC external API with create/read/update/delete, and direct database access when self-hosted give strong export and portability paths; migration is harder when many custom modules are in use.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting keeps data in EU infrastructure the buyer controls; Odoo Online publishes European hosting (production FR/BE, backups FR/NL/SE) with region selection
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: CSV/Excel export, XML-RPC API, and database-level access support portability; configuration and custom-module portability still depend on the deployment.
+  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; the Belgian (EU) vendor jurisdiction is a genuine positive, but the license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: strong
   webhook_support: partial
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: strong
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
