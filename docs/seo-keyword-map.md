@@ -26,7 +26,7 @@ This register is durable documentation. It pairs with the editorial backlog in [
 | `ALIAS` | Not its own page; canonical/301 to the owning URL. |
 | `NONE` | Intentionally targets no search query. |
 
-> **Routing reality (corrected 2026-06-27):** `permalink: false` does **not** mean a page is unpublished. Tool, vendor, and category pages are rendered by pagination templates (`src/tools/tool.njk`, `src/categories/category.njk`) that pull each page's editorial fragment in by id, so they are **LIVE** despite `permalink: false`. Only self-permalinked editorial pages (comparisons, alternatives, stacks, and guides under `/guides/`) publish from their own file. `/guides/` has no index-listing template yet — guide pages are reachable by URL but not yet linked from a hub page. Caveat: there is no `src/vendors/` route template, so vendor fragments are authored but not yet routed.
+> **Routing reality (corrected 2026-06-27):** `permalink: false` does **not** mean a page is unpublished. Tool, vendor, and category pages are rendered by pagination templates (`src/tools/tool.njk`, `src/categories/category.njk`) that pull each page's editorial fragment in by id, so they are **LIVE** despite `permalink: false`. Only self-permalinked editorial pages (comparisons, alternatives, stacks, and guides under `/guides/`) publish from their own file. `/guides/` has no index-listing template yet — guide pages are reachable by URL but not yet linked from a hub page. **Agent-workflow pages** are different again: they render from YAML data records in `src/_data/agent-workflows/` via `workflow.njk`, not from markdown. They honour an optional `status: draft` (filtered out in `directory.js`); records with no status are LIVE. Caveat: there is no `src/vendors/` route template, so vendor fragments are authored but not yet routed.
 >
 > **SEO frontmatter note:** earlier CRM pages predate the SEO/AEO frontmatter contract in `docs/content-model.md`. Backfill `seo.primary_query` from this register as each page is next edited; new pages must include it from the start.
 
@@ -91,7 +91,7 @@ No other conflicts are currently active. The tables below are structured to keep
 | 15 | agency CRM stack | `/stacks/agency-crm-stack/` | AUTHORED (draft) |
 | 16 | consulting firm CRM stack | `/stacks/consulting-firm-crm-stack/` | AUTHORED (draft) |
 | 17 | B2B SaaS startup CRM stack | `/stacks/b2b-saas-startup-crm-stack/` | AUTHORED (draft) |
-| 18 | CRM lead triage automation | `/agent-workflows/crm-lead-triage-automation/` | PLANNED |
+| 18 | CRM lead triage automation | `/agent-workflows/crm-lead-triage-automation/` | AUTHORED (draft) |
 | 19 | CRM data cleanup agent | `/agent-workflows/crm-data-cleanup-agent/` | PLANNED |
 | 20 | AI sales follow-up CRM | `/agent-workflows/ai-sales-follow-up-crm/` | PLANNED |
 | 21 | choose CRM small business | `/guides/choose-crm-small-business/` | PLANNED |

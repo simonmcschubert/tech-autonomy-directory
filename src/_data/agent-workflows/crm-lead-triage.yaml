@@ -1,0 +1,71 @@
+id: agent_workflow_crm_lead_triage
+status: draft
+name: Agent-Assisted Lead Triage In A CRM
+slug: crm-lead-triage-automation
+segment_id: segment_eu_smb
+use_case_id: usecase_small_service_business_crm
+summary: A supervised workflow where an agent classifies, scores, and routes new inbound leads in the CRM, flags duplicates and spam, and queues qualification and routing decisions for human review.
+trigger:
+  event: new_inbound_lead
+  source_tool_id: tool_pipedrive
+required_surfaces:
+  - api
+  - webhooks
+  - audit_logs
+  - human_approval
+recommended_tools:
+  simple_sales_crm:
+    tool_id: tool_pipedrive
+    reason: Focused pipeline, clear fields, and broad integrations make rule-based triage and routing simple to supervise for a small team.
+  structured_crm:
+    tool_id: tool_attio
+    reason: Structured, configurable records and strong API access give an agent reliable data to classify and route without guesswork.
+  suite_crm:
+    tool_id: tool_hubspot_crm
+    reason: Rich lead context and lifecycle stages support more nuanced triage when the team can manage the extra governance burden.
+delegation_boundary:
+  agent_can:
+    - Classify new leads by fit, segment, and likely intent from approved data.
+    - Score or prioritise leads against agreed, transparent criteria.
+    - Detect probable duplicate or spam submissions and flag them for review.
+    - Suggest the owner and pipeline a lead should be routed to.
+    - Draft a short qualification summary and a first follow-up task.
+  human_approval_required:
+    - Disqualifying, deleting, or marking a lead as spam.
+    - Sending any message to the lead.
+    - Final owner assignment for high-value or named accounts.
+    - Merging or deleting records.
+    - Overriding the agreed scoring criteria.
+failure_modes:
+  - Misclassifying a good lead as low priority or spam.
+  - Opaque or biased scoring that the team cannot explain.
+  - Duplicate or fragmented lead records.
+  - Routing leads to the wrong owner or pipeline.
+  - Personal data stored or enriched without a clear purpose.
+recovery_notes: Keep triage decisions in a review queue rather than auto-applying them, preserve field and assignment history, never auto-delete suspected spam, and limit the first rollout to one lead source or pipeline until the scoring is trusted.
+seo:
+  primary_query: CRM lead triage automation
+  secondary_queries:
+    - AI lead triage CRM
+    - automated lead routing CRM
+  search_intent: how_to
+  target_question: How should a small European team use an agent to triage CRM leads?
+  direct_answer: >-
+    A small European team should let an agent classify, score, and route new
+    inbound leads from approved data, flag duplicates and likely spam, and draft
+    qualification notes — while keeping disqualification, deletion, messaging,
+    and final routing of named accounts human-approved. Start with one lead
+    source until the scoring is trusted.
+  schema_type: HowTo
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: >-
+    Agent-assisted lead triage works when scoring criteria are transparent, the
+    agent only drafts and routes from approved data, and disqualification,
+    deletion, and messaging stay human-approved with an audit trail and a narrow
+    first rollout.
+  follow_up_questions:
+    - What can the agent decide automatically in lead triage?
+    - Which triage actions need human approval?
+    - How do you stop an agent from wrongly disqualifying good leads?
