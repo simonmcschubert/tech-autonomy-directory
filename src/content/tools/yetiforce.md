@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,85 @@ entity_id: tool_yetiforce
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: YetiForce
-summary: A draft profile for CRM and business-process platform with self-hosted deployment options, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams that need process-heavy CRM customization and can manage admin ownership.
-avoid_if: Simple sales teams that want low setup burden.
+summary: A feature-dense, self-hosted Polish CRM/ERP with strong permissions and security controls, free to run but heavier to learn — best when you want deep customisation and full data control.
+best_for: Process-heavy teams with an admin owner that want a self-hosted, EU-origin CRM with granular permissions and no per-user licence cost.
+avoid_if: You want a simple, fast-to-adopt sales CRM, or you have no one to own hosting, upgrades, and configuration.
 permalink: false
 source_ids:
   - source_yetiforce_overview_2026_06
 seo:
-  primary_query: YetiForce review
+  primary_query: YetiForce CRM review
   secondary_queries:
-    - YetiForce open source review
-    - YetiForce for small business
-    - YetiForce self hosted
+    - YetiForce open source CRM
+    - YetiForce self hosted review
+    - free self-hosted CRM Europe
   search_intent: comparison
-  target_question: Is YetiForce a good crm tool for European SMBs?
+  target_question: Is YetiForce a good CRM for European SMBs?
   direct_answer: >-
-    YetiForce is a draft shortlist candidate for European SMBs evaluating crm with more operational control. It can fit teams that need process-heavy CRM customization and can manage admin ownership, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    YetiForce is a strong fit for process-heavy European SMBs that want a free,
+    self-hosted CRM with deep customisation and unusually granular permissions,
+    and that have someone to run it. It is a poor fit for teams wanting a simple,
+    fast sales CRM: the interface is dense and setup is real. Its Polish, EU
+    origin and self-hosting are genuine control advantages.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: YetiForce is a draft crm candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    YetiForce is a free, self-hosted Polish CRM/ERP with strong permissions and
+    full data control, suited to process-heavy teams with an admin owner rather
+    than those wanting a simple sales tool.
   follow_up_questions:
-    - What is YetiForce best for?
-    - Is YetiForce self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using YetiForce with personal data?
+    - Is YetiForce really free and open source?
+    - Can YetiForce keep data in the EU?
+    - Is YetiForce easy for a small sales team to use?
+    - How do you get data out of YetiForce?
 ---
 
 ## Short Answer
 
-YetiForce is a useful draft candidate for teams that want more control over crm than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+YetiForce is a feature-dense, self-hosted CRM and business-process platform from a Polish company, free to run with no per-user licence fee. It wins for teams that want deep customisation, granular role and field permissions, and full control over where customer data lives — and that have someone to own the deployment.
 
-For a small European operator, the practical question is whether YetiForce is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+For a small European team, the deciding question is appetite for administration. The breadth that makes YetiForce powerful also makes it heavier to learn and operate than a focused sales CRM.
 
 ## Best For
 
-Teams that need process-heavy CRM customization and can manage admin ownership. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Process-heavy teams that want a self-hosted, EU-origin CRM with strong security and permission controls and no per-seat cost. It is most useful when you have an admin owner who can map your process onto its many modules.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the software is free to download and self-host with no user, record, or workstation limits; there is no per-seat licence. Your real cost is infrastructure, implementation time, and any paid vendor support packages. Treat "free" as a control signal, not a guarantee of low total cost once admin time is counted.
 
 ## Avoid If
 
-Simple sales teams that want low setup burden. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+You want a clean, fast sales CRM that salespeople adopt in a day. YetiForce's interface is dense, and the setup is a project, not a sign-up. Avoid self-hosting it for sensitive data unless someone owns patching, backups, and restore testing.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is high relative to managed CRMs. Lock-in is moderate: data exports to CSV and the REST API moves records out, but process logic encoded in modules and workflows does not transfer to another tool.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft contact updates from approved notes and queue follow-up tasks for a salesperson when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can create draft records and enrich or tidy contact and company data through the REST web-service API with a scoped service account. Keep early automation in draft or staged states rather than direct production writes.
 
-Human approval trigger: require approval before merging contacts, deleting records, or sending outbound customer messages. That boundary keeps YetiForce useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require approval before deleting or merging records, changing permissions, or sending anything customer-facing — YetiForce's fine-grained permission model is a strength, so do not let an agent widen its own access.
 
-Audit and recovery: review audit history, changed records, exports, and recent backups. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: YetiForce keeps detailed activity and login history; review it plus your database backups after a bad run. Because it is self-hosted, recovery depends on your own tested restore procedure.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate — the REST API supports useful delegated work, but webhook/event support is thinner and leans on workflow configuration, so design for polling and approval rather than rich real-time automation.
+
+## Licence Note
+
+YetiForce ships under the YetiForce Public License, which is based on the MIT licence but adds conditions (including branding requirements). The source is public and the software is free to use, but because of those conditions it is best described as source-available rather than OSI-approved open source. This matters mainly if you plan to rebrand or redistribute it.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** YetiForce is developed by a Polish company (EU), a genuine plus for buyers who weight vendor jurisdiction.
+- **EU data region:** self-hosting lets you keep all data in EU infrastructure you choose and control.
+- **DPA:** no public Data Processing Agreement was found; for pure self-hosting you are the controller and host, so a vendor DPA is only needed if you buy hosting or support.
+- **Subprocessor list:** none published; for self-hosting your subprocessors are whoever you choose for infrastructure.
+- **Most important diligence action:** if you self-host, document where data sits and who can access it; if you buy vendor hosting or support, get the DPA and subprocessor details in writing first.
 
-Diligence action: before using YetiForce with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands, which also makes backups, patching, and access reviews your responsibility.
 
 ## Alternatives
 
-- Compare with other crm tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when YetiForce adds more platform surface than the workflow needs.
+- [EspoCRM](/tools/espocrm/) — a lighter, cleaner self-hosted CRM if YetiForce feels too dense.
+- [SuiteCRM](/tools/suitecrm/) — another mature self-hosted option with a deep feature set.
+- [Pipedrive](/tools/pipedrive/) — a focused managed sales CRM if you do not want to run infrastructure.
+- See the [CRM category guide](/categories/crm/) and the [scoring methodology](/methodology/) for the wider European SMB shortlist.
