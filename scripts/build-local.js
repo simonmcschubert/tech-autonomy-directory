@@ -112,6 +112,7 @@ function listen(port, attemptsRemaining) {
 console.log("Starting local build for testing...");
 
 run("Validate directory data", process.execPath, [path.join("scripts", "validate-data.js")]);
+fs.rmSync(outputDir, { recursive: true, force: true });
 run("Build Eleventy site", process.execPath, [eleventyCli]);
 
 if (!fs.existsSync(path.join(outputDir, "index.html"))) {
