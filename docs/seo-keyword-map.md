@@ -278,6 +278,113 @@ German pages target German queries — they do **not** cannibalize their English
 
 ---
 
+## Draft Tool Backlog From FOSS Plan
+
+These rows reserve draft tool-profile queries created from the FOSS candidate backlog. They are `AUTHORED` but unpublished because the corresponding tool records use `published: false` and the markdown files use `status: draft`.
+
+| Primary keyword | Page | Status |
+|---|---|---|
+| StackStorm review | `/tools/stackstorm/` | AUTHORED (draft) |
+| Odoo Community review | `/tools/odoo-community/` | AUTHORED (draft) |
+| ERPNext review | `/tools/erpnext/` | AUTHORED (draft) |
+| Dolibarr review | `/tools/dolibarr/` | AUTHORED (draft) |
+| YetiForce review | `/tools/yetiforce/` | AUTHORED (draft) |
+| Vtiger CRM Community review | `/tools/vtiger-crm-community/` | AUTHORED (draft) |
+| ownCloud review | `/tools/owncloud/` | AUTHORED (draft) |
+| Seafile review | `/tools/seafile/` | AUTHORED (draft) |
+| ONLYOFFICE Docs review | `/tools/onlyoffice-docs/` | AUTHORED (draft) |
+| Collabora Online review | `/tools/collabora-online/` | AUTHORED (draft) |
+| Etherpad review | `/tools/etherpad/` | AUTHORED (draft) |
+| HedgeDoc review | `/tools/hedgedoc/` | AUTHORED (draft) |
+| DokuWiki review | `/tools/dokuwiki/` | AUTHORED (draft) |
+| XWiki review | `/tools/xwiki/` | AUTHORED (draft) |
+| MediaWiki review | `/tools/mediawiki/` | AUTHORED (draft) |
+| Logseq review | `/tools/logseq/` | AUTHORED (draft) |
+| Joplin Server review | `/tools/joplin-server/` | AUTHORED (draft) |
+| Papercups review | `/tools/papercups/` | AUTHORED (draft) |
+| Helpy review | `/tools/helpy/` | AUTHORED (draft) |
+| UVdesk Community review | `/tools/uvdesk-community/` | AUTHORED (draft) |
+| osTicket review | `/tools/osticket/` | AUTHORED (draft) |
+| Mibew Messenger review | `/tools/mibew-messenger/` | AUTHORED (draft) |
+| Matomo review | `/tools/matomo/` | AUTHORED (draft) |
+| Plausible Community Edition review | `/tools/plausible-community-edition/` | AUTHORED (draft) |
+| Umami review | `/tools/umami/` | AUTHORED (draft) |
+| PostHog review | `/tools/posthog/` | AUTHORED (draft) |
+| Countly Community review | `/tools/countly-community/` | AUTHORED (draft) |
+| Open Web Analytics review | `/tools/open-web-analytics/` | AUTHORED (draft) |
+| Keila review | `/tools/keila/` | AUTHORED (draft) |
+| Listmonk review | `/tools/listmonk/` | AUTHORED (draft) |
+| Metabase review | `/tools/metabase/` | AUTHORED (draft) |
+| Apache Superset review | `/tools/apache-superset/` | AUTHORED (draft) |
+| Redash review | `/tools/redash/` | AUTHORED (draft) |
+| Grafana review | `/tools/grafana/` | AUTHORED (draft) |
+| Evidence review | `/tools/evidence/` | AUTHORED (draft) |
+| Lightdash review | `/tools/lightdash/` | AUTHORED (draft) |
+| Cube review | `/tools/cube/` | AUTHORED (draft) |
+| Rill review | `/tools/rill/` | AUTHORED (draft) |
+| Keycloak review | `/tools/keycloak/` | AUTHORED (draft) |
+| Authelia review | `/tools/authelia/` | AUTHORED (draft) |
+| Authentik review | `/tools/authentik/` | AUTHORED (draft) |
+| Zitadel review | `/tools/zitadel/` | AUTHORED (draft) |
+| OpenLDAP review | `/tools/openldap/` | AUTHORED (draft) |
+| FreeIPA review | `/tools/freeipa/` | AUTHORED (draft) |
+| Vaultwarden review | `/tools/vaultwarden/` | AUTHORED (draft) |
+| Passbolt Community review | `/tools/passbolt-community/` | AUTHORED (draft) |
+| Restic review | `/tools/restic/` | AUTHORED (draft) |
+| BorgBackup review | `/tools/borgbackup/` | AUTHORED (draft) |
+| Kopia review | `/tools/kopia/` | AUTHORED (draft) |
+| Duplicati review | `/tools/duplicati/` | AUTHORED (draft) |
+| UrBackup review | `/tools/urbackup/` | AUTHORED (draft) |
+| Syncthing review | `/tools/syncthing/` | AUTHORED (draft) |
+| Rclone review | `/tools/rclone/` | AUTHORED (draft) |
+| Velero review | `/tools/velero/` | AUTHORED (draft) |
+| Docker review | `/tools/docker/` | AUTHORED (draft) |
+| Kubernetes review | `/tools/kubernetes/` | AUTHORED (draft) |
+| k3s review | `/tools/k3s/` | AUTHORED (draft) |
+| Proxmox VE review | `/tools/proxmox-ve/` | AUTHORED (draft) |
+| Ansible review | `/tools/ansible/` | AUTHORED (draft) |
+| OpenTofu review | `/tools/opentofu/` | AUTHORED (draft) |
+| CapRover review | `/tools/caprover/` | AUTHORED (draft) |
+| Dokku review | `/tools/dokku/` | AUTHORED (draft) |
+| Ollama review | `/tools/ollama/` | AUTHORED (draft) |
+| LocalAI review | `/tools/localai/` | AUTHORED (draft) |
+| Open WebUI review | `/tools/open-webui/` | AUTHORED (draft) |
+| LibreChat review | `/tools/librechat/` | AUTHORED (draft) |
+| AnythingLLM review | `/tools/anythingllm/` | AUTHORED (draft) |
+| Dify review | `/tools/dify/` | AUTHORED (draft) |
+| Langfuse review | `/tools/langfuse/` | AUTHORED (draft) |
+| Flowise review | `/tools/flowise/` | AUTHORED (draft) |
+| Kanboard review | `/tools/kanboard/` | AUTHORED (draft) |
+| Redmine review | `/tools/redmine/` | AUTHORED (draft) |
+| Wekan review | `/tools/wekan/` | AUTHORED (draft) |
+| Focalboard review | `/tools/focalboard/` | AUTHORED (draft) |
+| Element / Matrix review | `/tools/element-matrix/` | AUTHORED (draft) |
+| Synapse review | `/tools/synapse/` | AUTHORED (draft) |
+| Rocket.Chat review | `/tools/rocket-chat/` | AUTHORED (draft) |
+| Zulip review | `/tools/zulip/` | AUTHORED (draft) |
+| Mattermost Team Edition review | `/tools/mattermost-team-edition/` | AUTHORED (draft) |
+| Jitsi Meet review | `/tools/jitsi-meet/` | AUTHORED (draft) |
+| BigBlueButton review | `/tools/bigbluebutton/` | AUTHORED (draft) |
+| Mumble review | `/tools/mumble/` | AUTHORED (draft) |
+| Mailcow review | `/tools/mailcow/` | AUTHORED (draft) |
+| Mailu review | `/tools/mailu/` | AUTHORED (draft) |
+| Modoboa review | `/tools/modoboa/` | AUTHORED (draft) |
+| iRedMail review | `/tools/iredmail/` | AUTHORED (draft) |
+| Roundcube review | `/tools/roundcube/` | AUTHORED (draft) |
+| SOGo review | `/tools/sogo/` | AUTHORED (draft) |
+| Radicale review | `/tools/radicale/` | AUTHORED (draft) |
+| DAViCal review | `/tools/davical/` | AUTHORED (draft) |
+| Appsmith review | `/tools/appsmith/` | AUTHORED (draft) |
+| Budibase review | `/tools/budibase/` | AUTHORED (draft) |
+| ToolJet review | `/tools/tooljet/` | AUTHORED (draft) |
+| NocoDB review | `/tools/nocodb/` | AUTHORED (draft) |
+| Baserow review | `/tools/baserow/` | AUTHORED (draft) |
+| Directus review | `/tools/directus/` | AUTHORED (draft) |
+| Strapi review | `/tools/strapi/` | AUTHORED (draft) |
+| Formbricks review | `/tools/formbricks/` | AUTHORED (draft) |
+| GitLab Community Edition review | `/tools/gitlab-community-edition/` | AUTHORED (draft) |
+| Forgejo review | `/tools/forgejo/` | AUTHORED (draft) |
+
 ## Reserved / Do-Not-Target Keywords
 
 Keywords deliberately left **unassigned** so no page accidentally claims them without a decision:
