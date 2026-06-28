@@ -29,6 +29,7 @@ The site should follow [Design System](design-system.md). The design system is i
 | Templates | Nunjucks or Liquid |
 | Content | Markdown |
 | Structured data | YAML |
+| Package manager | pnpm 10.x | Pinned in `package.json`; installs use the committed `pnpm-lock.yaml` |
 | Styling | Plain CSS |
 | JavaScript | Vanilla JS only for optional filters/search |
 | Hosting | Cloudflare Workers Static Assets |

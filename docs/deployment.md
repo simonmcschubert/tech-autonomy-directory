@@ -23,7 +23,7 @@ The Worker assets config points Cloudflare at the Eleventy output directory and 
 Use this command in the deployment environment:
 
 ```sh
-npm run build:worker
+pnpm build:worker
 ```
 
 This runs data validation and then builds the static site. The command does not deploy anything and does not call the Wrangler CLI.
@@ -38,7 +38,17 @@ _site
 
 ## Required Environment
 
-- Node.js
-- npm
+- Node.js 20 or newer
+- pnpm 10.34.4, activated by Corepack or another pinned pnpm install
 
 No runtime environment variables are required for the static site.
+
+## Dependency Install
+
+Install dependencies with the committed pnpm lockfile:
+
+```sh
+pnpm install --frozen-lockfile
+```
+
+The repository pins pnpm in `package.json` and keeps install lifecycle scripts disabled in `.npmrc` to reduce package-manager supply-chain exposure. If a future dependency truly requires an install script, review it before changing that setting.

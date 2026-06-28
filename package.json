@@ -3,13 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "commonjs",
+  "packageManager": "pnpm@10.34.4",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "build:worker": "npm run check",
+    "build:worker": "pnpm check",
     "validate:data": "node scripts/validate-data.js",
     "validate:aeo": "node scripts/validate-aeo.js",
-    "check": "npm run validate:data && npm run build && npm run validate:aeo"
+    "check": "pnpm validate:data && pnpm build && pnpm validate:aeo"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
