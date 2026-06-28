@@ -183,10 +183,10 @@ No other conflicts are currently active. The tables below are structured to keep
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
 | 81 | best customer support software small business | `/categories/customer-support/` | PLANNED — cluster hub (entity route) |
-| 82 | Intercom review | `/tools/intercom/` | PLANNED |
-| 83 | Zendesk review | `/tools/zendesk/` | PLANNED |
-| 84 | Help Scout review | `/tools/help-scout/` | PLANNED |
-| 85 | Crisp review | `/tools/crisp/` | PLANNED |
+| 82 | Intercom review | `/tools/intercom/` | AUTHORED (draft) |
+| 83 | Zendesk review | `/tools/zendesk/` | AUTHORED (draft) |
+| 84 | Help Scout review | `/tools/help-scout/` | AUTHORED (draft) |
+| 85 | Crisp review | `/tools/crisp/` | AUTHORED (draft) |
 | 86 | Intercom vs Zendesk | `/comparisons/intercom-vs-zendesk/` | PLANNED |
 | 87 | Intercom alternative | `/alternatives/intercom-alternative/` | PLANNED |
 | 88 | support triage AI agent | `/agent-workflows/support-triage-ai-agent/` | PLANNED |
