@@ -4,6 +4,17 @@ content_type: alternative
 tags:
   - alternativeContent
 source_tool_id: tool_pipedrive
+source_ids:
+  - source_eu_gdpr_regulation_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
+  - source_pipedrive_overview_2026_06
+  - source_hubspot_crm_overview_2026_06
+  - source_monday_crm_overview_2026_06
+  - source_zoho_crm_overview_2026_06
+  - source_brevo_crm_overview_2026_06
+  - source_capsule_overview_2026_06
+  - source_folk_overview_2026_06
+  - source_attio_overview_2026_06
 layout: layouts/article.njk
 eyebrow: Alternative Guide
 title: Pipedrive Alternatives

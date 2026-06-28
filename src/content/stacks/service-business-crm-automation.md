@@ -3,6 +3,15 @@ status: online
 content_type: stack
 tags:
   - stackContent
+source_ids:
+  - source_eu_gdpr_regulation_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
+  - source_enisa_sme_cybersecurity_guide_2026_06
+  - source_pipedrive_overview_2026_06
+  - source_capsule_overview_2026_06
+  - source_hubspot_crm_overview_2026_06
+  - source_make_overview_2026_06
+  - source_n8n_overview_2026_06
 stack_id: stack_service_business_crm_automation
 layout: layouts/article.njk
 eyebrow: Stack Guide

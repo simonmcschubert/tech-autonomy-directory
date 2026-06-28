@@ -3,6 +3,11 @@ status: online
 content_type: comparison
 tags:
   - comparisonContent
+source_ids:
+  - source_eu_gdpr_regulation_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
+  - source_brevo_crm_overview_2026_06
+  - source_hubspot_crm_overview_2026_06
 comparison_id: comparison_brevo_crm_vs_hubspot_crm
 layout: layouts/article.njk
 eyebrow: Comparison

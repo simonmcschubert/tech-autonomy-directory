@@ -3,6 +3,24 @@ status: online
 content_type: guide
 tags:
   - guideContent
+source_ids:
+  - source_eu_gdpr_regulation_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
+  - source_edpb_controller_processor_guidelines_2026_06
+  - source_edpb_transfer_tools_recommendations_2026_06
+  - source_enisa_sme_cybersecurity_guide_2026_06
+  - source_pipedrive_overview_2026_06
+  - source_brevo_crm_overview_2026_06
+  - source_zoho_crm_overview_2026_06
+  - source_hubspot_crm_overview_2026_06
+  - source_n8n_overview_2026_06
+  - source_activepieces_overview_2026_06
+  - source_slite_overview_2026_06
+  - source_nuclino_overview_2026_06
+  - source_confluence_overview_2026_06
+  - source_notion_overview_2026_06
+  - source_microsoft_365_overview_2026_06
+  - source_google_workspace_overview_2026_06
 layout: layouts/article.njk
 eyebrow: Stack Guide
 title: Digital Sovereignty Software Stack For European SMBs

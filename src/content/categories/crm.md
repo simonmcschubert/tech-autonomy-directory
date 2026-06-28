@@ -3,6 +3,19 @@ status: online
 content_type: category_guide
 tags:
   - categoryContent
+source_ids:
+  - source_eu_gdpr_regulation_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
+  - source_edpb_controller_processor_guidelines_2026_06
+  - source_edpb_transfer_tools_recommendations_2026_06
+  - source_pipedrive_overview_2026_06
+  - source_capsule_overview_2026_06
+  - source_brevo_crm_overview_2026_06
+  - source_zoho_crm_overview_2026_06
+  - source_hubspot_crm_overview_2026_06
+  - source_folk_overview_2026_06
+  - source_attio_overview_2026_06
+  - source_monday_crm_overview_2026_06
 category_id: category_crm
 title: CRM for Privacy-Conscious European SMBs
 summary: "Choose a CRM by the sales process it can keep clean and the control trade-off your team can live with: jurisdiction, DPA, data residency, export, lock-in, recovery, and automation governance."

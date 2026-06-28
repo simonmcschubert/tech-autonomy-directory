@@ -3,6 +3,12 @@ status: online
 content_type: guide
 tags:
   - guideContent
+source_ids:
+  - source_eu_gdpr_regulation_2026_06
+  - source_edpb_sme_data_protection_guide_2026_06
+  - source_edpb_controller_processor_guidelines_2026_06
+  - source_edpb_transfer_tools_recommendations_2026_06
+  - source_enisa_sme_cybersecurity_guide_2026_06
 layout: layouts/article.njk
 eyebrow: Checklist
 title: Software Sovereignty Checklist For European SMBs
