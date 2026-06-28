@@ -3,22 +3,22 @@ vendor_id: vendor_kestra
 name: Kestra
 slug: kestra
 status: active
-published: false
+published: true
 primary_category_id: category_automation
 secondary_category_ids: []
 homepage_url: https://kestra.io
-pricing_url: https://kestra.io
+pricing_url: https://kestra.io/pricing
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2021
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_kestra_overview_2026_06
+  notes: Apache-2.0 core repo at roughly 27k GitHub stars; Kestra Technologies raised a EUR 21M Series A in March 2026. Established in the data/infrastructure orchestration niche, not a mainstream operator automation tool.
 hosting_model:
   - cloud
   - on_premise
@@ -30,33 +30,33 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: workflow definitions are more inspectable than many SaaS automations, but runtime dependencies and secrets must be migrated.
+  api: true
+  notes: flows are declared in portable YAML and can be synced to Git or managed via the REST API, but runtime dependencies, secrets, and plugin versions must be migrated.
 sovereignty:
   data_residency_notes: self-hosting can keep data in chosen infrastructure; managed cloud residency should be confirmed
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: standard
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
   backup_recovery_signal: partial
-  portability_notes: workflow definitions are more inspectable than many SaaS automations, but runtime dependencies and secrets must be migrated.
+  portability_notes: flows are declared in portable YAML and can be version-controlled with Git, but runtime dependencies, secrets, and plugin versions must be migrated.
   sovereignty_notes: Open-source or self-hostable control can improve practical control, but the buyer owns hosting, backups, upgrades, and security operations unless using a managed provider.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: strong
+  webhook_support: strong
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: strong
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
