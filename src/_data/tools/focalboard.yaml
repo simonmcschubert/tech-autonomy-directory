@@ -3,7 +3,7 @@ vendor_id: vendor_focalboard
 name: Focalboard
 slug: focalboard
 status: active
-published: false
+published: true
 primary_category_id: category_project_management
 secondary_category_ids: []
 homepage_url: https://www.focalboard.com
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_focalboard_overview_2026_06
+  notes: GitHub repository has roughly 26k stars, but the standalone project has been unmaintained since August 2024 and Mattermost moved boards into a separately maintained plugin; adoption is real but the project is effectively stalled.
 hosting_model:
   - cloud
   - on_premise
@@ -38,15 +38,15 @@ integrations:
 data_export:
   csv: partial
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Boards export to a Focalboard archive (.boardarchive) and individual boards can export to CSV; the REST API can read board and card data. Verify backup scope and restore on your own deployment.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted deployment (Personal Server or Docker) keeps data in an EU-controlled environment if the buyer chooses suitable infrastructure; data location is the operator's decision, not a vendor's
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: basic
+  backup_recovery_signal: weak
+  portability_notes: Boards export as a portable archive and CSV; backup and restore depend entirely on the self-hosted database and file store the operator runs. No vendor-managed backup exists.
+  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements. The dominant risk is that the standalone project has been unmaintained since August 2024, so security patching is the operator's responsibility with no upstream roadmap.
 agent_operability:
   api_quality: partial
   webhook_support: partial
