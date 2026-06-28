@@ -19,7 +19,7 @@ const requiredFieldsByEntity = {
   sources: ["id", "source_type", "title", "url", "publisher", "accessed_at", "applies_to", "claim_types"],
   reviews: ["id", "entity_type", "entity_id", "reviewed_at", "review_status", "source_ids"],
   stacks: ["id", "name", "segment_id", "use_case_ids", "recommendations"],
-  "agent-workflows": ["id", "name", "slug", "segment_id", "use_case_id", "trigger", "required_surfaces", "recommended_tools", "delegation_boundary", "failure_modes"],
+  "agent-workflows": ["id", "status", "name", "slug", "segment_id", "use_case_id", "trigger", "required_surfaces", "recommended_tools", "delegation_boundary", "failure_modes"],
   comparisons: ["id", "tool_ids", "category_id", "primary_question", "recommended_for"],
   disclosures: ["id", "entity_type", "entity_id", "disclosure_type", "status"]
 };
@@ -350,6 +350,9 @@ for (const comparison of data.comparisons) {
 }
 
 for (const workflow of data["agent-workflows"]) {
+  if (!contentStatuses.has(workflow.status)) {
+    fail(`${workflow.__file}: status must be one of ${Array.from(contentStatuses).join(", ")}`);
+  }
   requireId(workflow, "segment_id");
   requireId(workflow, "use_case_id");
   if (!Array.isArray(workflow.required_surfaces) || workflow.required_surfaces.length === 0) {

@@ -10,13 +10,11 @@ for (const folder of entityFolders) {
 }
 
 // Agent-workflow pages render directly from these data records via
-// src/agent-workflows/workflow.njk, so unlike markdown content they have no
-// build-time draft gate. Honour an optional `status: draft` by withholding
-// those records from the rendered site (and the workflow index). Records with
-// no status stay published. The validator still reads the folder directly, so
-// draft records are validated even while hidden.
+// src/agent-workflows/workflow.njk, so unlike markdown content they do not pass
+// through Eleventy's markdown status preprocessor. Keep the same publication
+// rule here: only explicitly online workflow records are routed or listed.
 if (Array.isArray(directory.agentWorkflows)) {
-  directory.agentWorkflows = directory.agentWorkflows.filter((workflow) => workflow.status !== "draft");
+  directory.agentWorkflows = directory.agentWorkflows.filter((workflow) => workflow.status === "online");
 }
 
 module.exports = directory;

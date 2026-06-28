@@ -1,12 +1,12 @@
 module.exports = function(eleventyConfig) {
-  const publishableContentStatuses = new Set(["draft", "online", "archive"]);
+  const contentStatuses = new Set(["draft", "online", "archive"]);
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
 
   eleventyConfig.addPreprocessor("contentStatus", "md", function(data, content) {
     if (!this.inputPath.startsWith("./src/content/")) return content;
 
-    if (!publishableContentStatuses.has(data.status)) {
+    if (!contentStatuses.has(data.status)) {
       throw new Error(`${this.inputPath}: status must be one of draft, online, archive`);
     }
 
