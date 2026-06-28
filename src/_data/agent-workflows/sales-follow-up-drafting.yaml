@@ -1,0 +1,71 @@
+id: agent_workflow_sales_follow_up_drafting
+status: draft
+name: Agent-Assisted Sales Follow-Up Drafting
+slug: ai-sales-follow-up-crm
+segment_id: segment_eu_smb
+use_case_id: usecase_small_service_business_crm
+summary: A supervised workflow where an agent drafts personalised sales follow-up messages and next steps from approved CRM context after a meeting or stage change, and a human always reviews and sends.
+trigger:
+  event: deal_activity_logged
+  source_tool_id: tool_pipedrive
+required_surfaces:
+  - api
+  - webhooks
+  - audit_logs
+  - human_approval
+recommended_tools:
+  simple_sales_crm:
+    tool_id: tool_pipedrive
+    reason: Clear deal and activity context gives the agent reliable material to draft accurate, specific follow-ups.
+  suite_crm:
+    tool_id: tool_hubspot_crm
+    reason: Native email and sequences make review-then-send drafting practical, with the usual suite governance overhead.
+  communication_led_crm:
+    tool_id: tool_brevo_crm
+    reason: Communication-centred records suit drafting that stays close to email and messaging for EU-oriented teams.
+delegation_boundary:
+  agent_can:
+    - Summarise the last interaction and the deal's current state from approved data.
+    - Draft a personalised follow-up email or message.
+    - Suggest the next step and a sensible follow-up timing.
+    - Propose subject lines and a follow-up task.
+    - Flag missing information the human should add before sending.
+  human_approval_required:
+    - Sending any message to a customer or prospect.
+    - Committing to deliverables, pricing, dates, or other promises.
+    - Editing the recipient or adding new contacts.
+    - Changing the deal stage.
+    - Storing new personal data gathered for the message.
+failure_modes:
+  - Drafts that state inaccurate facts, prices, or promises.
+  - Wrong tone or misjudged context for the relationship.
+  - Addressing the wrong contact or using stale details.
+  - Hallucinated specifics the CRM does not support.
+  - Sending outreach without a valid lawful basis or consent.
+recovery_notes: Keep every draft in review and never auto-send; the human stays the sender and the approver. Log generated drafts, keep the source context attached for checking, and start with low-risk internal or warm-relationship follow-ups before any cold outreach.
+seo:
+  primary_query: AI sales follow-up CRM
+  secondary_queries:
+    - AI sales follow-up email
+    - automated sales follow-up drafting
+  search_intent: how_to
+  target_question: How should a small European team use an agent to draft sales follow-ups in a CRM?
+  direct_answer: >-
+    A small European team should let an agent draft personalised follow-up
+    messages and suggest next steps from approved CRM context, while a human
+    always reviews and sends. Keep promises, pricing, recipients, and stage
+    changes human-approved, and start with warm, low-risk follow-ups before any
+    cold outreach.
+  schema_type: HowTo
+  reviewed_by: Simon
+  last_updated: 2026-06-27
+aeo:
+  answer_summary: >-
+    Agent-drafted sales follow-ups work when the agent only drafts from approved
+    data and a human always reviews and sends. Keep promises, pricing,
+    recipients, and stage changes human-approved, check facts against the CRM,
+    and confirm a lawful basis before outreach.
+  follow_up_questions:
+    - What can the agent draft automatically?
+    - Why should a human always send the follow-up?
+    - How do you keep agent-drafted follow-ups accurate and compliant?
