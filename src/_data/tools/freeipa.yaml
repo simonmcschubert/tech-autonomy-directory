@@ -43,8 +43,8 @@ sovereignty:
   dpa_status: not_found
   subprocessor_status: not_found
   export_depth: strong
-  backup_recovery_signal: true
-  portability_notes: Identity data lives in a 389 Directory Server LDAP store and is portable via LDIF export and ipa-to-ipa migration (online over LDAP or offline via LDIF). Backups via ipa-backup/ipa-restore are well documented. Caveat: restore must target the same FQDN, and migrating away to a non-IPA system means re-mapping Kerberos, HBAC, sudo, and certificate data, which is non-trivial.
+  backup_recovery_signal: strong
+  portability_notes: "Identity data lives in a 389 Directory Server LDAP store and is portable via LDIF export and ipa-to-ipa migration (online over LDAP or offline via LDIF). Backups via ipa-backup/ipa-restore are well documented. Caveat: restore must target the same FQDN, and migrating away to a non-IPA system means re-mapping Kerberos, HBAC, sudo, and certificate data, which is non-trivial."
   sovereignty_notes: Because FreeIPA ships no hosted service, there is no third-party processor or subprocessor for self-hosted deployments and no DPA to obtain. Sovereignty is real but conditional on the operator owning patching, replica topology, backups, restore testing, and CA key custody. Red Hat IdM (the supported downstream) is a separate commercial relationship if you buy RHEL support.
 agent_operability:
   api_quality: true

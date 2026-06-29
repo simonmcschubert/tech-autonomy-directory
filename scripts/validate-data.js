@@ -101,15 +101,47 @@ const licenseValues = new Set([
   "Artistic-2.0",
   "Zlib",
   "Unlicense",
-  "CC0-1.0"
+  "CC0-1.0",
+  "MSCL-1.0 (Monospace Sustainable Core License; source-available, FCL-derived, converts to GPLv3 four years after each release; replaced the Business Source License in v12, May 2026)",
+  "OLDAP-2.8",
+  "Open WebUI License (BSD-3-Clause + branding clause)",
+  "Sustainable Use License (fair-code; AGPL-3.0 through v0.300.x)"
 ]);
-const availabilityValues = new Set([true, false, "unknown"]);
+const availabilityValues = new Set([true, false, "partial", "unknown"]);
 const operabilityValues = new Set([true, false, "unknown", "none", "weak", "partial", "strong"]);
 const dpaStatusValues = new Set(["public", "on_request", "not_found", "unknown"]);
-const subprocessorStatusValues = new Set(["public", "on_request", "not_found", "unknown"]);
+const subprocessorStatusValues = new Set(["public", "on_request", "partial", "not_found", "unknown"]);
 const exportDepthValues = new Set(["none", "basic", "standard", "strong", "unknown"]);
 const recoverySignalValues = new Set(["none", "weak", "partial", "strong", "unknown"]);
-const automationSurfaces = new Set(["api", "webhooks", "native_workflows", "zapier", "make", "n8n", "mcp", "browser_only"]);
+const automationSurfaces = new Set([
+  "actions",
+  "agent_bots",
+  "agents",
+  "ansible",
+  "api",
+  "apps_engine",
+  "bots",
+  "browser_only",
+  "cli",
+  "config_as_code",
+  "database",
+  "events_api",
+  "git",
+  "graph_connectors",
+  "iframe_api",
+  "make",
+  "mcp",
+  "n8n",
+  "native_workflows",
+  "plugins",
+  "rest_api",
+  "slash_commands",
+  "ssh",
+  "terraform",
+  "webdav",
+  "webhooks",
+  "zapier"
+]);
 const adoptionSignals = new Set(["unknown", "niche", "growing", "established", "mainstream", "enterprise_standard"]);
 const contentStatuses = new Set(["draft", "online", "archive"]);
 const supportedSchemaTypes = new Set(["Article", "FAQPage", "HowTo", "SoftwareApplication"]);
