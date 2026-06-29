@@ -3,7 +3,7 @@ vendor_id: vendor_mailcow
 name: Mailcow
 slug: mailcow
 status: active
-published: false
+published: true
 primary_category_id: category_email_calendar_contacts
 secondary_category_ids: []
 homepage_url: https://mailcow.email
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_mailcow_overview_2026_06
+  notes: Popular self-hosted mail suite; the mailcow-dockerized repository has roughly 13k GitHub stars and an active community.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: full
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Mail is portable over standard IMAP/POP3; configuration and data back up via the documented helper scripts, and the admin API exposes account and domain state.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted Docker deployment keeps mail data wherever the buyer runs it; a German vendor (The Infrastructure Company GmbH) plus buyer-controlled EU hosting is a strong residency story, but residency is set by the deployment, not the project
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Mail is reachable over standard IMAP/POP3 so mailboxes are portable; configuration and data can be backed up with the documented helper scripts, and the admin API can read account and domain state. No project-run cloud, so there is no upstream processor agreement; a managed host or support contract needs its own DPA.
+  sovereignty_notes: Control depends on who owns updates, deliverability, backups, restore tests, and incident cleanup; a German vendor and EU-controlled hosting strengthen the jurisdiction and residency basis, but the license alone is not a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: weak
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: none
+  mcp_support: none
   automation_surfaces:
     - api
-    - webhooks
