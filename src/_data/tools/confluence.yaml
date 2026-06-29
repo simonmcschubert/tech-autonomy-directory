@@ -3,22 +3,22 @@ vendor_id: vendor_atlassian
 name: Confluence
 slug: confluence
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://www.atlassian.com/software/confluence
 pricing_url: https://www.atlassian.com/software/confluence/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2004
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_confluence_overview_2026_06
+  notes: Mainstream enterprise wiki, strongest in teams already using Jira and the wider Atlassian ecosystem. Per Atlassian product pages, accessed 2026-06-28.
 hosting_model:
   - cloud
   - on_premise
@@ -39,7 +39,15 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Exports via XML/PDF and API; large spaces and macros can complicate clean migration.
+  notes: Exports via XML/PDF/Word and REST API; storage format is Confluence-specific, so large spaces and macros can complicate clean migration.
+sovereignty:
+  data_residency_notes: Atlassian offers data residency for Confluence Cloud, including an EU region pinned to Frankfurt and Dublin. Confirm the data region on your plan. Data Center self-host keeps data on infrastructure you control. Per Atlassian data residency docs, accessed 2026-06-28.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Content exports as PDF, Word, and XML and is reachable via the REST API, but the native storage format is Confluence-specific and macros and app data do not always survive a clean move.
+  sovereignty_notes: Non-EU controlling jurisdiction (Atlassian, Australian-founded and US-listed) offset by an EU data residency option and a public DPA and subprocessor list; Data Center self-host exists but is enterprise-priced.
 agent_operability:
   api_quality: strong
   webhook_support: true
