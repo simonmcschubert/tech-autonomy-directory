@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_grafana
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Grafana
-summary: A draft profile for dashboards for metrics, logs, and operational data, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Technical teams consolidating operational dashboards.
-avoid_if: Business teams wanting spreadsheet-like BI.
+summary: The open-source standard for observability dashboards over metrics, logs, and traces, self-hostable under AGPLv3 or run as Grafana Cloud with explicit EU regions. Strong config-as-code portability; it is not a spreadsheet-style business BI tool.
+best_for: Technical European teams consolidating operational dashboards over Prometheus, Loki, databases, and other live sources, with someone who owns hosting or a managed plan.
+avoid_if: Non-technical teams wanting spreadsheet-style business reporting, or anyone with no one accountable for upgrades, backups, and access reviews.
 permalink: false
 source_ids:
   - source_grafana_overview_2026_06
@@ -20,55 +20,62 @@ seo:
     - Grafana for small business
     - Grafana self hosted
   search_intent: comparison
-  target_question: Is Grafana a good bi and dashboards tool for European SMBs?
+  target_question: Is Grafana a good BI and dashboards tool for European SMBs?
   direct_answer: >-
-    Grafana is a draft shortlist candidate for European SMBs evaluating bi and dashboards with more operational control. It can fit technical teams consolidating operational dashboards, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Grafana is the right shortlist pick for technical European SMBs that need live operational dashboards over metrics, logs, and traces, and want self-hosting or an EU-region cloud. It is AGPLv3, free to self-host, with strong dashboard-as-code portability. The catch: it is observability tooling, not spreadsheet-style business BI, and Grafana Cloud is run by a US company even in EU regions.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Grafana is a draft bi and dashboards candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Grafana is the de facto open-source observability dashboard platform, AGPLv3-licensed and free to self-host, with strong dashboard/alert config portability and explicit EU Cloud regions. It fits technical teams watching live metrics, logs, and traces, not finance teams wanting spreadsheet BI; the vendor is US-based even when data sits in the EU.
   follow_up_questions:
     - What is Grafana best for?
-    - Is Grafana self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Grafana with personal data?
+    - Is Grafana free and self-hostable?
+    - Where is Grafana Cloud data stored for EU customers?
+    - What should European SMBs verify before using Grafana?
 ---
 
 ## Short Answer
 
-Grafana is a useful draft candidate for teams that want more control over bi and dashboards than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Grafana is the open-source standard for operational dashboards: it visualises metrics, logs, and traces pulled live from sources like Prometheus, Loki, Postgres, and InfluxDB. It is built by Grafana Labs, licensed AGPLv3 since April 2021 (it was Apache 2.0 before), and has roughly 75,000 GitHub stars, making it the default choice in its category. You can self-host it for free or run Grafana Cloud, which offers explicit EU regions.
 
-For a small European operator, the practical question is whether Grafana is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+For a European SMB, the appeal is real control over a tool that watches your infrastructure and applications, with dashboards and alerts you can version as code. The catch is scope: Grafana is observability tooling for technical teams, not a spreadsheet-style business intelligence tool. If you wanted Looker- or Metabase-style ad-hoc business reporting, this is the wrong shelf.
 
 ## Best For
 
-Technical teams consolidating operational dashboards. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Technical teams - DevOps, platform, SRE, or a capable IT lead - that need live dashboards and alerting over operational data: server and container metrics, application logs, request traces, and database queries. Grafana shines when you already run a metrics or logging backend and want one place to see it, with alert rules and on-call routing on top. Dashboards, alerts, and data sources can all be defined as JSON/YAML and provisioned from files, so a small team can manage the whole setup as code in Git.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the self-hosted open-source build is free under AGPLv3 - you pay only for your own hosting and time. Grafana Cloud has a genuinely usable free tier (10,000 active metrics series, 50 GB logs, 50 GB traces, 14-day retention, three users). The Pro plan adds a $19/month platform fee plus usage-based charges (around $6.50 per 1,000 active metrics series, $0.40/GB to ingest logs) and roughly $8 per active visualisation user beyond three free. Enterprise contracts start near $25,000/year. Usage-based metering is the cost cliff to watch: log and metric volume can climb faster than headcount.
 
 ## Avoid If
 
-Business teams wanting spreadsheet-like BI. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Non-technical teams wanting spreadsheet-like business reporting on sales, finance, or CRM data. Grafana can query SQL sources, but it is not built for drag-and-drop business analytics, and you will fight it. Also avoid self-hosting it if nobody clearly owns security updates, access reviews, and restore testing - an unmaintained Grafana with broad data-source credentials is its own risk.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium to high for self-hosting: you stand up the server, wire data sources, manage upgrades, and run backups of the backend database (SQLite, Postgres, or MySQL). Lock-in is comparatively low because dashboards, alerts, and data sources export as JSON/YAML and can be provisioned from files - but migration still depends on which data sources and plugins you used, and panel-level query logic does not always translate to other tools.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft dashboard descriptions and flag metric anomalies for review when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can generate and update dashboards from a JSON template (new service onboarded, new environment) and provision them via the HTTP API or file-based provisioning, and it can draft or tune alert rules and annotate incidents - all when scoped to a specific folder and service account with limited permissions. Grafana's API plus dashboard-as-code makes these well-suited to automation.
 
-Human approval trigger: require approval before changing canonical metric definitions or deleting dashboards. That boundary keeps Grafana useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to sign off before an agent changes or deletes canonical "golden signal" dashboards, edits production alert rules that page on-call, or modifies data-source credentials. A wrong alert change is a silent operational incident; a wrong data-source change can expose or break access to live systems.
 
-Audit and recovery: review query history, dashboard versions, data-source permissions, and exports. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: Grafana keeps dashboard version history (you can diff and roll back individual dashboards via the Dashboard Versions API), and RBAC plus service accounts scope what an agent can touch. Audit logging of admin actions is an Enterprise/Cloud feature, so on OSS self-hosting your audit trail is thinner - back it with database snapshots and Git-versioned provisioning files. After a bad run, roll back the dashboard version, restore alert rules from Git, and rotate the service-account token.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate to strong for config-as-code automation (dashboards, alerts, provisioning) thanks to a mature API, RBAC, and service accounts - but tighten audit logging and scope service-account permissions before letting an agent write to production observability.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Grafana Cloud is operated by Raintank, Inc. dba Grafana Labs, a US company incorporated in Delaware with HQ in New York; a UK subsidiary (GRAFANA LABS LTD., Companies House 10856224) exists, but treat the cloud service as a US vendor with US-transfer terms.
+- **EU data region:** Grafana Cloud offers explicit EU regions - Germany (eu-central-1), Ireland (eu-west-1), Sweden (eu-north-1), Netherlands (westeurope), and Belgium (europe-west1), plus Switzerland and UK. The region is fixed when you create a stack and cannot be changed in place, so choose it deliberately. Self-hosting keeps everything in infrastructure you control.
+- **DPA:** publicly available and pre-signed at grafana.com/legal/data-processing-agreement/ - no sales call required to read it.
+- **Subprocessor list:** published at grafana.com/legal/list-of-subprocessors/, with a subscription mechanism for change notifications.
+- **Most important diligence action:** decide self-host versus Cloud on residency grounds. If EU residency matters, either self-host in your own EU infrastructure or pick an EU Cloud region and read the DPA's cross-border transfer terms - Grafana states some personal data may transfer to the US even for EU stacks.
 
-Diligence action: before using Grafana with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands but makes your team responsible for backups, patching, and access reviews.
 
 ## Alternatives
 
-- Compare with other bi and dashboards tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Grafana adds more platform surface than the workflow needs.
+- [Apache Superset](/tools/apache-superset/) - if you want self-hostable business intelligence and SQL exploration rather than operational observability dashboards.
+- [Cube](/tools/cube/) - if your real need is a governed semantic/metrics layer feeding analytics, not live infrastructure monitoring.
+- Prometheus + a hosted observability SaaS - if you want the same live-metrics workflow but prefer a fully managed alternative when in-house ops capacity is the bottleneck.
+- See the [scoring methodology](/methodology/) behind these judgments.
