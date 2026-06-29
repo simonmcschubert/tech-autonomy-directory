@@ -3,22 +3,22 @@ vendor_id: vendor_librechat
 name: LibreChat
 slug: librechat
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://www.librechat.ai
 pricing_url: https://www.librechat.ai
 license: MIT
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_librechat_overview_2026_06
+  notes: danny-avila/LibreChat has roughly 40k GitHub stars and 300+ contributors with weekly releases; founder Danny Avila and team were acquired by ClickHouse (San Francisco) in November 2025, with the project staying MIT-licensed and open source.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Conversations export as JSON, Markdown, plain text, or screenshots, and import from LibreChat/ChatGPT/Chatbot UI; the durable data store is your own MongoDB plus the file store (local or S3), so a real backup means dumping MongoDB and the file store, not just exporting chats. Test a restore.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting keeps user accounts, chat logs, and config in your own MongoDB and file store, so residency is your infrastructure choice; note that connected model providers (OpenAI, Anthropic, etc.) receive prompt data in their own regions unless you use EU-hosted or local models.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Configuration lives in version-controllable .env and librechat.yaml files and data lives in MongoDB plus a local or S3 file store, so the deployment is portable; backups and restore are entirely the operator's responsibility when self-hosting.
+  sovereignty_notes: The MIT license and self-hosting give real control over the application and its data, but the buyer owns hosting, upgrades, backups, and access reviews, and every connected model provider is a separate data-flow and diligence question.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
-  sandbox_environment: unknown
+  oauth_support: true
+  granular_permissions: true
+  audit_logs: false
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
-    - webhooks
+    - mcp
+    - actions

@@ -3,22 +3,22 @@ vendor_id: vendor_keila
 name: Keila
 slug: keila
 status: active
-published: false
+published: true
 primary_category_id: category_email_marketing
 secondary_category_ids: []
 homepage_url: https://www.keila.io
-pricing_url: https://www.keila.io
+pricing_url: https://www.keila.io/pricing/
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2021
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: true
+  details: Keila states discounts may be available for open-source projects and nonprofits on request; contact support to confirm terms.
+  source_id: source_keila_overview_2026_06
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_keila_overview_2026_06
+  notes: pentacent/keila has roughly 2.1k GitHub stars and ~55 releases (latest v0.30.2, Jun 2026); a small but actively maintained Elixir project announced on the Elixir Forum in Feb 2021. Run by a small bootstrapped German company (Keila GmbH), not a large vendor.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Contacts import and export as CSV; the JSON:API also returns contacts, campaigns, segments, forms, senders, and templates programmatically. Self-hosting via the official Docker image (Postgres-backed) means full database-level export is possible. Still test a full restore on real subscriber and consent data.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Keila Cloud runs entirely on EU infrastructure (Hetzner in Germany, Scaleway in France, AWS EMEA); self-hosting lets the buyer choose any EU-controlled environment.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: CSV contact export plus full JSON:API access make subscriber and campaign data portable; self-hosting gives Postgres-level backup control. Managed-cloud backup/restore guarantees are not publicly documented, so confirm RPO/RTO if you rely on the hosted service.
+  sovereignty_notes: Keila Cloud is operated by a German GmbH on EU-only infrastructure with named subprocessors and a referenced DPA, which is a strong sovereignty starting point. Self-hosting shifts hosting, upgrades, backups, and deliverability operations to the buyer; the AGPL license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks

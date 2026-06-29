@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_papercups
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Papercups
-summary: A draft profile for open-source live chat and customer messaging, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Small teams testing controlled customer chat workflows.
-avoid_if: Teams needing mature omnichannel support operations.
+summary: An MIT-licensed, self-hostable live-chat and customer-messaging tool positioned as an Intercom alternative, now in maintenance mode, assessed for European SMBs through control, recovery, and agent-governance trade-offs.
+best_for: Small teams that want a self-hosted live-chat widget they fully own and are comfortable maintaining an Elixir/PostgreSQL stack themselves.
+avoid_if: Teams that need an actively developed, supported, omnichannel support platform or cannot run their own infrastructure.
 permalink: false
 source_ids:
   - source_papercups_overview_2026_06
@@ -17,58 +17,65 @@ seo:
   primary_query: Papercups review
   secondary_queries:
     - Papercups open source review
-    - Papercups for small business
-    - Papercups self hosted
+    - Papercups self hosted live chat
+    - Papercups Intercom alternative
   search_intent: comparison
   target_question: Is Papercups a good customer support tool for European SMBs?
   direct_answer: >-
-    Papercups is a draft shortlist candidate for European SMBs evaluating customer support with more operational control. It can fit small teams testing controlled customer chat workflows, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Papercups is an MIT-licensed, self-hostable live-chat widget pitched as an open-source Intercom alternative. It fits small European teams that want to own their chat data on EU infrastructure and can run an Elixir/PostgreSQL stack. The decisive catch is that the project is in maintenance mode, so expect bug fixes only, no new features, and plan to own upgrades and forks yourself.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Papercups is a draft customer support candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Papercups is an MIT-licensed, self-hostable live-chat tool for embedding a customer chat widget on your site. It fits self-hosting teams that want data ownership on EU infrastructure, but it is in maintenance mode, so treat it as a stable-but-frozen base, not a growing platform.
   follow_up_questions:
     - What is Papercups best for?
+    - Is Papercups still maintained?
     - Is Papercups self-hostable and suitable for European SMBs?
     - What should a buyer verify before using Papercups with personal data?
 ---
 
 ## Short Answer
 
-Papercups is a useful draft candidate for teams that want more control over customer support than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Papercups is an MIT-licensed live-chat and customer-messaging tool you embed as a widget on your website, built in Elixir/Phoenix on PostgreSQL and pitched since its 2020 Y Combinator launch as a self-hostable Intercom alternative for teams with privacy concerns about sending customer data to a third party. For a European SMB, the appeal is concrete: run it on your own EU infrastructure and the conversation data stays in an environment you control.
 
-For a small European operator, the practical question is whether Papercups is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+The decisive catch is the project's own status. The repository is explicitly "in maintenance mode": the team accepts pull requests and major bug fixes but plans no major new features. With roughly 6,100 GitHub stars it has a real but modest community. Treat Papercups as a stable, frozen base you adopt with eyes open, not a platform that will keep pace with omnichannel incumbents.
 
 ## Best For
 
-Small teams testing controlled customer chat workflows. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Small European teams that want a self-hosted live-chat widget they fully own and are comfortable running themselves. If you can stand up Docker and PostgreSQL, embed the widget, and connect Slack or Mattermost so agents reply from where they already work, Papercups gives you a genuine data-ownership story for website chat without a per-seat SaaS bill.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the open-source build is free to self-host under the MIT license. A managed cloud at app.papercups.io has existed (historically a free tier plus paid tiers around $34 and $94 per month), but the public pricing page returned a 404 at review time, which is consistent with maintenance mode. If you need the hosted option, confirm current plans, numbers, and that it is still sold before committing. The honest default here is self-hosting, where your real cost is your own hosting, upgrades, and admin time.
 
 ## Avoid If
 
-Teams needing mature omnichannel support operations. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need an actively developed, vendor-supported, multi-channel support suite. A frozen feature set means no roadmap for new channels, AI triage, or reporting depth, and a thin core team means slow security and dependency patching. If a CVE lands in a dependency, you may be the one shipping the fix. Avoid Papercups when nobody on your side can own the Elixir/PostgreSQL stack, security updates, and restore testing.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium to high. Self-hosting means servers, upgrades, monitoring, and backups are your job. Lock-in is moderate: there is a REST API and webhooks for programmatic access, but no documented one-click full-account export, so your practical export and restore path is PostgreSQL-level backups. Test that path before you depend on it.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft ticket summaries and route tickets by topic and urgency when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can draft suggested replies and canned responses for an agent to review, and triage incoming conversations by topic and priority (assign, tag, prioritize) using the REST API. The webhook stream lets an agent react to new conversations and messages in near real time. Keep early automation in draft or queue mode rather than letting an agent send directly.
 
-Human approval trigger: require approval before sending customer replies or closing complaint tickets. That boundary keeps Papercups useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to approve before an agent sends a customer-facing reply or closes a complaint conversation. That single boundary keeps Papercups useful for acceleration without letting an agent create a silent support incident in front of customers.
 
-Audit and recovery: review conversation logs, changed statuses, macros, and escalation history. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: conversation and message history is your audit trail; pair it with database-level logging on your self-hosted instance. After a bad agent run, identify the affected conversations and statuses, restore from a tested PostgreSQL backup where records were corrupted, and tighten the agent's API key scope before re-enabling the workflow.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate for reply-drafting and triage assistance, but limited for autonomous production action. The API and webhooks are usable building blocks, but permission granularity, sandboxing, and recovery all depend on the deployment you build and maintain. There is no MCP support.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Papercups, Inc. is a US company (Y Combinator S20, founders San Francisco-based). No EU establishment was found. The software itself is MIT-licensed and community-maintainable.
+- **EU data region:** self-hosting on your own EU infrastructure (Docker, or your own Heroku/AWS region) keeps data in an environment you control. The managed cloud at app.papercups.io runs on US infrastructure; treat it as a US transfer.
+- **DPA:** no public Data Processing Agreement was found at review time. If you use the managed cloud, request one before handling personal data; for self-hosting, you are the controller and operator.
+- **Subprocessor list:** not published. Confirm with any host or support vendor you contract.
+- **Most important diligence action:** decide self-hosted versus cloud first. If residency matters, self-host on EU infrastructure and own backups, patching, and access reviews; if you use the cloud, get the DPA, subprocessor list, and data region in writing, and verify the service is still actively offered.
 
-Diligence action: before using Papercups with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance, security, or sovereignty. Self-hosting puts residency and access in your hands but makes your team responsible for upgrades, patching, backups, and restore tests.
 
 ## Alternatives
 
-- Compare with other customer support tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Papercups adds more platform surface than the workflow needs.
+- [Chatwoot](/tools/chatwoot/) — an actively developed open-source customer-engagement platform with broader omnichannel support, a better fit when you want self-hosting plus a living roadmap.
+- [Crisp](/tools/crisp/) — a managed live-chat and inbox option when admin capacity is the real bottleneck and you would rather buy support than run a stack.
+- [Help Scout](/tools/help-scout/) — a mature hosted shared-inbox and help-desk product if reliability and support track record matter more than self-hosting.
+- See the [scoring methodology](/methodology/) behind these judgments.

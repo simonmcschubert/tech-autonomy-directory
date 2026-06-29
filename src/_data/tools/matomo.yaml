@@ -3,22 +3,22 @@ vendor_id: vendor_matomo
 name: Matomo
 slug: matomo
 status: active
-published: false
+published: true
 primary_category_id: category_web_analytics
 secondary_category_ids: []
 homepage_url: https://matomo.org
-pricing_url: https://matomo.org
+pricing_url: https://matomo.org/pricing/
 license: GPL-3.0-or-later
-launch_year: unknown
+launch_year: 2007
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_matomo_overview_2026_06
+  notes: Matomo (the renamed Piwik project, started 2007) reports use on more than 1,400,000 websites and the matomo-org/matomo repo has roughly 21.6k GitHub stars; it is the leading open-source alternative to Google Analytics.
 hosting_model:
   - cloud
   - on_premise
@@ -30,33 +30,33 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Reporting API returns any report in CSV, TSV, XML, JSON, HTML, or RSS; Management APIs create/update/delete sites, users, goals, segments, and more; self-hosted gives full raw-data and database export. Test that exports plus config rebuild a working instance before relying on them.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Matomo Cloud is hosted on AWS in Frankfurt with backups in Dublin (per Cloud DPA v3.0, Oct 2025); self-hosting lets you place data in any EU infrastructure you choose.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Standard export formats (CSV/TSV/XML/JSON) plus Management APIs and, for self-hosting, full database/raw-data export keep data portable; Cloud includes daily backups, but self-hosted backup and restore are the buyer's responsibility.
+  sovereignty_notes: Cloud keeps data in EU AWS regions under a public DPA, while self-hosting maximizes control but transfers hosting, upgrades, backups, and security operations to the buyer; the GPL license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
   oauth_support: unknown
-  granular_permissions: partial
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: true
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:

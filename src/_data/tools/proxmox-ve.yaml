@@ -3,25 +3,25 @@ vendor_id: vendor_proxmox_ve
 name: Proxmox VE
 slug: proxmox-ve
 status: active
-published: false
+published: true
 primary_category_id: category_infrastructure_hosting
 secondary_category_ids: []
 homepage_url: https://www.proxmox.com/en/proxmox-virtual-environment
-pricing_url: https://www.proxmox.com/en/proxmox-virtual-environment
+pricing_url: https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2008
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_proxmox_ve_overview_2026_06
+  notes: Proxmox cites more than 1.6 million hosts worldwide and customers in over 140 countries; first public release was April 2008, and the vendor is a long-standing default in the European self-hosted virtualization market, especially since the VMware acquisition by Broadcom drove migrations.
 hosting_model:
-  - cloud
   - on_premise
+  - cloud
 hosting_regions:
   - eu_optional
 open_source: true
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: VMs and containers back up as full archives via vzdump (.vma / .tar with config), restorable with qmrestore and pct restore for portable migration between hosts; the full REST API exposes VM, backup, storage, and cluster operations. No native CSV export of inventory; config lives in plain-text files under /etc/pve.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted on hardware or a host the buyer chooses, so residency is entirely under the operator's control; the vendor's own website/account data is stored on Proxmox servers in the EU (Austria)
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: vzdump full backups plus qmrestore/pct restore and plain-text config under /etc/pve make VMs, containers, and cluster config portable between Proxmox hosts; migration off Proxmox to another hypervisor still requires disk-image conversion and reconfiguration.
+  sovereignty_notes: AGPLv3 software with no required subscription gives strong practical control, but the buyer owns hardware, hosting, upgrades, patching, backup discipline, and restore testing; the license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
-  reversible_actions: partial
+  oauth_support: false
+  granular_permissions: true
+  audit_logs: true
+  sandbox_environment: partial
+  bulk_actions: true
+  reversible_actions: true
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
+    - cli
     - webhooks

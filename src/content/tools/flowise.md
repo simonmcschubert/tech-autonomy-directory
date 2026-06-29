@@ -69,7 +69,7 @@ Agent readiness verdict: adequate for scoped, self-hosted prototyping and intern
 - **Vendor jurisdiction:** FlowiseAI Inc., a Delaware corporation headquartered in Beaverton, Oregon, USA, with Terms governed by Delaware law. The project was acquired by Workday, Inc. (also US) in August 2025. Treat the managed cloud as a US vendor.
 - **EU data region:** none documented for Flowise Cloud — all cloud data is stored in AWS US East 1, with Standard Contractual Clauses cited for transfers. To keep data in the EU, self-host the community edition on EU infrastructure you control.
 - **DPA:** no public Data Processing Agreement was found at review time. Request one in writing before using Flowise Cloud with personal data.
-- **Subprocessor list:** no dedicated public list found; the privacy policy names service providers such as Stripe, PostHog, and hosting providers. Ask for the current subprocessor list for the cloud plan.
+- **Subprocessor list:** no dedicated standalone list found; the [privacy policy](https://flowiseai.com/privacy) names service providers such as Stripe, PostHog, Google Analytics, and unnamed hosting providers. Ask for the complete, current subprocessor list for the cloud plan.
 - **Most important diligence action:** if data residency matters, self-host on your own EU infrastructure rather than using the cloud; if you must use Flowise Cloud, get the DPA, subprocessor list, and US-region implications in writing, and remember that any model or tool you connect is itself a processor that needs its own review.
 
 This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands but makes your team responsible for backups, key management, patching, and access reviews.

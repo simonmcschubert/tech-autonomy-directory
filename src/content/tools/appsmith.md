@@ -49,7 +49,7 @@ Appsmith is an open-source low-code platform for building internal tools: admin 
 
 ## Best For
 
-Teams with at least some technical capacity that want to build internal admin panels and operational dashboards over data they already hold: an order-lookup tool over your Postgres, a refund-approval screen over your billing API, a support console over your CRM. Self-hosting keeps both the app and the data it touches inside infrastructure you control, which is the genuine reason to pick Appsmith over a hosted no-code builder. With roughly 40,000 GitHub stars it has the largest open-source community in this category, so help and examples are easy to find.
+Teams with at least some technical capacity that want to build internal admin panels and operational dashboards over data they already hold: an order-lookup tool over your Postgres, a refund-approval screen over your billing API, a support console over your CRM. Self-hosting keeps both the app and the data it touches inside infrastructure you control, which is the genuine reason to pick Appsmith over a hosted no-code builder. With roughly 40,000 GitHub stars and over 7,000 reported companies using it, Appsmith has the largest open-source community in this category, so help and examples are easy to find.
 
 Pricing signal: the self-hosted open-source build is free with unlimited users. Appsmith Cloud is free for up to five users; the Business plan is $15 per user per month (this is the tier that unlocks audit logs, custom roles, and granular access control); Enterprise is roughly $2,500 per month for 100 users and adds SAML/OIDC SSO, SCIM, an air-gapped edition, and managed hosting. The free licence is a control signal, not proof of low total cost once you price your own hosting and admin time.
 
@@ -73,7 +73,7 @@ Agent readiness verdict: adequate. Appsmith exposes API and webhook surfaces, gr
 
 - **Vendor jurisdiction:** United States. The privacy policy is operated by Appsmith Inc., San Francisco, California; the open-source project is developed by Appsmith Software Private Limited in Bangalore, India. Treat the managed cloud as a non-EU vendor.
 - **EU data region:** controlled by you when self-hosted, since data stays wherever you deploy. Appsmith Cloud has no publicly documented EU data region, so confirm where cloud workspaces are hosted before committing.
-- **DPA:** no public Data Processing Agreement was found at review time; the privacy policy says the processor list may be requested from the owner. Request a DPA before using the managed cloud with personal data.
+- **DPA:** no public Data Processing Agreement was found at review time; the privacy policy says the processor list may be requested from the owner. The vendor states it is SOC 2 Type II compliant, which is a security signal, not a GDPR DPA. Request a signed DPA before using the managed cloud with personal data.
 - **Subprocessor list:** not published; available on request per the privacy policy. Ask for the current list for the cloud or managed-hosting plan.
 - **Most important diligence action:** if residency matters, self-host in your own EU infrastructure; if you use the cloud, get the DPA, subprocessor list, and data region in writing first, and confirm your backup and restore procedure actually works.
 

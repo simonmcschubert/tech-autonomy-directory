@@ -27,7 +27,7 @@ seo:
   last_updated: 2026-06-29
 aeo:
   answer_summary: >-
-    Apache Superset is a mature, Apache-2.0 BI platform (an ASF top-level project, ~73k GitHub stars) that visualizes data from your own databases. It fits data-capable European SMBs that can self-host or pay for Preset Cloud, but it is operationally heavy and pure self-hosting comes with no vendor DPA.
+    Apache Superset is a mature, Apache-2.0 BI platform (an ASF top-level project, ~73k GitHub stars) that visualizes data from your own databases and now ships a built-in, RBAC-aware MCP server for AI agents. It fits data-capable European SMBs that can self-host or pay for Preset Cloud, but it is operationally heavy and pure self-hosting comes with no vendor DPA.
   follow_up_questions:
     - What is Apache Superset best for?
     - Is Apache Superset free and self-hostable?
@@ -55,20 +55,20 @@ Setup burden is medium to high for self-hosting: container orchestration, a meta
 
 ## Agent Fit
 
-Delegatable actions: an agent can export the full set of dashboards and chart definitions to versioned YAML on a schedule (a real backup and review surface), and it can create or update scheduled email/Slack alerts and reports through Superset's report-schedule API when thresholds and recipients are pre-approved. Both are read-or-additive operations against definitions, not against your source data.
+Delegatable actions: an agent can export the full set of dashboards and chart definitions to versioned YAML on a schedule (a real backup and review surface), and it can create or update scheduled email/Slack alerts and reports through Superset's report-schedule API when thresholds and recipients are pre-approved. Both are read-or-additive operations against definitions, not against your source data. Superset 6.x also ships a built-in MCP server exposing roughly 20 tools (list dashboards, query datasets, execute SQL, create charts) to MCP clients; usefully, it enforces the same role-based access control as the UI, so an agent never sees more than its Superset role allows.
 
 Human approval trigger: require a person to sign off before an agent changes a dataset's SQL or metric definitions, edits database connection credentials, or deletes a dashboard. A wrong metric definition silently propagates a false number across every chart that uses it, which is exactly the kind of quiet incident you do not want an agent to cause unattended.
 
 Audit and recovery: Superset exposes query history, the security-roles API, and dashboard/chart definitions you can diff against a prior YAML export. After a questionable run, compare current definitions to the last good export, re-import the affected assets, manually reconfirm roles (they do not travel in the export), and tighten the agent's database permissions before re-enabling it. Note that fine-grained, tamper-evident audit logging is an Enterprise/managed feature rather than a self-host default.
 
-Agent readiness verdict: adequate. The REST API and YAML export give an agent real, reversible surfaces for backup and report management, but limited audit logging on the open-source build and the manual-role gap mean you should keep agents to scoped, additive tasks rather than production-write delegation.
+Agent readiness verdict: adequate, and rising. The REST API, the RBAC-aware MCP server, and YAML export give an agent real, reversible surfaces for querying, backup, and report management, but limited audit logging on the open-source build and the manual-role gap mean you should still keep agents to scoped, additive tasks rather than unattended production-write delegation.
 
 ## GDPR And Data Handling
 
 - **Vendor jurisdiction:** Apache Superset is a vendor-neutral project of The Apache Software Foundation, a US non-profit; there is no single company to contract with for the self-hosted build. The dominant managed option, Preset, is a US company (San Francisco).
 - **EU data region:** self-hosting lets you keep both Superset and its metadata in EU infrastructure you control; your business data stays in your own connected databases either way. On Preset Cloud an EU region (AWS EU North 1, Stockholm) is offered, but multi-region support starts on the paid Professional plan and the region is a per-workspace choice, not the default, so set it explicitly. Preset states it is SOC 2 Type 2 attested.
 - **DPA:** not applicable to pure self-hosting (you are the processor). On Preset Cloud, request the DPA before processing personal data; it is not published openly at review time.
-- **Subprocessor list:** Preset publishes a subprocessor list (PDF, last updated 2 April 2026); for self-hosting your subprocessors are whatever cloud and tools you choose.
+- **Subprocessor list:** Preset publishes a current subprocessor list (PDF on preset.io); for self-hosting your subprocessors are whatever cloud and tools you choose.
 - **Most important diligence action:** decide the deployment model first. If residency matters and you self-host, keep Superset and its metadata DB in EU infrastructure; if you use Preset Cloud, pin the Stockholm EU region and get the DPA and current subprocessor list in writing before connecting production data.
 
 This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands but makes your team responsible for backups, patching, and access reviews; the managed cloud shifts operations to a US vendor whose terms you must verify.

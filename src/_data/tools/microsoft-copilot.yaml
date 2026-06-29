@@ -3,22 +3,22 @@ vendor_id: vendor_microsoft
 name: Microsoft Copilot
 slug: microsoft-copilot
 status: active
-published: false
+published: true
 primary_category_id: category_ai_productivity
 secondary_category_ids: []
 homepage_url: https://www.microsoft.com/microsoft-copilot
 pricing_url: https://www.microsoft.com/microsoft-365/copilot
 license: proprietary
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
   available: unknown
-  details: null
+  details: Microsoft offers nonprofit pricing on many Microsoft 365 plans; confirm whether the Copilot add-on qualifies for your tenant.
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_microsoft_copilot_overview_2026_06
+  notes: Microsoft reported crossing roughly 20 million paid Microsoft 365 Copilot enterprise seats by its FY26 Q3 close, with more than 2 million organisations licensed; among the largest deployed assistants in the Microsoft 365 base, though independent surveys suggest only 20-30% of licensed seats are used weekly.
 hosting_model:
   - cloud
 hosting_regions:
@@ -39,18 +39,28 @@ integrations:
 data_export:
   csv: partial
   api: partial
-  notes: Copilot operates within Microsoft 365 data and compliance; portability is tied to the Microsoft ecosystem.
+  notes: Copilot itself stores no separate document corpus; it operates on Microsoft 365 content, so export depth equals your underlying Microsoft 365 export (mailbox, SharePoint, OneDrive). Copilot interaction history (prompts/responses) is retained in Exchange and exportable via Microsoft Purview Content Search and the Office 365 Management/Teams Export APIs; users can delete their own activity history.
+sovereignty:
+  data_residency_notes: For EU customers Microsoft 365 Copilot is an EU Data Boundary service and a covered workload under Microsoft Product Terms data-residency commitments (Advanced Data Residency / Multi-Geo) since 1 March 2024. EU traffic stays within the EU Data Boundary, but worldwide-capacity routing and Anthropic models are out of scope; new tenants since March 2026 may have Flex Routing enabled by default, which can send data outside the EU.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Portability is the Microsoft 365 portability story, not a separate Copilot one - content stays in Exchange, SharePoint, and OneDrive and exports through those tools. Copilot adds no proprietary store, but the assistant capability and configuration are not portable off Microsoft 365.
+  sovereignty_notes: Strong contractual and tooling controls (EU Data Boundary, Purview, sensitivity labels, Customer Lockbox), but US parent jurisdiction and out-of-boundary LLM routing (worldwide capacity, Anthropic subprocessor) mean residency depends on tenant configuration; review and disable Flex Routing if strict EU residency is required.
 agent_operability:
   api_quality: partial
   webhook_support: partial
   oauth_support: true
-  granular_permissions: partial
-  audit_logs: partial
+  granular_permissions: true
+  audit_logs: true
   sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
   natural_language_interface: strong
-  mcp_support: unknown
+  mcp_support: partial
   automation_surfaces:
     - api
+    - graph_connectors
+    - agents

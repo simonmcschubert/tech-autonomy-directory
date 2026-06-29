@@ -43,7 +43,7 @@ Duplicati is a free, open-source backup client that encrypts your files with AES
 
 Small European teams that want encrypted, self-managed backups without surrendering data to a proprietary SaaS default. The client runs on Windows, macOS, Linux, and Docker, encrypts locally before upload, and lets you target an EU-region S3 bucket or your own hardware. Because the storage format uses standard AESCrypt and zip volumes, you can recover files even without a working Duplicati install, which is exactly the property you want from a backup tool.
 
-Pricing signal: the backup client is free and open source under the MIT license, with no machine limit. The optional Duplicati Portal monitoring service is free for up to 2 machines; Pro runs about $2-$2.50 per machine/month (up to 100 machines) and adds missed-backup alerts, remote management, and 3-year retention; Enterprise starts at $3 per machine/month with a 10-machine minimum and adds SSO with MFA and agent-based deployment. The free licence keeps software cost near zero, but the real spend is your destination storage plus the admin time to run and test it.
+Pricing signal: the backup client is free and open source under the MIT license, with no machine limit. The optional hosted monitoring service (branded Duplicati Console, formerly Portal) is free for up to 2 machines with the last 200 backups visible; Pro runs about $2-$2.50 per machine/month (up to 100 machines) and adds missed-backup alerts, remote management, AI backup analysis, and 3-year retention; Enterprise starts at $3 per machine/month with a 10-machine minimum and adds SSO with MFA and agent-based deployment. A separate Microsoft 365 / Google Workspace backup add-on runs about $0.50 per user/month. The free licence keeps software cost near zero, but the real spend is your destination storage plus the admin time to run and test it.
 
 ## Avoid If
 
@@ -59,14 +59,14 @@ Human approval trigger: require a person to sign off before deleting a backup se
 
 Audit and recovery: Duplicati logs each job result and can push structured results over HTTP to your monitoring; after a questionable run, review the job logs, the remote volume list on the destination, and the last successful restore test, then restore from a known-good backup before re-enabling automation. Because the format is recoverable with standalone tooling, you have a rollback path that does not depend on Duplicati's own state being intact.
 
-Agent readiness verdict: adequate for monitoring, alerting, and triggering predefined jobs through the REST API and HTTP reporting; limited for destructive operations, which belong behind human approval. Treat the Portal's AI analysis as a reporting aid, not as agent governance.
+Agent readiness verdict: adequate for monitoring, alerting, and triggering predefined jobs through the REST API and HTTP reporting; limited for destructive operations, which belong behind human approval. Treat the Console's AI backup analysis as a reporting aid, not as agent governance.
 
 ## GDPR And Data Handling
 
-- **Vendor jurisdiction:** Duplicati Inc. is a Delaware-incorporated US company (established March 2024, San Francisco address); the open-source client is MIT-licensed. Treat the hosted Portal as a US vendor.
-- **EU data region:** backup contents go wherever you point the destination, so you can keep them in an EU bucket or on your own hardware. The hosted Portal stores monitoring metadata and its region is not publicly documented, so confirm it before sending fleet data there.
-- **DPA:** no public Data Processing Agreement was found at review time. Self-hosting the client needs none, but request one from Duplicati Inc. before using the Portal, and from your storage provider for the backup destination itself.
-- **Subprocessor list:** not published for the Portal. Ask for the current list before relying on the hosted service.
+- **Vendor jurisdiction:** Duplicati Inc. is a Delaware-incorporated US company (established March 2024, San Francisco address, backed by Open Core Ventures); the open-source client is MIT-licensed. Treat the hosted Duplicati Console (formerly Portal) as a US vendor.
+- **EU data region:** backup contents go wherever you point the destination, so you can keep them in an EU bucket or on your own hardware. The hosted Console stores monitoring metadata and its region is not publicly documented, so confirm it before sending fleet data there.
+- **DPA:** no public Data Processing Agreement was found at review time. Self-hosting the client needs none, but request one from Duplicati Inc. before using the hosted Console, and from your storage provider for the backup destination itself.
+- **Subprocessor list:** not published for the hosted Console. Ask for the current list before relying on the hosted service.
 - **Most important diligence action:** decide your destination first. If residency matters, back up to an EU-region storage provider (with that provider's DPA) or your own infrastructure, hold the encryption key yourself, and skip or scope the US-hosted Portal accordingly.
 
 This is not legal advice and does not certify GDPR compliance. Self-managing backups puts residency and key custody in your hands but also makes your team responsible for restore testing, retention, and access reviews.

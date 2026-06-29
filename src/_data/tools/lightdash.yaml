@@ -3,22 +3,22 @@ vendor_id: vendor_lightdash
 name: Lightdash
 slug: lightdash
 status: active
-published: false
+published: true
 primary_category_id: category_bi_dashboards
 secondary_category_ids: []
 homepage_url: https://www.lightdash.com
-pricing_url: https://www.lightdash.com
+pricing_url: https://www.lightdash.com/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2021
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_lightdash_overview_2026_06
+  notes: lightdash/lightdash has roughly 5.9k GitHub stars; the company (Telescope Technology Limited) raised an $11M Series A led by Accel in October 2024 ($19.4M total). Positioned as the open-source Looker alternative for dbt teams; smaller and younger than mainstream BI suites.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,37 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Charts and results export to CSV and Excel, and dashboards/charts schedule to Slack, email, and Google Sheets; a full REST API plus the lightdash CLI manage content as code. The metric layer itself lives in your dbt project (version-controlled YAML), so the definitions are portable independent of Lightdash.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Cloud is hosted on Google Cloud with EU and North American regions; Cloud Pro users can choose an EU deployment, Enterprise can request a region. Self-hosting keeps everything in infrastructure you control. Lightdash does not cache or store query results in either case.
+  dpa_status: on_request
+  subprocessor_status: on_request
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Because metrics and dimensions are defined in dbt YAML in your own git repo, the semantic layer is fully portable; dashboards/charts are managed via API/CLI as code. Self-hosting controls backups; managed-cloud restore guarantees are not publicly documented.
+  sovereignty_notes: Lightdash is a query/BI layer over your existing data warehouse, so the warehouse (BigQuery, Snowflake, Postgres, Redshift, etc.) remains the real data location and sovereignty boundary, not Lightdash itself. The license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
+    - cli
+    - mcp
     - webhooks

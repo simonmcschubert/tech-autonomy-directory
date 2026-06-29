@@ -73,7 +73,7 @@ This is not legal advice and does not certify GDPR compliance. Self-hosting puts
 
 ## Alternatives
 
-- GitLab — a heavier, self-hostable DevOps platform if you need built-in security scanning, deep CI/CD, and enterprise admin, at the cost of more operational weight than Forgejo.
+- [GitLab Community Edition](/tools/gitlab-community-edition/) — a heavier, self-hostable DevOps platform if you need built-in security scanning, deep CI/CD, and enterprise admin, at the cost of more operational weight than Forgejo.
 - Gitea — the project Forgejo forked from, very similar in feel; choose it only after weighing its for-profit governance against Forgejo's nonprofit, EU-based stewardship.
 - [Docker](/tools/docker/) and a self-managed stack underneath whichever forge you pick, since the real ownership question is who runs the host, not just which Git server you choose.
 - See the [scoring methodology](/methodology/) behind these judgments.

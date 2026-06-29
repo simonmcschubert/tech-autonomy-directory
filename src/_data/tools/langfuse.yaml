@@ -3,22 +3,22 @@ vendor_id: vendor_langfuse
 name: Langfuse
 slug: langfuse
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://langfuse.com
-pricing_url: https://langfuse.com
+pricing_url: https://langfuse.com/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2022
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_langfuse_overview_2026_06
+  notes: langfuse/langfuse has roughly 30k GitHub stars and YC W23 backing; the project was acquired by ClickHouse, Inc. in January 2026 and integrates with OpenTelemetry, LangChain, LlamaIndex, LiteLLM, and the OpenAI SDK.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: most tables support batch exports (CSV/JSON); all data is also available via a comprehensive REST API (OpenAPI spec, Postman collection) and typed Python and JS/TS SDKs; dedicated export paths exist for fine-tuning datasets. Self-hosting runs the same stack as Langfuse Cloud, but test restore from your own ClickHouse/Postgres backups before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Langfuse Cloud offers a dedicated EU region (eu-west-1, Ireland) alongside US and Japan; self-hosting lets the buyer place data anywhere, including EU infrastructure they control.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Batch exports, full REST API, and typed SDKs make trace, prompt, evaluation, and dataset data portable; self-hosting controls backups via the underlying Postgres and ClickHouse stores, but Langfuse does not publish managed-cloud restore RTO/RPO guarantees on lower tiers.
+  sovereignty_notes: The MIT core (everything except the ee/ enterprise modules) can be fully self-hosted, but the buyer then owns Postgres, ClickHouse, object storage, upgrades, and backups; SCIM, extended audit logs, and retention policies need a commercial Enterprise license key even when self-hosting.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp

@@ -40,9 +40,9 @@ data_export:
   api: true
   notes: The Matrix Client-Server REST API exposes rooms, messages, and account data; admins can export room history and back up the Synapse database and media store directly. There is no one-click workspace ZIP export, so portability depends on database-level backups and the API rather than a packaged export button. Test message-history and media export on real rooms before committing.
 sovereignty:
-  data_residency_notes: Self-hosting Element Server Suite (Community or Enterprise) on your own EU infrastructure keeps all data in a region you control; Element's managed cloud regional placement should be confirmed in writing per plan.
+  data_residency_notes: Self-hosting Element Server Suite (Community or Enterprise) on your own EU infrastructure keeps all data in a region you control; Element's managed cloud regional placement should be confirmed in writing per plan. The DPA names AWS, HubSpot, PostHog, Stripe, Twilio, and Zammad as subprocessors and relies on EU Standard Contractual Clauses for transfers.
   dpa_status: public
-  subprocessor_status: on_request
+  subprocessor_status: public
   export_depth: standard
   backup_recovery_signal: partial
   portability_notes: Matrix is an open federated protocol, so the homeserver database (PostgreSQL), media store, and configuration are portable between Synapse deployments and hosts; the Client-Server API allows programmatic data access. Recovery on self-hosted deployments is your responsibility and depends on tested database and media backups.

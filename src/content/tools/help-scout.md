@@ -50,7 +50,7 @@ Help Scout is an email-first helpdesk built around a shared inbox, a help centre
 
 Small European teams whose support is mostly email plus a help centre, and who want agents productive in a day rather than a quarter. The shared-inbox model treats conversations like email threads rather than tickets, which fits teams that value a human tone over queue mechanics. Docs gives you a self-service knowledge base without a separate tool, and workflows cover the common automations (assign, tag, route) without a rules engine you need to staff.
 
-Pricing signal: there is a Free plan (up to 5 users, 1 inbox, 1 Docs site), then Standard at $25, Plus at $45, and Pro at $75 per user per month (monthly billing; annual saves about 16%). Watch the cost cliffs: extra inboxes are $10/month each, extra Docs sites $20/month each, SSO/SAML is a paid add-on on Standard and Plus, the Pro plan carries a 10-seat minimum, and AI Answers (the customer-facing bot) bills usage-based at $0.75 per resolution on top of seats.
+Pricing signal: there is a Free plan (up to 5 users, 1 inbox, 1 Docs site), then Standard at $25, Plus at $45, and Pro at $75 per user per month on monthly billing (annual is about 16% cheaper). Watch the cost cliffs: extra inboxes are $10/month each, extra Docs sites $20/month each, SSO/SAML is a paid add-on on Standard and Plus but bundled into Pro, the Pro plan carries a 10-seat minimum, and AI Answers (the customer-facing bot) bills usage-based at $0.75 per resolution on top of seats after a 3-month free trial that makes the running cost easy to under-estimate.
 
 ## Avoid If
 

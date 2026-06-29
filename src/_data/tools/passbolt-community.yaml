@@ -3,22 +3,22 @@ vendor_id: vendor_passbolt_community
 name: Passbolt Community
 slug: passbolt-community
 status: active
-published: false
+published: true
 primary_category_id: category_identity_access
 secondary_category_ids: []
 homepage_url: https://www.passbolt.com
-pricing_url: https://www.passbolt.com
+pricing_url: https://www.passbolt.com/pricing/pro
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2016
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_passbolt_community_overview_2026_06
+  notes: Passbolt SA reports 50,000+ organizations and roughly 400,000 daily active users (Jan 2025 Series A), and raised an $8M Series A led by Airbridge; the open-source passbolt_api repository has roughly 6k GitHub stars and 138 releases (v5.13.0 in June 2026).
 hosting_model:
   - cloud
   - on_premise
@@ -30,28 +30,28 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Community edition supports import/export in KDBX and CSV and ships an Open API plus a CLI; self-hosting controls the encrypted database backup, but always test a full restore (including the server private key and user secret keys) before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting the Community edition keeps the encrypted vault in infrastructure the buyer chooses; the managed cloud runs in Belgium and Germany (GCP) on the Business plan and in a Luxembourg sovereign private data center on Sovereign and Enterprise plans.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: KDBX/CSV export and an Open API make credential data portable, but recovery hinges on the OpenPGP key material; losing the server key or users' private keys can make backups unrecoverable, so key escrow and restore drills matter more than format choice.
+  sovereignty_notes: Self-hosting under AGPL gives genuine control, but the buyer owns hosting, upgrades, key management, backups, and incident response; the managed cloud is run by Passbolt SA, a Luxembourg company, with an EU hosting footprint.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  oauth_support: partial
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
@@ -61,4 +61,4 @@ agent_operability:
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
+    - cli

@@ -32,21 +32,22 @@ seo:
   last_updated: 2026-06-29
 aeo:
   answer_summary: >-
-    Countly Community is a mature, AGPL-3.0, self-hosted product and web
-    analytics platform from UK vendor Countly Ltd. Self-hosting keeps
-    behavioural data in your own EU infrastructure, but you own operations, the
-    licence keeps branding restrictions, and the managed Flex cloud runs on
+    Countly Community (Lite) is a mature, AGPL-3.0, self-hosted product and web
+    analytics platform from UK vendor Countly Ltd., with a REST API and an
+    official MCP server for agents. Self-hosting keeps behavioural data in your
+    own EU infrastructure, but you own operations, the licence keeps branding
+    and non-commercial restrictions, and the managed Flex cloud runs on
     multi-region GCP.
   follow_up_questions:
     - What is Countly Community best for?
     - Is Countly Community free and open source?
-    - Where does Countly store analytics data?
+    - Does Countly have an MCP server for AI agents?
     - What should European SMBs verify before using Countly with personal data?
 ---
 
 ## Short Answer
 
-Countly Community is a self-hostable product and web analytics platform built by UK vendor Countly Ltd., now branded "Countly Lite." It tracks sessions, events, funnels, crashes, and push interactions across web, mobile, and desktop, and it stores everything in a MongoDB database you run yourself. Released first in June 2012 under AGPL-3.0 (with a modified Section 7), it is a mature project with roughly 5,900 GitHub stars and a vendor claim of around 17,000 apps and 3,000 self-hosted servers. For a European SMB, the appeal is first-party behavioural data that never leaves infrastructure you choose. The catch is the licence: Countly markets Lite as a "non-commercial" open-source build, and while any organisation can use it for its own internal analytics, you cannot offer Countly-as-a-service to customers, and you must keep Countly's branding in the UI unless you buy a commercial licence. You also own all the operations.
+Countly Community is a self-hostable product and web analytics platform built by UK vendor Countly Ltd., now branded "Countly Lite." It tracks sessions, events, funnels, crashes, and push interactions across web, mobile, and desktop, and it stores everything in a MongoDB database you run yourself. Running since roughly 2012-2013 under AGPL-3.0 (with a modified Section 7), it is a mature project with around 5,900 GitHub stars, 215-plus releases, and an official MCP server for AI agents; vendor adoption figures (around 17,000 apps and 3,000 self-hosted servers) are self-reported and worth confirming. For a European SMB, the appeal is first-party behavioural data that never leaves infrastructure you choose. The catch is the licence: Countly markets Lite as a "non-commercial" open-source build, and while any organisation can use it for its own internal analytics, you cannot offer Countly-as-a-service to customers, and you must keep Countly's branding in the UI unless you buy a commercial licence. You also own all the operations.
 
 ## Best For
 
@@ -62,13 +63,15 @@ Setup burden is medium to high: you are running a Node.js application plus Mongo
 
 ## Agent Fit
 
-Delegatable actions: an agent can pull and summarize analytics through the read and Data Export APIs (for example, generating a weekly retention-and-crash digest from defined app IDs, or flagging events whose volume deviates from a baseline), and it can draft or normalize event-and-segment definitions against an approved tracking plan. Keep the agent on scoped API keys for specific apps, and prefer draft outputs over direct dashboard edits.
+Countly publishes an official MCP server (countly-mcp-server, v1.1.0 as of December 2025) that exposes roughly 134 tools across analytics, app management, crash reporting, and infrastructure, so an agent can connect over MCP rather than hand-rolling REST calls. That is a stronger native agent surface than most analytics tools offer, but breadth cuts both ways: the same server can create, update, and delete apps and run database queries, so scope it deliberately.
 
-Human approval trigger: require a person to sign off before an agent changes tracking scripts or SDK configuration, alters data-retention or GDPR/consent settings, or deletes historical events, apps, or reports. Those actions are hard to reverse and can silently break collection or destroy history.
+Delegatable actions: an agent can pull and summarize analytics through the read and Data Export APIs or the MCP server (for example, generating a weekly retention-and-crash digest from defined app IDs, or flagging events whose volume deviates from a baseline), and it can draft or normalize event-and-segment definitions against an approved tracking plan. Keep the agent on scoped API keys for specific apps, expose only read-and-report MCP tools where you can, and prefer draft outputs over direct dashboard edits.
+
+Human approval trigger: require a person to sign off before an agent changes tracking scripts or SDK configuration, alters data-retention or GDPR/consent settings, runs raw database queries through the MCP server, or deletes historical events, apps, or reports. Those actions are hard to reverse and can silently break collection or destroy history.
 
 Audit and recovery: after a questionable run, review event and view definitions, recent dashboard and configuration changes, export jobs, and retention settings; Countly's user management and per-app keys help you see who or what touched data. Recovery on the Community edition leans on your own MongoDB backups, so a tested, recent backup plus narrowed API permissions is the real rollback path. Re-enable the workflow only after tightening the agent's key scope.
 
-Agent readiness verdict: adequate for read, reporting, and tracking-plan assistance through a documented REST API, but limited for production write delegation until you have tested the permission model, logging, and a real MongoDB restore against your deployment.
+Agent readiness verdict: adequate-to-strong for read, reporting, and tracking-plan assistance through a documented REST API and an official MCP server, but limited for production write delegation until you have tested the permission model, MCP tool scoping, logging, and a real MongoDB restore against your deployment.
 
 ## GDPR And Data Handling
 

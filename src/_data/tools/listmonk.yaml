@@ -3,22 +3,22 @@ vendor_id: vendor_listmonk
 name: Listmonk
 slug: listmonk
 status: active
-published: false
+published: true
 primary_category_id: category_email_marketing
 secondary_category_ids: []
 homepage_url: https://listmonk.app
 pricing_url: https://listmonk.app
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2020
 non_profit_discount:
   available: unknown
-  details: null
-  source_id: null
+  details: Free, self-hosted software with no licence tiers; cost is hosting and operations, not a per-seat fee.
+  source_id: source_listmonk_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_listmonk_overview_2026_06
+  notes: knadh/listmonk has roughly 21.8k GitHub stars and 41 releases (v6.2.0 in June 2026); created by Kailash Nadh and originally built to power Zerodha's high-volume email, it is a well-established self-hosted option but a single-maintainer-led project.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: CSV import is built in; a full REST API covers subscribers, lists, campaigns, and a per-subscriber export endpoint (profile, subscriptions, campaign views, link clicks). Bulk/whole-database export is via standard PostgreSQL pg_dump rather than a one-click UI button; SQL queries can segment, delete, or blocklist subscribers directly.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosted only; data lives wherever you run the binary and its PostgreSQL database, so EU residency is fully under your control if you choose EU infrastructure.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Subscribers, lists, and campaigns are in a standard PostgreSQL schema; backup and restore use ordinary pg_dump/pg_restore, and config is a single TOML file plus environment variables. Portability is good, but there is no managed restore guarantee, so the buyer owns backup scheduling and restore testing.
+  sovereignty_notes: As self-hosted FOSS with no project-run cloud, there is no third-party processor by default. Practical sovereignty depends entirely on your hosting choice, patching discipline, and backup/restore testing; the AGPL licence alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
     - webhooks

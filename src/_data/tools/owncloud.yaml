@@ -3,22 +3,22 @@ vendor_id: vendor_owncloud
 name: ownCloud
 slug: owncloud
 status: active
-published: false
+published: true
 primary_category_id: category_file_storage
 secondary_category_ids: []
 homepage_url: https://owncloud.com
-pricing_url: https://owncloud.com
-license: AGPL-3.0-only
-launch_year: unknown
+pricing_url: https://owncloud.com/pricing/
+license: Apache-2.0
+launch_year: 2010
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: partial
+  details: ownCloud advertises education/large-deployment pricing "starting at €1.85/user/year" via custom quote; no published general non-profit tier, so confirm with sales.
+  source_id: source_owncloud_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_owncloud_overview_2026_06
+  notes: Long-established file sync and share platform (original ownCloud launched 2010); the current Apache-2.0 ownCloud Infinite Scale (oCIS) repo has roughly 2k GitHub stars. ownCloud GmbH was acquired by US-based Kiteworks in November 2023; much of the original oCIS engineering team then left to found the German OpenCloud fork (Jan 2025).
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: ownCloud stores files as files; you keep them by syncing folders out via the desktop/WebDAV client or copying from the storage backend. Infinite Scale exposes WebDAV, OCS, and gRPC APIs for programmatic access. There is no single tidy account-export button, and shares/metadata/versions live in the server state, so test a full restore (files plus config) not just a file copy.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting (Community/Standard/Enterprise on-premises) keeps data in infrastructure you choose, including the EU. The managed ownCloud.online service is hosted in Germany. Note the commercial entity (ownCloud GmbH) is now owned by US-based Kiteworks, which can matter for CLOUD Act exposure even where data physically sits in the EU.
+  dpa_status: public
+  subprocessor_status: partial
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Files are plain files on disk, so file-level portability is good and migration to forks like OpenCloud is a documented path. Shares, versions, and configuration are server state that a naive file copy will not capture; back up the storage backend and config together and test a restore.
+  sovereignty_notes: Self-hosting can keep data in the EU, but the license alone is not a sovereignty verdict. The current product (Infinite Scale) is Apache-2.0 and forkable, yet the commercial vendor is US-owned; weigh that against the German managed option and the independent OpenCloud fork.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  api_quality: true
+  webhook_support: false
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
+    - webdav

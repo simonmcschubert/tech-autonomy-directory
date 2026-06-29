@@ -3,24 +3,23 @@ vendor_id: vendor_open_web_analytics
 name: Open Web Analytics
 slug: open-web-analytics
 status: active
-published: false
+published: true
 primary_category_id: category_web_analytics
 secondary_category_ids: []
 homepage_url: https://www.openwebanalytics.com
 pricing_url: https://www.openwebanalytics.com
 license: GPL-2.0-only
-launch_year: unknown
+launch_year: 2006
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_open_web_analytics_overview_2026_06
+  notes: Open-Web-Analytics/Open-Web-Analytics has roughly 2.7k GitHub stars and ~488 forks; the latest stable release is 1.8.1 (September 2024). It is a long-running but small, sponsorship-dependent project led by original author Peter Adams.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: The REST API returns JSON for reports, visits, actions, and clickstream data; there is no documented native CSV export, so a portable dataset means scripting against the API or querying the underlying MySQL database directly.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: There is no vendor SaaS; you self-host on infrastructure you choose, so EU residency is fully under buyer control via server/database location.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Data lives in a MySQL database you own, so backup/restore and export are standard database operations plus the JSON REST API; there is no one-click archive, and migrating config, modules, and custom tracking remains your responsibility.
+  sovereignty_notes: GPL-2.0 software with no managed offering means residency and access are entirely buyer-controlled, but the buyer also owns hosting, MySQL/PHP upgrades, security patching, backups, and restore testing; treat the license alone as no sovereignty guarantee.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks

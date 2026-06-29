@@ -3,22 +3,22 @@ vendor_id: vendor_mumble
 name: Mumble
 slug: mumble
 status: active
-published: false
+published: true
 primary_category_id: category_communications
 secondary_category_ids: []
 homepage_url: https://www.mumble.info
 pricing_url: https://www.mumble.info
 license: BSD-3-Clause
-launch_year: unknown
+launch_year: 2005
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_mumble_overview_2026_06
+  notes: Mature project first released in 2005 by Thorvald Natvig; the mumble-voip/mumble repository has roughly 8.1k GitHub stars and active releases (v1.5.901, May 2026). Long-standing in gaming and community-radio voice; thinner footprint as a business meetings tool.
 hosting_model:
   - cloud
   - on_premise
@@ -31,34 +31,33 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: No first-class export feature. The mumble-server stores users, channels and ACLs in a single SQLite file (mumble-server.sqlite), which you can copy as a full backup; configuration lives in mumble-server.ini. There is no message or transcript history to export because Mumble does not persist voice or store chat by default. Server state can also be read/written via the ZeroC Ice or gRPC scripting interface.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting or a self-chosen host fully determines residency; voice is real-time and not persisted, so the durable data is the small SQLite registration/ACL database, which sits wherever you run the server.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: basic
+  backup_recovery_signal: partial
+  portability_notes: Backup and restore are a file copy of mumble-server.sqlite plus mumble-server.ini; this is simple and portable but there is no managed snapshot/restore guarantee unless your host provides one. Test a restore on a clean server.
+  sovereignty_notes: The BSD-3-Clause license and self-hostable server give strong practical control, but the project ships no managed service and no legal entity to contract with; residency, backups, patching, TLS and access reviews are entirely the operator's or chosen host's responsibility.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  webhook_support: false
+  oauth_support: false
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks

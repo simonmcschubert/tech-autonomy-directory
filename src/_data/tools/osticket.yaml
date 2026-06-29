@@ -3,22 +3,22 @@ vendor_id: vendor_osticket
 name: osTicket
 slug: osticket
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://osticket.com
-pricing_url: https://osticket.com
+pricing_url: https://osticket.com/editions/
 license: GPL-2.0-only
-launch_year: unknown
+launch_year: 2003
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_osticket_overview_2026_06
+  notes: A long-running open-source helpdesk (project dates to roughly 2003); the official osTicket/osTicket GitHub repo has about 3.8k stars, 1.8k forks, and 115 releases, with v1.18.4 shipped in June 2026. Mature and still maintained, but a small modern community relative to newer support tools.
 hosting_model:
   - cloud
   - on_premise
@@ -31,34 +31,33 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: false
+  notes: The admin/agent UI exports tickets, users, and organizations to CSV, including filtered queue and saved-search exports of ticket header metadata. The self-hosted MySQL database is the real backup/migration unit (dump and restore). The official REST API does not export data; it only creates tickets.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: As self-hosted PHP/MySQL software, residency is whatever EU infrastructure you deploy on; the osTicket project does not host or access self-hosted data. Enhancesoft's managed cloud is US-operated with no documented EU region.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Data is portable via CSV exports and full MySQL dumps; restore is a standard database restore. Migration friction comes from custom fields, plugins, attachments stored on disk, and configuration that does not travel in a CSV. Test a real dump-and-restore before relying on it.
+  sovereignty_notes: Self-hosting gives full control of residency and access, but the buyer owns updates, security patching, backups, restore tests, and access reviews. The managed cloud is a US vendor (Enhancesoft, LLC) with no published DPA or EU region. Do not treat the GPL license alone as a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks

@@ -3,62 +3,62 @@ vendor_id: vendor_ollama
 name: Ollama
 slug: ollama
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://ollama.com
-pricing_url: https://ollama.com
+pricing_url: https://ollama.com/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_ollama_overview_2026_06
+  notes: The ollama/ollama repository has roughly 174k GitHub stars and the project reports on the order of 52M monthly downloads in early 2026, making it the de facto default local-model runner; the hosted Ollama Cloud business is much younger.
 hosting_model:
   - cloud
   - on_premise
 hosting_regions:
   - eu_optional
+  - us_only
 open_source: true
 self_hostable: true
 target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Local deployments store models and config under a known directory (model blobs and Modelfiles), so data is portable by copying files; there is no document or record export because Ollama is an inference runtime, not a content store. Cloud chat history can be deleted with the account but lacks a documented bulk-export format.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting on your own hardware keeps prompts and models fully in an EU environment you control. Ollama Cloud processes inference in the United States (Ollama Inc.), so the hosted path is a US data flow.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: basic
+  backup_recovery_signal: partial
+  portability_notes: Self-hosted state (models, Modelfiles, config) is just files on disk, so backup and migration are straightforward by copying directories; there is no first-party backup tooling, and Cloud has no documented export beyond account deletion.
+  sovereignty_notes: The MIT licence and local-first design give strong practical control when self-hosted, but the buyer owns hosting, GPU capacity, upgrades, patching, and backups. Ollama Cloud is a separate US-hosted SaaS and should be diligenced as a non-EU processor.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
-  sandbox_environment: unknown
+  api_quality: true
+  webhook_support: false
+  oauth_support: false
+  granular_permissions: false
+  audit_logs: false
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: true
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks

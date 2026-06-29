@@ -64,7 +64,7 @@ Setup burden is low for a single host with Compose and rises with scale, network
 
 ## Agent Fit
 
-Delegatable actions: an agent can build and tag images from a reviewed Dockerfile and push them to a staging registry, and it can run containerized tasks or test suites in an isolated, disposable environment where a bad run costs nothing. The Docker Engine API, CLI, and the Docker MCP Toolkit (200+ verified, signed MCP servers with managed OAuth credentials) give an agent clean, scriptable surfaces for exactly this kind of work.
+Delegatable actions: an agent can build and tag images from a reviewed Dockerfile and push them to a staging registry, and it can run containerized tasks or test suites in an isolated, disposable environment where a bad run costs nothing. The Docker Engine API, CLI, and the Docker MCP Toolkit (300+ verified, signed, containerized MCP servers with managed OAuth credentials) give an agent clean, scriptable surfaces for exactly this kind of work.
 
 Human approval trigger: require a person before an agent deploys to production, pushes to a public or shared registry, or touches a container holding persistent volumes with real data. Image building is cheap and reversible; production rollout and data-bearing containers are where a silent incident hides.
 

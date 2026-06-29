@@ -3,24 +3,23 @@ vendor_id: vendor_rclone
 name: Rclone
 slug: rclone
 status: active
-published: false
+published: true
 primary_category_id: category_backup_resilience
 secondary_category_ids: []
 homepage_url: https://rclone.org
-pricing_url: https://rclone.org
+pricing_url: https://rclone.com/support/
 license: MIT
-launch_year: unknown
+launch_year: 2014
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_rclone_overview_2026_06
+  notes: rclone/rclone has roughly 58k GitHub stars, ships in most Linux distributions, and supports 70+ storage backends; the project turned 10 in 2024 with continuous releases, making it a long-running, widely embedded command-line tool rather than a young product.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Rclone is itself a data-movement tool; configuration lives in a portable rclone.conf (optionally encrypted) and every operation is scriptable via CLI or the rc HTTP/JSON API. There is no proprietary store to export from; files stay in their native format on the target backend.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Rclone runs on infrastructure you control and moves data directly between your machine and the chosen storage backend; residency is determined entirely by which backend region you point it at, not by any Rclone-operated service.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: No lock-in to Rclone itself - files are written in native format on the backend and the rclone.conf config is plain-text/portable. Restore is the inverse copy/sync operation, but Rclone is a transport tool, not a versioned backup system; point-in-time recovery requires --backup-dir, backend versioning, or pairing with a backup tool like Restic.
+  backup_recovery_signal_notes: crypt provides client-side encryption before upload; bisync and --backup-dir give bidirectional sync and overwrite/delete safety, but Rclone does not maintain backup catalogs or automated restore verification on its own.
+  sovereignty_notes: The MIT license and self-managed deployment give strong practical control, but the buyer owns scheduling, monitoring, credential security, restore testing, and any DPA with the actual storage backend; the license alone is not a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: false
+  oauth_support: true
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  sandbox_environment: partial
+  bulk_actions: true
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
+    - cli

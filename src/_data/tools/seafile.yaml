@@ -3,22 +3,22 @@ vendor_id: vendor_seafile
 name: Seafile
 slug: seafile
 status: active
-published: false
+published: true
 primary_category_id: category_file_storage
 secondary_category_ids: []
 homepage_url: https://www.seafile.com
-pricing_url: https://www.seafile.com
-license: GPL-2.0-only
-launch_year: unknown
+pricing_url: https://www.seafile.com/en/pricing/
+license: AGPL-3.0-only
+launch_year: 2012
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: true
+  details: Education pricing on the Professional edition is roughly half the standard per-user rate (about €22 vs €44 per user per year in the 10-249 tier); confirm eligibility with sales.
+  source_id: source_seafile_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_seafile_overview_2026_06
+  notes: The haiwen/seafile server repo has roughly 14.9k GitHub stars; Seafile names Humboldt University Berlin, Alibaba Group, and Kaspersky among users and claims millions of users worldwide. A long-standing, widely deployed self-hosted sync tool rather than a fast-moving newcomer.
 hosting_model:
   - cloud
   - on_premise
@@ -30,27 +30,27 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Files are stored in Seafile's own block/object format, not as plain files on disk, so export means pulling content out via the desktop sync client, WebDAV (SeafDAV), or the Web API v2.1 rather than copying a directory. There is no single-click full-account archive; plan migration via sync, WebDAV, or API and test it on real libraries.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting puts residency entirely in your hands. The Seafile/SeafilePlus cloud SaaS privacy policy states personal data is stored by hosting providers in the EU, but the controller is a Singapore entity (SEACLOUD LABS PTE. LTD.); confirm region and entity in writing on your plan.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: WebDAV, desktop sync, and Web API give workable export paths, and file version history plus library snapshots aid recovery. Because data lives in Seafile's block storage and SQL database rather than as plain files, backup/restore requires following the documented procedure (back up the database first, then the data directory) and testing it; there is no plain-filesystem fallback.
+  sovereignty_notes: Self-hosting can keep the workload in EU infrastructure you control, but the buyer owns hosting, upgrades, backups, restore tests, and access reviews. The vendor entity is Chinese (Seafile Ltd., Beijing) and the cloud controller is Singaporean, so the license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
@@ -61,4 +61,4 @@ agent_operability:
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
+    - webdav

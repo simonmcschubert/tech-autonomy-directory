@@ -34,9 +34,9 @@ aeo:
   answer_summary: >-
     ChatGPT Team, now branded ChatGPT Business, gives small teams a shared
     ChatGPT workspace at about $20 per user per month (annual billing, as of April 2026)
-    with a no-training-on-your-data default, SAML SSO, SCIM, and a public DPA. The key
+    with a no-training-on-your-data default, SAML SSO, and a public DPA. The key
     European trade-off is no EU data residency on this tier, which is reserved for
-    Enterprise and Edu.
+    Enterprise, Edu, and the API.
   follow_up_questions:
     - What is ChatGPT Team best for?
     - Does ChatGPT Team offer EU data residency?
@@ -52,11 +52,11 @@ ChatGPT Team is OpenAI's small-team tier of ChatGPT: a shared workspace, an admi
 
 Small European teams that want capable, general-purpose AI for drafting, research, analysis, and code help in one shared workspace, without standing up their own model infrastructure. The admin console handles member management, workspace-level settings, and the no-training default, which is enough governance for many SMBs that are not yet in a regulated data category. If your bottleneck is "give ten people a good assistant this week," Team clears it.
 
-Pricing signal: as of 2 April 2026, ChatGPT Team / Business is about $20 per user per month billed annually, or $25 billed monthly, with a two-seat minimum (down from $25/$30 before the cut). That is a flat, predictable per-seat cost, well below Enterprise, which is quote-based. SAML SSO and SCIM are now included at this price; watch for the usual seat creep and for the pull toward Enterprise once you actually need EU residency, RBAC, or audit logging.
+Pricing signal: as of 2 April 2026, ChatGPT Team / Business is about $20 per user per month billed annually, or $25 billed monthly, with a two-seat minimum (down from $25/$30 before the cut). That is a flat, predictable per-seat cost, well below Enterprise, which is quote-based and starts around a 150-seat minimum. SAML SSO is included at this price, but SCIM user provisioning is not (it lives on Enterprise, so deprovisioning on Business is manual); watch for the usual seat creep and for the pull toward Enterprise once you actually need EU residency, SCIM, RBAC, or audit logging.
 
 ## Avoid If
 
-You need contractual EU data residency at rest, granular role-based administration (RBAC), or audit-grade logging. SAML SSO and SCIM are now included on Business, but those three controls live only on ChatGPT Enterprise, and the residency gap is the single most important thing for European buyers to internalise: choosing Team is choosing the no-residency tier. Also avoid Team as a system of record. It is an assistant, not a data platform; anything you put in is a copy, not the master.
+You need contractual EU data residency at rest, SCIM user provisioning, granular role-based administration (RBAC), or audit-grade logging. SAML SSO is now included on Business, but those four controls live only on ChatGPT Enterprise, and the residency gap is the single most important thing for European buyers to internalise: choosing Team is choosing the no-residency tier. Also avoid Team as a system of record. It is an assistant, not a data platform; anything you put in is a copy, not the master.
 
 Setup burden is low: invite members, set the workspace policy, go. The lock-in is subtler. There is no scheduled backup or point-in-time restore, and exports come out as a conversation archive (JSON/HTML) rather than clean structured data, so your durable assets are the prompts, documents, and workflows you build elsewhere, not the chat history itself.
 
@@ -83,6 +83,6 @@ This is not legal advice and does not certify GDPR compliance. A signed DPA and 
 ## Alternatives
 
 - [Microsoft Copilot](/tools/microsoft-copilot/) — the stronger choice if you are Microsoft 365-centric and want AI inside the tools you already run, with Microsoft's enterprise data and residency commitments.
-- ChatGPT Enterprise — the same model quality with EU data residency at rest, RBAC, and audit-grade logging on top of the SSO and SCIM that Business already has, if residency and governance are dealbreakers and you can take quote-based pricing.
+- ChatGPT Enterprise — the same model quality with EU data residency at rest, SCIM provisioning, RBAC, and audit-grade logging on top of the SAML SSO that Business already has, if residency and governance are dealbreakers and you can take quote-based pricing (typically a 150-seat minimum).
 - Self-hostable or EU-hosted open-weight assistants if data sovereignty outranks raw model capability, accepting weaker general-purpose performance.
 - See the [scoring methodology](/methodology/) behind these judgments.

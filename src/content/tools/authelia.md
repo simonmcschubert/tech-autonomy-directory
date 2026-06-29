@@ -43,9 +43,9 @@ The catch is what Authelia is not. It is a gateway, not a full identity provider
 
 ## Best For
 
-Technical teams that already run a reverse proxy and want to put SSO and MFA in front of internal tools, dashboards, and admin panels without adopting a heavy identity platform. Authelia shines as a focused access layer: define users in a YAML file or point it at an existing LDAP/Active Directory, write access rules as code, and let one login portal cover everything behind the proxy. Self-hosting keeps the whole identity surface inside infrastructure you choose, which is a genuine sovereignty story for an EU operator.
+Technical teams that already run a reverse proxy and want to put SSO and MFA in front of internal tools, dashboards, and admin panels without adopting a heavy identity platform. Authelia works as a focused access layer: define users in a YAML file or point it at an existing LDAP/Active Directory, write access rules as code, and let one login portal cover everything behind the proxy. Self-hosting keeps the whole identity surface inside infrastructure you choose, which is a genuine sovereignty story for an EU operator.
 
-Pricing signal: Authelia is free. There is no paid tier, no per-seat cost, and no managed cloud, this is fully open-source software funded by OpenCollective donations (a small fund, on the order of a few hundred dollars in a recent period) and JetBrains tooling grants. Your real cost is operations: hosting, a production database (PostgreSQL is recommended), upgrades on a roughly two-week release cadence, backups, monitoring, and the admin time to own all of it.
+Pricing signal: Authelia is free. There is no paid tier, no per-seat cost, and no managed cloud, this is fully open-source software funded by modest OpenCollective donations (backer tiers from $10/month, sponsor tiers from $50/month) rather than a commercial company. Your real cost is operations: hosting, a production database (PostgreSQL is recommended), upgrades on a roughly two-week release cadence, backups, monitoring, and the admin time to own all of it.
 
 ## Avoid If
 
@@ -68,7 +68,7 @@ Agent readiness verdict: adequate for config-as-code and reporting tasks under r
 - **Vendor jurisdiction:** Authelia is an independent community open-source project with no incorporated legal entity, created by Clément Michaud in 2016 and maintained by a small core team. There is no vendor that processes your data, because there is no hosted service. Confirm the jurisdiction of any third-party host or support firm you engage separately.
 - **EU data region:** entirely your choice. Authelia is self-hosted only, so data resides wherever you deploy it; an EU-controlled environment is fully achievable and easy to verify because nothing leaves your infrastructure.
 - **DPA:** not applicable to the project itself (no processor relationship). You will need a DPA from your hosting provider or any managed-operations vendor, not from Authelia.
-- **Subprocessor list:** none from the project. The published privacy policy states the website sets no cookies and collects no personal data, and that the application logs only username and IP for security events, stored locally and not sent to any external service.
+- **Subprocessor list:** none from the project. The published privacy policy states the application uses only a session cookie needed to operate, logs username and IP for security-event auditing, stores that locally in your database, and shares nothing with third parties.
 - **Most important diligence action:** treat the directory and database as the real data store. Document where personal data sits (your LDAP/AD, the SQL database, optional Redis), secure and back up the AES-GCM-256 encryption key, and get a DPA from whoever hosts the infrastructure.
 
 This is not legal advice and does not certify GDPR compliance, security, or sovereignty. Self-hosting puts residency and access in your hands but makes your team responsible for backups, patching, key management, and access reviews.

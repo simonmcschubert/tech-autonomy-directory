@@ -67,7 +67,7 @@ Delegatable actions: an agent can create and update rows from approved inputs th
 
 Human approval trigger: require a person to sign off before an agent deletes rows or tables, changes field types or table structure, or alters workspace membership and permissions. Structural and destructive changes are where a helpful data agent turns into a silent operational incident.
 
-Audit and recovery: on the Advanced plan, use the built-in audit log to see who (or what) changed records, paired with webhooks for real-time change notifications to an external log. After a questionable run, identify the affected rows, restore from a recent CSV or API export, and narrow the token's scope before re-enabling the workflow. On self-host you also hold the Postgres backups directly; on cloud, confirm restore expectations on your plan because customer-facing RPO/RTO is not published.
+Audit and recovery: on the Advanced plan, use the built-in audit log to see who (or what) changed records, paired with webhooks for real-time change notifications to an external log. After a questionable run, identify the affected rows, restore from a recent CSV or API export, and narrow the token's scope before re-enabling the workflow. On self-host you also hold the Postgres backups directly; on cloud, Baserow states regular backups with point-in-time recovery and encryption at rest, but customer-facing RPO/RTO is not published, so confirm restore expectations on your plan.
 
 Agent readiness verdict: adequate to strong for structured-data automation. The API, webhooks, MCP support, and clean structured data are real assets, but reversibility leans on your own export discipline and the strongest governance (granular permissions, audit logs) is gated behind the paid tier.
 

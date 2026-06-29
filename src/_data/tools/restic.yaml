@@ -3,24 +3,23 @@ vendor_id: vendor_restic
 name: Restic
 slug: restic
 status: active
-published: false
+published: true
 primary_category_id: category_backup_resilience
 secondary_category_ids: []
 homepage_url: https://restic.net
 pricing_url: https://restic.net
 license: BSD-2-Clause
-launch_year: unknown
+launch_year: 2015
 non_profit_discount:
   available: unknown
-  details: null
-  source_id: null
+  details: Restic is free and open source for everyone; there is no commercial license to discount.
+  source_id: source_restic_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_restic_overview_2026_06
+  notes: restic/restic has roughly 34.7k GitHub stars and is a long-running, widely deployed CLI backup tool (first 0.1.0 release in 2015, latest 0.19.0 in June 2026); the popular Backrest web UI/orchestrator built on it has roughly 6.6k stars.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: false
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: false
+  notes: There is no proprietary lock-in to export from; the restic repository is the data. Snapshots restore back to a filesystem with restic restore, and the snapshots/stats commands emit machine-readable --json output. The repository format is open and documented, so any restic build can read it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Fully self-managed; data resides wherever the buyer points the repository (local disk, SFTP, REST server, or any S3-compatible/Azure/GCS/B2/Swift backend). EU residency is the buyer's infrastructure choice. All data is encrypted client-side with AES-256 before it leaves the machine.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: true
+  portability_notes: The repository format is open and documented; any restic binary on any OS can read a repository. restic check verifies repository integrity and restic restore reconstructs files, so recovery is testable. The only hard dependency for recovery is the repository password.
+  sovereignty_notes: Restic is a CLI tool with no vendor cloud and no telemetry; sovereignty is genuinely high if the buyer owns the storage backend and key management. The flip side is that there is no managed console, support SLA, or vendor backstop unless one is contracted separately (for example via Backblaze B2 or a managed host for the storage layer).
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: false
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  sandbox_environment: partial
+  bulk_actions: true
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
-    - api
-    - webhooks
+    - cli

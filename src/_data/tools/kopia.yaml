@@ -3,24 +3,23 @@ vendor_id: vendor_kopia
 name: Kopia
 slug: kopia
 status: active
-published: false
+published: true
 primary_category_id: category_backup_resilience
 secondary_category_ids: []
 homepage_url: https://kopia.io
 pricing_url: https://kopia.io
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2019
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_kopia_overview_2026_06
+  notes: kopia/kopia has roughly 13.5k GitHub stars and reached v0.23.1 in June 2026; a well-known community-driven alternative to Restic and Borg, created in 2019 by Jarek Kowalski. No vendor company or managed service operates behind it.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -31,34 +30,34 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Snapshots are restored in full, mounted as a virtual filesystem, or recovered file-by-file in their original formats; there is no proprietary export step because Kopia stores your own files, but the repository format and password are required to read any backup, so test a real cross-machine restore before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Kopia operates no service of its own; data lives in the storage backend you choose (S3-compatible, Azure, B2, GCS, SFTP, WebDAV, rclone, or local/NAS), so residency is entirely the buyer's infrastructure decision. Client-side end-to-end encryption (AES-256 or ChaCha20) means the backend provider sees only ciphertext.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Backups are your own files restored in original formats via full restore, selective file restore, or mounting a snapshot as a filesystem; consistency checks and redundant index storage aid recovery. Lock-in to the repository format and password is real, so keep the password recoverable and test restores on a second machine.
+  sovereignty_notes: Mandatory client-side encryption and free choice of storage backend give strong practical control, but the buyer owns the encryption password, key recovery, backend selection, retention policy, and restore testing. A lost repository password is unrecoverable by design.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
-  audit_logs: partial
+  audit_logs: false
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
+    - cli
     - api
-    - webhooks

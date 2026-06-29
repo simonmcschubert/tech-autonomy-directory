@@ -3,24 +3,23 @@ vendor_id: vendor_mibew_messenger
 name: Mibew Messenger
 slug: mibew-messenger
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://mibew.org
 pricing_url: https://mibew.org
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2009
 non_profit_discount:
   available: unknown
-  details: null
-  source_id: null
+  details: Free, self-hosted, Apache-2.0 software with no per-seat pricing, so a non-profit discount is not applicable; cost is hosting and operations.
+  source_id: source_mibew_messenger_overview_2026_06
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_mibew_messenger_overview_2026_06
+  notes: Mibew/mibew has roughly 476 GitHub stars and around 2,477 commits; the project is long-lived (independent since 2008, renamed Mibew in 2009) but small and slow-moving, with v3.6.0 the latest release dated 30 May 2023. SourceForge shows only single-digit weekly downloads.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: false
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: false
+  notes: A GDPR-oriented bulk-operations plugin lets an administrator export or delete chats matched by a search query; underlying data lives in MySQL, so full export is whatever you can dump from the database. There is no documented first-party REST API or webhook surface, so programmatic export beyond the chat-logs plugin and direct DB access is not available out of the box.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosted only; residency is wherever you run the PHP/MySQL stack, so an EU-controlled host keeps data in the EU by construction. There is no first-party cloud, so there is no vendor region to confirm.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Data is a standard MySQL database plus a YAML config file and plugin folder, so backup and migration use ordinary database and file tooling. The chat-logs plugin adds search-scoped export/delete. No vendor-managed backup or restore exists; recovery discipline is entirely the operator's responsibility.
+  sovereignty_notes: Apache-2.0 and self-hosting give real control, but there is no incorporated vendor, no first-party hosted option, and no commercial support to escalate to. Sovereignty here means you also own patching, PHP/MySQL upgrades, backups, and access reviews; the licence is not a verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: false
+  webhook_support: false
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
-    - api
-    - webhooks
+    - plugins
+    - database

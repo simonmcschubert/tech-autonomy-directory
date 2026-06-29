@@ -3,22 +3,22 @@ vendor_id: vendor_helpy
 name: Helpy
 slug: helpy
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://helpy.io
-pricing_url: https://helpy.io
+pricing_url: https://helpy.io/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2016
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_helpy_overview_2026_06
+  notes: helpyio/helpy has roughly 2.5k GitHub stars, but the open-source core looks low-activity, with the last release (v2.8.0) in February 2020 and the newest visible master commit in October 2021. Helpy.io, Inc. still sells paid cloud and self-hosted editions.
 hosting_model:
   - cloud
   - on_premise
@@ -30,23 +30,23 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: Helpy is a Ruby on Rails app on PostgreSQL, so self-hosters get full database access for export and backup. The REST API and self-hosted DB are the reliable export paths; a one-click, supported full-account export from the cloud edition is not clearly documented, so confirm cloud export format before committing personal data.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting (community or paid self-hosted/private-cloud editions) lets the buyer keep data in EU-controlled infrastructure. The Helpy.io managed cloud is a US vendor (Helpy.io, Inc., Utah) and the DPA still references the invalidated EU-US Privacy Shield framework, so cloud data residency and transfer basis must be confirmed in writing.
+  dpa_status: public
+  subprocessor_status: on_request
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Self-hosters control PostgreSQL backups and restore. The data model is a standard Rails/Postgres schema, which aids migration, but configuration, theming, and knowledge-base content portability should be tested with a real restore before production.
+  sovereignty_notes: Self-hosting can keep the workload in EU infrastructure, but the buyer then owns updates, backups, restore tests, and security patching for a Rails app whose open-source core is low-activity (last release 2020). Do not treat the MIT license alone as a sovereignty verdict.
 agent_operability:
   api_quality: partial
   webhook_support: partial
@@ -57,8 +57,8 @@ agent_operability:
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
     - webhooks

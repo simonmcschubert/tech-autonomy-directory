@@ -3,24 +3,23 @@ vendor_id: vendor_localai
 name: LocalAI
 slug: localai
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://localai.io
 pricing_url: https://localai.io
 license: MIT
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_localai_overview_2026_06
+  notes: mudler/LocalAI has roughly 47k GitHub stars and 4.2k forks with active releases (v4.5.5 in June 2026); it is a widely used self-hosted OpenAI/Anthropic-compatible inference server but a single-maintainer-led community project.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: configuration lives in portable YAML model definition files in your models directory, and models are stored as local files; there is no proprietary database to export because LocalAI is stateless inference and you own the filesystem. Conversation history depends on the client you put in front of it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: purely self-hosted, so data residency is whatever infrastructure you run it on; no data leaves the machine in a default deployment, which makes EU residency a deployment choice rather than a vendor promise.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  portability_notes: model files and YAML config are plain files on disk you can copy, version, and move between hosts; the OpenAI-compatible API means client code can repoint to OpenAI, Anthropic, or another compatible server with minimal change, which limits lock-in.
+  backup_recovery_signal: partial
+  sovereignty_notes: MIT license and on-premise design give strong practical control, but there is no SaaS vendor, DPA, or support SLA by default; the buyer owns updates, security patching, backups, and any GPU/host operations.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
-    - webhooks
+    - mcp

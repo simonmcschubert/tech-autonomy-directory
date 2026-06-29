@@ -3,22 +3,22 @@ vendor_id: vendor_rocket_chat
 name: Rocket.Chat
 slug: rocket-chat
 status: active
-published: false
+published: true
 primary_category_id: category_communications
 secondary_category_ids: []
 homepage_url: https://www.rocket.chat
-pricing_url: https://www.rocket.chat
+pricing_url: https://www.rocket.chat/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2015
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: true
+  details: The free Starter plan is positioned for "technical evaluation, small businesses, and non-profits"; confirm any deeper discount with sales.
+  source_id: source_rocket_chat_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_rocket_chat_overview_2026_06
+  notes: RocketChat/Rocket.Chat has roughly 45.7k GitHub stars; the project launched in 2015 and is positioned for governments, defense, and regulated organizations (eu-LISA is a named EU-agency reference). Adoption is established for self-hostable team chat, though the company self-reports figures rather than independent audits.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,37 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
-  zapier: false
-  make: false
-  n8n: partial
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Users can self-download their data (Manage > Workspace > Settings > User Data Download); admins can export messages, files, and audit logs (PDF/regulatory formats) but bulk message auditing/export is gated to Enterprise. REST API plus Apps Engine give programmatic read/write. Test a full workspace + config migration with real channels before committing.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting keeps data fully in infrastructure you control; managed cloud offers region selection on dedicated plans, and Rocket.Chat is a launch partner for the AWS European Sovereign Cloud (Brandenburg, Germany, from end of 2025), giving an EU-operated, EU-resident option.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: MIT community core is forkable; data exports (user data download, admin message/file/audit export) plus REST API make extraction feasible, but full message-history export at scale leans on Enterprise tooling and admin effort. Self-hosting puts backup/restore in your hands.
+  sovereignty_notes: Rocket.Chat publishes a pre-signed DPA with EU SCCs and a subprocessor list, and offers self-host and EU-sovereign-cloud paths. The vendor legal entity is US (Delaware), so EU residency comes from deployment choice, not the corporate base. The license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: partial
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - apps_engine
+    - mcp

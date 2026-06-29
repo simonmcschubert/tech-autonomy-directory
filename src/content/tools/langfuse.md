@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_langfuse
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Langfuse
-summary: A draft profile for LLM observability and tracing platform, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams operating AI features that need traces and evaluations.
-avoid_if: Teams not yet running production AI workflows.
+summary: An open-source LLM engineering platform for tracing, evaluations, and prompt management, with a self-hostable MIT core and a managed cloud that offers an EU data region.
+best_for: Engineering-led European SMBs running AI features in production that need traces, evaluations, and prompt management, and want either an EU-hosted cloud or full self-hosting control.
+avoid_if: Teams not yet running production AI workflows, or without anyone to own a Postgres plus ClickHouse self-hosted stack.
 permalink: false
 source_ids:
   - source_langfuse_overview_2026_06
@@ -17,58 +17,63 @@ seo:
   primary_query: Langfuse review
   secondary_queries:
     - Langfuse open source review
-    - Langfuse for small business
     - Langfuse self hosted
+    - Langfuse LLM observability for SMBs
   search_intent: comparison
-  target_question: Is Langfuse a good ai, llm ops, and agents tool for European SMBs?
+  target_question: Is Langfuse a good LLM observability tool for European SMBs?
   direct_answer: >-
-    Langfuse is a draft shortlist candidate for European SMBs evaluating ai, llm ops, and agents with more operational control. It can fit teams operating AI features that need traces and evaluations, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Langfuse is worth shortlisting for engineering-led European SMBs that run AI features in production and need tracing, evaluations, and prompt management, with the choice of an EU cloud region (Ireland) or full self-hosting under MIT. The catch: the core is open source but SCIM, extended audit logs, and retention policies need a paid Enterprise key, and self-hosting means owning a Postgres plus ClickHouse stack.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Langfuse is a draft ai, llm ops, and agents candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Langfuse is an open-source LLM engineering platform (tracing, evals, prompt management) operated by Langfuse GmbH in Berlin, now owned by ClickHouse. The MIT core is fully self-hostable; the managed cloud offers an EU region (Ireland), a public DPA, and SOC 2 and ISO 27001 reports. Enterprise controls like SCIM and audit logs need a paid license.
   follow_up_questions:
     - What is Langfuse best for?
-    - Is Langfuse self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Langfuse with personal data?
+    - Is Langfuse open source and self-hostable?
+    - Does Langfuse offer an EU data region and a DPA?
+    - What should European SMBs verify before using Langfuse with personal data?
 ---
 
 ## Short Answer
 
-Langfuse is a useful draft candidate for teams that want more control over ai, llm ops, and agents than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
-
-For a small European operator, the practical question is whether Langfuse is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Langfuse is an open-source LLM engineering platform: it captures traces of your AI calls, runs evaluations, and manages prompts and datasets in one place. It is built in TypeScript under the MIT licence, integrates with OpenTelemetry, LangChain, LlamaIndex, LiteLLM, and the OpenAI SDK, and runs either as a managed cloud or a self-hosted stack. For an engineering-led European SMB, the appeal is real: you can run AI observability in an EU cloud region or entirely on your own infrastructure, with the same code either way. The catch is twofold. The "open source" core is genuinely free, but SCIM, extended audit logs, and data-retention policies require a paid Enterprise key even when you self-host. And self-hosting is not a single container: it means running and backing up Postgres plus ClickHouse plus object storage. Langfuse was acquired by ClickHouse, Inc. in January 2026, which deepens the analytics engine but ties the roadmap to a US-headquartered owner.
 
 ## Best For
 
-Teams operating AI features that need traces and evaluations. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Engineering-led European SMBs that already run LLM features in production and need to see what their models and agents are actually doing: which prompts ran, what they cost, where they failed, and whether quality is drifting. Langfuse fits teams that either want an EU-hosted SaaS or have the operational muscle to self-host and keep data inside infrastructure they control. With roughly 30,000 GitHub stars and YC W23 backing, it is an established choice in the LLMOps category rather than a fringe project.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the self-hosted MIT build is free for all core product features. Langfuse Cloud has a free Hobby tier (50k units/month, 30-day retention, 2 users), a Core plan at $29/month (100k units, 90-day retention, unlimited users), a Pro plan at $199/month (3-year retention, SOC 2 and ISO 27001 reports, optional Teams add-on at $300/month for SSO and fine-grained access), and Enterprise at $2,499/month. Overage runs about $8 per additional 100k units. Unlimited users on paid tiers is unusual in this category, so cost scales with trace volume, not headcount.
 
 ## Avoid If
 
-Teams not yet running production AI workflows. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams not yet running production AI workflows: if you have no live LLM features, Langfuse is solving a problem you do not have yet. Also avoid the self-hosted path if no one owns the operational reality of a Postgres plus ClickHouse plus object-storage deployment, including upgrades, backups, and restore tests; an unmanaged self-host can be riskier than the EU cloud.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden: the cloud is a quick start, but self-hosting is a multi-service stack, not a one-line install. Lock-in is moderate and mostly favourable: exports are strong (batch exports plus a full REST API and typed SDKs), so trace, prompt, and evaluation data is portable. The friction is operational, not format-based. Note that the enterprise modules ship as source but will not run without a commercial licence key, so "self-hosted and free" has a ceiling.
 
 ## Agent Fit
 
-Delegatable actions: an agent can prepare prompt or dataset review queues and summarize traces and failed runs when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can pull traces of failed or high-cost LLM runs via the REST API and assemble a triage queue or daily summary for a human; and it can read or update prompt versions through the native MCP server, which exposes prompt management to AI assistants directly. Both stay inside read or draft-prompt scope rather than touching production routing.
 
-Human approval trigger: require approval before connecting agents to production write actions. That boundary keeps Langfuse useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to sign off before an agent promotes a prompt to the production label, changes data-retention or masking settings, or alters project membership and API keys. Prompt promotion is the moment a helpful drafting agent can silently change what every downstream LLM call does.
 
-Audit and recovery: review traces, tool calls, evaluations, permissions, and rollback notes. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: Langfuse versions prompts, so you can diff and roll back a prompt to a prior version after a bad change. For broader incidents, extended audit logs and SCIM are Enterprise-tier (or require a commercial key when self-hosting), so on lower tiers your recovery evidence is prompt version history plus your own backups of Postgres and ClickHouse. Test that restore before you depend on it.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate to strong for read and observability-driven automation, given the comprehensive API, batch exports, and a native MCP server; treat write actions like prompt promotion as gated until you have audit logs and tested restore in place.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Langfuse GmbH, Berlin, Germany (HRB 248821B, Amtsgericht Charlottenburg), with parent Finto Technologies Inc.; the project was acquired by ClickHouse, Inc. (US-headquartered) in January 2026. The operating processor is an EU entity, but ownership now sits in the US.
+- **EU data region:** Langfuse Cloud offers a dedicated EU region (eu-west-1, Ireland) alongside US and Japan; self-hosting lets you keep data anywhere you choose. Select the EU region at signup, as it cannot be changed later.
+- **DPA:** publicly available at langfuse.com/security/dpa, including EU Standard Contractual Clauses with UK and Swiss addenda. Execute it before processing personal data in the cloud.
+- **Subprocessor list:** published at langfuse.com/security/subprocessors; review it against the region you choose, since subprocessors differ by instance.
+- **Most important diligence action:** pick the EU region (or self-host in your own EU infrastructure) at the outset, sign the DPA, and confirm that the trace data you send does not include unmasked personal data, using Langfuse's masking and retention controls.
 
-Diligence action: before using Langfuse with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. SOC 2 Type II and ISO 27001 reports plus a public DPA are good evidence, not a substitute for your own assessment of what data your traces actually carry.
 
 ## Alternatives
 
-- Compare with other ai, llm ops, and agents tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Langfuse adds more platform surface than the workflow needs.
+- [Dify](/tools/dify/) — if you want an integrated LLM app-building platform with observability included, rather than a dedicated tracing and evaluation layer over your own stack.
+- [Flowise](/tools/flowise/) — for visually building LLM and agent workflows when your priority is the build surface over deep evaluation and prompt-management tooling; Langfuse can trace Flowise runs.
+- LangSmith — the closest direct rival for tracing and evaluations, but it is a closed-source US SaaS with per-seat pricing, so it trades Langfuse's self-hosting and EU-region options for a more managed experience.
+- See the [scoring methodology](/methodology/) behind these judgments.

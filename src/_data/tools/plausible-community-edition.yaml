@@ -3,22 +3,22 @@ vendor_id: vendor_plausible_community_edition
 name: Plausible Community Edition
 slug: plausible-community-edition
 status: active
-published: false
+published: true
 primary_category_id: category_web_analytics
 secondary_category_ids: []
-homepage_url: https://plausible.io
-pricing_url: https://plausible.io
+homepage_url: https://plausible.io/self-hosted-web-analytics
+pricing_url: https://plausible.io/self-hosted-web-analytics
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2018
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_plausible_community_edition_overview_2026_06
+  notes: The plausible/analytics repository has roughly 27.4k GitHub stars and the project dates to 2018; Community Edition is the same Elixir codebase that powers the managed cloud, rebranded from "self-hosted" to CE in February 2024 (v2.1.0).
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: false
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: false
+  notes: Dashboard exports a ZIP of CSV reports, and a full CSV data export is available per site; self-hosting also gives raw read access to the ClickHouse events database. The Stats API is a paid cloud Business feature and is NOT included in CE, so programmatic read access is not available without it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting CE keeps residency entirely under buyer control; place the Postgres and ClickHouse data in EU infrastructure if residency matters. The managed cloud (a separate paid product) is EU-only.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: CSV export (per-report ZIP and full data export) plus direct ClickHouse access make analytics data portable, but there is no built-in one-click backup/restore; the operator must back up Postgres (accounts/config) and ClickHouse (events) separately and test restores.
+  sovereignty_notes: CE is AGPL and self-hosted, so the buyer owns hosting, upgrades, backups, and access reviews. CE ships as a long-term release roughly twice a year, lagging the cloud feature set; do not treat the license alone as a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: false
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
-    - api
-    - webhooks
+    - events_api

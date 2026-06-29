@@ -3,22 +3,22 @@ vendor_id: vendor_open_webui
 name: Open WebUI
 slug: open-webui
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://openwebui.com
-pricing_url: https://openwebui.com
-license: MIT
-launch_year: unknown
+pricing_url: https://docs.openwebui.com/enterprise/
+license: Open WebUI License (BSD-3-Clause + branding clause)
+launch_year: 2023
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_open_webui_overview_2026_06
+  notes: open-webui/open-webui has roughly 143k GitHub stars and 290M+ Docker pulls, making it the de facto self-hosted ChatGPT-style front end for Ollama and OpenAI-compatible models; it was a 2024 GitHub Accelerator project.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Chats export as JSON from the UI; the admin panel can export all data, chats, and the database, but database export only works on the internal SQLite store (webui.db), not external PostgreSQL. There is no CSV export; PostgreSQL backups are a do-it-yourself pg_dump job.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-host only (Docker/Python/desktop), so residency is whatever infrastructure you run it on; an EU-hosted instance keeps chat data and the vector store in the EU. The openwebui.com website/community privacy policy applies to the hosted site, not to a self-hosted instance.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Native JSON chat export plus admin data/db export (SQLite only) and ChatGPT-export import give reasonable portability for conversations and settings; full recovery on a PostgreSQL backend depends on your own database backups, and model/RAG configuration lives in env vars and volumes you must back up separately.
+  sovereignty_notes: Self-hosting under a BSD-3 + branding license puts data and residency in your hands, but the buyer owns hosting, upgrades, backups, restore testing, and security patching; for any LLM backend (OpenAI, Anthropic, etc.) the model provider becomes the real data processor.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp

@@ -3,24 +3,23 @@ vendor_id: vendor_redash
 name: Redash
 slug: redash
 status: active
-published: false
+published: true
 primary_category_id: category_bi_dashboards
 secondary_category_ids: []
 homepage_url: https://redash.io
 pricing_url: https://redash.io
 license: BSD-2-Clause
-launch_year: unknown
+launch_year: 2013
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_redash_overview_2026_06
+  notes: getredash/redash has roughly 28.7k GitHub stars and 500+ contributors; founded in 2013 and acquired by Databricks in 2020. The official hosted cloud was discontinued in November 2021, so Redash is now effectively self-hosted only, with a large installed base but slower vendor-led product investment.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,27 +29,27 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Query results download from the UI as CSV, TSV, or Excel, and the REST API exposes results at /api/queries/{id}/results.csv (and .json); "everything that can be done in the UI is also available through the REST API." Dashboards and visualizations themselves do not export to a portable file; backing up Redash means backing up its PostgreSQL metadata database, which you own when self-hosting.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted only, so residency is the buyer's infrastructure choice; Redash stores queries, dashboards, and cached results in a PostgreSQL database you operate, while live source data stays in your connected databases
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Query results export as CSV/TSV/Excel and via the REST API, and the PostgreSQL metadata store is yours to back up, but there is no first-class workspace export/import; migrating dashboards between instances relies on the API or database-level copies. Recovery quality depends entirely on your own backup discipline.
+  sovereignty_notes: Self-hosting can keep all data in EU infrastructure you control, but the buyer owns hosting, upgrades, backups, restore tests, and security patching. Redash is owned by Databricks (US); the open BSD-2-Clause license reduces vendor lock-in but is not itself a sovereignty guarantee.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown

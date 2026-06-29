@@ -3,22 +3,22 @@ vendor_id: vendor_keycloak
 name: Keycloak
 slug: keycloak
 status: active
-published: false
+published: true
 primary_category_id: category_identity_access
 secondary_category_ids: []
 homepage_url: https://www.keycloak.org
 pricing_url: https://www.keycloak.org
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2014
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_keycloak_overview_2026_06
+  notes: keycloak/keycloak has roughly 35.4k GitHub stars and is the de-facto open-source identity and access management project; it became a CNCF incubating project in April 2023 after Red Hat stewardship, and remains the upstream for the Red Hat build of Keycloak.
 hosting_model:
   - cloud
   - on_premise
@@ -30,34 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Realms export and import as JSON via the admin CLI (kc.sh export/import) and the admin REST API partial-export endpoint, covering clients, roles, groups, and realm settings; user export is a separate, opt-in strategy and is the part to test. No CSV export. Configuration is portable but the underlying database (Postgres or similar) is yours to back up and restore.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting keeps identity data wherever you run the server and its database; residency is your infrastructure choice, not a vendor setting. There is no first-party managed Keycloak cloud, so any hosted offering comes from a third party whose region you must confirm.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Realm/config exports to JSON via CLI and REST give strong configuration portability; full recovery depends on backing up and restoring the external database yourself, plus any custom themes, SPIs, and provider config. Test a real realm import including users before trusting it.
+  sovereignty_notes: Keycloak is a CNCF (Linux Foundation, US-headquartered) project, but self-hosting means you are the data controller and processor; the license alone is not a sovereignty verdict. Control depends on who owns hosting, upgrades, backups, restore tests, access reviews, and incident response.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
-  sandbox_environment: unknown
+  oauth_support: true
+  granular_permissions: true
+  audit_logs: true
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
+  structured_data_quality: true
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api

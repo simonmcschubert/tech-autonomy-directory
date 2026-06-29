@@ -3,24 +3,23 @@ vendor_id: vendor_openldap
 name: OpenLDAP
 slug: openldap
 status: active
-published: false
+published: true
 primary_category_id: category_identity_access
 secondary_category_ids: []
 homepage_url: https://www.openldap.org
 pricing_url: https://www.openldap.org
-license: BSD-3-Clause
-launch_year: unknown
+license: OLDAP-2.8
+launch_year: 1998
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_openldap_overview_2026_06
+  notes: Widely regarded as the most-deployed open-source LDAP server and bundled in most Linux distributions since 1998; note that Red Hat (RHEL) and SUSE have moved their enterprise default to 389 Directory Server, so adoption is mature and stable rather than growing.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -31,34 +30,33 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: The entire directory exports to portable LDIF text via slapcat (works while slapd runs); slapadd restores it, and mdb_copy produces a binary LMDB snapshot. There is no CSV export and no REST/HTTP API; access is via the LDAP protocol (LDAPv3) and command-line tools. Test a full slapcat/slapadd round-trip plus config (cn=config) export before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: OpenLDAP is self-hosted only, so residency is entirely determined by where the buyer runs slapd; an EU-controlled server or EU support/hosting vendor keeps data in the EU.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: LDIF is a stable, vendor-neutral text format consumable by other LDAP servers (e.g. 389 Directory Server, Active Directory tooling). Schema, overlays, ACLs and custom scripts are the migration friction, not the data itself.
+  sovereignty_notes: The OpenLDAP Foundation is a US (Nevada) non-profit and does not host or process buyer data; there is no vendor cloud. Sovereignty depends on the buyer's own hosting and on any support vendor (e.g. Symas in the US or DAASI International in Germany). The license alone is not a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  webhook_support: false
+  oauth_support: false
+  granular_permissions: true
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  sandbox_environment: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks

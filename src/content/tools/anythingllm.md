@@ -46,7 +46,7 @@ aeo:
 
 ## Short Answer
 
-AnythingLLM is an open-source, all-in-one workspace for chatting over your own documents (RAG), plus AI agents that can call tools through the Model Context Protocol. Built by Mintplex Labs Inc. and released under the MIT licence, it runs as a free local-first desktop app, as a self-hosted Docker container, or on a paid managed cloud. For a European SMB, the appeal is a fast way to pilot document chat and agents on data you keep in your own environment, without renting a black-box SaaS. The catch is provenance and maturity: the vendor is a small US company (Y Combinator S22, around four people), the project is young and fast-moving with roughly 60,000 GitHub stars, and the managed cloud runs on AWS with no published EU region.
+AnythingLLM is an open-source, all-in-one workspace for chatting over your own documents (RAG), plus AI agents that can call tools through the Model Context Protocol. Built by Mintplex Labs Inc. and released under the MIT licence, it runs as a free local-first desktop app, as a self-hosted Docker container, or on a paid managed cloud. For a European SMB, the appeal is a fast way to pilot document chat and agents on data you keep in your own environment, without renting a black-box SaaS. The catch is provenance and maturity: the vendor is a small US company (Y Combinator S22, around four people), the project is young and fast-moving with roughly 62,000 GitHub stars and near-weekly releases, and the managed cloud runs on AWS with no published EU region.
 
 ## Best For
 
@@ -72,7 +72,7 @@ Agent readiness verdict: adequate for piloting retrieval and tool-using agents o
 
 ## GDPR And Data Handling
 
-- **Vendor jurisdiction:** United States. The cloud service and apps are operated by Mintplex Labs Inc., a Delaware corporation registered in Anaheim, California. Treat the managed cloud as a non-EU vendor.
+- **Vendor jurisdiction:** United States. The cloud service and apps are operated by Mintplex Labs Inc. (founded 2022, Y Combinator S22, based in Orange County, California). Treat the managed cloud as a non-EU vendor.
 - **EU data region:** self-hosting the Docker build or using the local-first desktop app lets you keep documents, chats, and embeddings in an EU environment you control. The managed cloud runs on Amazon Web Services with no published region choice, so confirm the AWS region in writing before committing.
 - **DPA:** no public Data Processing Agreement was found at review time. Request one before using the managed cloud with personal data.
 - **Subprocessor list:** no formal list is published, but the cloud privacy policy names AWS (infrastructure), Stripe (payments), and PostHog (analytics). Ask for the current, complete list for your plan.

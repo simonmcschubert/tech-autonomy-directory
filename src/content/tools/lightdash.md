@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_lightdash
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Lightdash
-summary: A draft profile for BI layer built around dbt metrics, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams already using dbt and wanting governed metrics.
-avoid_if: Teams without data engineering ownership.
+summary: An open-source, dbt-native BI layer that turns version-controlled metric definitions into self-serve dashboards, with self-hosting and a Google Cloud managed option that offers an EU region.
+best_for: dbt-using teams that want governed, version-controlled metrics and self-serve dashboards over their own data warehouse, without per-seat BI pricing.
+avoid_if: Teams without dbt or data-engineering ownership that want point-and-click BI on spreadsheets or raw databases out of the box.
 permalink: false
 source_ids:
   - source_lightdash_overview_2026_06
@@ -17,58 +17,73 @@ seo:
   primary_query: Lightdash review
   secondary_queries:
     - Lightdash open source review
-    - Lightdash for small business
+    - Lightdash dbt BI tool
     - Lightdash self hosted
   search_intent: comparison
-  target_question: Is Lightdash a good bi and dashboards tool for European SMBs?
+  target_question: Is Lightdash a good BI and dashboards tool for European SMBs?
   direct_answer: >-
-    Lightdash is a draft shortlist candidate for European SMBs evaluating bi and dashboards with more operational control. It can fit teams already using dbt and wanting governed metrics, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Lightdash is worth shortlisting for European SMBs that already run dbt and
+    want governed, version-controlled metrics with self-serve dashboards over
+    their own warehouse. It self-hosts under MIT, and the managed Cloud offers
+    an EU region. The real catch is the dbt prerequisite: without a dbt project
+    and someone to own it, Lightdash is the wrong layer entirely.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Lightdash is a draft bi and dashboards candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Lightdash is an open-source (MIT), dbt-native BI tool that builds dashboards
+    from metrics defined in your dbt YAML. It self-hosts or runs as a managed
+    Cloud with an EU region, prices by flat subscription rather than per seat,
+    and exposes a strong API, CLI, and MCP server for agents. It requires an
+    existing dbt project to be worth adopting.
   follow_up_questions:
     - What is Lightdash best for?
-    - Is Lightdash self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Lightdash with personal data?
+    - Is Lightdash open source and self-hostable?
+    - Does Lightdash offer an EU data region?
+    - Can an AI agent safely use Lightdash through MCP?
 ---
 
 ## Short Answer
 
-Lightdash is a useful draft candidate for teams that want more control over bi and dashboards than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Lightdash is an open-source business intelligence tool that sits on top of dbt and your data warehouse. Instead of defining metrics inside the BI tool, you declare them as YAML alongside your dbt models, version-controlled in git, and Lightdash turns those definitions into explorable charts and dashboards. It is licensed MIT, can be self-hosted, and is also sold as a managed Cloud running on Google Cloud with a selectable EU region. The company behind it, UK-based Telescope Technology Limited, raised an $11M Series A led by Accel in late 2024.
 
-For a small European operator, the practical question is whether Lightdash is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+For a European SMB, the appeal is a single governed source of metric truth that lives in your own repo and runs over your own warehouse, with flat pricing instead of per-seat BI fees. The catch is the prerequisite: Lightdash only makes sense if you already run dbt and someone owns it. Without that, this is the wrong layer of the stack.
 
 ## Best For
 
-Teams already using dbt and wanting governed metrics. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Teams that already model their data in dbt and want self-serve analytics without surrendering metric governance to a point-and-click tool. Because dimensions and metrics are defined once in dbt YAML, you avoid the classic BI problem of five dashboards each computing "revenue" slightly differently. Analysts and engineers get a clean explorer; business users get dashboards they can filter without writing SQL.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the open-source build is free to self-host (unlimited users, MIT). Managed Cloud Pro is a flat subscription (around $3,000/month at review time, billed for unlimited users rather than per seat) and adds SSO, the EU/US region choice, AI agents, and a 1-day support SLA. Enterprise is custom and adds SAML/SCIM, on-prem deployment, and a SOC 2 / HIPAA posture (a BAA add-on is roughly $490/month). The no-per-seat model is genuinely different from Looker or Tableau, but the flat Cloud price is a real cliff for very small teams: below a certain headcount, self-hosting or a cheaper per-seat tool wins on cost.
 
 ## Avoid If
 
-Teams without data engineering ownership. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams without dbt, or without anyone who owns data engineering. Lightdash is not a spreadsheet dashboard tool and not a no-code reporting layer over a raw production database; its whole model assumes a maintained dbt project on a supported warehouse (BigQuery, Snowflake, Redshift, Databricks, Postgres). If you do not have that, the setup burden is the entire data-modelling effort, not just installing Lightdash.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden: low if dbt is already in place (connect the project, define metrics, deploy), high otherwise. Lock-in is unusually low for BI: because the semantic layer lives in your own git repo as dbt YAML, the metric definitions are portable even if you leave Lightdash, and charts/dashboards can be managed as code via the API and CLI. The data itself never lives in Lightdash at all — it stays in your warehouse.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft dashboard descriptions and flag metric anomalies for review when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: Lightdash ships a first-party MCP server (Cloud Pro and Enterprise) plus a full REST API and CLI, so an agent can run queries against defined metrics and return results, and draft new charts or dashboards in a designated space, when its access is scoped to read-mostly roles. Authentication is OAuth 2.0 for interactive use or a Personal Access Token for headless agents, and crucially the MCP respects the agent's own Lightdash permissions and user attributes — an agent can only touch data its account is already allowed to see.
 
-Human approval trigger: require approval before changing canonical metric definitions or deleting dashboards. That boundary keeps Lightdash useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person before an agent edits a canonical metric definition in dbt (that change ripples into every dashboard), promotes content to a shared or "verified" space, or deletes a chart or dashboard. Those are the actions that turn a helpful analyst-agent into a silent reporting incident.
 
-Audit and recovery: review query history, dashboard versions, data-source permissions, and exports. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: metric and dimension changes are git commits in your dbt repo, so the semantic layer has a real, reviewable history and a clean rollback path (revert the commit). Dashboard and chart changes are weaker — Lightdash does not publicly document per-object version history or a full audit log — so after a questionable agent run, review recently changed content, restore definitions from git, and tighten the agent's role before re-enabling. Because results are never cached or stored by Lightdash, there is no separate data store to clean up.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: strong for the metric layer (code-as-truth in git, permission-respecting MCP, OAuth) and adequate for dashboard editing, where object-level versioning and audit logging are the gaps to confirm against your deployment.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** United Kingdom. Telescope Technology Limited (company no. 12774445, London) trades as Lightdash, with a US affiliate, Telescope Technologies Inc.; terms are governed by the laws of England and Wales. Post-Brexit the UK is a third country under GDPR, currently covered by an EU adequacy decision.
+- **EU data region:** managed Cloud Pro lets you choose an EU deployment on Google Cloud; Enterprise can request a region. Self-hosting keeps everything in infrastructure you control. In all cases the underlying data stays in your own warehouse — Lightdash does not cache or store query results.
+- **DPA:** not published as a public link, but Lightdash maintains a SafeBase security center and states it can provide compliance documents on request; request the DPA before using Cloud with personal data.
+- **Subprocessor list:** not published as a standalone page; the privacy policy names categories (payment, IT, professional services) and core hosting is Google Cloud. Ask for the current itemised list via the security center.
+- **Most important diligence action:** decide where the warehouse lives first — that is your real data-residency boundary — then, if using Cloud, confirm the EU region selection and obtain the DPA and subprocessor list in writing.
 
-Diligence action: before using Lightdash with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands but makes your team responsible for backups, patching, and access reviews.
 
 ## Alternatives
 
-- Compare with other bi and dashboards tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Lightdash adds more platform surface than the workflow needs.
+- [Metabase](/tools/metabase/) — a self-hostable, open-source BI tool that works directly on databases without requiring dbt, easier for teams that have not modelled their data yet.
+- [Apache Superset](/tools/apache-superset/) — open-source BI with broad chart and SQL support if you want maximum flexibility and are willing to own more configuration and operations.
+- [Grafana](/tools/grafana/) — a stronger fit if your dashboards are mainly operational metrics and time-series monitoring rather than dbt-modelled business analytics.
+- See the [scoring methodology](/methodology/) behind these judgments.

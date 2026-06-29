@@ -3,22 +3,22 @@ vendor_id: vendor_jitsi_meet
 name: Jitsi Meet
 slug: jitsi-meet
 status: active
-published: false
+published: true
 primary_category_id: category_communications
 secondary_category_ids: []
 homepage_url: https://jitsi.org/jitsi-meet/
-pricing_url: https://jitsi.org/jitsi-meet/
+pricing_url: https://cpaas.8x8.com/en/pricing/jitsi-as-a-service-pricing/
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2013
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_jitsi_meet_overview_2026_06
+  notes: jitsi/jitsi-meet has roughly 29.5k GitHub stars and 7.9k forks; the project is maintained by 8x8 (NASDAQ-listed) which runs the free public meet.jit.si instance and the commercial JaaS, giving it a durable economic backer uncommon for open-source video.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Meetings are ephemeral by design, so there is little persistent "data" to export; recordings save as .mp4 and transcripts are delivered via webhook/pre-authenticated download (JaaS). On self-hosted Jitsi, recordings, config, and logs live on infrastructure you control. There is no native account/room database export because rooms are destroyed when the last participant leaves.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosted Jitsi keeps media and signaling on infrastructure you choose, including EU regions. JaaS runs on 8x8's global datacenters and an EU-pinned region is not clearly documented for JaaS specifically; confirm with 8x8 before processing personal data.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: basic
+  backup_recovery_signal: partial
+  portability_notes: Rooms are ephemeral, so the portability question is mostly about recordings, transcripts, and deployment config rather than a content database. Self-hosting makes backup and restore your responsibility; JaaS exposes recordings/transcripts via webhook download but no bulk historical export.
+  sovereignty_notes: Apache-2.0 and self-hosting allow full operational control, but the buyer then owns updates, scaling (the SFU is resource-heavy at scale), backups, and security patching. Using meet.jit.si or JaaS shifts data to 8x8, a US-headquartered processor.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
-  reversible_actions: partial
+  sandbox_environment: partial
+  bulk_actions: false
+  reversible_actions: false
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
     - webhooks
+    - iframe_api

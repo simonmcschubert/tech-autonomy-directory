@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,85 @@ entity_id: tool_restic
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Restic
-summary: A draft profile for encrypted backup program, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Technical teams needing scriptable encrypted backups.
-avoid_if: Teams that want a managed backup console.
+summary: A free, BSD-licensed command-line backup program that encrypts client-side, deduplicates, and writes to local disk, SFTP, or any S3-compatible object store, with no vendor cloud of its own.
+best_for: Technical European teams that want client-side-encrypted, scriptable backups they fully control, pointed at storage they choose.
+avoid_if: Teams that want a managed backup console with support SLAs and a point-and-click restore for non-technical staff.
 permalink: false
 source_ids:
   - source_restic_overview_2026_06
 seo:
   primary_query: Restic review
   secondary_queries:
-    - Restic open source review
-    - Restic for small business
-    - Restic self hosted
+    - Restic backup self hosted
+    - Restic encrypted backup for small business
+    - Restic vs managed backup
   search_intent: comparison
   target_question: Is Restic a good backup and resilience tool for European SMBs?
   direct_answer: >-
-    Restic is a draft shortlist candidate for European SMBs evaluating backup and resilience with more operational control. It can fit technical teams needing scriptable encrypted backups, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Restic is a strong fit for technical European SMBs that want free,
+    client-side-encrypted, scriptable backups they fully own. It writes to
+    storage you choose, so EU residency is your infrastructure decision. The
+    real catch is that it is a command-line tool with no managed console,
+    support SLA, or vendor backstop, so someone must own scheduling, monitoring,
+    and tested restores.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Restic is a draft backup and resilience candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Restic is a free, BSD-2-Clause command-line backup program that encrypts
+    data with AES-256 before it leaves the machine, deduplicates, and stores it
+    in an open, portable repository on local disk, SFTP, a REST server, or any
+    S3-compatible backend. Control and EU residency are excellent because you
+    own the storage; the trade-off is that there is no managed console or
+    support SLA and no native API or webhooks.
   follow_up_questions:
     - What is Restic best for?
-    - Is Restic self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Restic with personal data?
+    - Is Restic free and open source?
+    - Where does Restic store backups, and can data stay in the EU?
+    - What should an agent be allowed to do with Restic?
 ---
 
 ## Short Answer
 
-Restic is a useful draft candidate for teams that want more control over backup and resilience than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Restic is a single-binary, command-line backup program that encrypts your data with AES-256 before it leaves the machine, deduplicates it at the block level, and stores it in an open, documented repository format. That repository can live on local disk, SFTP, a self-hosted REST server, or any S3-compatible object store (Backblaze B2, Wasabi, MinIO, AWS, Azure Blob, Google Cloud Storage, OpenStack Swift, or anything reachable via rclone). It is free and BSD-2-Clause licensed, first released in 2015, with around 34.7k GitHub stars and a long maintenance track record under Alexander Neumann and a worldwide contributor community.
 
-For a small European operator, the practical question is whether Restic is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+For a European SMB, the appeal is real ownership: client-side encryption means the storage provider never sees plaintext, and the repository is portable across operating systems. The catch is that restic is a tool, not a product. There is no managed console, no support SLA, no built-in scheduler, and no vendor to call. Someone on your side owns cron jobs, monitoring, retention, and — the part teams skip — actually testing restores.
 
 ## Best For
 
-Technical teams needing scriptable encrypted backups. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Technical teams that want backups they fully control and can reason about: a Linux server fleet, a self-hosted application stack, developer workstations, or any workload where you are comfortable wiring up the backup job yourself and pointing it at storage you trust. Restic shines when you want client-side encryption so that even an untrusted or cheap object store (B2, Wasabi) only ever holds ciphertext, and when you want one tool that behaves identically across Linux, macOS, Windows, and the BSDs.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: restic itself is free and open source, with no paid tier and no commercial license — the only costs are the object storage you choose (Backblaze B2 sits around $6/TB/month, for example) plus your own admin time. The block-level deduplication keeps that storage bill lower than naive full backups, but budget for the operational time, not the software.
 
 ## Avoid If
 
-Teams that want a managed backup console. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that want a managed backup console with a support contract, a polished restore UI for non-technical staff, and someone else accountable when a job silently stops. Restic gives you primitives, not a service. If nobody on the team is comfortable with the command line and cron — or willing to run an orchestrator like [Backrest](https://garethgeorge.github.io/backrest/) (a free web UI and scheduler built on restic, roughly 6.6k stars) — the gap will show up as untested, decaying backups.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium and ongoing rather than one-time. Lock-in, by contrast, is genuinely low: the repository format is open, any restic build on any OS can read it, and `restic check` plus `restic restore` let you verify and reconstruct without the original machine. The one hard dependency is the repository password — lose it and the encrypted data is unrecoverable, so key custody is the migration and recovery risk, not the format.
 
 ## Agent Fit
 
-Delegatable actions: an agent can summarize backup status and flag failed jobs or missing restore tests when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can run `restic backup` against tightly scoped, read-only source paths and parse the `--json` output of `restic snapshots` and `restic stats` to report backup health, snapshot age, and repository size into a dashboard or alert. It can also run `restic check` on a schedule to surface integrity problems. These are low-blast-radius because backing up and verifying never destroy data.
 
-Human approval trigger: require approval before deleting backup repositories or changing retention policy. That boundary keeps Restic useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person before any destructive operation — `restic forget`/`prune` (which permanently removes snapshots), changing the retention policy, deleting or re-initialising a repository, or rotating the repository password. A misconfigured `forget --prune` can quietly erase recovery points, so that boundary is the whole game.
 
-Audit and recovery: review job logs, snapshots, restore tests, and storage credentials. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: restic does not keep a vendor-side audit log, but the repository is self-describing — `restic snapshots` shows every backup with timestamp, host, and paths, and the storage backend's own access logs (for example S3/B2 request logs) record who wrote what. After a questionable agent run, list snapshots to confirm nothing was forgotten, run `restic check`, and restore a known-good snapshot to a scratch path to prove recoverability before trusting the chain again. Running the repository in append-only mode (via the REST server or B2 application keys without delete rights) removes the agent's ability to prune at all, which is the safest posture.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate for read and backup automation, limited for autonomous destructive maintenance. There is no native API, webhook, OAuth, or MCP surface — the integration point is the CLI and its JSON output — so treat restic as something an agent invokes through scripts under strict permissions, ideally against an append-only repository.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** restic is an independent open-source project led from Germany with a worldwide contributor community; there is no commercial entity that sells, hosts, or processes your data. Your real data-processor question is about the storage backend and any managed host you contract, not about restic.
+- **EU data region:** entirely your choice. Restic writes wherever you point it, and AES-256 client-side encryption means the backend only ever holds ciphertext. Pick an EU storage region (or EU-located self-hosted disk/SFTP) and residency is satisfied by your infrastructure decision.
+- **DPA:** not applicable to restic itself, since there is no vendor as processor. Obtain a DPA from your storage provider (Backblaze, Wasabi, AWS, Azure, your managed host) if it holds personal data — even encrypted.
+- **Subprocessor list:** not applicable to restic. Request the subprocessor list from whichever storage backend or host you use.
+- **Most important diligence action:** confirm where your chosen storage backend physically stores data, secure custody and escrow of the repository password (lose it and the backup is unrecoverable), and prove an end-to-end restore before relying on it.
 
-Diligence action: before using Restic with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting and client-side encryption put residency and access genuinely in your hands, but they also make your team responsible for scheduling, monitoring, retention, and restore testing.
 
 ## Alternatives
 
-- Compare with other backup and resilience tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Restic adds more platform surface than the workflow needs.
+- [Duplicati](/tools/duplicati/) — if you want a built-in web UI and scheduler out of the box rather than wiring up restic plus cron or an orchestrator, at the cost of a different reliability track record.
+- BorgBackup — a comparable open-source, deduplicating, encrypted backup tool with strong append-only support; often preferred for single-host SSH targets, though its repository model is less object-store-native than restic's.
+- [Backrest](https://garethgeorge.github.io/backrest/) — not an alternative engine but a free web UI and orchestrator that sits on top of restic itself, if your objection is the command line rather than the tool.
+- See the [scoring methodology](/methodology/) behind these judgments.

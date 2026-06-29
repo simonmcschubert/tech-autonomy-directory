@@ -46,7 +46,7 @@ aeo:
 
 ## Short Answer
 
-Cube is a semantic layer: you define metrics, dimensions, and access rules once in code, and Cube serves them consistently to BI tools, custom apps, and AI agents over SQL (Postgres-compatible), REST, GraphQL, and an MCP server. The open-source Cube Core is Apache-2.0 (the client is MIT), first open-sourced in 2019 out of the Statsbot project, with roughly 20,000 GitHub stars. The managed Cube Cloud, run by US-based Cube Dev, Inc., launched in 2021. For a European SMB, the appeal is one governed source of truth for numbers that every consumer, human or agent, has to go through.
+Cube is a semantic layer: you define metrics, dimensions, and access rules once in code, and Cube serves them consistently to BI tools, custom apps, and AI agents over SQL (Postgres-compatible), REST, GraphQL, and an MCP server. The open-source Cube Core is Apache-2.0 (the client is MIT), first open-sourced in 2019 out of the Statsbot project, with roughly 18,000-20,000 GitHub stars. The managed Cube Cloud, run by US-based Cube Dev, Inc., launched in 2021. For a European SMB, the appeal is one governed source of truth for numbers that every consumer, human or agent, has to go through.
 
 The catch is what Cube is not. It is not a dashboard, not a warehouse, and not a turnkey reporting app. You bring the warehouse (or database) underneath and a BI or app front end on top. Cube sits in the middle and enforces consistency. That is valuable, but only if you have the data team to define and maintain the model.
 
@@ -54,7 +54,7 @@ The catch is what Cube is not. It is not a dashboard, not a warehouse, and not a
 
 Data-capable teams that are tired of every dashboard, spreadsheet, and app computing "revenue" or "active customer" slightly differently. Cube lets you define each metric once, in version-controlled YAML or JavaScript that lives in your own Git repo, and then guarantees that Power BI, an embedded chart, and an AI agent all return the same number under the same access rules. The model-as-code approach is the genuine reason to pick it over a closed BI suite: governance is reviewable, diffable, and portable.
 
-Pricing signal: open-source Cube Core is free to self-host. Cube Cloud has a free tier (development only, up to five workbooks, 1,000 requests/day, one-day query history), then Starter at $40 per developer/month, Premium at $80 per developer/month, and custom-priced Enterprise. Cloud also bills compute by the hour on top of seats (for example, dedicated infrastructure and API instances carry hourly rates), so model your real query load before assuming the per-seat number is the whole bill.
+Pricing signal: open-source Cube Core is free to self-host. Cube Cloud has a free tier for development and testing (shared deployments only), then Starter from about $40 per developer/month, Premium from about $80 per developer/month, and custom-priced Enterprise (the only tier with Azure and all-region support). Crucially, Cube Cloud also meters infrastructure as Cube Consumption Units (CCUs) on top of seats, so your real query and pre-aggregation load, not the per-developer number, drives the bill. Model expected usage before committing.
 
 ## Avoid If
 

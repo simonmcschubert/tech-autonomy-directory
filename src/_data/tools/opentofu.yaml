@@ -3,22 +3,22 @@ vendor_id: vendor_opentofu
 name: OpenTofu
 slug: opentofu
 status: active
-published: false
+published: true
 primary_category_id: category_infrastructure_hosting
 secondary_category_ids: []
 homepage_url: https://opentofu.org
 pricing_url: https://opentofu.org
 license: MPL-2.0
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: true
+  details: The OpenTofu CLI is free and open source under MPL-2.0 with no commercial license tier, so there is no per-seat cost to discount; non-profits pay only for their own infrastructure and any third-party state backend or platform.
+  source_id: source_opentofu_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_opentofu_overview_2026_06
+  notes: Forked from Terraform in August 2023 after HashiCorp's BSL relicense, accepted by the Linux Foundation in September 2023, and declared generally available on 10 January 2024. By mid-2026 the opentofu/opentofu repository carries roughly 29,000 GitHub stars with 70+ contributors, and the registry indexes 3,900+ providers and 23,600+ modules.
 hosting_model:
   - cloud
   - on_premise
@@ -31,34 +31,34 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: OpenTofu is a CLI, not a data store. The durable artifacts are human-readable HCL configuration files (plain text, version-controllable) and the JSON state file. State lives where you put it (local file or a remote backend such as S3, GCS, or an HTTP backend) and is fully portable; there is no proprietary lock-in on the config or state format. The Registry exposes a search API for providers and modules.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: OpenTofu itself stores nothing in a vendor cloud; configuration and state reside wherever you choose to keep them. Residency is determined by your chosen state backend and the cloud/provider resources OpenTofu manages, not by the OpenTofu project.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: HCL configuration and JSON state are open, documented formats and were designed for portability; OpenTofu remains broadly compatible with Terraform 1.5.x configurations. Backup and restore depend entirely on how you version-control config and how you snapshot/lock the state backend, both of which are the operator's responsibility.
+  sovereignty_notes: A Linux Foundation project under open governance reduces single-vendor relicensing risk (the reason the fork exists), but practical sovereignty depends on the state backend, the cloud providers you target, and your own backup and access discipline. The license alone is not a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: false
   oauth_support: unknown
-  granular_permissions: partial
+  granular_permissions: false
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  sandbox_environment: true
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: false
+  mcp_support: true
   automation_surfaces:
+    - cli
     - api
-    - webhooks

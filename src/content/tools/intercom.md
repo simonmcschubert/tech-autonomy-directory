@@ -55,7 +55,7 @@ Pricing signal: seats are billed at roughly $29 (Essential), $85 (Advanced), and
 
 You want a simple, predictable-cost helpdesk. Intercom's per-resolution and per-message charges mean a successful deflection strategy can raise the bill, which is the opposite of what a fixed-budget team expects. Avoid it too if European ownership is a hard requirement: the contracting entity for EU customers is Irish (Intercom R&D Unlimited Company, Dublin), but the parent is US-based Intercom, Inc., and the pending Salesforce acquisition adds further non-EU ownership and roadmap uncertainty.
 
-Setup burden is moderate: messenger install, help-center content, workflow rules, and Fin tuning all take real effort before deflection works well. On lock-in, weigh the export reality before you commit. The native CSV/dataset export covers conversation and contact metadata but not message bodies, transcripts, or attachments, and browser exports cap at 10,000 rows; full content requires the Conversations API or the Data Export API (JSON to Amazon S3). There is no self-host path, so your exit plan is scheduled API exports, not a single account download.
+Setup burden is moderate: messenger install, help-center content, workflow rules, and Fin tuning all take real effort before deflection works well. On lock-in, weigh the export reality before you commit. The native CSV/dataset export covers conversation and contact metadata but not message bodies, transcripts, or attachments, and browser exports cap at 10,000 rows. Even the Data Export API to Amazon S3 ships JSON without transcripts, so full message content requires the Conversations REST API. There is no self-host path, so your exit plan is scheduled API exports, not a single account download.
 
 ## Agent Fit
 

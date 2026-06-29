@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,73 @@ entity_id: tool_mattermost_team_edition
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Mattermost Team Edition
-summary: A draft profile for self-hostable team collaboration and chat, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Technical teams needing controlled chat around operations.
-avoid_if: Teams wanting a lightweight no-admin chat tool.
+summary: The free, MIT-licensed, self-hosted build of Mattermost for team chat and ChatOps, with full data control but no SSO, compliance export, or audit logging.
+best_for: Technical European SMBs that can run their own infrastructure and want a self-hosted Slack alternative with full data ownership for chat around operations and development.
+avoid_if: Teams that need SSO, audit logs, or compliance exports out of the box, or that have no one to own hosting, upgrades, and restore testing.
 permalink: false
 source_ids:
   - source_mattermost_team_edition_overview_2026_06
 seo:
   primary_query: Mattermost Team Edition review
   secondary_queries:
-    - Mattermost Team Edition open source review
-    - Mattermost Team Edition for small business
+    - Mattermost Team Edition vs Enterprise
     - Mattermost Team Edition self hosted
+    - Mattermost open source Slack alternative
   search_intent: comparison
-  target_question: Is Mattermost Team Edition a good communication and meetings tool for European SMBs?
+  target_question: Is Mattermost Team Edition a good communication tool for European SMBs?
   direct_answer: >-
-    Mattermost Team Edition is a draft shortlist candidate for European SMBs evaluating communication and meetings with more operational control. It can fit technical teams needing controlled chat around operations, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Mattermost Team Edition is a solid fit for technical European SMBs that can self-host and want a free, MIT-licensed Slack alternative with full data control for chat and ChatOps. The real catch is that Team Edition deliberately omits SSO, audit logging, guest accounts, and compliance export; those are paid-edition features. If you need them, you are buying Professional or Enterprise, not the free build.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Mattermost Team Edition is a draft communication and meetings candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Mattermost Team Edition is the free, MIT-licensed, self-hosted build of Mattermost for team chat and ChatOps. It gives European SMBs full data ownership and a strong API, but deliberately omits SSO, audit logging, guest accounts, and compliance export, which are reserved for the paid Professional and Enterprise editions.
   follow_up_questions:
     - What is Mattermost Team Edition best for?
-    - Is Mattermost Team Edition self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Mattermost Team Edition with personal data?
+    - What does Mattermost Team Edition lack compared to Enterprise?
+    - Is Mattermost Team Edition free and self-hostable?
+    - What should European SMBs verify before using Mattermost Team Edition with personal data?
 ---
 
 ## Short Answer
 
-Mattermost Team Edition is a useful draft candidate for teams that want more control over communication and meetings than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
-
-For a small European operator, the practical question is whether Mattermost Team Edition is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Mattermost Team Edition is the free, self-hosted build of Mattermost: a Slack-style team chat and ChatOps platform written in Go and React, distributed as a single Linux binary under the MIT licence and first released as v1.0 in 2015. For a European SMB, the appeal is real data ownership; you run it on infrastructure you choose, in a region you choose, with no per-seat bill. The catch is the word "Team". This edition deliberately ships without single sign-on, audit logging, guest accounts, granular admin roles, or compliance export. Those are reserved for the paid Professional and Enterprise tiers. Team Edition is intended for teams under 250 users that do not need SSO, and Mattermost has signalled it is removing even the older SSO paths from this build. Treat it as a capable free chat server for a technical team, not as a drop-in for a governed enterprise messaging platform.
 
 ## Best For
 
-Technical teams needing controlled chat around operations. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Technical European teams that can host their own services and want a Slack alternative they fully control: developer chat, incident channels, ChatOps automation, and internal operations discussion. The single-binary plus PostgreSQL deployment is well understood, the REST API and bot accounts are genuinely usable, and self-hosting keeps every message inside infrastructure you own. The broader project is mainstream, with roughly 38,000 GitHub stars, 4,000-plus contributors, and a claimed 800,000-plus workspaces, so the codebase and community are not a risk on their own.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: Team Edition is free with no seat cap pricing, intended for under 250 activated users. The moment you need SSO, audit logs, guest accounts, or compliance export, you move to Professional at about $10 per user per month billed annually, or to Enterprise at custom pricing. Budget the real cost as operations, not licence: hosting, upgrades, backup storage, monitoring, and the admin time to keep restore tests boring.
 
 ## Avoid If
 
-Teams wanting a lightweight no-admin chat tool. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need SSO/SAML, AD/LDAP sync, audit logging, guest accounts, or compliance export on day one. These are not configuration toggles in Team Edition; they are paid-edition features, and building around their absence then migrating is avoidable rework. Also avoid Team Edition when nobody is clearly accountable for security patching, access reviews, and restore testing. An unmaintained self-hosted chat server holding staff conversations is a worse outcome than a well-governed hosted tool.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium and ongoing. The install is straightforward for a competent ops person, but you own the upgrade cadence, the PostgreSQL backups, the filestore, and the config. Lock-in is low on paper: the `mmctl export create` bulk export produces a portable archive with attachments. Migration still depends on your plugins, custom integrations, and how much logic lives in webhooks and slash commands.
 
 ## Agent Fit
 
-Delegatable actions: an agent can summarize channels and draft internal announcements when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent with a scoped bot account and personal access token can post structured status updates or alert digests into specific channels via the REST API or incoming webhooks, and can summarise a channel's recent messages into a draft announcement for a human to send. Both are concrete, low-blast-radius tasks because a bot account is a first-class, separately-permissioned identity rather than a shared human login.
 
-Human approval trigger: require approval before posting externally visible messages or changing retention. That boundary keeps Mattermost Team Edition useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to approve before an agent posts to a broad or externally-visible channel, invites or removes members, or changes channel retention. Mattermost makes wide posting easy through webhooks, so the guardrail must live in your workflow, not the product.
 
-Audit and recovery: review message logs, membership changes, exports, and moderation actions. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: this is Team Edition's real weakness for delegation. There is no built-in admin audit log in this edition; you have channel message history, webhook and bot post records, and your own PostgreSQL and filestore backups. After a questionable agent run, you reconstruct what happened from message history and integration logs, then restore from a database dump if needed and rotate the bot's access token. Plan for this gap before granting an agent write access.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate for narrowly-scoped posting and read-and-summarise automation through bots and webhooks, but limited for governed production delegation because Team Edition lacks audit logging and fine-grained admin roles. If you want agent governance, that requirement points you at a paid edition.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Mattermost, Inc. is a US company headquartered in Palo Alto, California. It operates an EU entity, Mattermost Germany GmbH in Berlin (Amtsgericht Charlottenburg HRB 211577 B), which handles European operations and contracting.
+- **EU data region:** with self-hosted Team Edition, the data region is whatever EU infrastructure you deploy on; you control it directly. The vendor's separate Mattermost Cloud offering advertises an EU-hosted option, but that is a paid product, not Team Edition.
+- **DPA:** public. Mattermost publishes a standard Data Processing Addendum at mattermost.com/data-processing-addendum/. Note it governs Mattermost as a processor for its hosted Cloud service; for pure self-hosting you are the controller and no vendor DPA is needed.
+- **Subprocessor list:** public, at mattermost.com/subprocessors/, with a 30-day change-notice commitment. Relevant only if you use the hosted Cloud, not self-hosted Team Edition.
+- **Most important diligence action:** if residency matters, self-host Team Edition in your own EU environment and document where the database, filestore, and backups live; if you instead choose Mattermost Cloud, get the EU region, DPA, and subprocessor list confirmed in writing first.
 
-Diligence action: before using Mattermost Team Edition with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands but also makes your team responsible for backups, patching, and access reviews.
 
 ## Alternatives
 
-- Compare with other communication and meetings tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Mattermost Team Edition adds more platform surface than the workflow needs.
+- [Element / Matrix](/tools/element-matrix/) — a self-hostable, federated, end-to-end encrypted messenger if encryption and decentralisation matter more than a Slack-like ChatOps feel.
+- [Rocket.Chat](/tools/rocket-chat/) — another open-source, self-hostable team chat platform worth comparing on admin features and licensing terms.
+- Mattermost Professional or Enterprise — the same product with SSO, audit logging, guest accounts, and compliance export, if those governance features are non-negotiable.
+- See the [scoring methodology](/methodology/) behind these judgments.

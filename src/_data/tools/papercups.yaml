@@ -3,22 +3,22 @@ vendor_id: vendor_papercups
 name: Papercups
 slug: papercups
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://papercups.io
 pricing_url: https://papercups.io
 license: MIT
-launch_year: unknown
+launch_year: 2020
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_papercups_overview_2026_06
+  notes: papercups-io/papercups has roughly 6.1k GitHub stars (Elixir/Phoenix), launched in YC S20 in 2020, but the repository is explicitly "in maintenance mode" with no major new features planned.
 hosting_model:
   - cloud
   - on_premise
@@ -30,26 +30,26 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: A documented REST API (API key plus endpoints) and webhooks give programmatic access to conversations and messages; there is no documented one-click full-account export, so self-hosters should plan PostgreSQL backups as the real export/restore path.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting on EU infrastructure (Docker or your own Heroku/AWS region) can keep data in an EU-controlled environment; the managed cloud at app.papercups.io runs on US infrastructure and is operated by a US company.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: basic
+  backup_recovery_signal: partial
+  portability_notes: Data lives in PostgreSQL, so self-hosters can back up and restore at the database level; there is no documented packaged export/import flow, so test a real backup-and-restore before relying on it.
+  sovereignty_notes: MIT licensing and self-hosting can give strong control, but the project is in maintenance mode, so the buyer owns hosting, upgrades, security patching, and any forks indefinitely; treat the license as a control signal, not a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: true
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
@@ -58,7 +58,7 @@ agent_operability:
   reversible_actions: partial
   structured_data_quality: partial
   natural_language_interface: unknown
-  mcp_support: unknown
+  mcp_support: false
   automation_surfaces:
     - api
     - webhooks
