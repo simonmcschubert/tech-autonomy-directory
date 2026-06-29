@@ -3,22 +3,22 @@ vendor_id: vendor_appsmith
 name: Appsmith
 slug: appsmith
 status: active
-published: false
+published: true
 primary_category_id: category_internal_tools
 secondary_category_ids: []
 homepage_url: https://www.appsmith.com
-pricing_url: https://www.appsmith.com
+pricing_url: https://www.appsmith.com/pricing
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2020
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_appsmith_overview_2026_06
+  notes: appsmithorg/appsmith has roughly 40k GitHub stars, the largest open-source community in the internal-tools category; the company (founded 2019, San Francisco and Bangalore) raised a $41M Series B in 2022.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: applications export as JSON and sync to Git; a full instance backup (internal database, docker.env, and Git data) is produced via appsmithctl as an encrypted archive. Datasource credentials are deliberately excluded from exports, so plan to reconfigure connections after a migration or restore.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting via Docker/Kubernetes/air-gapped keeps data in infrastructure you choose; Appsmith Cloud has no publicly documented EU data region, so confirm residency before using the managed cloud.
+  dpa_status: on_request
+  subprocessor_status: on_request
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: JSON application export plus native Git version control make app definitions portable, and appsmithctl produces a full encrypted instance backup/restore; note that datasource configs are not included in exports and must be re-entered.
+  sovereignty_notes: Apache-2.0 self-hosting gives strong practical control, but the buyer owns hosting, upgrades, backups, restore testing, and security operations; the cloud and enterprise managed-hosting options are run by a US-based vendor.
 agent_operability:
   api_quality: partial
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
-  sandbox_environment: unknown
+  oauth_support: true
+  granular_permissions: true
+  audit_logs: true
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
   natural_language_interface: unknown
-  mcp_support: unknown
+  mcp_support: false
   automation_surfaces:
     - api
     - webhooks

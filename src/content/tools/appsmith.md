@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_appsmith
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Appsmith
-summary: A draft profile for open-source internal app builder, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams building controlled admin panels over internal data.
-avoid_if: Teams without technical ownership for app maintenance.
+summary: An Apache-2.0 open-source low-code platform for building internal admin panels, dashboards, and operational tools over your own databases and APIs, available self-hosted or as a US-run managed cloud.
+best_for: Teams with some technical ownership that want to build internal admin panels and operational dashboards over their existing databases and APIs, self-hosted for data control.
+avoid_if: Teams with no engineering capacity to run, upgrade, and back up the platform, or who need a turnkey EU-resident SaaS with a signed DPA out of the box.
 permalink: false
 source_ids:
   - source_appsmith_overview_2026_06
@@ -17,58 +17,71 @@ seo:
   primary_query: Appsmith review
   secondary_queries:
     - Appsmith open source review
+    - Appsmith self hosted internal tools
     - Appsmith for small business
-    - Appsmith self hosted
   search_intent: comparison
-  target_question: Is Appsmith a good internal tools tool for European SMBs?
+  target_question: Is Appsmith a good internal tools platform for European SMBs?
   direct_answer: >-
-    Appsmith is a draft shortlist candidate for European SMBs evaluating internal tools with more operational control. It can fit teams building controlled admin panels over internal data, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Appsmith is worth shortlisting for European SMBs with some engineering
+    capacity that want to build internal admin panels and dashboards over their
+    own databases, self-hosted under Apache-2.0 for data control. It is a weaker
+    fit for teams that cannot own hosting, upgrades, and backups. The real
+    trade-off: self-hosting gives strong control, but the cloud is US-run with
+    no public DPA or documented EU region.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Appsmith is a draft internal tools candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Appsmith is an Apache-2.0 open-source low-code internal-tool builder with
+    strong export (JSON apps plus Git sync and encrypted instance backups) and
+    self-hosting control, but the managed cloud is US-run with no public DPA or
+    documented EU data region, so self-host or verify cloud terms first.
   follow_up_questions:
     - What is Appsmith best for?
-    - Is Appsmith self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Appsmith with personal data?
+    - Is Appsmith open source and self-hostable?
+    - How much does Appsmith cost?
+    - Where is Appsmith's cloud data stored?
 ---
 
 ## Short Answer
 
-Appsmith is a useful draft candidate for teams that want more control over internal tools than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
-
-For a small European operator, the practical question is whether Appsmith is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Appsmith is an open-source low-code platform for building internal tools: admin panels, dashboards, and operational apps that sit on top of your existing databases and APIs. It is licensed under Apache-2.0 (a permissive licence, so you can fork, modify, and self-host without copyleft obligations), connects to 25-plus databases and any REST API, and runs from a single Docker container or Kubernetes. For a European SMB, the appeal is building the admin screens your business actually needs without sending operational data through a closed SaaS. The catch is ownership: self-hosting means your team owns upgrades, backups, restore tests, and security patching, and the managed cloud is run by a US company with no published EU data region.
 
 ## Best For
 
-Teams building controlled admin panels over internal data. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Teams with at least some technical capacity that want to build internal admin panels and operational dashboards over data they already hold: an order-lookup tool over your Postgres, a refund-approval screen over your billing API, a support console over your CRM. Self-hosting keeps both the app and the data it touches inside infrastructure you control, which is the genuine reason to pick Appsmith over a hosted no-code builder. With roughly 40,000 GitHub stars it has the largest open-source community in this category, so help and examples are easy to find.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the self-hosted open-source build is free with unlimited users. Appsmith Cloud is free for up to five users; the Business plan is $15 per user per month (this is the tier that unlocks audit logs, custom roles, and granular access control); Enterprise is roughly $2,500 per month for 100 users and adds SAML/OIDC SSO, SCIM, an air-gapped edition, and managed hosting. The free licence is a control signal, not proof of low total cost once you price your own hosting and admin time.
 
 ## Avoid If
 
-Teams without technical ownership for app maintenance. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams with no engineering capacity to run the platform, or who need a turnkey, EU-resident SaaS with a signed DPA on day one. If nobody is clearly accountable for security updates, access reviews, and tested restores, unmanaged self-hosting can create more risk than a well-governed hosted tool. Also avoid it if you need a polished customer-facing product rather than internal operational screens; Appsmith is aimed squarely at internal tools.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium and front-loaded: a Docker deployment is quick to stand up, but connecting datasources, modelling permissions, and hardening the instance for production take real work. Lock-in is comparatively low because applications export as JSON and sync to Git, but note one sharp edge: datasource credentials are deliberately excluded from exports, so a migration or restore always involves re-entering connection configuration by hand.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft admin-panel changes and prepare data-quality review queues when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can scaffold and update internal-app screens from approved specs (for example, generating a read-only lookup page over an existing datasource), and it can run pre-approved, parameterised read queries to assemble review queues or daily operational digests. Keep these scoped to specific datasources and prefer read or draft surfaces over direct production writes.
 
-Human approval trigger: require approval before executing bulk updates against production data. That boundary keeps Appsmith useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person before an agent runs any write or bulk update against production data (refunds, status changes, deletions), changes a datasource connection, or alters role permissions. Those are exactly the actions where a low-code admin panel can cause a silent, hard-to-reverse operational incident.
 
-Audit and recovery: review app versions, database changes, audit logs, and exports. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: on Business and above, the audit log records user and admin activity, and Git version control gives you a diff and rollback path for app definitions. After a questionable run, review the audit log and recent Git commits, revert the app version if needed, restore data from a tested backup (the `appsmithctl` instance backup is an encrypted archive covering the internal database and Git data), and tighten the agent's role before re-enabling the workflow.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate. Appsmith exposes API and webhook surfaces, granular role-based access control, audit logs (Business+), and Git-based versioning, which is more governance scaffolding than most low-code builders, but the blast radius lives in the production datasources it connects to, so keep write actions behind human approval.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** United States. The privacy policy is operated by Appsmith Inc., San Francisco, California; the open-source project is developed by Appsmith Software Private Limited in Bangalore, India. Treat the managed cloud as a non-EU vendor.
+- **EU data region:** controlled by you when self-hosted, since data stays wherever you deploy. Appsmith Cloud has no publicly documented EU data region, so confirm where cloud workspaces are hosted before committing.
+- **DPA:** no public Data Processing Agreement was found at review time; the privacy policy says the processor list may be requested from the owner. Request a DPA before using the managed cloud with personal data.
+- **Subprocessor list:** not published; available on request per the privacy policy. Ask for the current list for the cloud or managed-hosting plan.
+- **Most important diligence action:** if residency matters, self-host in your own EU infrastructure; if you use the cloud, get the DPA, subprocessor list, and data region in writing first, and confirm your backup and restore procedure actually works.
 
-Diligence action: before using Appsmith with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands but also makes your team responsible for backups, patching, and access reviews.
 
 ## Alternatives
 
-- Compare with other internal tools tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Appsmith adds more platform surface than the workflow needs.
+- [Budibase](/tools/budibase/) — another open-source low-code internal-tool builder; worth comparing if you want a similar self-hosted control story with a different feature and licensing profile.
+- A managed internal-tools SaaS such as Retool if admin capacity is your real bottleneck and you would rather buy hosting, SSO, and support than run them yourself, accepting a proprietary, non-EU vendor.
+- [ToolJet](/tools/tooljet/) — a comparable open-source low-code internal-tool builder; another self-hostable option to weigh on licence, integrations, and admin overhead.
+- See the [scoring methodology](/methodology/) behind these judgments.
