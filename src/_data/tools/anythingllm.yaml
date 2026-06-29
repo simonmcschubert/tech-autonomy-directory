@@ -3,22 +3,22 @@ vendor_id: vendor_anythingllm
 name: AnythingLLM
 slug: anythingllm
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://anythingllm.com
-pricing_url: https://anythingllm.com
+pricing_url: https://anythingllm.com/cloud
 license: MIT
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_anythingllm_overview_2026_06
+  notes: Mintplex-Labs/anything-llm has roughly 60k GitHub stars (May 2026) and frequent releases; built by Mintplex Labs Inc. (Y Combinator S22). Popular in the self-hosted local-AI category but a young product from a small team.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: A documented developer API (Swagger at /api/docs) manages workspaces, documents, embeddings, and chat, so data is reachable programmatically; there is no one-click full-account export, and vector stores plus model configuration must be exported via the API or by copying the underlying database/storage. Test a real backup-and-restore on your deployment.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting (Docker, source) or the local-first desktop app keeps documents, chats, and embeddings entirely in your environment. The managed cloud runs on AWS with no published region choice; confirm the AWS region before committing.
+  dpa_status: not_found
+  subprocessor_status: partial
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Workspaces, documents, and vectors are reachable through the developer API, and self-hosted data sits in a local database and storage volume you can back up directly. No native one-click full-account export; migration depends on the API, the vector DB choice, and any custom agent skills or MCP wiring.
+  sovereignty_notes: Self-hosting can keep all data in EU infrastructure you control, but the buyer then owns updates, access reviews, backups, restore tests, and security patching. The managed cloud is a US vendor on AWS with no published EU region, so treat residency as a deployment choice, not a vendor guarantee.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
