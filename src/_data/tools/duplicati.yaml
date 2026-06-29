@@ -3,22 +3,22 @@ vendor_id: vendor_duplicati
 name: Duplicati
 slug: duplicati
 status: active
-published: false
+published: true
 primary_category_id: category_backup_resilience
 secondary_category_ids: []
 homepage_url: https://www.duplicati.com
-pricing_url: https://www.duplicati.com
-license: LGPL-2.1-only
-launch_year: unknown
+pricing_url: https://duplicati.com/pricing
+license: MIT
+launch_year: 2008
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_duplicati_overview_2026_06
+  notes: The duplicati/duplicati client has roughly 14.7k GitHub stars and has shipped since a 2009 release; widely used for self-managed encrypted backups to S3, B2, and SFTP, with a v2.3.0 stable line current in 2026.
 hosting_model:
   - cloud
   - on_premise
@@ -30,23 +30,23 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Backups are stored as standard AES-256 encrypted, compressed dlist/dblock volumes (AESCrypt + zip); files can be recovered with the Duplicati client, the standalone command-line recovery tool, or generic AESCrypt/zip tooling even without Duplicati. The buyer chooses the storage backend, so export depth and residency depend on the destination, not on a vendor lock.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Backup contents live wherever the buyer points the destination (own S3/B2 bucket, SFTP, WebDAV, local NAS), so EU residency is fully controllable; the optional Duplicati Portal cloud stores monitoring metadata, and its region is not publicly documented.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Storage format is documented and tool-independent (AES-256/AESCrypt, zip volumes); a standalone recovery tool can restore files without a working Duplicati install. Backup config exports as a portable JSON/AES file. Restore should still be tested on real data before relying on it.
+  sovereignty_notes: As a self-managed backup client, control is high on the data plane (you own keys, destination, and retention), but the buyer owns updates, restore testing, key custody, and access reviews; the hosted Portal adds a US-vendor processor for metadata if used.
 agent_operability:
   api_quality: partial
   webhook_support: partial
@@ -57,8 +57,9 @@ agent_operability:
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
+    - cli
     - webhooks

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,73 @@ entity_id: tool_duplicati
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Duplicati
-summary: A draft profile for backup tool for encrypted cloud and local backups, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams wanting a friendlier self-managed backup interface.
-avoid_if: Teams requiring fully managed enterprise recovery.
+summary: A free, open-source backup client that stores AES-256 encrypted, incremental backups on storage you choose (S3, B2, SFTP, your own NAS), with an optional paid cloud for monitoring fleets of machines.
+best_for: Small European teams that want self-managed, encrypted backups to a storage destination they control, and have someone to own restore testing.
+avoid_if: Teams that need fully managed, hands-off enterprise recovery with a vendor on the hook for restores.
 permalink: false
 source_ids:
   - source_duplicati_overview_2026_06
 seo:
   primary_query: Duplicati review
   secondary_queries:
-    - Duplicati open source review
+    - Duplicati open source backup review
     - Duplicati for small business
-    - Duplicati self hosted
+    - Duplicati self hosted backup
   search_intent: comparison
   target_question: Is Duplicati a good backup and resilience tool for European SMBs?
   direct_answer: >-
-    Duplicati is a draft shortlist candidate for European SMBs evaluating backup and resilience with more operational control. It can fit teams wanting a friendlier self-managed backup interface, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Duplicati is worth shortlisting for European SMBs that want free, open-source, AES-256 encrypted backups to a storage destination they fully control, such as an EU S3 bucket or their own NAS. It fits teams with someone to own restore testing and key custody. It is a weaker fit if you need managed, hands-off recovery. The real catch is that backups are only as good as the restores you actually test.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Duplicati is a draft backup and resilience candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Duplicati is a free, MIT-licensed open-source backup client that encrypts data with AES-256 before sending it to a destination you choose (S3, B2, SFTP, local NAS), so EU data residency is fully controllable. The optional paid Portal monitors fleets of machines. It suits self-managing European SMBs that will test restores; it does not replace a managed recovery service.
   follow_up_questions:
     - What is Duplicati best for?
-    - Is Duplicati self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Duplicati with personal data?
+    - Is Duplicati free and open source?
+    - Where does Duplicati store backup data?
+    - What should European SMBs verify before relying on Duplicati?
 ---
 
 ## Short Answer
 
-Duplicati is a useful draft candidate for teams that want more control over backup and resilience than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
-
-For a small European operator, the practical question is whether Duplicati is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Duplicati is a free, open-source backup client that encrypts your files with AES-256 and uploads incremental, compressed backups to a storage destination you choose: Amazon S3, Backblaze B2, Azure, SFTP, WebDAV, or your own NAS. Created in 2008 by Kenneth Skovhede and relicensed to MIT in 2024 when Duplicati Inc. was formed, it has roughly 14,700 GitHub stars and a long track record for self-managed backups. For a European SMB, the appeal is real data ownership: you hold the encryption key and pick where the data lives, so EU residency is your decision, not a vendor's. The catch is the same one that applies to every self-managed backup tool: an untested backup is not a backup, and Duplicati hands you both the control and the responsibility for proving restores work.
 
 ## Best For
 
-Teams wanting a friendlier self-managed backup interface. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Small European teams that want encrypted, self-managed backups without surrendering data to a proprietary SaaS default. The client runs on Windows, macOS, Linux, and Docker, encrypts locally before upload, and lets you target an EU-region S3 bucket or your own hardware. Because the storage format uses standard AESCrypt and zip volumes, you can recover files even without a working Duplicati install, which is exactly the property you want from a backup tool.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the backup client is free and open source under the MIT license, with no machine limit. The optional Duplicati Portal monitoring service is free for up to 2 machines; Pro runs about $2-$2.50 per machine/month (up to 100 machines) and adds missed-backup alerts, remote management, and 3-year retention; Enterprise starts at $3 per machine/month with a 10-machine minimum and adds SSO with MFA and agent-based deployment. The free licence keeps software cost near zero, but the real spend is your destination storage plus the admin time to run and test it.
 
 ## Avoid If
 
-Teams requiring fully managed enterprise recovery. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need fully managed, hands-off enterprise recovery where a vendor carries the operational burden and an SLA. Duplicati gives you a tool, not a managed service: the free client comes with community support, and even paid Portal tiers monitor backups rather than guaranteeing your restores. Also avoid it where nobody is clearly accountable for upgrades, key custody, and scheduled restore tests, because an unmonitored self-managed backup can quietly fail and feel safe right up until you need it.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium: installing the client and pointing it at a destination is quick, but designing retention, securing the encryption passphrase, and building a tested restore routine is real work. Lock-in is low. The documented, tool-independent storage format and the standalone recovery utility mean your data is not trapped, and backup configurations export as a portable encrypted file.
 
 ## Agent Fit
 
-Delegatable actions: an agent can summarize backup status and flag failed jobs or missing restore tests when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can poll the Duplicati server REST API (`/api/v1/`) or parse `--send-http-url` job reports to summarise backup status across machines, flag failed or missed jobs, and open a ticket when a restore test has not run recently. It can also trigger a defined, pre-approved backup job on demand. Keep these read-and-report patterns scoped to named jobs and credentials.
 
-Human approval trigger: require approval before deleting backup repositories or changing retention policy. That boundary keeps Duplicati useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to sign off before deleting a backup set or destination, shrinking retention, or rotating the encryption passphrase. Those actions can silently destroy your recovery path, so they should never be an agent's call alone.
 
-Audit and recovery: review job logs, snapshots, restore tests, and storage credentials. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: Duplicati logs each job result and can push structured results over HTTP to your monitoring; after a questionable run, review the job logs, the remote volume list on the destination, and the last successful restore test, then restore from a known-good backup before re-enabling automation. Because the format is recoverable with standalone tooling, you have a rollback path that does not depend on Duplicati's own state being intact.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate for monitoring, alerting, and triggering predefined jobs through the REST API and HTTP reporting; limited for destructive operations, which belong behind human approval. Treat the Portal's AI analysis as a reporting aid, not as agent governance.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Duplicati Inc. is a Delaware-incorporated US company (established March 2024, San Francisco address); the open-source client is MIT-licensed. Treat the hosted Portal as a US vendor.
+- **EU data region:** backup contents go wherever you point the destination, so you can keep them in an EU bucket or on your own hardware. The hosted Portal stores monitoring metadata and its region is not publicly documented, so confirm it before sending fleet data there.
+- **DPA:** no public Data Processing Agreement was found at review time. Self-hosting the client needs none, but request one from Duplicati Inc. before using the Portal, and from your storage provider for the backup destination itself.
+- **Subprocessor list:** not published for the Portal. Ask for the current list before relying on the hosted service.
+- **Most important diligence action:** decide your destination first. If residency matters, back up to an EU-region storage provider (with that provider's DPA) or your own infrastructure, hold the encryption key yourself, and skip or scope the US-hosted Portal accordingly.
 
-Diligence action: before using Duplicati with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-managing backups puts residency and key custody in your hands but also makes your team responsible for restore testing, retention, and access reviews.
 
 ## Alternatives
 
-- Compare with other backup and resilience tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Duplicati adds more platform surface than the workflow needs.
+- [BorgBackup](/tools/borgbackup/) — a mature, deduplicating open-source backup tool if you prefer a battle-tested command-line workflow over Duplicati's GUI-plus-cloud model.
+- [Restic](/tools/restic/) — a single-binary, snapshot-based backup tool with strong S3/B2 support if you want simple scripting and a large community.
+- A managed backup SaaS — when admin capacity, not licence cost, is the real bottleneck and you want a vendor accountable for recovery.
+- See the [scoring methodology](/methodology/) behind these judgments.
