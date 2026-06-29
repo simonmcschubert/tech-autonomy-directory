@@ -3,22 +3,22 @@ vendor_id: vendor_budibase
 name: Budibase
 slug: budibase
 status: active
-published: false
+published: true
 primary_category_id: category_internal_tools
 secondary_category_ids: []
 homepage_url: https://budibase.com
-pricing_url: https://budibase.com
+pricing_url: https://budibase.com/pricing/
 license: GPL-3.0-only
-launch_year: unknown
+launch_year: 2019
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_budibase_overview_2026_06
+  notes: Budibase/budibase has roughly 28k GitHub stars and 900+ releases; the Belfast vendor (Budibase Limited, founded 2019) reported about $2M revenue in 2023 and raised a $7M Seed II round. Established for the open-source internal-tools category, not an enterprise default.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
-  zapier: false
+  api: true
+  webhooks: true
+  zapier: true
   make: false
-  n8n: partial
+  n8n: true
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Apps export as a JSON blob that acts as a template (not a full data backup); table data can be exported to CSV/JSON. Full self-host backup/restore is via the Budibase CLI, but backups are a locked (paid) feature on the cloud free tier. Test a real export-and-reimport across two installs before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Budibase Cloud documents hosting all servers in Ireland (EU) in SOC 1/2 and ISO 27001 certified datacenters, with internal row data on a CouchDB cluster in AWS; self-hosting (Docker/Kubernetes) lets you control residency in EU infrastructure you choose. Confirm the contracting region in writing for the managed cloud.
+  dpa_status: public
+  subprocessor_status: partial
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: App definitions export as JSON templates and table data as CSV/JSON; the CLI performs full backup/restore of a self-hosted install. Portability depends on data sources, custom plugins, and scripts, so migration is rarely a clean lift. Cloud backups require a paid plan.
+  sovereignty_notes: GPL-3.0 server licence and self-hosting improve practical control, but the buyer owns hosting, upgrades, backups, monitoring, and patching. Paid features ship under a Business Source Licence, and the managed cloud is contracted with a UK vendor (post-Brexit third country for GDPR) even though its servers are documented as hosted in Ireland.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: true
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: partial
   automation_surfaces:
     - api
     - webhooks
