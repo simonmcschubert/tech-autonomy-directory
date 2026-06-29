@@ -34,7 +34,7 @@ eleventyComputed:
 
     <section class="agent-band" aria-labelledby="category-sovereignty-fit">
       <h2 id="category-sovereignty-fit">Sovereignty Fit In This Category</h2>
-      <p>For CRM, sovereignty fit depends on more than vendor origin. Check jurisdiction, data residency, DPA and subprocessor evidence, export depth, access controls, automation boundaries, and whether the team can recover from bad imports or automated updates.</p>
+      <p>For {{ category.name | lower }}, sovereignty fit depends on more than vendor origin. Check jurisdiction, data residency, DPA and subprocessor evidence, export depth, access controls, automation boundaries, and whether the team can recover from bad imports, bad configuration, or automated updates.</p>
     </section>
 
     {% if categoryContent and categoryContent.templateContent %}
@@ -43,9 +43,9 @@ eleventyComputed:
       </div>
     {% endif %}
 
-    {% set callout_label = "Current recommendation" %}
-    {% set callout_title = "Add the first researched recommendation here." %}
-    {% set callout_body = "This page is wired for the CRM cluster. Add tool data, scorecards, sources, and editorial notes to turn it into a decision guide." %}
+    {% set callout_label = "Shortlist guidance" %}
+    {% set callout_title = "Start with the tools that match your operating model." %}
+    {% set callout_body = "Use the published profiles below to compare control, portability, automation readiness, cost shape, and implementation burden before committing to a stack." %}
     {% include "components/recommendation-callout.njk" %}
 
     <h2>Tools In This Category</h2>
