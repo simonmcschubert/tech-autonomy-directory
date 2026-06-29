@@ -3,28 +3,27 @@ vendor_id: vendor_caprover
 name: CapRover
 slug: caprover
 status: active
-published: false
+published: true
 primary_category_id: category_infrastructure_hosting
 secondary_category_ids: []
 homepage_url: https://caprover.com
 pricing_url: https://caprover.com
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2017
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_caprover_overview_2026_06
+  notes: caprover/caprover has roughly 15.1k GitHub stars (v1.14.2, May 2026), and its Docker image has 150M+ DockerHub pulls; a well-known self-hosted PaaS in the Heroku-alternative niche, originally released as CaptainDuckDuck in October 2017 and rebranded CapRover in 2019, but it remains a single-maintainer project led by founder Kasra Bigdeli rather than a funded company.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
-open_source: true
+open_source: false
 self_hostable: true
 target_customer_size:
   min_employees: 1
@@ -34,30 +33,30 @@ integrations:
   webhooks: partial
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: A backup.tar archives /captain/data/ (app configs, settings, SSL certs, env vars) and restore is automatic, but the backup does NOT include app container images, so you must run a Docker registry or redeploy every app after restore. Configuration is portable; persistent app data and volumes must be migrated manually.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted only; residency is entirely the buyer's choice of server/VPS provider and region, with no vendor-side data path
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: "No vendor lock-in: CapRover wraps standard Docker and nginx, so apps keep running if you remove it. Config exports via backup.tar; but image and volume data must be handled separately (registry or manual migration), and there is no managed-cloud recovery guarantee because there is no managed cloud."
+  sovereignty_notes: Self-hosting can keep the full workload in EU infrastructure you control, but the buyer owns hosting, OS patching, upgrades, backups, restore testing, and security. The single-maintainer model is itself a continuity risk to weigh.
 agent_operability:
   api_quality: partial
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
+  oauth_support: false
+  granular_permissions: false
+  audit_logs: false
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
