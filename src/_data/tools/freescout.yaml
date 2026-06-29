@@ -3,22 +3,22 @@ vendor_id: vendor_freescout
 name: FreeScout
 slug: freescout
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://freescout.net
-pricing_url: https://freescout.net
+pricing_url: https://freescout.net/modules/
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2018
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_freescout_overview_2026_06
+  notes: The freescout-help-desk/freescout repository has roughly 4.4k GitHub stars; the project dates to 2018 ("© 2018-2026") and is positioned as a Zendesk/Help Scout alternative. Core development and the GitHub org now sit under Caseproof, LLC (dba MemberPress); confirm the maintaining entity before relying on long-term support.
 hosting_model:
   - cloud
   - on_premise
@@ -30,34 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: mailbox-based workflows are easier to reason about, but ticket history and module data should be tested before migration.
+  csv: true
+  api: true
+  notes: The REST API exposes conversations, threads, customers, users, mailboxes, tags, and custom fields, and Help Scout import is supported; there is no documented one-click full-workspace export, so back up the underlying MySQL/MariaDB database and attachment storage and test a restore before migration.
 sovereignty:
-  data_residency_notes: self-hosting controls residency; confirm any hosting provider separately
-  dpa_status: unknown
-  subprocessor_status: unknown
+  data_residency_notes: Self-hosting puts data residency entirely in the buyer's hands (any server or EU host they choose); there is no first-party managed cloud, so residency depends on the third-party host or your own infrastructure.
+  dpa_status: not_found
+  subprocessor_status: not_found
   export_depth: standard
   backup_recovery_signal: partial
-  portability_notes: mailbox-based workflows are easier to reason about, but ticket history and module data should be tested before migration.
-  sovereignty_notes: Open-source or self-hostable control can improve practical control, but the buyer owns hosting, backups, upgrades, and security operations unless using a managed provider.
+  portability_notes: Data lives in a self-hosted MySQL/MariaDB (or PostgreSQL) database with file attachments on disk; the API and Help Scout import aid portability, but recovery depends on your own database backups and any module data, which should be tested with real ticket history.
+  sovereignty_notes: As a self-hosted AGPL-3.0 application there is no vendor lock-in on the core, but the buyer (or their host) owns hosting, upgrades, backups, security patching, and PHP/Laravel maintenance. The maintaining entity now sits under Caseproof, LLC (US); the code remains forkable under AGPL.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: true
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
