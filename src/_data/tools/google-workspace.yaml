@@ -3,7 +3,7 @@ vendor_id: vendor_google
 name: Google Workspace
 slug: google-workspace
 status: active
-published: false
+published: true
 primary_category_id: category_workspace_suites
 secondary_category_ids: []
 homepage_url: https://workspace.google.com
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: One of the two dominant business productivity suites alongside Microsoft 365; mainstream across SMBs and enterprises. Treat any specific headline count as a vendor claim until a sourced figure is added.
 hosting_model:
   - cloud
 hosting_regions:
@@ -39,7 +39,15 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Google Takeout and admin/data APIs support export; plan for identity and sharing structure on migration.
+  notes: Google Takeout and the admin Data Export tool export Gmail (.mbox), Calendar (.ics), Drive, Contacts, and Chat; native Docs/Sheets/Slides export to DOCX/XLSX/PPTX or ODF. Plan for identity, sharing structure, and Vault-retained data on migration.
+sovereignty:
+  data_residency_notes: Data regions can store covered data at rest in Europe for core services (Gmail, Drive, Docs, Calendar, Chat, Meet, and others), but only on Business Standard and Business Plus, not Business Starter; metadata, logs, and cached content are not covered. Confirm the region and plan for your account.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Files and mail export in open formats and admin/data APIs support structured access, but identity, sharing permissions, and Workspace-specific configuration must be rebuilt on migration.
+  sovereignty_notes: Google LLC is US-incorporated, so the suite sits under US jurisdiction and the CLOUD Act regardless of data region. The Europe data region narrows where covered data is stored but does not change vendor jurisdiction.
 agent_operability:
   api_quality: strong
   webhook_support: partial
