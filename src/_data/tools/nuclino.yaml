@@ -3,7 +3,7 @@ vendor_id: vendor_nuclino
 name: Nuclino
 slug: nuclino
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://www.nuclino.com
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Recognized niche player among lightweight team wikis; no large public customer count is published, so the signal reflects market position rather than a sourced figure.
 hosting_model:
   - cloud
 hosting_regions:
@@ -36,14 +36,22 @@ integrations:
   n8n: false
 data_export:
   csv: partial
-  api: partial
-  notes: Supports document export; confirm bulk export options before relying on portability.
+  api: true
+  notes: Item content is exposed as CommonMark Markdown through the REST API and can be exported in open formats; confirm full-workspace bulk export before relying on portability.
+sovereignty:
+  data_residency_notes: Primary infrastructure runs on AWS (EMEA SARL, Luxembourg) with data residing in Europe; the public subprocessor list also includes Heroku (US) and other EU/US providers, so confirm where your workspace data and support data are processed during diligence.
+  dpa_status: on_request
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Markdown export via API and UI covers document content; page history is versioned, but verify whole-workspace restore and structure portability before production use.
+  sovereignty_notes: Vendor is German (Nuclino GmbH) and primary hosting is in the EU on AWS, which is a useful jurisdiction and residency signal; the DPA is provided on request, so the buyer must still obtain and review it.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: unknown
   oauth_support: unknown
   granular_permissions: partial
-  audit_logs: unknown
+  audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
