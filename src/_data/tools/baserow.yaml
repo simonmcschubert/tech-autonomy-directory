@@ -3,62 +3,63 @@ vendor_id: vendor_baserow
 name: Baserow
 slug: baserow
 status: active
-published: false
+published: true
 primary_category_id: category_internal_tools
 secondary_category_ids: []
 homepage_url: https://baserow.io
-pricing_url: https://baserow.io
+pricing_url: https://baserow.io/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2019
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_baserow_overview_2026_06
+  notes: Vendor claims 150,000+ users; the primary repo moved from GitLab to GitHub in November 2025 and has roughly 5.2k GitHub stars (it was one of the most-starred projects on GitLab before the move). Backed by Baserow B.V. (Amsterdam); an established open-source Airtable alternative, but smaller than the proprietary incumbents.
 hosting_model:
   - cloud
   - on_premise
 hosting_regions:
-  - eu_optional
+  - eu_only
 open_source: true
 self_hostable: true
 target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
-  zapier: false
-  make: false
-  n8n: partial
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Tables export to CSV; the full REST API (token auth, auto-generated per-database docs) supports programmatic export of rows and structure. Self-hosting gives direct Postgres access. Premium/Enterprise feature configuration is open-core and partly proprietary, so test a real workspace migration including views and field types before committing.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Baserow Cloud hosts all customer data in Germany (EU); self-hosted or managed-private deployments let the buyer choose the region. No region choice on the standard cloud tier.
+  dpa_status: on_request
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: CSV export plus a full REST API and (when self-hosted) direct Postgres access make data portable; Baserow Cloud states regular backups but does not publish customer-facing restore RPO/RTO guarantees, so confirm on plan or own backups when self-hosting.
+  sovereignty_notes: Cloud keeps data in the EU (Germany) under Dutch-entity control; self-hosting gives full residency control but shifts backups, upgrades, and security operations to the buyer. Premium/Enterprise features are proprietary open-core, so a pure-MIT exit drops governance features like RBAC, SSO, and audit logs.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp
