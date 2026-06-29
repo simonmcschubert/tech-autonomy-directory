@@ -3,7 +3,7 @@ vendor_id: vendor_mailu
 name: Mailu
 slug: mailu
 status: active
-published: false
+published: true
 primary_category_id: category_email_calendar_contacts
 secondary_category_ids: []
 homepage_url: https://mailu.io
@@ -15,12 +15,11 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_mailu_overview_2026_06
+  notes: Popular self-hosted mail option; the GitHub repository has roughly 7.3k stars and over half a million Docker Hub pulls, with a multi-maintainer community team rather than a single owner.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -36,29 +35,28 @@ integrations:
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Mailbox contents are portable over standard IMAP; the RESTful admin API exposes domains, users, and aliases; configuration is plain mailu.env plus Docker volumes. No native CSV export, and backup/restore is buyer-operated.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Mailu is self-host only (Docker Compose or Kubernetes) with no vendor-operated cloud, so data residency is entirely buyer-controlled by where the deployment runs.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Mailbox data is standards-based and portable over IMAP; configuration lives in mailu.env and Docker volumes, and the RESTful admin API can read and recreate domains, users, and aliases. Backup and restore are buyer-operated (volume snapshots), so test the restore path before production use.
+  sovereignty_notes: There is no commercial vendor and no DPA or subprocessor list to sign because self-hosting makes the buyer both controller and processor; control depends on deployment choice, patching, backup discipline, and any hosting or support contract.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  webhook_support: false
+  oauth_support: false
+  granular_permissions: weak
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
-  reversible_actions: partial
+  reversible_actions: weak
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: none
+  mcp_support: none
   automation_surfaces:
     - api
-    - webhooks
