@@ -3,22 +3,22 @@ vendor_id: vendor_chatwoot
 name: Chatwoot
 slug: chatwoot
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://www.chatwoot.com
-pricing_url: https://www.chatwoot.com
+pricing_url: https://www.chatwoot.com/pricing/
 license: MIT
-launch_year: unknown
+launch_year: 2017
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_chatwoot_overview_2026_06
+  notes: chatwoot/chatwoot has roughly 33.7k GitHub stars and deployment guides cite 50,000+ self-hosted production installations; a well-established open-source support desk, though the core is MIT while the enterprise/ directory is separately commercially licensed.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: self-hosting improves data control; verify conversation, contact, and attachment export before migration.
+  csv: true
+  api: true
+  notes: Contacts export to CSV from the UI; the Application API gives full read access to contacts, conversations, and messages for scripted export. Self-hosting gives direct database and attachment access. Test a full conversation+contact+attachment export before committing.
 sovereignty:
-  data_residency_notes: self-hosting can control residency; cloud data region should be confirmed on plan
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: standard
+  data_residency_notes: Cloud is hosted on AWS in the United States (privacy policy states data is stored and processed on US servers); self-hosting on your own EU infrastructure is the route to EU residency.
+  dpa_status: on_request
+  subprocessor_status: public
+  export_depth: strong
   backup_recovery_signal: partial
-  portability_notes: self-hosting improves data control; verify conversation, contact, and attachment export before migration.
-  sovereignty_notes: Open-source or self-hostable control can improve practical control, but the buyer owns hosting, backups, upgrades, and security operations unless using a managed provider.
+  portability_notes: MIT core plus full Application API and CSV contact export make data portable; self-hosting gives direct database/attachment control over backups, but managed-cloud recovery guarantees are not publicly detailed.
+  sovereignty_notes: Self-hosting puts residency, backups, upgrades, and security operations in your hands; the US-hosted cloud relies on Article 27 EU representative and DPA-on-request rather than EU data residency.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
   mcp_support: unknown
   automation_surfaces:
     - api
     - webhooks
+    - agent_bots
