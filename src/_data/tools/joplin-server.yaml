@@ -3,28 +3,28 @@ vendor_id: vendor_joplin_server
 name: Joplin Server
 slug: joplin-server
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://joplinapp.org
-pricing_url: https://joplinapp.org
-license: AGPL-3.0-only
-launch_year: unknown
+pricing_url: https://joplinapp.org/plans/
+license: proprietary
+launch_year: 2021
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_joplin_server_overview_2026_06
+  notes: The Joplin project repository has roughly 55k GitHub stars (2026) and a mature multi-platform app ecosystem; the self-hostable Server and Joplin Cloud are the sync backends behind that adoption.
 hosting_model:
   - cloud
   - on_premise
 hosting_regions:
   - eu_optional
-open_source: true
+open_source: false
 self_hostable: true
 target_customer_size:
   min_employees: 1
@@ -36,17 +36,17 @@ integrations:
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Joplin clients export to Markdown and to the JEX (Joplin Export) archive format, plus per-note Markdown/HTML/PDF; notes sit in open Markdown, so portability is strong regardless of the sync backend.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting keeps data in any EU-controlled environment the buyer chooses; the managed Joplin Cloud states its data and infrastructure are located in France (Paris)
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Notes are stored as Markdown and export via the JEX archive, so content is highly portable; restore on the self-hosted Server depends on the operator's own database/storage backups, and Joplin Cloud states it takes regular backups.
+  sovereignty_notes: Self-hosted Joplin Server is source-available but under a proprietary personal-use license, so commercial self-hosting requires a paid Joplin Server Business agreement; control then depends on deployment, maintenance ownership, backup discipline, and end-to-end encryption being enabled.
 agent_operability:
   api_quality: partial
   webhook_support: partial
