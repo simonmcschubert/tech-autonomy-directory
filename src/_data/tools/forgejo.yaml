@@ -3,24 +3,23 @@ vendor_id: vendor_forgejo
 name: Forgejo
 slug: forgejo
 status: active
-published: false
+published: true
 primary_category_id: category_developer_platforms
 secondary_category_ids: []
 homepage_url: https://forgejo.org
 pricing_url: https://forgejo.org
-license: MIT
-launch_year: unknown
+license: GPL-3.0-or-later
+launch_year: 2022
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_forgejo_overview_2026_06
+  notes: Codeberg.org, the public instance run by steward Codeberg e.V., hosts more than 300,000 repositories as of November 2025; Fedora Linux is migrating from Pagure to Forgejo. Strong free-software adoption, but a self-hosted niche compared with GitHub/GitLab.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: The forgejo CLI dump command compresses files and database into a single ZIP for backup; dump-repo/restore-repo move individual Git repositories, and migrate-storage relocates attachments, LFS, packages, and Actions artifacts. Plus a full REST API. No native CSV export; issues/PRs travel via the API or repository migration rather than spreadsheets.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosted only; residency is wherever you (or your host) run it, so an EU deployment keeps data in the EU by your choice. The project itself is stewarded by Codeberg e.V., a Berlin-registered nonprofit, so trademark and project governance sit inside the EU.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: forgejo dump produces a single ZIP of files plus database for backup and migration; REST API and Git itself make code and metadata portable. Restore depends on your own discipline and is not a vendor guarantee since there is no project-run cloud.
+  sovereignty_notes: No vendor SaaS exists, so there is no processor DPA to obtain for the software itself; sovereignty is real but you own hosting, upgrades, access reviews, backups, and restore testing. If you use a managed host or Codeberg.org, the DPA and subprocessor questions move to that operator.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: true
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
     - api
     - webhooks
+    - cli
