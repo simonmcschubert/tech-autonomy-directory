@@ -3,22 +3,22 @@ vendor_id: vendor_helpscout
 name: Help Scout
 slug: help-scout
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://www.helpscout.com
 pricing_url: https://www.helpscout.com/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2011
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
-  claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  signal: established
+  claimed_customer_count: 12000
+  source_id: source_help_scout_overview_2026_06
+  notes: Help Scout reports powering over 12,000 customer-facing teams across more than 140 countries; founded in 2011 and a long-running, well-known SMB helpdesk, though smaller than Zendesk or Freshdesk at the enterprise tier.
 hosting_model:
   - cloud
 hosting_regions:
@@ -37,9 +37,17 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Conversations and customers export via API; confirm bulk export before migration.
+  notes: Reports export to CSV/XLSX in-app, and a customer list (names plus emails, no conversation history) can be requested from support as CSV; full conversation content is only retrievable via the Inbox API (OAuth, 48-hour tokens, plan-based rate limits) and Docs API. No one-click full-account export, so plan an engineer-led extraction before migration.
+sovereignty:
+  data_residency_notes: Hosted on AWS in the United States with no EU data-residency option; the DPA permits processing in the US and anywhere Help Scout or its subprocessors operate.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Reports and customer lists export as CSV/XLSX, but the durable migration path for conversations and Docs articles is API-only (Inbox API returns conversations, Docs API returns articles as HTML). No native full-account export or built-in restore; test an end-to-end extraction with real data before relying on it.
+  sovereignty_notes: US vendor (Help Scout, PBC) with US-only AWS hosting and US machine-learning subprocessors (Google, Anthropic, OpenAI). GDPR transfers rely on a public DPA, SCCs, and an appointed EU Article 27 representative (EDPO); there is no EU region or self-hosting option, so EU-residency-sensitive teams must accept transfer-based safeguards rather than data localisation.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: true
   oauth_support: true
   granular_permissions: partial
@@ -47,9 +55,11 @@ agent_operability:
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: true
   natural_language_interface: partial
   mcp_support: unknown
   automation_surfaces:
     - api
     - webhooks
+    - zapier
+    - make
