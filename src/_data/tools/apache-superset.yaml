@@ -3,22 +3,22 @@ vendor_id: vendor_apache_superset
 name: Apache Superset
 slug: apache-superset
 status: active
-published: false
+published: true
 primary_category_id: category_bi_dashboards
 secondary_category_ids: []
 homepage_url: https://superset.apache.org
-pricing_url: https://superset.apache.org
+pricing_url: https://preset.io/pricing/
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2015
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_apache_superset_overview_2026_06
+  notes: apache/superset has roughly 73k GitHub stars and is an Apache Software Foundation top-level project (graduated 2021); originated at Airbnb in 2015 and runs in production at Airbnb, Lyft, and hundreds of larger organizations, so the engine is mature even though SMB-friendly operation is not.
 hosting_model:
   - cloud
   - on_premise
@@ -30,34 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Charts export query results to CSV/Excel; dashboards, charts, datasets, databases, and saved queries export as a ZIP of YAML files through both the UI and the REST API. Note that RBAC role assignments are stored in the database and are NOT included in YAML exports, so roles must be re-created manually after an import or migration.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting keeps data wherever you deploy it. On the managed Preset Cloud you choose a workspace region; an EU region (AWS EU North 1, Stockholm) is offered, but multi-region support starts on the paid Professional plan and the EU region is a per-workspace choice, not the default. Preset states it is SOC 2 Type 2 attested.
+  dpa_status: on_request
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Full ZIP/YAML export of dashboards, charts, datasets, and database connections via UI and REST API makes definitions portable; underlying data lives in your connected databases, not Superset. Self-hosting puts backup and restore on you; Preset Cloud runs on AWS with SOC 2 Type 2 attestation but does not publish customer-facing restore RPO/RTO guarantees.
+  sovereignty_notes: Apache Superset is a vendor-neutral ASF project, so there is no single legal entity to sign with for the self-hosted build; sovereignty comes from where you deploy and who operates it. The managed option (Preset Cloud) is a US company. The license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  oauth_support: partial
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: partial
   mcp_support: unknown
   automation_surfaces:
     - api
