@@ -3,22 +3,22 @@ vendor_id: vendor_collabora_online
 name: Collabora Online
 slug: collabora-online
 status: active
-published: false
+published: true
 primary_category_id: category_workspace_suites
 secondary_category_ids: []
-homepage_url: https://www.collaboraoffice.com/collabora-online/
-pricing_url: https://www.collaboraoffice.com/collabora-online/
+homepage_url: https://www.collaboraonline.com/
+pricing_url: https://www.collaboraonline.com/collabora-online-pricing/
 license: MPL-2.0
-launch_year: unknown
+launch_year: 2016
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_collabora_online_overview_2026_06
+  notes: Widely deployed as the document-editing engine inside Nextcloud, ownCloud, Seafile, EGroupware and similar self-hosted suites; first released as Collabora Online 1.0 in June 2016.
 hosting_model:
   - cloud
   - on_premise
@@ -36,17 +36,17 @@ integrations:
   make: false
   n8n: partial
 data_export:
-  csv: partial
+  csv: true
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Documents stay in standard ODF and OOXML formats (odt, ods, odp, docx, xlsx, pptx) plus PDF and CSV export; document files live in the host storage layer (e.g. Nextcloud) rather than a Collabora-specific store, so portability depends mainly on the surrounding platform.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted or self-managed deployment keeps documents in an EU-controlled environment if the buyer runs suitable infrastructure; the vendor (Collabora Productivity) is UK-based, which matters for support, hosted, and enterprise arrangements
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Files remain in ODF/OOXML, so document lock-in is low; backup and restore depend on the host storage platform and the operator's own discipline, not on Collabora Online itself.
+  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and any support or enterprise contract with the UK vendor; do not treat the MPL-2.0 license alone as a residency or governance verdict.
 agent_operability:
   api_quality: partial
   webhook_support: partial

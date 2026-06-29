@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,68 @@ entity_id: tool_collabora_online
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Collabora Online
-summary: A draft profile for self-hostable LibreOffice-based online office suite, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams that want document editing control beside Nextcloud or similar storage.
-avoid_if: Teams expecting the simplest SaaS office experience.
+summary: A self-hostable, LibreOffice-based online office suite from UK vendor Collabora Productivity, most often run as the document-editing engine inside Nextcloud and similar platforms.
+best_for: Teams that already run Nextcloud or comparable storage and want self-hosted online editing of ODF and Office documents under their own control.
+avoid_if: Teams that want a complete, low-admin SaaS office and file platform out of the box.
 permalink: false
 source_ids:
   - source_collabora_online_overview_2026_06
 seo:
   primary_query: Collabora Online review
   secondary_queries:
-    - Collabora Online open source review
+    - Collabora Online self hosted office suite
     - Collabora Online for small business
-    - Collabora Online self hosted
+    - Collabora Online vs Google Workspace
   search_intent: comparison
-  target_question: Is Collabora Online a good workspace suites tool for European SMBs?
+  target_question: Is Collabora Online a good office/workspace tool for European SMBs?
   direct_answer: >-
-    Collabora Online is a draft shortlist candidate for European SMBs evaluating workspace suites with more operational control. It can fit teams that want document editing control beside Nextcloud or similar storage, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Collabora Online is a strong fit for European SMBs that already self-host
+    Nextcloud or similar storage and want online editing of ODF and Office
+    documents under their own control. It is an editor component, not a full
+    file platform, and the vendor is UK-based. Avoid it if you want a complete,
+    low-admin SaaS office suite without running infrastructure.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: Collabora Online is a draft workspace suites candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Collabora Online is a self-hosted, LibreOffice-based online office editor,
+    usually paired with Nextcloud. Strong ODF and OOXML support keeps document
+    lock-in low, but you own the hosting, backups, and recovery, and the vendor
+    is UK-based.
   follow_up_questions:
-    - What is Collabora Online best for?
-    - Is Collabora Online self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Collabora Online with personal data?
+    - Is Collabora Online free, and what does the enterprise edition cost?
+    - Does Collabora Online keep data in the EU?
+    - What can an agent safely do through Collabora Online?
 ---
 
-## Short Answer
+## Practical Take
 
-Collabora Online is a useful draft candidate for teams that want more control over workspace suites than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Collabora Online wins when you already run [Nextcloud](/tools/nextcloud/) or a comparable platform and want real-time, browser-based editing of Word, Excel, PowerPoint, and OpenDocument files without sending them to Google or Microsoft. It is built on LibreOffice technology by Collabora Productivity, and its format fidelity for both ODF and OOXML is the main reason teams pick it over thinner web editors. First released in 2016, it is now the default document engine inside Nextcloud, ownCloud, Seafile, and several other suites, so adoption is established rather than experimental.
 
-For a small European operator, the practical question is whether Collabora Online is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Where it bites: Collabora Online is an editor component, not a file platform. It has no storage, sharing UI, or user directory of its own. It edits documents that live in a host system through the WOPI protocol. If you are not already running that host, you are adopting two systems, not one.
 
-## Best For
+Self-hosting buys you control and pays for it in maintenance. The Collabora Online Development Edition (CODE) is free and fine for small teams, home use, and testing, but the vendor does not recommend it for production. Production use points you at the supported enterprise edition, priced per user via a quote, which adds tested updates and security fixes. Either way, someone on your side owns upgrades, TLS, monitoring, backups, and restore tests. Setup is quick if Nextcloud is already in place (a Docker container connects in minutes); it needs real admin ownership otherwise.
 
-Teams that want document editing control beside Nextcloud or similar storage. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+### GDPR And Data Handling
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+- **Vendor jurisdiction:** UK. Collabora Productivity Limited is registered in England (Cambridge, company no. 08644931). Post-Brexit, the UK is a third country under GDPR, currently covered by an EU adequacy decision.
+- **EU data region:** controlled entirely by you when self-hosted. Documents stay wherever your host storage runs, so EU residency is your infrastructure choice, not a vendor setting.
+- **DPA:** not found at the project level, and not needed for pure self-hosting where you are the processor. Request one from any managed host or from Collabora for enterprise support.
+- **Subprocessor list:** not applicable to a self-hosted deployment. Ask your hosting and support providers for theirs.
+- **Most important diligence action:** confirm where your host storage physically sits and that your backups and restore procedure actually work, because Collabora Online holds no durable copy of its own.
 
-## Avoid If
+This is not legal advice and does not certify GDPR compliance.
 
-Teams expecting the simplest SaaS office experience. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+### Agent Fit
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Delegatable actions: an agent can generate or update document content through the editing and conversion surfaces (for example, producing a draft report from approved data, or batch-converting OOXML files to ODF or PDF) when inputs and output locations are tightly scoped. Keep these as draft or staged outputs rather than overwrites of live files.
 
-## Agent Fit
+Human approval trigger: require a human before an agent overwrites or deletes existing documents, or changes sharing on a file. Because the storage and permission model lives in the host platform, that is also where the real blast radius sits.
 
-Delegatable actions: an agent can draft document updates and prepare controlled file or document moves when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Audit and recovery: after a bad run, check the host platform's file version history and activity log (Nextcloud keeps both), restore the prior document version, and tighten the agent's WOPI or storage credentials before re-enabling it.
 
-Human approval trigger: require approval before changing tenant-wide sharing rules or deleting documents. That boundary keeps Collabora Online useful for acceleration without letting an agent create a silent operational incident.
+Agent readiness verdict: adequate. Collabora Online exposes editing, conversion, and WOPI integration surfaces, but most governance, audit, and rollback capability comes from the host platform, not the editor itself.
 
-Audit and recovery: review document versions, audit logs, sharing state, and backups. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+### The Non-Obvious Trade-Off
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
-
-## GDPR And Data Handling
-
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
-
-Diligence action: before using Collabora Online with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
-
-## Alternatives
-
-- Compare with other workspace suites tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Collabora Online adds more platform surface than the workflow needs.
+The hardest part of judging Collabora Online is that it is a component, not a product you evaluate alone. Document lock-in is genuinely low because files stay in standard ODF and OOXML, so leaving is easy. But two real cliffs hide behind the free edition: CODE is not meant for production, and scaling to many concurrent editors pushes you toward the per-user enterprise edition. Budget for that jump before you standardize on it. See the [scoring methodology](/methodology/) for how these judgments are weighted.
