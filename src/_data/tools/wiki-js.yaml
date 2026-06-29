@@ -3,22 +3,22 @@ vendor_id: vendor_wiki_js
 name: Wiki.js
 slug: wiki-js
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://js.wiki
 pricing_url: https://js.wiki
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2016
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Roughly 28.5k GitHub stars and 100M+ reported downloads on a project dating to 2016; widely used among self-hosted wikis. Momentum caveat - v2 is in maintenance mode while v3 has stalled in alpha/developer-preview since 2022 with no beta and no ETA.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: self-hosting helps with backups, but content structure and integrations should be tested before migration.
+  csv: false
+  api: true
+  notes: content is Markdown and syncs to Git (GitHub, GitLab, BitBucket, Azure DevOps); the GraphQL API can read and write pages. Test database backup and full restore separately before migration.
 sovereignty:
-  data_residency_notes: self-hosted by default, so EU residency depends on deployment
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: standard
+  data_residency_notes: self-hosted by default with no official managed cloud, so EU residency is whatever the buyer's deployment chooses
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
   backup_recovery_signal: partial
-  portability_notes: self-hosting helps with backups, but content structure and integrations should be tested before migration.
-  sovereignty_notes: Open-source or self-hostable control can improve practical control, but the buyer owns hosting, backups, upgrades, and security operations unless using a managed provider.
+  portability_notes: content is Markdown and can be synced to a Git repo (GitHub, GitLab, BitBucket, Azure DevOps), which keeps page content portable; test the database backup and full restore separately before relying on it.
+  sovereignty_notes: Self-hosting under AGPL-3.0 gives the buyer control over hosting and data location, but the buyer owns backups, upgrades, patching, and security operations. There is no upstream processor to sign a DPA with unless a managed-hosting provider is used.
 agent_operability:
-  api_quality: partial
+  api_quality: strong
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  oauth_support: true
+  granular_permissions: strong
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: none
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
