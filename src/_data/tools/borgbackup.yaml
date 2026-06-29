@@ -3,22 +3,22 @@ vendor_id: vendor_borgbackup
 name: BorgBackup
 slug: borgbackup
 status: active
-published: false
+published: true
 primary_category_id: category_backup_resilience
 secondary_category_ids: []
 homepage_url: https://www.borgbackup.org
 pricing_url: https://www.borgbackup.org
 license: BSD-3-Clause
-launch_year: unknown
+launch_year: 2016
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_borgbackup_overview_2026_06
+  notes: borgbackup/borg has roughly 13.5k GitHub stars and ships in Debian, Arch, and most Linux distributions; forked from Attic in 2015, 1.0.0 released March 2016, with a long maintenance track record but a volunteer-led, donation-funded governance model.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: false
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: false
+  notes: Borg is CLI-driven, not API-driven; restore is via `borg extract` and archives can be flattened to a standard tar with `borg export-tar`, so backed-up files are fully recoverable in a portable format. The repository format itself is Borg-specific and read by the Borg client.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
+  data_residency_notes: Self-hosting puts the repository wherever you place it; managed hosts such as BorgBase (Peakford Ltd, Malta) let you pick an EU or US data region per repository at creation, with account data always held in the EU and EU repos staying in EU countries. BorgBase publishes a subprocessor list (Hetzner Online GmbH, netcup GmbH, EndOffice LLC and others) and signs a DPA on request. Confirm the chosen region in writing.
+  dpa_status: on_request
   subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Backups extract to original files via `borg extract` or to a standard tar via `borg export-tar`, so recovered data is not locked into a proprietary container. The repository format is Borg-specific, so the Borg client is needed to read or migrate an existing repository.
+  sovereignty_notes: Borg itself is a BSD-licensed CLI tool with no telemetry and no vendor account; residency and access depend entirely on where you store the repository. The buyer owns key management, restore testing, storage, and any managed-host or support contract.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: false
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
-    - api
-    - webhooks
+    - cli
