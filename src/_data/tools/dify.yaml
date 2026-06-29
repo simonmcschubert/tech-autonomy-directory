@@ -3,22 +3,22 @@ vendor_id: vendor_dify
 name: Dify
 slug: dify
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://dify.ai
-pricing_url: https://dify.ai
+pricing_url: https://dify.ai/pricing
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_dify_overview_2026_06
+  notes: langgenius/dify has roughly 147k GitHub stars (one of the most-starred open-source projects), and the vendor states the platform runs on over 1.4 million machines across 175+ countries; widely adopted for LLM app and agent workflow building.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Apps and workflows export/import as DSL YAML files (per app), and the console API can bulk-download DSL for every app; configuration portability is strong, but knowledge-base documents, logs, and run history have no single first-class export, so test a full data extraction before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Dify Cloud stores user data on AWS in the US-East region; EU residency requires self-hosting the Community Edition (or the Dify Premium AWS AMI) in an EU AWS region such as eu-central-1 (Frankfurt) or eu-west-1 (Ireland).
+  dpa_status: on_request
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: DSL YAML export/import (per app, plus console-API bulk download) makes app and workflow configuration portable across workspaces; data, vector stores, and logs depend on the underlying database and object store you control when self-hosting, with no documented one-click full-tenant export on Cloud.
+  sovereignty_notes: Self-hosting the Community Edition gives real control over region, backups, and access, but the buyer owns updates, restore testing, and security operations; the license also forbids running a multi-tenant service or removing the Dify logo without a commercial license.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: true
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp
