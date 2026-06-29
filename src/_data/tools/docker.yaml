@@ -3,22 +3,22 @@ vendor_id: vendor_docker
 name: Docker
 slug: docker
 status: active
-published: false
+published: true
 primary_category_id: category_infrastructure_hosting
 secondary_category_ids: []
 homepage_url: https://www.docker.com
-pricing_url: https://www.docker.com
+pricing_url: https://www.docker.com/pricing/
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2013
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_docker_overview_2026_06
+  notes: Docker is the de facto container standard; Docker Hub reports hundreds of billions of all-time image pulls and the engine is the default local container tooling across the industry. The open-source engine is free; the licensing cliff is Docker Desktop, which requires a paid subscription once an organization passes 250 employees or US $10M revenue.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Containers and images are inherently portable artifacts (OCI images, Dockerfiles, Compose files) that move between any OCI-compatible registry or runtime; Docker Hub repositories and registry content are reachable via the Docker Engine API and Hub API. There is no single "account export" button, so back up your own images, registries, volumes, and Compose/Dockerfile definitions.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: The open-source Docker Engine runs entirely on infrastructure you choose, so workload data residency is your decision. Docker's own SaaS (Docker Hub, Build Cloud, Scout) is hosted in the US on AWS (North Virginia) and GCP with no documented EU-only region.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: OCI images, Dockerfiles, and Compose files are open, standardized, and portable across registries and runtimes, so engine-level lock-in is low. Persistent state lives in volumes you must back up yourself; restore depends on your own backup discipline, not a Docker-provided recovery guarantee.
+  sovereignty_notes: Self-running the open-source engine gives strong practical control, but the buyer owns hosting, upgrades, patching, volume backups, and access reviews. Use of Docker Hub or Docker's cloud services pulls in a US vendor with US default hosting; the public DPA and subprocessor list make diligence straightforward but do not change the data region.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  sandbox_environment: true
+  bulk_actions: true
   reversible_actions: partial
   structured_data_quality: partial
   natural_language_interface: unknown
-  mcp_support: unknown
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - cli
