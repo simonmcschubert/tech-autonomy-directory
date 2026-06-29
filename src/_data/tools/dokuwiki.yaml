@@ -3,24 +3,23 @@ vendor_id: vendor_dokuwiki
 name: DokuWiki
 slug: dokuwiki
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://www.dokuwiki.org
 pricing_url: https://www.dokuwiki.org
 license: GPL-2.0-only
-launch_year: unknown
+launch_year: 2004
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_dokuwiki_overview_2026_06
+  notes: One of the most widely used flat-file wiki engines; ~4,655 GitHub stars, around 1,000 community plugins, and 74 supported languages as of June 2026.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Content is stored as plain text files on disk, so a full copy is a file/folder copy; the JSON-RPC (formerly XML-RPC) remote API can read and write pages. Backup scope and restore procedure are buyer-owned.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: DokuWiki has no official cloud; the buyer self-hosts, so data residency is whatever infrastructure the buyer chooses, including an EU-only host.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Pages are stored as plain UTF-8 text files in a flat-file structure with no database, so content and configuration move with a simple file copy; built-in per-page revision history aids rollback, but off-host backup and restore testing are buyer-owned.
+  sovereignty_notes: Control basis is full self-hosting under GPL-2.0 with no vendor cloud; the trade-off is that maintenance, patching, backups, and access reviews are entirely the operator's responsibility. DPA and subprocessor status are not applicable to the project itself but apply to any managed-hosting provider.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: false
   bulk_actions: partial
-  reversible_actions: partial
+  reversible_actions: strong
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks
