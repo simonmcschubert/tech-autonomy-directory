@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,81 @@ entity_id: tool_etherpad
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Etherpad
-summary: A draft profile for open-source collaborative text editing, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams that need simple controlled pads for notes and drafting.
-avoid_if: Teams needing structured long-term knowledge management.
+summary: A mature, self-hosted real-time collaborative pad editor for European SMBs that want quick shared drafting under their own control — not a structured knowledge base.
+best_for: Teams that want self-hosted real-time pads for shared notes, meeting minutes, and quick drafting.
+avoid_if: Teams that need a structured, searchable knowledge base or wiki with permissions and page hierarchy.
 permalink: false
 source_ids:
   - source_etherpad_overview_2026_06
 seo:
-  primary_query: Etherpad review
+  primary_query: Etherpad for small business
   secondary_queries:
+    - Etherpad self hosted collaborative editor
     - Etherpad open source review
-    - Etherpad for small business
-    - Etherpad self hosted
+    - Etherpad GDPR EU hosting
   search_intent: comparison
-  target_question: Is Etherpad a good knowledge base tool for European SMBs?
+  target_question: Is Etherpad a good collaborative documents tool for European SMBs?
   direct_answer: >-
-    Etherpad is a draft shortlist candidate for European SMBs evaluating knowledge base with more operational control. It can fit teams that need simple controlled pads for notes and drafting, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Etherpad is a good fit for European SMBs that want lightweight, self-hosted real-time pads for shared notes, minutes, and quick drafting under their own control. It is Apache-2.0, runs on Node.js, and has no vendor cloud, so EU residency is your decision. It is the wrong tool if you need a structured, searchable knowledge base or wiki.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: Etherpad is a draft knowledge base candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Etherpad is a mature, self-hosted, Apache-2.0 real-time pad editor with built-in export and an HTTP API; buyers own hosting, backups, and EU residency, and it is not a structured knowledge base.
   follow_up_questions:
     - What is Etherpad best for?
-    - Is Etherpad self-hostable and suitable for European SMBs?
+    - Is Etherpad self-hostable and good for European SMBs?
+    - Does Etherpad replace a wiki or knowledge base?
+    - Who governs Etherpad?
     - What should a buyer verify before using Etherpad with personal data?
 ---
 
+## Practical Take
+
+Etherpad is the right call for a European SMB that wants quick, real-time shared editing it fully controls, and the wrong call for a team shopping for a wiki or knowledge base. It is an [Etherpad Foundation](https://etherpad.org) project under Apache-2.0 — code Google open-sourced in 2009 after the AppJet team launched it in 2008 — maintained since by a volunteer community under the Software Freedom Conservancy. There is no vendor-operated cloud. You run it on Node.js yourself, so where the pads live is your decision, not a vendor's.
+
 ## Short Answer
 
-Etherpad is a useful draft candidate for teams that want more control over knowledge base than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
-
-For a small European operator, the practical question is whether Etherpad is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+Etherpad wins at one job and does it well: many people typing into the same pad at once, with live cursors, color-coded authorship, and full revision history. That makes it strong for meeting minutes, brainstorming, shared drafting, and quick handoff notes. It bites the moment a team expects it to behave like a knowledge base — there is no page hierarchy, no real search across pads, no structured spaces, and no native permissions model beyond pad-level access. Treat it as a fast shared scratchpad, not the place your documentation lives long-term.
 
 ## Best For
 
-Teams that need simple controlled pads for notes and drafting. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Small European teams and IT generalists who want self-hosted collaborative pads for notes, minutes, agendas, and live drafting, and who can run a Node.js service. It is most useful when one person owns where the runtime is hosted, who can reach it, how the database is backed up, and how restores are tested.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the software is free under Apache-2.0. There are no seats, tiers, or per-pad metering. Your real cost is hosting plus operating time — a small VPS or even a Raspberry Pi is enough to start, which keeps the cash cost low and the operational cost honest.
 
 ## Avoid If
 
-Teams needing structured long-term knowledge management. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need a structured, searchable knowledge base, a wiki with nested pages and granular permissions, or vendor-managed compliance paperwork. For that, look at a documentation-first tool. If you want collaborative Markdown notes that read more like documents, the related [HedgeDoc profile](/tools/hedgedoc/) is the closer comparison.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Also avoid it when nobody owns security updates, access reviews, and restore testing. There is no DPA to sign and no subprocessor list to review, because there is no vendor cloud — that control comes with paperwork and patching you produce yourself.
+
+Setup burden needs admin ownership: install Node.js (recent versions require Node 24+), secure the editor, choose and back up a database, and keep the runtime patched. The non-obvious trade-off is the plugin ecosystem — the 200+ community plugins extend Etherpad far beyond plain pads, but plugin quality and maintenance vary, and a stale plugin can become a dependency you have to remove later.
+
+Lock-in is low. Full data export is built in, pads come out as HTML and plain text, and the HTTP API can pull content and revisions, so moving off Etherpad is mostly a content-migration job rather than a rebuild.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft pages from approved notes and flag stale or duplicate articles when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: through the documented HTTP API, an agent can create a pad and seed it with approved text (`createPad` plus `setText`/`setHTML`), and it can pull a pad's current content or a specific revision as HTML or plain text to summarize or file elsewhere. Keep these flows narrow, with scoped API keys and a fixed set of target pads.
 
-Human approval trigger: require approval before publishing public articles or deleting knowledge sections. That boundary keeps Etherpad useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require approval before an agent overwrites an existing pad's contents or deletes pads, because `setText` replaces a pad wholesale and a bad write can clobber live collaborative work in one call.
 
-Audit and recovery: inspect revisions, permissions, exports, and backup state. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: after a questionable run, inspect the pad's revision history and changesets — Etherpad retains them server-side — and restore a previous revision through the API or UI. Back that with a tested database backup so a deletion or mass overwrite is recoverable, and narrow the API key's reach before re-enabling the workflow.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate for narrow agent use — the HTTP API with its OpenAPI definition gives stable, documented action surfaces for pad and revision management — but there are no webhooks, so event-driven triggering and all governance, logging, and rollback depend on how you operate the instance.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** the project is governed by the Etherpad Foundation, a volunteer community operating under the US-based Software Freedom Conservancy. There is no single commercial vendor; if you buy third-party support or managed hosting, that provider becomes the contracting entity to vet.
+- **EU data region:** entirely buyer-controlled. Because Etherpad is self-hosted with no project cloud, EU residency is whatever your deployment and database choose.
+- **DPA:** not found, and not applicable to the project itself — self-hosting makes you the data controller, so there is no upstream processor agreement to sign. Get a DPA from any managed-hosting provider you use.
+- **Subprocessor list:** not found, for the same reason; the project operates no cloud subprocessors. Confirm subprocessors with any hosting or support provider.
+- **Most important diligence action:** decide and document the database choice, backup location, export/restore test, and who owns security patching before you put personal data into a pad.
 
-Diligence action: before using Etherpad with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands, but it also makes you the controller and processor, so backups, patching, and access reviews are your responsibility.
 
 ## Alternatives
 
-- Compare with other knowledge base tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Etherpad adds more platform surface than the workflow needs.
+- [HedgeDoc](/tools/hedgedoc/) — a self-hosted, Markdown-based collaborative editor if you want notes that read more like structured documents.
+- Consider a dedicated wiki or knowledge base tool when search, page hierarchy, and granular permissions matter more than live co-editing.
+- See the [scoring methodology](/methodology/) behind these judgments.
