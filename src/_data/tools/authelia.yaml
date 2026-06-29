@@ -3,25 +3,25 @@ vendor_id: vendor_authelia
 name: Authelia
 slug: authelia
 status: active
-published: false
+published: true
 primary_category_id: category_identity_access
 secondary_category_ids: []
 homepage_url: https://www.authelia.com
 pricing_url: https://www.authelia.com
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2016
 non_profit_discount:
   available: unknown
-  details: null
-  source_id: null
+  details: Free open-source software with no commercial tiers, so there is no discount program; the project funds itself through OpenCollective donations.
+  source_id: source_authelia_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_authelia_overview_2026_06
+  notes: authelia/authelia has roughly 28k GitHub stars and ships releases on a roughly two-week cadence (v4.39.x in 2026), with an OpenID Certified OIDC provider; widely used in self-hosting and homelab communities but maintained by a small core team without a corporate backer.
 hosting_model:
-  - cloud
   - on_premise
+  - cloud
 hosting_regions:
   - eu_optional
 open_source: true
@@ -31,34 +31,35 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Configuration is plain YAML (portable by design) and state lives in your own SQLite, MySQL/MariaDB, or PostgreSQL database, which you back up and restore with standard database tooling; there is no built-in CSV/export feature because the durable data is your config files and DB.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosted only - data resides wherever you deploy it, so an EU-controlled environment is fully achievable; there is no vendor-operated cloud, so residency is entirely the operator's choice.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Configuration is declarative YAML and authentication state is in a standard SQL database (SQLite/MySQL/PostgreSQL) with sensitive fields encrypted via AES-GCM-256; portability is excellent because everything is yours, but backup/restore is entirely operator-owned and must be tested, including the encryption key and any LDAP/AD directory it depends on.
+  sovereignty_notes: Apache-2.0 and self-hosting give strong practical control, but Authelia is a gateway that fronts other apps - it does not store your users by itself when backed by LDAP/AD, so the real sovereignty picture includes the directory, the database, the session store (optional Redis), and the operator's patching and recovery discipline.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  webhook_support: false
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks
+    - cli
+    - config_as_code
