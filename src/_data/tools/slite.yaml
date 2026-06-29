@@ -3,7 +3,7 @@ vendor_id: vendor_slite
 name: Slite
 slug: slite
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://slite.com
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_slite_overview_2026_06
+  notes: Established but niche in a crowded knowledge-base market dominated by Notion and Confluence; positioned for small and mid-size teams rather than enterprise scale.
 hosting_model:
   - cloud
 hosting_regions:
@@ -36,13 +36,21 @@ integrations:
   n8n: false
 data_export:
   csv: partial
-  api: partial
-  notes: Supports document export; confirm bulk export and portability before relying on it.
+  api: true
+  notes: Documents export as Markdown and can be read or written through the public API; confirm whole-workspace bulk export before relying on it for migration.
+sovereignty:
+  data_residency_notes: Vendor materials describe EU hosting on AWS; confirm the exact data region and whether AI "Ask"/connected-tool processing stays in the EU for your plan.
+  dpa_status: on_request
+  subprocessor_status: on_request
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Per-document Markdown export is genuinely portable, but workspace structure, permissions, and AI configuration do not carry over and must be rebuilt elsewhere.
+  sovereignty_notes: A French vendor with EU hosting is a useful jurisdiction signal, but managed SaaS means less data control than self-hosting; basis is vendor jurisdiction plus stated EU hosting, not buyer-controlled infrastructure.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: false
   oauth_support: partial
-  granular_permissions: partial
+  granular_permissions: weak
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
