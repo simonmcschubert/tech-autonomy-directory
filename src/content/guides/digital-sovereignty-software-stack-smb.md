@@ -27,6 +27,7 @@ title: Digital Sovereignty Software Stack For European SMBs
 summary: A sovereign-enough SMB stack balances control, privacy evidence, exportability, recovery, and low admin burden instead of chasing perfect autonomy.
 permalink: /guides/digital-sovereignty-software-stack-smb/
 seo:
+  title: Digital Sovereignty Stack for SMBs
   primary_query: digital sovereignty software stack SMB
   secondary_queries:
     - sovereign software stack small business

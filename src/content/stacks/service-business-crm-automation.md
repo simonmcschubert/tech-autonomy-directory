@@ -19,6 +19,7 @@ title: Simple CRM and Automation Stack for a Service Business
 summary: A small service business should usually start with a focused CRM, a lightweight automation layer, and a clear owner for data hygiene.
 permalink: /stacks/service-business-crm-automation/
 seo:
+  title: CRM Automation Stack for Service SMBs
   primary_query: CRM automation stack for service business
   secondary_queries:
     - service business CRM automation

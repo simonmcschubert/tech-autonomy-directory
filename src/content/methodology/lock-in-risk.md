@@ -3,7 +3,30 @@ status: online
 content_type: methodology_note
 title: Lock-In Risk
 summary: Lock-in risk measures how hard and costly it is to leave a tool, across data, configuration, workflows, reports, and integrations, not just whether a CSV export exists.
-permalink: false
+layout: layouts/article.njk
+eyebrow: Methodology
+permalink: /methodology/lock-in-risk/
+seo:
+  title: Lock-In Risk Methodology for Software Decisions
+  primary_query: software lock-in risk methodology
+  search_intent: methodology
+  target_question: How does Tech Autonomy score software lock-in risk?
+  direct_answer: >-
+    Tech Autonomy scores lock-in risk by looking beyond CSV export to the full
+    cost of leaving a tool: data, configuration, workflows, reports,
+    integrations, permissions, and operating habits. Higher scores mean a future
+    migration would need planning, testing, and ownership rather than a simple
+    file export.
+  schema_type: Article
+  last_updated: 2026-06-29
+aeo:
+  answer_summary: >-
+    Lock-in risk is the practical switching cost of leaving a tool, including
+    workflow logic and operating dependencies as well as data export.
+  follow_up_questions:
+    - Why is CSV export not enough to reduce lock-in?
+    - What makes CRM lock-in higher than simple contact export?
+    - How should a small team plan an exit path before adopting software?
 ---
 
 Lock-in risk measures how hard and costly it would be to leave a tool, not whether the vendor traps you on purpose. The honest question for a European SMB is plain: if this tool became wrong for us in two years, what would it actually take to move off it? Export buttons are the easy part of that answer. The expensive part is everything built on top of the data.

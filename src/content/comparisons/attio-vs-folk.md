@@ -13,6 +13,7 @@ tools:
   - tool_folk
 permalink: /comparisons/attio-vs-folk/
 seo:
+  title: Attio vs folk CRM for European Teams
   primary_query: Attio vs folk
   secondary_queries:
     - Attio or folk

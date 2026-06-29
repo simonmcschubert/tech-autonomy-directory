@@ -6,8 +6,8 @@ pagination:
   alias: tool
 permalink: "/tools/{{ tool.slug }}/"
 eleventyComputed:
-  title: "{{ tool.name }}"
-  description: "{{ tool.summary or tool.name }}"
+  title: "{{ tool.name }} Software Review for European SMBs"
+  description: "{% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}{{ toolContent.data.summary if toolContent else tool.summary or tool.name }}"
 ---
 
 {% set vendor = directory.vendors | findById(tool.vendor_id) %}

@@ -4,25 +4,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
-    <meta name="description" content="{{ description or site.description }}">
+    {% set metaTitle = seo.title if seo and seo.title else title %}
+    {% set metaDescription = description or summary or (seo.direct_answer if seo and seo.direct_answer else site.description) %}
+    <title>{% if metaTitle %}{{ metaTitle }} | {% endif %}{{ site.name }}</title>
+    <meta name="description" content="{{ metaDescription }}">
     {% if currentUrl %}<link rel="canonical" href="{{ site.url }}{{ currentUrl }}">{% endif %}
     {% if alternates and alternates.length %}
       {% for alternate in alternates %}
         <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ site.url }}{{ alternate.url }}">
       {% endfor %}
     {% endif %}
-    {% set pageTitle = title + " | " + site.name if title else site.name %}
+    {% set pageTitle = metaTitle + " | " + site.name if metaTitle else site.name %}
     {% set ogImage = site.url + (image or site.ogImage) %}
     <meta property="og:type" content="{{ ogType or 'website' }}">
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:title" content="{{ pageTitle }}">
-    <meta property="og:description" content="{{ description or site.description }}">
+    <meta property="og:description" content="{{ metaDescription }}">
     {% if currentUrl %}<meta property="og:url" content="{{ site.url }}{{ currentUrl }}">{% endif %}
     <meta property="og:image" content="{{ ogImage }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ pageTitle }}">
-    <meta name="twitter:description" content="{{ description or site.description }}">
+    <meta name="twitter:description" content="{{ metaDescription }}">
     <meta name="twitter:image" content="{{ ogImage }}">
     <link rel="stylesheet" href="/assets/css/main.css">
   </head>
