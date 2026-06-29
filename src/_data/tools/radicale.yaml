@@ -3,7 +3,7 @@ vendor_id: vendor_radicale
 name: Radicale
 slug: radicale
 status: active
-published: false
+published: true
 primary_category_id: category_email_calendar_contacts
 secondary_category_ids: []
 homepage_url: https://radicale.org
@@ -15,12 +15,11 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: niche
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_radicale_overview_2026_06
+  notes: Niche but stable open-source project; the Kozea/Radicale GitHub repository shows roughly 4.8k stars as of June 2026, indicating steady community use rather than mainstream adoption.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -36,17 +35,17 @@ integrations:
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Radicale stores all data on the filesystem as standard iCalendar (.ics) and vCard (.vcf) files, and serves them over CalDAV/CardDAV; data is highly portable to any standards-compliant client or server. No CSV export. Backup and restore are filesystem-level and owned by the operator.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted only (Python service storing files on disk), so data residency is whatever infrastructure the buyer runs it on; an EU-controlled host keeps data in the EU
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Calendars and contacts are stored as plain .ics and .vcf files in a folder structure, so they move cleanly to any CalDAV/CardDAV-compatible system; configuration is a single text file. Backup and restore are operator-owned filesystem tasks with no built-in scheduling.
+  sovereignty_notes: Self-hosting puts data residency and access in the buyer's hands, but there is no vendor, DPA, or managed cloud; control depends on the operator owning hosting, patching, authentication (deny-all by default since v3.5.0, typically paired with a reverse proxy), backups, and restore tests.
 agent_operability:
   api_quality: partial
   webhook_support: partial
