@@ -3,22 +3,22 @@ vendor_id: vendor_evidence
 name: Evidence
 slug: evidence
 status: active
-published: false
+published: true
 primary_category_id: category_bi_dashboards
 secondary_category_ids: []
 homepage_url: https://evidence.dev
-pricing_url: https://evidence.dev
+pricing_url: https://evidence.dev/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2021
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_evidence_overview_2026_06
+  notes: The evidence-dev/evidence repo has roughly 6.5k GitHub stars; the company raised a $2.1M seed round (Sept 2023, Y Combinator / A Capital / SV Angel) and cites Apple, Modern Animal, and Dialogue as users. Established in the code-based BI niche, but small versus mainstream dashboard suites.
 hosting_model:
   - cloud
   - on_premise
@@ -31,34 +31,35 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: true
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Reports are plain Markdown/SQL files in a Git repo; data is extracted to Parquet files via `npm run sources`, and rendered tables expose a Download Data (CSV) component. The source of truth stays in your data warehouse, so portability is strong, but there is no single "export my BI app" button beyond the Git repo itself.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting (Vercel, Netlify, Cloudflare, your own infra, GitLab/GitHub Pages) lets you place the static site and the Parquet cache in an EU-controlled environment; the underlying data stays in whatever warehouse you already run. Evidence Cloud data region is not publicly documented, and multi-region support is an Enterprise-plan feature.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Reports are version-controlled Markdown + SQL in Git, so the full project is reproducible and recoverable from source control; the data lives in your warehouse, and the Parquet cache is regenerated from `npm run sources`. Recovery is essentially redeploy-from-Git, which is a genuinely strong rollback story for self-hosting.
+  sovereignty_notes: Self-hosting puts the static site, build pipeline, and warehouse access in your hands, but the buyer owns hosting, build credentials, upgrades, and warehouse security; the MIT license does not by itself make the deployment sovereign.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: false
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
-  reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
+  reversible_actions: true
+  structured_data_quality: true
+  natural_language_interface: partial
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
+    - cli
+    - git
