@@ -3,7 +3,7 @@ vendor_id: vendor_appflowy
 name: AppFlowy
 slug: appflowy
 status: active
-published: false
+published: true
 primary_category_id: category_workspace_suites
 secondary_category_ids: []
 homepage_url: https://www.appflowy.io
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_appflowy_overview_2026_06
+  notes: AppFlowy-IO/AppFlowy has roughly 73k GitHub stars, a large open-source community for the category, but it is a young and fast-moving product.
 hosting_model:
   - cloud
   - on_premise
@@ -36,16 +36,16 @@ integrations:
   make: false
   n8n: partial
 data_export:
-  csv: partial
+  csv: true
   api: partial
-  notes: stronger control signal than closed workspaces, but migration should be tested with real pages and databases.
+  notes: documents export as Markdown (.md), databases as CSV, and the full workspace exports/imports as a ZIP since v0.9.7; still test migration with real pages and databases.
 sovereignty:
   data_residency_notes: self-hosting can control residency; managed cloud residency should be confirmed
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: standard
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
   backup_recovery_signal: partial
-  portability_notes: stronger control signal than closed workspaces, but migration should be tested with real pages and databases.
+  portability_notes: Markdown and CSV exports plus full-workspace ZIP export/import (since v0.9.7) make data portable; self-hosting controls backups, but managed-cloud recovery guarantees are not publicly documented.
   sovereignty_notes: Open-source or self-hostable control can improve practical control, but the buyer owns hosting, backups, upgrades, and security operations unless using a managed provider.
 agent_operability:
   api_quality: partial
