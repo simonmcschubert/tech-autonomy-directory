@@ -3,24 +3,23 @@ vendor_id: vendor_dokku
 name: Dokku
 slug: dokku
 status: active
-published: false
+published: true
 primary_category_id: category_infrastructure_hosting
 secondary_category_ids: []
 homepage_url: https://dokku.com
-pricing_url: https://dokku.com
+pricing_url: https://pro.dokku.com
 license: MIT
-launch_year: unknown
+launch_year: 2013
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_dokku_overview_2026_06
+  notes: dokku/dokku has roughly 32,000 GitHub stars and is one of the longest-running self-hosted Heroku alternatives (first released 2013, still actively released — v0.38.20 shipped June 2026). It is community-funded via Open Collective/Patreon and maintained primarily by one principal maintainer (Jose Diaz-Gonzalez), so it is established but not enterprise-backed.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -31,34 +30,35 @@ target_customer_size:
   max_employees: 250
 integrations:
   api: partial
-  webhooks: partial
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: false
+  notes: No application data is held by Dokku itself beyond config and linked datastores. Backups are a tar of /home/dokku and /var/lib/dokku (config, data, services, plugins); datastore plugins expose export/import (e.g. dokku postgres:export / postgres:import). The open-source build has no CSV export or HTTP data API (control is via CLI/SSH); the paid Dokku Pro add-on exposes a JSON REST API and web UI. Portability is at the filesystem and Docker-image level.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Dokku runs on a server you provide, so data residency is entirely your infrastructure choice; the project ships no hosted service and stores nothing off-host.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Apps are standard Git repos plus Docker images/Dockerfiles, and config/datastores are exportable via tar and per-plugin export/import, so workloads are portable. But restore is manual (rebuild apps, re-run plugin hooks, restart datastores), point-in-time service backups may be partially written, and tar/image-based apps may need redeployment from source.
+  sovereignty_notes: Open-source MIT licensing and single-host self-hosting give strong practical control, but the buyer owns the server, OS patching, Docker security, backups, restore tests, and any support arrangement. The license alone is not a sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: false
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
-    - api
-    - webhooks
+    - cli
+    - ssh
+    - rest_api

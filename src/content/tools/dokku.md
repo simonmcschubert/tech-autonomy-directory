@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,75 @@ entity_id: tool_dokku
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Dokku
-summary: A draft profile for small self-hosted PaaS powered by Docker, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams wanting Heroku-like deployment on their own server.
-avoid_if: Teams without server administration capacity.
+summary: A small, MIT-licensed, single-host PaaS built on Docker that gives you Git-push, Heroku-style deploys on a server you own, in exchange for owning every operational responsibility yourself.
+best_for: Technical European SMBs and solo developers who want Heroku-style Git-push deploys on their own EU server and have the Linux/Docker skills to run it.
+avoid_if: Teams without server administration capacity, or anyone who needs multi-node scaling, a managed control plane, or a vendor on the hook for uptime.
 permalink: false
 source_ids:
   - source_dokku_overview_2026_06
 seo:
   primary_query: Dokku review
   secondary_queries:
-    - Dokku open source review
-    - Dokku for small business
-    - Dokku self hosted
+    - Dokku self hosted Heroku alternative
+    - Dokku PaaS for small business
+    - Dokku vs CapRover
   search_intent: comparison
-  target_question: Is Dokku a good infrastructure hosting tool for European SMBs?
+  target_question: Is Dokku a good self-hosted PaaS for European SMBs?
   direct_answer: >-
-    Dokku is a draft shortlist candidate for European SMBs evaluating infrastructure hosting with more operational control. It can fit teams wanting Heroku-like deployment on their own server, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Dokku is a strong fit for technical European SMBs that want Heroku-style Git-push deploys on a single EU server they control, under an MIT license with no hosted dependency. The real catch is operations: you own OS patching, Docker security, backups, and restore testing. Self-hosting puts data residency in your hands but makes recovery your job, and the base build is CLI-only.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Dokku is a draft infrastructure hosting candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Dokku is a mature, MIT-licensed, single-host PaaS that runs Heroku-compatible Git-push deploys on a server you own, giving full data residency control but making patching, backups, and restore testing entirely your responsibility. The open-source build is CLI/SSH only; a paid Pro add-on adds a web UI and REST API.
   follow_up_questions:
     - What is Dokku best for?
-    - Is Dokku self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Dokku with personal data?
+    - Is Dokku free and open source?
+    - How does Dokku handle backups and data export?
+    - What should European SMBs verify before running Dokku in production?
 ---
 
 ## Short Answer
 
-Dokku is a useful draft candidate for teams that want more control over infrastructure hosting than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Dokku is the smallest self-hosted Platform-as-a-Service you are likely to meet: an MIT-licensed, Docker-powered system that turns a single Linux server into your own Heroku. You `git push` an app, it builds with Heroku buildpacks or a Dockerfile, and it runs in a container behind an automatically configured reverse proxy. First released in 2013 with roughly 32,000 GitHub stars and still shipping releases (v0.38.20 in June 2026), it is one of the most established options in the self-hosted PaaS category.
 
-For a small European operator, the practical question is whether Dokku is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+For a European SMB, the appeal is concrete: deploys feel like Heroku, but the server, the data, and the region are all yours. The catch is equally concrete. Dokku is built around a single host, it is driven from the command line, and it is maintained primarily by one person and funded through Open Collective. You get control by accepting responsibility for OS patching, Docker security, backups, and restore drills. Nobody is on call but you.
 
 ## Best For
 
-Teams wanting Heroku-like deployment on their own server. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Technical European SMBs, agencies, and solo developers who already have Linux and Docker comfort and want predictable, low-cost hosting on infrastructure they choose. It shines for a handful of web apps, internal tools, staging environments, and side services where a buildpack or Dockerfile workflow matters more than a web dashboard, and where keeping data on a German or French VPS is a feature rather than a chore.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the core platform is free and MIT-licensed, so the only floor cost is your server (a small EU VPS runs roughly EUR 5-20 per month). The optional Dokku Pro add-on is a one-time lifetime license advertised at around USD 849 (early-bird, expected to rise) and adds a web UI, a JSON REST API, HTTP(S) Git push, team management, and email support, covering one production plus two pre-production servers. The free license keeps software cost near zero, but the real budget line is operations time.
 
 ## Avoid If
 
-Teams without server administration capacity. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams without server administration capacity, or where nobody is clearly accountable for security updates, access reviews, and restore testing. Unmanaged self-hosting can create more risk than a well-governed managed platform. Avoid it too if you need to scale across multiple nodes, want a polished admin UI out of the box, or need a vendor contractually on the hook for uptime and incident response.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium to high and ongoing. Lock-in, by contrast, is low: apps are ordinary Git repositories plus Docker images, config and datastores export via tar and per-plugin commands, and buildpack apps are standard Heroku-style projects. But low lock-in is not the same as easy recovery. Restoring after a server loss is a manual rebuild: re-deploy each app, re-run plugin hooks, and re-import datastores, with the documentation itself warning that filesystem snapshots of live databases may be partially written.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft deployment changes and summarize infrastructure drift when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can deploy a reviewed application revision by triggering a `git push` to a pre-production Dokku remote, and it can run datastore exports on a schedule (`dokku postgres:export`) to produce off-host backups. With Dokku Pro's REST API, an agent could also read app and process status to summarize deployment drift. Keep all of this scoped to non-production apps and to credentials that cannot touch the host's root shell.
 
-Human approval trigger: require approval before applying production infrastructure changes. That boundary keeps Dokku useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to approve before promoting a build to production, changing environment variables that hold secrets, destroying an app or service (`dokku apps:destroy`, `dokku postgres:destroy`), or running anything that needs root on the host. On a single-host PaaS those commands are effectively irreversible without a tested backup.
 
-Audit and recovery: review deployment logs, config history, backups, and rollback path. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: Dokku's event logs and the background `dokku-event-listener` record container and process state changes, and command history plus deploy logs give a partial trail of what happened. After a questionable agent run, inspect recent deploys and config changes, roll the app back to a previous release or redeploy from the known-good Git commit, and re-import the most recent datastore export. A recent, tested tar of `/home/dokku` and `/var/lib/dokku` plus per-database dumps is your real rollback path.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: limited. The base build offers no API, OAuth, or fine-grained permissions, so safe delegation depends on you wrapping the CLI/SSH surface in your own guardrails; Dokku Pro's REST API and team management raise this to adequate for scoped, non-production tasks, but never treat host-level access as agent-safe.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Dokku is an independent, MIT-licensed open-source project (created by Jeff Lindsay, maintained by Jose Diaz-Gonzalez). There is no hosted service and no vendor data processor. The optional Dokku Pro commercial license is sold by the maintainer as an individual, based in New York City, USA, with no separate legal entity named.
+- **EU data region:** entirely your choice. Dokku stores nothing off-host, so residency is determined by where you place the server. Pick an EU host and provider if residency matters.
+- **DPA:** not applicable to pure self-hosting (no processor relationship with the project). A DPA is still required from your hosting provider, and from anyone you contract for managed Dokku or support.
+- **Subprocessor list:** none from the project itself. The relevant subprocessors are your VPS or cloud provider and any backup-storage vendor; confirm their lists.
+- **Most important diligence action:** before running personal data on Dokku, document where each app and datastore physically sits, sign a DPA with your hosting provider, and test a full backup-and-restore on a clean server so recovery is proven, not assumed.
 
-Diligence action: before using Dokku with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance, security, or sovereignty. Self-hosting puts residency and access in your hands but also makes your team responsible for patching, backups, and access reviews.
 
 ## Alternatives
 
-- Compare with other infrastructure hosting tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Dokku adds more platform surface than the workflow needs.
+- [CapRover](/tools/caprover/) — a self-hosted PaaS with a built-in web dashboard and one-click app store, friendlier if you want a UI rather than a CLI-first workflow.
+- Coolify or Dokploy — newer, UI-driven self-hosted PaaS options with multi-server support, if you expect to outgrow Dokku's single-host model.
+- [Docker](/tools/docker/) — the layer underneath Dokku, if you would rather compose and orchestrate containers directly without the PaaS conveniences.
+- See the [scoring methodology](/methodology/) behind these judgments.
