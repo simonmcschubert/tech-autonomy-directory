@@ -3,7 +3,7 @@ vendor_id: vendor_guru
 name: Guru
 slug: guru
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://www.getguru.com
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
   source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  notes: Well-established knowledge management vendor with broad enterprise adoption; positioning has shifted toward AI-powered enterprise search and a governed knowledge layer (Knowledge Agents, MCP server) per vendor pages.
 hosting_model:
   - cloud
 hosting_regions:
@@ -37,19 +37,28 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Card-based content exports via API; confirm bulk export and portability before relying on it.
+  notes: Card-based content is reachable through the REST API; bulk export and full workspace portability are not clearly documented, so confirm before relying on it.
+sovereignty:
+  data_residency_notes: Content is stored in AWS with disaster-recovery backups copied to a separate region; an EU-only data region is not documented on the security page, so confirm regional storage for your account. Cross-border transfers rely on EU SCCs and EU-US Data Privacy Framework self-certification per the vendor.
+  dpa_status: on_request
+  subprocessor_status: not_found
+  export_depth: basic
+  backup_recovery_signal: partial
+  portability_notes: Cards and collections come out through the API, but verification rules, board structure, and AI Agent Center configuration are platform-bound and would need rebuilding on another system.
+  sovereignty_notes: US vendor on managed AWS SaaS; reasonable hosted posture with DPF and SOC 2 Type II, but EU data residency and the subprocessor list need direct confirmation before personal data is loaded.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: true
   oauth_support: true
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: partial
-  mcp_support: unknown
+  structured_data_quality: strong
+  natural_language_interface: strong
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp
