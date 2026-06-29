@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,75 @@ entity_id: tool_iredmail
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: iRedMail
-summary: A draft profile for mail server deployment platform, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams needing self-hosted email and willing to own security.
-avoid_if: Teams with no email operations capacity.
+summary: An open-source installer that stands up a complete, standard self-hosted mail server, assessed through control, privacy, recovery, and agent-governance trade-offs for European SMBs.
+best_for: Technical teams that want to own a complete self-hosted mail stack and have someone to run it.
+avoid_if: Teams with no appetite to operate mail servers, manage deliverability, or own backups and patching.
 permalink: false
 source_ids:
   - source_iredmail_overview_2026_06
 seo:
   primary_query: iRedMail review
   secondary_queries:
-    - iRedMail open source review
+    - iRedMail self hosted email
+    - iRedMail open source mail server
     - iRedMail for small business
-    - iRedMail self hosted
   search_intent: comparison
-  target_question: Is iRedMail a good email, calendar, and contacts tool for European SMBs?
+  target_question: Is iRedMail a good self-hosted email tool for European SMBs?
   direct_answer: >-
-    iRedMail is a draft shortlist candidate for European SMBs evaluating email, calendar, and contacts with more operational control. It can fit teams needing self-hosted email and willing to own security, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    iRedMail is a strong fit for technical European SMBs that want to own a complete self-hosted mail stack and have someone to run it. The free installer deploys Postfix, Dovecot, a database, and Roundcube in minutes; paid iRedAdmin-Pro and support are optional. It is a poor fit for teams unwilling to manage deliverability, backups, and patching themselves.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: iRedMail is a draft email, calendar, and contacts candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    iRedMail is a free GPL-3.0 installer that stands up a complete standard mail server on infrastructure you own; the software is cheap but running mail, deliverability, backups, and patching is the real cost.
   follow_up_questions:
     - What is iRedMail best for?
-    - Is iRedMail self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using iRedMail with personal data?
+    - Is iRedMail free or paid?
+    - Who develops iRedMail and where are they based?
+    - How portable is data out of iRedMail?
+    - What should European SMBs verify before running iRedMail?
 ---
 
-## Short Answer
+## Practical Take
 
-iRedMail is a useful draft candidate for teams that want more control over email, calendar, and contacts than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+iRedMail is the right call for a technical European SMB that wants to own its email outright, and the wrong call for a team that just wants a mailbox without a server to babysit. It is not a hosted product. It is a free installer that, in a few minutes, stands up a complete mail stack on a server you control: [Postfix](https://www.postfix.org/) for SMTP, [Dovecot](https://www.dovecot.org/) for IMAP/POP, a database (MySQL/MariaDB, PostgreSQL, or OpenLDAP) for accounts, Roundcube webmail, plus anti-spam and anti-virus. After that, the box is yours, and so is everything that goes wrong with it.
 
-For a small European operator, the practical question is whether iRedMail is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+The project was founded in 2007 by Zhang Huangbin and is maintained by the iRedMail team, based in China. The installer is GPL-3.0 and free; the money is in optional add-ons.
 
 ## Best For
 
-Teams needing self-hosted email and willing to own security. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Technical SMBs and IT generalists who want a complete, standard mail server they fully control and have the time to operate. iRedMail wins because it removes the worst part of self-hosting mail: wiring Postfix, Dovecot, the database, webmail, and spam filtering together correctly. You get a working, conventional stack in one pass instead of a weekend of config files.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the installer is free under GPL-3.0, with no seat or mailbox limits. Costs are optional and clearly bounded. The paid [iRedAdmin-Pro](https://www.iredmail.org/pricing.html) admin panel runs roughly $499 for one year, $699 for two, and $899 for three, with about $250/year to renew; there is also a paid Enterprise Edition and support subscriptions. The free panel is enough for basic admin, so many small teams never pay. The real cost is operational, not licensing.
 
 ## Avoid If
 
-Teams with no email operations capacity. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams with nobody to own mail operations. Running a mail server means managing DNS records (SPF, DKIM, DMARC, PTR), watching deliverability and IP reputation, patching the OS and stack, and testing restores. None of that is iRedMail's job once the installer finishes; it is yours. A neglected mail server quietly lands in spam folders or gets blocklisted, which is worse than a boring hosted mailbox.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup is a quick start, but ongoing operations need dedicated ownership. The non-obvious trade-off: the free installer is the easy part, and the paid admin panel plus the never-ending mail-ops work are where the real commitment lives.
 
 ## Agent Fit
 
-Delegatable actions: an agent can prepare mailbox cleanup suggestions and draft calendar or contact updates when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can provision new mailboxes and aliases through the admin layer, and prepare account or quota changes from an HR or onboarding feed, when credentials and scope are tightly constrained. Keep early automation in draft or queued mode rather than letting it write directly to production accounts.
 
-Human approval trigger: require approval before sending mail, changing DNS, or deleting mailboxes. That boundary keeps iRedMail useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a human before deleting a mailbox, changing DNS or mail-routing records, or altering anti-spam policy. Those actions can silently break delivery or destroy data, so they should never run unattended.
 
-Audit and recovery: review mail logs, account changes, exports, and backup state. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: after a bad run, review Postfix/Dovecot logs, the admin panel's account change history, and database state, then restore affected mailboxes or accounts from a tested backup before re-enabling the workflow and narrowing the agent's permissions.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: limited. iRedMail is infrastructure, not an API-first product; its automation surface is the underlying stack and admin tooling, so any agent governance, logging, and rollback is whatever you build around it.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** the project is led by Zhang Huangbin and the iRedMail team, based in China. For self-hosting, that origin barely matters because the project never touches your data; if you buy iRedAdmin-Pro, Enterprise Edition, or support, confirm the contracting entity and its terms.
+- **EU data region:** entirely buyer-controlled. Because iRedMail is self-hosted with no vendor cloud, EU residency is whatever hosting you choose; pick an EU/EEA provider if residency matters.
+- **DPA:** not found, and not applicable to the project itself — self-hosting makes you the data controller, so there is no upstream processor agreement to sign. Get a DPA from any managed-hosting provider you use.
+- **Subprocessor list:** not found, for the same reason; the project operates no cloud subprocessors. Confirm subprocessors with your hosting provider.
+- **Most important diligence action:** decide and document the hosting region, backup location, restore test, and who owns security patching and deliverability monitoring before any personal data flows through the server.
 
-Diligence action: before using iRedMail with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands, but it also makes you the controller, so backups, patching, and access reviews are your responsibility.
 
 ## Alternatives
 
-- Compare with other email, calendar, and contacts tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when iRedMail adds more platform surface than the workflow needs.
+- A managed email provider is the better choice when admin capacity, not control, is the real bottleneck.
+- A different self-hosted mail bundle or container stack may suit teams that want a different admin model or packaging.
+- See the [scoring methodology](/methodology/) behind these judgments.

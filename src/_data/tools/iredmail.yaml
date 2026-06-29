@@ -3,22 +3,22 @@ vendor_id: vendor_iredmail
 name: iRedMail
 slug: iredmail
 status: active
-published: false
+published: true
 primary_category_id: category_email_calendar_contacts
 secondary_category_ids: []
 homepage_url: https://www.iredmail.org
-pricing_url: https://www.iredmail.org
+pricing_url: https://www.iredmail.org/pricing.html
 license: GPL-3.0-only
-launch_year: unknown
+launch_year: 2007
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_iredmail_overview_2026_06
+  notes: Mature, widely used self-hosted mail installer founded in 2007 (first release 2008), maintained by Zhang Huangbin / the iRedMail team; deploys a standard Postfix/Dovecot stack used across many small self-hosted deployments.
 hosting_model:
   - cloud
   - on_premise
@@ -38,15 +38,15 @@ integrations:
 data_export:
   csv: partial
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Data lives in standard, portable components (Maildir/mbox via Dovecot, SQL or OpenLDAP accounts, Roundcube config), so mailboxes and accounts can be migrated with standard mail-stack tooling; the buyer owns backup scope and restore testing.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted deployment keeps mail data in a buyer-controlled environment; EU residency depends entirely on the hosting the buyer chooses
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Underlying components (Postfix, Dovecot, MySQL/MariaDB/PostgreSQL or OpenLDAP, Roundcube) are standard and portable; mailboxes and accounts move with normal mail-migration tooling, which keeps lock-in low. Backup and restore are the buyer's responsibility.
+  sovereignty_notes: Self-hosting puts data residency and access under buyer control, but control only holds if someone owns updates, access reviews, backups, restore tests, and deliverability; the license alone is not a sovereignty verdict.
 agent_operability:
   api_quality: partial
   webhook_support: partial
