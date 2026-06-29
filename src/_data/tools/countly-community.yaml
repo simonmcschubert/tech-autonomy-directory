@@ -3,22 +3,22 @@ vendor_id: vendor_countly_community
 name: Countly Community
 slug: countly-community
 status: active
-published: false
+published: true
 primary_category_id: category_web_analytics
 secondary_category_ids: []
 homepage_url: https://countly.com
-pricing_url: https://countly.com
+pricing_url: https://countly.com/pricing
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2012
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_countly_community_overview_2026_06
+  notes: Countly/countly-server has roughly 5.9k GitHub stars; the vendor claims 17K apps and ~3K self-hosted servers worldwide. First released June 2012, so it is a mature, long-lived project rather than a young one.
 hosting_model:
   - cloud
   - on_premise
@@ -30,25 +30,25 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Dashboards and tables export to CSV/XLSX; the REST Data Export API and read APIs pull raw and aggregated event data programmatically. The community/Lite edition is self-hosted, so the full MongoDB dataset is yours to back up and migrate; test a real export and restore before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Community/Lite is self-hosted only, so residency is your infrastructure choice; for the managed Flex cloud you can choose a hosting region, but the underlying GCP regions span EU, USA, and Asia.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Self-hosted Community edition keeps the full MongoDB store under your control, and CSV/XLSX plus the Data Export API make data portable; backups, restore tests, and config/plugin migration are your responsibility on self-host.
+  sovereignty_notes: Self-hosting the AGPL Community/Lite edition gives genuine control, but the buyer owns hosting, upgrades, backups, monitoring, and security operations; the license alone is not a sovereignty verdict. Lite is marketed as a non-commercial license - any org can self-host for internal analytics, but offering Countly as a service to customers, or removing Countly branding, requires a commercial license.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
   oauth_support: unknown
   granular_permissions: partial
