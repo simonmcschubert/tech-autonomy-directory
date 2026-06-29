@@ -3,62 +3,65 @@ vendor_id: vendor_formbricks
 name: Formbricks
 slug: formbricks
 status: active
-published: false
+published: true
 primary_category_id: category_forms
 secondary_category_ids: []
 homepage_url: https://formbricks.com
-pricing_url: https://formbricks.com
+pricing_url: https://formbricks.com/pricing
 license: AGPL-3.0-only
-launch_year: unknown
+launch_year: 2022
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_formbricks_overview_2026_06
+  notes: formbricks/formbricks has roughly 12.4k GitHub stars and 2.4k forks, was in the first GitHub Accelerator cohort (2023), and ships frequently (200+ releases); a young but actively maintained project from a German GmbH.
 hosting_model:
   - cloud
   - on_premise
 hosting_regions:
-  - eu_optional
+  - eu
 open_source: true
 self_hostable: true
 target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
-  zapier: false
-  make: false
-  n8n: partial
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Per-survey response export to CSV and JSON from the dashboard, plus a full REST API for programmatic pulls; self-hosting puts the Postgres database and uploaded files under your control. Still test a full export-and-reimport with real surveys, response data, and file uploads before relying on it for migration.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Formbricks Cloud is hosted on AWS in Frankfurt, Germany; self-hosting via Docker lets the buyer place the workload anywhere they choose.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: CSV/JSON response export and a full API make data portable, and self-hosting gives direct access to the Postgres database and file storage for backups; managed-cloud restore guarantees and SLAs are not publicly detailed, so confirm on plan.
+  sovereignty_notes: Cloud data sits in the EU (AWS Frankfurt) under a German GmbH, which is a strong starting point; self-hosting can keep everything in your own infrastructure but makes upgrades, backups, restore testing, and security patching your team's job.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: true
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
     - api
     - webhooks
+    - zapier
+    - n8n
+    - make
