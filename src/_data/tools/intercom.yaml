@@ -3,22 +3,22 @@ vendor_id: vendor_intercom
 name: Intercom
 slug: intercom
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://www.intercom.com
 pricing_url: https://www.intercom.com/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2011
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
-  claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  signal: mainstream
+  claimed_customer_count: 30000
+  source_id: source_intercom_overview_2026_06
+  notes: Intercom (rebranded Fin in 2026) reports 30,000+ customers using its Fin AI agent; Salesforce signed a definitive agreement to acquire the company for about $3.6 billion in June 2026, expected to close in Salesforce fiscal Q4 2027.
 hosting_model:
   - cloud
 hosting_regions:
@@ -38,19 +38,28 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Conversation and contact data export via API; confirm completeness before migration.
+  notes: Dataset CSV export covers conversation/ticket/contact metadata (IDs, timestamps, tags, assignees, custom attributes) but not message bodies, transcripts, or attachments, and browser exports cap at 10,000 rows. Full conversation content requires the Conversations API or the Data Export API (JSON to Amazon S3). Test a real account export before depending on it for migration.
+sovereignty:
+  data_residency_notes: Regional Data Hosting can pin a workspace to the EU region (AWS Dublin, eu-west-1) under the European Data Hosting Addendum; US workspaces run in AWS us-east-1. Region is fixed at workspace creation, so confirm EU hosting before onboarding.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: API and Data Export endpoints make contact and conversation data portable, but native CSV export omits message bodies/attachments and there is no self-host or single-file account download; managed-cloud backup/restore guarantees are not publicly detailed, so rely on your own scheduled API exports.
+  sovereignty_notes: EU residency is achievable via Regional Data Hosting, but the parent entity is US-based (Intercom, Inc.) and a pending Salesforce acquisition adds ownership and roadmap uncertainty. The official MCP server is currently limited to US-hosted workspaces, which can conflict with an EU-residency requirement.
 agent_operability:
   api_quality: strong
   webhook_support: true
   oauth_support: true
   granular_permissions: partial
-  audit_logs: partial
+  audit_logs: true
   sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: partial
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp
