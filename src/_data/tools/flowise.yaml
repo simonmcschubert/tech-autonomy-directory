@@ -3,22 +3,22 @@ vendor_id: vendor_flowise
 name: Flowise
 slug: flowise
 status: active
-published: false
+published: true
 primary_category_id: category_ai_agents
 secondary_category_ids: []
 homepage_url: https://flowiseai.com
-pricing_url: https://flowiseai.com
+pricing_url: https://flowiseai.com/pricing
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2023
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_flowise_overview_2026_06
+  notes: FlowiseAI/Flowise has roughly 54,000 GitHub stars and 24,600 forks, a large open-source community for visual LLM/agent building; the project was acquired by Workday in August 2025, which is a strong adoption signal but introduces roadmap uncertainty for independent self-hosters.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Chatflows and agent flows export and import as JSON, so configurations are portable between instances; conversation/prediction data lives in the configured database (SQLite by default, or Postgres/MySQL/MariaDB when self-hosted) and is backed up by backing up that database. There is no first-class one-click full-workspace archive on the cloud plans, so test migration with real flows and history.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting on EU infrastructure (Docker/Node) keeps data in a region you control; Flowise Cloud stores all data in AWS US East 1 with no documented EU residency option.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Flow definitions export/import as JSON and the underlying database (Postgres/MySQL when self-hosted) can be backed up and restored conventionally; however, secrets/credentials are encrypted and tied to an encryption key, and custom-tool code plus external vector stores must be migrated separately, so portability is good for logic but partial for a full working environment.
+  sovereignty_notes: Self-hosting the Apache-2.0 community edition can give strong practical control, but the buyer owns hosting, upgrades, backups, key management, and security operations; SSO/RBAC/audit-log features sit in a separately licensed enterprise tier, and the cloud is a US vendor (Workday/FlowiseAI Inc.).
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: true
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp
