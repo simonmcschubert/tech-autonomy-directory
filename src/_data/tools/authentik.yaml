@@ -3,22 +3,22 @@ vendor_id: vendor_authentik
 name: Authentik
 slug: authentik
 status: active
-published: false
+published: true
 primary_category_id: category_identity_access
 secondary_category_ids: []
 homepage_url: https://goauthentik.io
-pricing_url: https://goauthentik.io
+pricing_url: https://goauthentik.io/pricing/
 license: MIT
-launch_year: unknown
+launch_year: 2020
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_authentik_overview_2026_06
+  notes: goauthentik/authentik has roughly 22k GitHub stars and 342 releases, with a steady monthly release train; widely adopted in the self-hosting community as an Okta, Auth0, and Keycloak alternative, though smaller and younger than the incumbents it replaces.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: Configuration exports declaratively to YAML blueprints via `ak export_blueprint`; persistent state lives in PostgreSQL and is backed up/restored with native pg_dump and pg_restore. Media, certificates, and custom assets sit in separate directories that must be backed up alongside the database. Full REST API covers most objects.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting keeps users, credentials, and audit data entirely in infrastructure the buyer chooses, so EU residency is a deployment decision; the vendor's managed/enterprise contact and support are US-based.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: YAML blueprints give a diff-able, declarative export of flows, policies, and providers; PostgreSQL holds the durable state and restores with standard pg_restore. Migration is well-supported in principle, but a clean restore must be rehearsed because media files and certificates live outside the database dump.
+  sovereignty_notes: MIT-licensed core and self-hosting give real control, but the buyer owns upgrades, the monthly release cadence, PostgreSQL operations, backups, and access reviews; the license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: true
+  audit_logs: true
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: true
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
     - api
     - webhooks
+    - terraform
