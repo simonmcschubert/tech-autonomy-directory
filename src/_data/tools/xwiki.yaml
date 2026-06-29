@@ -3,27 +3,27 @@ vendor_id: vendor_xwiki
 name: XWiki
 slug: xwiki
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://www.xwiki.org
-pricing_url: https://www.xwiki.org
+pricing_url: https://xwiki.com/en/pricing/
 license: LGPL-2.1-or-later
-launch_year: unknown
+launch_year: 2004
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_xwiki_overview_2026_06
+  notes: Mature project (first released 2004); XWiki SAS reports 600+ organizations, ~1.3k GitHub stars, 55k+ commits, and regular monthly releases (18.x series in 2026). ISO 27001 certified cloud hosting.
 hosting_model:
   - cloud
   - on_premise
 hosting_regions:
-  - eu_optional
+  - eu
 open_source: true
 self_hostable: true
 target_customer_size:
@@ -37,25 +37,25 @@ integrations:
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: full
+  notes: XAR import/export packages whole spaces or pages; full REST API for content; dedicated import services for complex migrations. Self-hosting gives filesystem and database-level access.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: XWiki Cloud is hosted in France on OVHcloud with encrypted backup redundancy on Scaleway (also France), so the managed offering keeps data in the EU; self-hosting lets the buyer place data on any EU-controlled infrastructure.
+  dpa_status: not_found
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: XAR export covers content and configuration; page history is versioned. Verify restore procedure and plugin/custom-script portability before production use.
+  sovereignty_notes: Vendor is French (XWiki SAS), and the managed cloud keeps data in the EU on OVHcloud; for self-hosting, control depends on maintenance ownership, backup discipline, and support arrangements, not the license alone.
 agent_operability:
-  api_quality: partial
+  api_quality: strong
   webhook_support: partial
   oauth_support: unknown
-  granular_permissions: partial
+  granular_permissions: strong
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
-  reversible_actions: partial
+  reversible_actions: strong
   structured_data_quality: partial
   natural_language_interface: unknown
   mcp_support: unknown
