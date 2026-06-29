@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,84 @@ entity_id: tool_mediawiki
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: MediaWiki
-summary: A draft profile for open-source wiki engine behind large public knowledge projects, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams that need mature wiki mechanics and can manage extensions.
-avoid_if: Teams seeking a polished internal knowledge SaaS.
+summary: The open-source wiki engine behind Wikipedia, assessed for European SMBs through control, GDPR, recovery, lock-in, and agent-governance trade-offs.
+best_for: Teams running a large or public knowledge base that can own self-hosting, upgrades, backups, and access reviews.
+avoid_if: Small teams that want a polished internal docs SaaS with low admin overhead.
 permalink: false
 source_ids:
   - source_mediawiki_overview_2026_06
 seo:
   primary_query: MediaWiki review
   secondary_queries:
-    - MediaWiki open source review
     - MediaWiki for small business
-    - MediaWiki self hosted
+    - MediaWiki self hosted knowledge base
+    - MediaWiki GDPR
   search_intent: comparison
   target_question: Is MediaWiki a good knowledge base tool for European SMBs?
   direct_answer: >-
-    MediaWiki is a draft shortlist candidate for European SMBs evaluating knowledge base with more operational control. It can fit teams that need mature wiki mechanics and can manage extensions, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    MediaWiki is a strong fit for European SMBs running a large or public
+    knowledge base, and overkill for a small internal docs need. It is
+    GPL-2.0-or-later software stewarded by the US Wikimedia Foundation, with no
+    official managed cloud, so you self-host and control EU data residency.
+    Expect heavy admin and a dated default interface in exchange for proven
+    scale.
   schema_type: SoftwareApplication
   last_updated: 2026-06-28
 aeo:
-  answer_summary: MediaWiki is a draft knowledge base candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    MediaWiki is the battle-tested, self-hosted wiki engine behind Wikipedia:
+    excellent for large or public knowledge bases, but heavy on admin and dated
+    by default. You own hosting, upgrades, backups, and EU residency, and its
+    strong Action/REST API makes it workable for governed agent use.
   follow_up_questions:
     - What is MediaWiki best for?
-    - Is MediaWiki self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using MediaWiki with personal data?
+    - Is MediaWiki self-hostable and good for European SMBs?
+    - How portable is MediaWiki content if I want to leave?
+    - What should European SMBs verify before putting personal data in MediaWiki?
 ---
 
-## Short Answer
+## Practical Take
 
-MediaWiki is a useful draft candidate for teams that want more control over knowledge base than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+MediaWiki is the right call for a European SMB that needs a large, public, or heavily cross-linked knowledge base and has someone who can own the infrastructure. It is the wrong call for a five-person team that just wants tidy internal docs. The same engine that runs Wikipedia is overkill for a handful of how-to pages, and you feel that weight in the admin work.
 
-For a small European operator, the practical question is whether MediaWiki is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+It is open-source software under [GPL-2.0-or-later](https://www.mediawiki.org/wiki/Copyright), first released in 2002 and now coordinated by the US-based Wikimedia Foundation with a large volunteer community. There is no official managed cloud for general use, so you self-host on PHP and a database (MySQL/MariaDB, PostgreSQL, or SQLite). That means you decide where the data lives, and you also carry the upkeep.
 
 ## Best For
 
-Teams that need mature wiki mechanics and can manage extensions. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Teams running a knowledge base that needs to scale: thousands of articles, public access, heavy linking, fine-grained page histories, and a long content lifespan. MediaWiki is battle-tested at a scale almost no SMB will ever reach, so it rarely breaks under content volume. It suits organisations that can put one technically confident person in charge of hosting, upgrades, backups, and access reviews.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the software is free. There are no seats or per-operation metering. Your real cost is operations — a VPS or managed database, upgrade time, backup storage, and the admin hours to keep extensions and security patches current. Cheap to license, not cheap to run.
 
 ## Avoid If
 
-Teams seeking a polished internal knowledge SaaS. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Small teams that want a polished internal docs SaaS. The default interface looks dated next to modern knowledge tools, and editors must learn wikitext, MediaWiki's own markup, before they are productive. If nobody is clearly accountable for patching, access reviews, and restore testing, unmanaged self-hosting becomes more risk than a well-governed hosted tool.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden requires admin ownership: install PHP and a database, configure LocalSettings.php, pick and vet extensions, and keep the runtime patched. The non-obvious trade-off is that MediaWiki's power and scale come bundled with that ongoing admin weight plus a wikitext learning curve — strengths a small internal wiki will never use but still has to maintain.
+
+Lock-in is moderate and mostly favourable. Content exports as XML dumps (Special:Export, dumpBackup.php) and wikitext, and imports cleanly into another MediaWiki instance; a full move also needs the database dump, the images directory, and LocalSettings.php. The caveat: wikitext is MediaWiki-specific markup, so migrating off MediaWiki to a different platform means converting that markup, not just copying files.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft pages from approved notes and flag stale or duplicate articles when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: through the [Action and REST APIs](https://www.mediawiki.org/wiki/API:Main_page), an agent can draft or update pages from approved source notes, and tag or list stale and duplicate articles for human cleanup, when credentials and target namespaces are tightly scoped. Keep early automation writing to a staging namespace or draft state rather than straight into production articles.
 
-Human approval trigger: require approval before publishing public articles or deleting knowledge sections. That boundary keeps MediaWiki useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require approval before publishing or editing public-facing pages, changing permissions, or deleting pages and sections. That boundary keeps MediaWiki useful for acceleration without letting an agent quietly rewrite or remove institutional knowledge.
 
-Audit and recovery: inspect revisions, permissions, exports, and backup state. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: after a bad run, use the per-page revision history and recent-changes log to find every edit the agent made, revert affected revisions, and check user-rights and deletion logs. If pages were deleted, restore via undelete or from a tested database backup, then narrow the agent's account permissions before re-enabling the workflow.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: strong. The Action API and REST API give stable, well-documented action surfaces for reads, edits, search, and moves, and full revision history makes most agent edits reversible — but logging discipline and recovery still depend on how you operate the instance.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** the project is coordinated by the Wikimedia Foundation, a US-based 501(c)(3) non-profit, with community governance. There is no commercial vendor selling you the software; if you buy third-party managed hosting or support, that provider becomes the contracting entity to vet.
+- **EU data region:** entirely buyer-controlled. Because MediaWiki is self-hosted with no official vendor cloud, EU residency is whatever your deployment chooses.
+- **DPA:** not found, and not applicable to the project itself — self-hosting makes you the data controller, so there is no upstream processor agreement to sign. Get a DPA from any managed-hosting provider you use.
+- **Subprocessor list:** not found, for the same reason; the project operates no cloud subprocessors. Confirm subprocessors with any hosting or support provider.
+- **Most important diligence action:** decide and document the hosting region, backup location, an export/restore test, and who owns security patching before you put personal data into the wiki.
 
-Diligence action: before using MediaWiki with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands, but it also makes you the controller, so backups, patching, access reviews, and retention handling are your responsibility.
 
 ## Alternatives
 
-- Compare with other knowledge base tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when MediaWiki adds more platform surface than the workflow needs.
+- Consider a managed knowledge-base SaaS when admin capacity, not control, is the real bottleneck and the team wants a modern editing experience out of the box.
+- Consider a lighter self-hosted wiki or docs tool when MediaWiki adds far more platform surface than a small internal knowledge base needs.
+- See the [scoring methodology](/methodology/) behind these judgments.

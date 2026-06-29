@@ -3,22 +3,22 @@ vendor_id: vendor_mediawiki
 name: MediaWiki
 slug: mediawiki
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://www.mediawiki.org
 pricing_url: https://www.mediawiki.org
 license: GPL-2.0-or-later
-launch_year: unknown
+launch_year: 2002
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_mediawiki_overview_2026_06
+  notes: Powers Wikipedia and Wikimedia projects and is widely deployed across public and internal wikis; mature, battle-tested at very large scale.
 hosting_model:
   - cloud
   - on_premise
@@ -30,27 +30,27 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: Content exports via XML dump (Special:Export, dumpBackup.php) and wikitext; full backups via database dump (mysqldump/pg_dump) plus the images directory and LocalSettings.php. Portable between MediaWiki instances; wikitext is its own markup format.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosted deployment keeps data in an EU-controlled environment when the buyer chooses suitable infrastructure; there is no official vendor cloud to constrain residency
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Content exports as XML dumps and wikitext and imports into another MediaWiki instance; full restore requires the database dump, images directory, and LocalSettings.php. Wikitext is MediaWiki-specific markup, so cross-platform migration still needs conversion.
+  sovereignty_notes: Self-hosting puts data residency and access in the buyer's hands, but control depends on maintenance ownership, backup discipline, patching, and support arrangements; the GPL-2.0-or-later license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
+  api_quality: strong
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
