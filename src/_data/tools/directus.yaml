@@ -3,62 +3,64 @@ vendor_id: vendor_directus
 name: Directus
 slug: directus
 status: active
-published: false
+published: true
 primary_category_id: category_internal_tools
 secondary_category_ids: []
 homepage_url: https://directus.io
-pricing_url: https://directus.io
-license: GPL-3.0-only
-launch_year: unknown
+pricing_url: https://directus.com/pricing
+license: MSCL-1.0 (Monospace Sustainable Core License; source-available, FCL-derived, converts to GPLv3 four years after each release; replaced the Business Source License in v12, May 2026)
+launch_year: 2006
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: true
+  details: Nonprofits are explicitly named as eligible for the free Open Innovation Grant (full features, self-host free) when under $5M revenue and 50 employees; Directus also advertises additional nonprofit/volume discounts on paid plans via sales.
+  source_id: source_directus_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_directus_overview_2026_06
+  notes: directus/directus has roughly 36k GitHub stars, and Directus reports 45M+ downloads and 500K+ projects deployed; a mature, two-decade project (first released 2006) backed by Monospace, Inc.
 hosting_model:
   - cloud
   - on_premise
 hosting_regions:
   - eu_optional
-open_source: true
+open_source: false
 self_hostable: true
 target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: items export to CSV/JSON/XML and the auto-generated REST and GraphQL APIs cover every collection; schema and config are exportable as snapshots, but full self-managed backup/restore (database plus file assets) is the operator's responsibility on self-hosted, and Cloud backups are plan-dependent.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting controls residency entirely; on Directus Cloud, EU residency requires the Frankfurt region, available only on Professional/Enterprise tiers, not the free Community/Core tier.
+  dpa_status: on_request
+  # DPA terms accessible via the Directus Trust Center (Master Services Agreement); request before processing personal data on Cloud.
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: data lives in your own SQL database (PostgreSQL, MySQL, SQLite and others), exportable via SQL dumps and the full REST/GraphQL API; schema snapshots make config portable, but custom extensions, Flows, and frontends are migration work.
+  sovereignty_notes: Directus is now source-available under MSCL 1.0 (since v12, May 2026), not OSI open source; free production use is granted only to organizations under $5M revenue and 50 employees, and each version becomes GPLv3 four years after release. Self-hosting controls data, but the buyer owns hosting, upgrades, backups, and security operations.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: true
+  audit_logs: true
+  sandbox_environment: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: true
   automation_surfaces:
     - api
     - webhooks
+    - mcp
