@@ -3,22 +3,22 @@ vendor_id: vendor_cube
 name: Cube
 slug: cube
 status: active
-published: false
+published: true
 primary_category_id: category_bi_dashboards
 secondary_category_ids: []
 homepage_url: https://cube.dev
-pricing_url: https://cube.dev
+pricing_url: https://cube.dev/pricing
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2019
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_cube_overview_2026_06
+  notes: cube-js/cube has roughly 20k GitHub stars and over 1,200 releases since being open-sourced from Statsbot in 2019; the commercial Cube Cloud launched in 2021. Established in the semantic-layer niche, but this is a developer/data-engineering tool, not a turnkey SMB dashboard.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Cube is itself an API layer over your warehouse; query results return via SQL (Postgres-compatible), REST (JSON), and GraphQL, and downstream tools export to CSV. The data model is YAML/JS code you own in your repo, so the definitional layer is fully portable; the underlying data stays in your own warehouse.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting (open-source Cube Core) or Cube Cloud single-tenant infrastructure can keep the compute in an EU region; Cube Cloud runs on AWS, GCP, or Azure (Azure is Enterprise-only). Default shared Cube Cloud and the vendor are US-based, so confirm the deployment region.
+  dpa_status: on_request
+  subprocessor_status: on_request
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: The semantic data model lives as version-controlled code (YAML/JS) in your own Git repo, so the high-value configuration is fully portable and recoverable. Cube does not store source data; it queries your warehouse. For Cube Cloud, confirm pre-aggregation/cache backup and tenant restore procedures.
+  sovereignty_notes: Open-source Core or single-tenant Cloud can improve practical control, but the buyer owns the warehouse, hosting region choice, backups, and operations. SOC 2 Type 2 is reported for Cube Cloud; the vendor entity is US-based, so EU residency is a deployment-and-region decision, not a default.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: true
   automation_surfaces:
     - api
+    - mcp
     - webhooks
