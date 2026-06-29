@@ -3,24 +3,23 @@ vendor_id: vendor_freeipa
 name: FreeIPA
 slug: freeipa
 status: active
-published: false
+published: true
 primary_category_id: category_identity_access
 secondary_category_ids: []
 homepage_url: https://www.freeipa.org
 pricing_url: https://www.freeipa.org
 license: GPL-3.0-or-later
-launch_year: unknown
+launch_year: 2008
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_freeipa_overview_2026_06
+  notes: FreeIPA is the upstream open-source project behind Red Hat Identity Management (IdM), shipped with RHEL and clones since 2011, making it a de facto standard for centralized identity in Linux fleets. First stable release was v1.0 in April 2008; the freeipa/freeipa GitHub mirror has roughly 1.2k stars, but stars understate reach because most installs come via RHEL/Fedora/AlmaLinux/Rocky packages, not GitHub.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,35 +29,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: No vendor SaaS export; you own the data. ipa-backup produces full (config, certs, LDAP) or data-only (LDIF) backups under /var/lib/ipa/backup; LDAP data is exportable as LDIF for offline migration. The JSON-RPC API and ipa CLI can dump users, groups, hosts, and policies programmatically. No native CSV export, and restore requires a host with the same FQDN.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosted only. Residency is entirely the operator's choice of infrastructure; keep replicas in EU data centres to keep all identity data in the EU.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: true
+  portability_notes: Identity data lives in a 389 Directory Server LDAP store and is portable via LDIF export and ipa-to-ipa migration (online over LDAP or offline via LDIF). Backups via ipa-backup/ipa-restore are well documented. Caveat: restore must target the same FQDN, and migrating away to a non-IPA system means re-mapping Kerberos, HBAC, sudo, and certificate data, which is non-trivial.
+  sovereignty_notes: Because FreeIPA ships no hosted service, there is no third-party processor or subprocessor for self-hosted deployments and no DPA to obtain. Sovereignty is real but conditional on the operator owning patching, replica topology, backups, restore testing, and CA key custody. Red Hat IdM (the supported downstream) is a separate commercial relationship if you buy RHEL support.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  api_quality: true
+  webhook_support: false
+  oauth_support: false
+  granular_permissions: true
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks
+    - cli
+    - ansible
