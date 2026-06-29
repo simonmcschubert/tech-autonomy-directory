@@ -3,22 +3,22 @@ vendor_id: vendor_modoboa
 name: Modoboa
 slug: modoboa
 status: active
-published: false
+published: true
 primary_category_id: category_email_calendar_contacts
 secondary_category_ids: []
 homepage_url: https://modoboa.org
-pricing_url: https://modoboa.org
+pricing_url: https://modoboa.org/en/professional-services/
 license: ISC
-launch_year: unknown
+launch_year: 2013
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_modoboa_overview_2026_06
+  notes: GitHub repository at roughly 3.5k stars with active releases (version 2.9.0 in May 2026); a niche but steadily maintained self-hosted mail platform rather than a mainstream product.
 hosting_model:
   - cloud
   - on_premise
@@ -37,19 +37,19 @@ integrations:
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: Mail data sits in standard IMAP/Maildir on infrastructure the buyer controls; the REST API and import/export tooling cover accounts, domains, and aliases. Portability is high, but backups and restore tests are the buyer's responsibility.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosted deployment keeps mail data wherever the buyer runs it, so EU residency is buyer-controlled; the project's own site is published by a French entity (NGYNLABS EURL, Nantes) and hosted on Scaleway in Paris.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Mail lives in standard IMAP/Maildir formats and the REST API plus migration tools cover accounts and domains, so portability is high; backup location and restore procedure are entirely buyer-owned.
+  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and any support contract; the ISC license and French project origin are positive signals, not a standalone sovereignty verdict.
 agent_operability:
   api_quality: partial
-  webhook_support: partial
+  webhook_support: unknown
   oauth_support: unknown
   granular_permissions: partial
   audit_logs: partial
@@ -57,8 +57,7 @@ agent_operability:
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: none
+  mcp_support: none
   automation_surfaces:
     - api
-    - webhooks
