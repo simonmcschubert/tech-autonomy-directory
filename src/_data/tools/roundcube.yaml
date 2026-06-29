@@ -3,7 +3,7 @@ vendor_id: vendor_roundcube
 name: Roundcube
 slug: roundcube
 status: active
-published: false
+published: true
 primary_category_id: category_email_calendar_contacts
 secondary_category_ids: []
 homepage_url: https://roundcube.net
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_roundcube_overview_2026_06
+  notes: Very widely deployed open-source webmail client (~7.1k GitHub stars on roundcube/roundcubemail); described by steward Nextcloud as the most popular on-premise webmail.
 hosting_model:
   - cloud
   - on_premise
@@ -40,13 +40,13 @@ data_export:
   api: partial
   notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Roundcube is a self-hosted webmail front-end to an IMAP server; the buyer chooses the host and IMAP backend, so data residency (including EU-only) is buyer-controlled.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Mail lives on the backing IMAP server and is portable over standard IMAP; Roundcube itself stores user settings, contacts, and identities in its own database. Verify backup of both the mailstore and the Roundcube database, plus restore procedure, before production use.
+  sovereignty_notes: Roundcube is only a webmail client - a UI over IMAP - so control depends on the mail server behind it, deployment, maintenance ownership, and backup discipline. Self-hosting makes the buyer the data controller; there is no vendor cloud or upstream processor for the front-end itself.
 agent_operability:
   api_quality: partial
   webhook_support: partial
