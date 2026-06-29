@@ -3,24 +3,23 @@ vendor_id: vendor_bookstack
 name: BookStack
 slug: bookstack
 status: active
-published: false
+published: true
 primary_category_id: category_knowledge_base
 secondary_category_ids: []
 homepage_url: https://www.bookstackapp.com
 pricing_url: https://www.bookstackapp.com
 license: MIT
-launch_year: unknown
+launch_year: 2015
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_bookstack_overview_2026_06
+  notes: Mature open-source project first released in 2015 with roughly 18.9k GitHub stars; widely used as a self-hosted Confluence alternative. No vendor-published customer count.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -30,29 +29,29 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: full
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: self-hosted database and content exports improve recovery planning, but test restore procedures before relying on it.
+  csv: false
+  api: full
+  notes: Pages, chapters, and books export as PDF, HTML, Markdown, plain text, and ZIP via UI and REST API; full database access when self-hosted. Test restore procedures before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted by default, so EU residency depends on your infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: standard
+  data_residency_notes: self-hosted only, so EU residency is whatever your infrastructure chooses
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
   backup_recovery_signal: partial
-  portability_notes: self-hosted database and content exports improve recovery planning, but test restore procedures before relying on it.
-  sovereignty_notes: Open-source or self-hostable control can improve practical control, but the buyer owns hosting, backups, upgrades, and security operations unless using a managed provider.
+  portability_notes: Clean Markdown/HTML/PDF/plain-text/ZIP export plus direct database access make content portable; back up the database and uploads and test restores before relying on them.
+  sovereignty_notes: Self-hosting puts data residency, access, and export in the buyer's hands, but the buyer becomes the controller and owns hosting, backups, upgrades, and security patching; there is no vendor DPA or subprocessor list because there is no vendor cloud.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
+  api_quality: strong
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: strong
+  audit_logs: strong
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
