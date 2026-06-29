@@ -3,22 +3,22 @@ vendor_id: vendor_openai
 name: ChatGPT Team
 slug: chatgpt-team
 status: active
-published: false
+published: true
 primary_category_id: category_ai_productivity
 secondary_category_ids: []
 homepage_url: https://openai.com/chatgpt/team/
-pricing_url: https://openai.com/chatgpt/pricing/
+pricing_url: https://openai.com/business/chatgpt-pricing/
 license: proprietary
-launch_year: unknown
+launch_year: 2024
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_chatgpt_team_overview_2026_06
+  notes: OpenAI reported crossing 1 million business customers in November 2025 and around 900 million weekly active users across all ChatGPT tiers; ChatGPT Team (renamed ChatGPT Business on 29 August 2025) is the small-team workspace tier between Plus and Enterprise.
 hosting_model:
   - cloud
 hosting_regions:
@@ -27,7 +27,7 @@ hosting_regions:
 open_source: false
 self_hostable: false
 target_customer_size:
-  min_employees: 1
+  min_employees: 2
   max_employees: 500
 integrations:
   api: true
@@ -38,13 +38,21 @@ integrations:
 data_export:
   csv: partial
   api: true
-  notes: Workspace data export and admin controls exist; confirm retention and training settings for business use.
+  notes: Admins can export workspace data and individual users can export their data (chats export as a JSON/HTML archive, not clean CSV); the separate OpenAI API has full programmatic access. Confirm what the admin export covers for your workspace before relying on it for backup.
+sovereignty:
+  data_residency_notes: EU data residency at rest is NOT offered on ChatGPT Business/Team; it is reserved for ChatGPT Enterprise, Edu, and the API. Business/Team workspace content is processed under OpenAI's default (largely US) infrastructure.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Conversations and uploaded content export as a downloadable archive (JSON/HTML), and prompts/work product are portable as text, but there is no native scheduled backup or point-in-time restore; deleted workspace content is not recoverable by self-service after retention windows lapse.
+  sovereignty_notes: OpenAI executes a DPA for ChatGPT Business and does not train on business data by default, but the absence of EU data residency on this tier means a US-controlled processing footprint; the EEA controller is OpenAI Ireland Limited.
 agent_operability:
   api_quality: strong
   webhook_support: partial
-  oauth_support: partial
+  oauth_support: true
   granular_permissions: partial
-  audit_logs: partial
+  audit_logs: false
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
