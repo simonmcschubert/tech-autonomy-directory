@@ -3,22 +3,22 @@ vendor_id: vendor_gitlab_community_edition
 name: GitLab Community Edition
 slug: gitlab-community-edition
 status: active
-published: false
+published: true
 primary_category_id: category_developer_platforms
 secondary_category_ids: []
 homepage_url: https://about.gitlab.com
-pricing_url: https://about.gitlab.com
+pricing_url: https://about.gitlab.com/pricing/
 license: MIT
-launch_year: unknown
+launch_year: 2011
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_gitlab_community_edition_overview_2026_06
+  notes: GitLab Inc. reports over 50 million estimated registered users as of March 2026 and roughly 155 customers above 1M USD ARR; the unified GitLab application is among the most widely deployed self-hostable DevOps platforms, though "Community Edition" now means the MIT-licensed open-source build of that single codebase rather than a separate product.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
-  zapier: false
-  make: false
-  n8n: partial
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Per-project export/import runs through the REST API and produces a portable archive (repository, issues, merge requests, labels, wiki, metadata); issues and other lists export to CSV; full-instance gitlab-backup creates a tar of repos, database, uploads, and config. Restore requires the exact same GitLab version and edition plus the secrets file, so test migration end to end before relying on it.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-managed CE runs on infrastructure you choose, so EU residency is achievable if you host in an EU region; GitLab.com SaaS is hosted in the United States on Google Cloud and AWS.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Strong export surface (project export/import API, CSV exports, full gitlab-backup tar), but restore is version- and edition-locked and needs the secrets file; configuration, CI variables, and integrations are not fully captured by a plain repo export, so a restore must be rehearsed.
+  sovereignty_notes: Self-hosting the MIT-licensed build gives real control over location and access, but the buyer owns upgrades, backups, restore testing, monitoring, and security patching; the license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: true
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  sandbox_environment: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: partial
   automation_surfaces:
     - api
     - webhooks
