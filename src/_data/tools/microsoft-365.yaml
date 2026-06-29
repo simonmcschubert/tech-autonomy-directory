@@ -3,7 +3,7 @@ vendor_id: vendor_microsoft
 name: Microsoft 365
 slug: microsoft-365
 status: active
-published: false
+published: true
 primary_category_id: category_workspace_suites
 secondary_category_ids: []
 homepage_url: https://www.microsoft.com/microsoft-365
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: enterprise_standard
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_microsoft_365_overview_2026_06
+  notes: Enterprise-standard productivity suite; default workspace stack for Microsoft- and Windows-centric organisations.
 hosting_model:
   - cloud
 hosting_regions:
@@ -40,12 +40,20 @@ data_export:
   csv: partial
   api: true
   notes: Microsoft 365 admin and Graph APIs support export; identity and compliance structure need migration planning.
+sovereignty:
+  data_residency_notes: Microsoft 365 tenants with an EU or EFTA sign-up location are in scope for the EU Data Boundary, which commits to storing and processing Customer Data and pseudonymized personal data inside the EU/EFTA; Multi-Geo tenants are out of scope and limited transfers outside the boundary still occur, so confirm tenant region and Multi-Geo status for your account.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Mail, files, calendars, and directory data are reachable via the Microsoft Graph API and admin export tools, but identity, security policy, and compliance configuration are Microsoft-specific and must be rebuilt on migration.
+  sovereignty_notes: Microsoft is a US-incorporated vendor; the EU Data Boundary narrows where data is stored and processed but does not change vendor jurisdiction or remove exposure to US legal process under the CLOUD Act.
 agent_operability:
   api_quality: strong
   webhook_support: partial
   oauth_support: true
-  granular_permissions: partial
-  audit_logs: partial
+  granular_permissions: strong
+  audit_logs: strong
   sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
@@ -54,3 +62,4 @@ agent_operability:
   mcp_support: unknown
   automation_surfaces:
     - api
+    - webhooks
