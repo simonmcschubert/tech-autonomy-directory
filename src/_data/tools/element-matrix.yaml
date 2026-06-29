@@ -3,22 +3,22 @@ vendor_id: vendor_element_matrix
 name: Element / Matrix
 slug: element-matrix
 status: active
-published: false
+published: true
 primary_category_id: category_communications
 secondary_category_ids: []
 homepage_url: https://element.io
-pricing_url: https://element.io
-license: Apache-2.0
-launch_year: unknown
+pricing_url: https://element.io/pricing
+license: AGPL-3.0-only
+launch_year: 2017
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_element_matrix_overview_2026_06
+  notes: The French government's Matrix-based Tchap reports 350k+ daily users and the German Bundeswehr's BwMessenger 100k+ users, both built on Element/Synapse; element-hq/element-web has roughly 13k GitHub stars. Adoption is heavily public-sector and sovereignty-driven rather than mainstream SMB.
 hosting_model:
   - cloud
   - on_premise
@@ -30,27 +30,27 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
-  n8n: partial
+  n8n: true
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: The Matrix Client-Server REST API exposes rooms, messages, and account data; admins can export room history and back up the Synapse database and media store directly. There is no one-click workspace ZIP export, so portability depends on database-level backups and the API rather than a packaged export button. Test message-history and media export on real rooms before committing.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting Element Server Suite (Community or Enterprise) on your own EU infrastructure keeps all data in a region you control; Element's managed cloud regional placement should be confirmed in writing per plan.
+  dpa_status: public
+  subprocessor_status: on_request
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Matrix is an open federated protocol, so the homeserver database (PostgreSQL), media store, and configuration are portable between Synapse deployments and hosts; the Client-Server API allows programmatic data access. Recovery on self-hosted deployments is your responsibility and depends on tested database and media backups.
+  sovereignty_notes: The strong real-world signal is public-sector sovereignty deployments (French Tchap, German Bundeswehr BwMessenger, EU institutions). Self-hosting under AGPL-3.0 gives genuine control, but the buyer owns hosting, upgrades, security patching, and backups; the AGPL copyleft and Element's CLA mean proprietary modifications or redistribution require a commercial licence from Element.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: partial
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
