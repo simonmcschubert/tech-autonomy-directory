@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_ansible
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Ansible
-summary: A draft profile for IT automation and configuration management, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams that need repeatable server setup and recovery playbooks.
-avoid_if: Teams that cannot maintain infrastructure code.
+summary: An agentless, open-source IT automation and configuration-management tool that runs from a control node you own, stewarded by Red Hat, with a paid Automation Platform for teams that need a controller, RBAC, and support.
+best_for: Technical European SMB teams that want repeatable, version-controlled server setup, patching, and recovery without running agents on every host.
+avoid_if: Teams without anyone who can own infrastructure-as-code, secrets, and restore testing, or who want a click-to-run managed automation product out of the box.
 permalink: false
 source_ids:
   - source_ansible_overview_2026_06
@@ -18,57 +18,73 @@ seo:
   secondary_queries:
     - Ansible open source review
     - Ansible for small business
-    - Ansible self hosted
+    - Ansible self hosted automation
   search_intent: comparison
-  target_question: Is Ansible a good infrastructure hosting tool for European SMBs?
+  target_question: Is Ansible a good infrastructure automation tool for European SMBs?
   direct_answer: >-
-    Ansible is a draft shortlist candidate for European SMBs evaluating infrastructure hosting with more operational control. It can fit teams that need repeatable server setup and recovery playbooks, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Ansible is a strong fit for technical European SMBs that want repeatable,
+    version-controlled server provisioning, patching, and recovery. The
+    open-source engine is free, agentless, and stateless, so the GDPR surface of
+    the tool itself is small. The real cost is operational: someone must own the
+    playbooks, secrets, and restore tests, and the paid Automation Platform is
+    quote-only.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Ansible is a draft infrastructure hosting candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Ansible is an agentless, GPL-3.0 open-source automation tool that runs
+    playbooks over SSH from a control node you own. The engine is free and stores
+    nothing centrally, so portability and residency are your infrastructure
+    choices. Red Hat sells a supported Automation Platform with a controller and
+    RBAC, priced per managed node by quote.
   follow_up_questions:
     - What is Ansible best for?
-    - Is Ansible self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Ansible with personal data?
+    - Is Ansible free and open source?
+    - How much does Red Hat Ansible Automation Platform cost?
+    - What should European SMBs verify before delegating Ansible to an agent?
 ---
 
 ## Short Answer
 
-Ansible is a useful draft candidate for teams that want more control over infrastructure hosting than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Ansible is an agentless IT automation tool: you write tasks as plain-text YAML playbooks, and it runs them over SSH (or WinRM) against your servers from a control node you control. First released in 2012 and acquired by Red Hat in 2015 (now part of IBM), the core engine is licensed GPL-3.0, free, and one of the de facto standards for configuration management, with roughly 69,000 GitHub stars. For a European SMB, the appeal is real control with almost no footprint: nothing runs without your control node, and the engine holds no central database of your infrastructure.
 
-For a small European operator, the practical question is whether Ansible is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+The catch is that Ansible is a tool for people who can operate infrastructure as code. It rewards teams that version their playbooks in Git, manage secrets properly, and test restores. The free engine has no web UI, no role-based access, and no audit trail; you get those from the commercial Red Hat Ansible Automation Platform, which is sold per managed node by quote and is a different cost and operating model entirely.
 
 ## Best For
 
-Teams that need repeatable server setup and recovery playbooks. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Technical European teams that want repeatable, auditable server setup, patching, and disaster recovery without installing an agent on every host. Because playbooks are plain text in Git, your entire automation surface is reviewable, diff-able, and portable. That makes Ansible a strong fit for the team that already self-hosts (for example, running [Nextcloud](/tools/nextcloud/) or [Collabora Online](/tools/collabora-online/) on their own infrastructure) and wants to make that infrastructure reproducible rather than hand-built.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the open-source Ansible engine is free under GPL-3.0, and the upstream AWX project (the controller's web UI and API) is free under Apache-2.0. Red Hat Ansible Automation Platform is the supported commercial product, priced per managed node on an annual subscription with Standard (business-hours) and Premium (24x7) support tiers. Red Hat does not publish list prices; expect a sales quote, and third-party resellers commonly list 100-node Standard subscriptions in the low thousands of euros per year (roughly the $50-per-node range at the entry tier, more for Premium 24x7 support). Treat that as a starting point to confirm, not a fixed number.
 
 ## Avoid If
 
-Teams that cannot maintain infrastructure code. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams without anyone who can clearly own infrastructure-as-code: writing playbooks, managing SSH keys and secrets (Ansible Vault or an external secrets manager), and actually testing that a recovery playbook restores a working system. Ansible makes powerful changes easy, which means an untested playbook can break many machines at once just as easily as it fixes them.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium for the engine (install on one control node, configure SSH access and inventory) and meaningfully higher if you stand up the AWX or Automation Platform controller, which adds a database, RBAC, and its own upgrade and backup obligations. Lock-in is low on the automation code itself, since playbooks are open YAML you keep in your own repository, but a heavy investment in Red Hat-specific certified collections, Execution Environments, and the Automation Platform controller is stickier than the engine alone.
 
 ## Agent Fit
 
-Delegatable actions: an agent can draft deployment changes and summarize infrastructure drift when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can draft and propose Ansible playbooks or role changes from an approved change request, and run read-only or check-mode operations (`ansible-playbook --check --diff`, ad-hoc fact gathering, drift reports) to show what *would* change before anything is applied. Both keep the agent productive without letting it mutate production directly.
 
-Human approval trigger: require approval before applying production infrastructure changes. That boundary keeps Ansible useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to approve before any playbook runs against production in apply mode, before any change touches credentials, secrets, or firewall and access rules, and before a run targets more than a small, named batch of hosts. The blast radius of an unbounded `--limit` is the whole fleet, so that gate is the single most important control.
 
-Audit and recovery: review deployment logs, config history, backups, and rollback path. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: in the open-source engine, your audit trail is your Git history plus the captured run output and logs you choose to retain; the Automation Platform/AWX controller adds per-job records, RBAC, and an activity stream. After a bad run, read the job output to see which tasks changed which hosts, re-run in check mode to confirm current state, then apply a tested remediation or restore playbook to bring affected hosts back. Idempotent, version-controlled playbooks are themselves the recovery path, which is a genuine strength.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate, and strong specifically for propose-then-apply workflows. The plain-text, idempotent, check-mode model fits human-approval gating well, but the free engine lacks built-in RBAC and audit, so production agent delegation should run through the Automation Platform controller or an equivalent wrapper that enforces permissions and logging.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** United States. The Ansible engine is an independent GPL-3.0 project, but it is stewarded and commercially backed by Red Hat, Inc. (Raleigh, North Carolina), a subsidiary of IBM. The open-source engine has no vendor data relationship; the relationship exists only if you buy the Automation Platform or a managed service.
+- **EU data region:** for the open-source engine, residency is entirely your choice because it runs from your own control node and stores nothing centrally. Red Hat's managed/SaaS components default to US processing under Standard Contractual Clauses; self-managing the Automation Platform on an EU cloud region keeps the workload in the EU.
+- **DPA:** publicly available. Red Hat publishes a Data Protection Addendum at redhat.com/en/about/agreements; it is not needed for pure self-hosting where you are the controller and processor, but applies if you use any Red Hat hosted or managed offering.
+- **Subprocessor list:** public. Red Hat maintains a subprocessor list for its online services on the customer portal. The self-hosted engine has no subprocessors of its own.
+- **Most important diligence action:** the engine's own data surface is small, so focus diligence on what your playbooks touch: where secrets are stored and rotated, which systems hold personal data, and whether the control node and any Automation Platform database are inside your EU infrastructure and properly backed up.
 
-Diligence action: before using Ansible with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Self-hosting Ansible puts residency and access in your hands but makes your team responsible for secrets management, backups, patching, and access reviews.
 
 ## Alternatives
 
-- Compare with other infrastructure hosting tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Ansible adds more platform surface than the workflow needs.
+- Terraform — choose it for provisioning and managing cloud infrastructure declaratively; it complements Ansible (provision with Terraform, configure with Ansible) more than it replaces it.
+- [Proxmox VE](/tools/proxmox-ve/) — a different layer of the stack: if the real need is owning the virtualization and hosting platform itself rather than automating configuration, start there and automate it with Ansible later.
+- For the supported, governed version of Ansible with a web UI, RBAC, and audit, evaluate Red Hat Ansible Automation Platform directly against the free engine plus the upstream AWX project, and price the per-node subscription before committing.
+- See the [scoring methodology](/methodology/) for how these judgments are weighted.
