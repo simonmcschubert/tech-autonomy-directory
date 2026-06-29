@@ -3,11 +3,11 @@ vendor_id: vendor_onlyoffice_docs
 name: ONLYOFFICE Docs
 slug: onlyoffice-docs
 status: active
-published: false
+published: true
 primary_category_id: category_workspace_suites
 secondary_category_ids: []
 homepage_url: https://www.onlyoffice.com
-pricing_url: https://www.onlyoffice.com
+pricing_url: https://www.onlyoffice.com/docspace-prices
 license: AGPL-3.0-only
 launch_year: unknown
 non_profit_discount:
@@ -15,10 +15,10 @@ non_profit_discount:
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_onlyoffice_docs_overview_2026_06
+  notes: ONLYOFFICE Docs (DocumentServer) is an established open-source online office suite — roughly 6.6k GitHub stars, 116 releases through v9.4 (May 2026), and an official Nextcloud connector make it a mature option in this category.
 hosting_model:
   - cloud
   - on_premise
@@ -38,15 +38,15 @@ integrations:
 data_export:
   csv: partial
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Native, full-fidelity Office Open XML (.docx, .xlsx, .pptx) plus ODF, PDF, and HTML keep document portability high; self-hosted backup and restore scope are the operator's responsibility.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting keeps documents in an EU-controlled environment the buyer chooses; the ONLYOFFICE DocSpace SaaS cloud runs EU data on AWS in Frankfurt, but confirm the region on the plan
+  dpa_status: on_request
+  subprocessor_status: on_request
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: OOXML and ODF export keep document lock-in low; configuration, plugins, and connector setup still need their own backup and restore testing.
+  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; the AGPL license and Latvian/EU vendor are real control signals but not a standalone verdict.
 agent_operability:
   api_quality: partial
   webhook_support: partial
