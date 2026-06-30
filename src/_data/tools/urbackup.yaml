@@ -3,24 +3,23 @@ vendor_id: vendor_urbackup
 name: UrBackup
 slug: urbackup
 status: active
-published: false
+published: true
 primary_category_id: category_backup_resilience
 secondary_category_ids: []
 homepage_url: https://www.urbackup.org
-pricing_url: https://www.urbackup.org
-license: AGPL-3.0-only
-launch_year: unknown
+pricing_url: https://www.urbackup.org/commercial.html
+license: AGPL-3.0-or-later
+launch_year: 2011
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_urbackup_overview_2026_06
+  notes: The project reports over 21,000 running UrBackup server instances with auto-update enabled; the backend GitHub repo (uroni/urbackup_backend) has roughly 900 stars. A long-lived (since 2011), widely deployed self-hosted backup tool maintained mainly by one developer.
 hosting_model:
-  - cloud
   - on_premise
 hosting_regions:
   - eu_optional
@@ -34,31 +33,32 @@ integrations:
   webhooks: partial
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
+  csv: false
   api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  notes: Backups are stored as standard files and disk images on the server filesystem; files restore via web UI, client, Windows Explorer, or urbackupclientctl, and image backups support bare-metal restore from a bootable USB. There is no CSV business-data export; portability is at the filesystem/image level, and the server web API (REST-style, with community Python and Node.js wrappers) exposes status and control rather than a structured data dump.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: UrBackup is self-hosted client/server software, so the buyer chooses where the server and backup storage live; data can stay entirely within EU-controlled infrastructure if hosted there. Infscape's optional cloud appliances run on AWS/Azure and inherit those providers' region choices.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: strong
+  portability_notes: Backups live as plain files and disk images on the server; file restore works via web UI, client, Explorer, or urbackupclientctl, and full image restore works via bootable USB for bare metal. Migration means moving the server, its storage volume, and its database; test restores on real images before relying on it.
+  sovereignty_notes: As self-hosted AGPL software with no mandatory vendor cloud, residency and access control rest with the buyer. The trade-off is operational ownership (patching, storage, restore testing) plus single-maintainer project risk; the commercial entity Infscape UG is a small German UG, so weigh support depth for production use.
 agent_operability:
   api_quality: partial
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
+    - cli
     - webhooks
