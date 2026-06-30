@@ -27,7 +27,7 @@ eleventyComputed:
     ] %}
     {% include "components/breadcrumbs.njk" %}
 
-    <p class="eyebrow">{{ category.name if category else "Tool profile" }}</p>
+    <p class="eyebrow">{% if category %}<a href="/categories/{{ category.slug }}/">{{ category.name }}</a>{% else %}Tool profile{% endif %}</p>
     <h1>{{ tool.name }}</h1>
     <p class="lead">{{ editorial.summary or "This profile is ready for editorial content." }}</p>
     {% if editorial.seo and editorial.seo.direct_answer %}

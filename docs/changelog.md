@@ -8,6 +8,10 @@ Do not update it for routine content additions, content-only rewrites, new tool 
 
 ## Unreleased
 
+### Changed
+
+- Tool profile pages now link their category eyebrow to the category hub, adding reciprocal tool ↔ category-hub internal linking (hubs already list their tools). The link renders only when the category is published, so tools in unpublished categories fall back to plain text.
+
 ## 2026-06-30
 
 ### Data Validation
