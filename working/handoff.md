@@ -6,8 +6,8 @@ _Last updated: 2026-06-30 ~19:43 Europe/Berlin._
 A multi-step effort to make tool scores more accurate and trustworthy. Six of
 seven roadmap items are **done and committed on `main`**; the seventh (affiliate
 links + independence disclosure) is split out and blocked on owner input. The
-per-score **evidence backfill is mid-run**: 61/153 tools done and committed, a
-workflow is finishing the remaining ~92.
+per-score **evidence backfill is effectively complete: 151/153 tools** carry
+verified, source-linked evidence + confidence (~575 items).
 
 ## Roadmap status (`working/done/scoring-improvements.md`)
 - **#1 Anchored rubrics** ✅ — `src/_data/rubrics.yaml`, page at
