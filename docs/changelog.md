@@ -8,6 +8,11 @@ Do not update it for routine content additions, content-only rewrites, new tool 
 
 ## Unreleased
 
+### Build And Validation
+
+- Added `scripts/validate-links.js`, a dependency-free broken-internal-link checker that scans the built `_site` and fails on any `/...` link that does not resolve to a generated page. Wired into the `validate:links` script and the `check` chain, so CI and the deploy gate now catch broken internal links.
+- Hardened the CI workflow with least-privilege `permissions: contents: read` and a `concurrency` group that cancels superseded in-progress runs.
+
 ### Changed
 
 - Tool profile pages now link their category eyebrow to the category hub, adding reciprocal tool ↔ category-hub internal linking (hubs already list their tools). The link renders only when the category is published, so tools in unpublished categories fall back to plain text.

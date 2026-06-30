@@ -14,7 +14,8 @@
     "deploy": "pnpm install --frozen-lockfile && SITE_URL=${SITE_URL:-https://tech-autonomy.eu} pnpm build:worker && pnpm exec wrangler deploy",
     "validate:data": "node scripts/validate-data.js",
     "validate:aeo": "node scripts/validate-aeo.js",
-    "check": "pnpm validate:data && pnpm build && pnpm validate:aeo"
+    "validate:links": "node scripts/validate-links.js",
+    "check": "pnpm validate:data && pnpm build && pnpm validate:aeo && pnpm validate:links"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
