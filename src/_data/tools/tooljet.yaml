@@ -3,22 +3,22 @@ vendor_id: vendor_tooljet
 name: ToolJet
 slug: tooljet
 status: active
-published: false
+published: true
 primary_category_id: category_internal_tools
 secondary_category_ids: []
 homepage_url: https://www.tooljet.com
-pricing_url: https://www.tooljet.com
-license: GPL-3.0-only
-launch_year: unknown
+pricing_url: https://tooljet.com/pricing
+license: AGPL-3.0-only
+launch_year: 2021
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: true
+  details: ToolJet states heavy discounts are available for open-source and non-profit projects on request; the self-hostable community edition is free regardless.
+  source_id: source_tooljet_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_tooljet_overview_2026_06
+  notes: ToolJet/ToolJet has roughly 38k GitHub stars and is backed by Nexus Venture Partners and Microsoft's M12/GitHub fund; a credible open-source Retool alternative, but smaller and younger than the proprietary incumbents.
 hosting_model:
   - cloud
   - on_premise
@@ -30,34 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: Applications export and import as portable JSON via the REST API (pages, queries, data sources, environments, versions, metadata); table/query results can be exported to CSV from within apps. Configuration travels, but the underlying business data lives in whatever databases you connect, so plan migration around those data sources, not just the app definitions.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting (Docker, Kubernetes, AWS/GCP/Azure) keeps the platform and connected data sources inside infrastructure you choose, including an EU region; the managed ToolJet Cloud does not publicly document an EU data region, so confirm it before committing.
+  dpa_status: on_request
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Apps export/import as JSON through the REST API and CSV is available for tabular results; self-hosting puts backups and restore in your hands, but ToolJet Cloud recovery guarantees are not publicly documented and audit logs (used for forensic recovery) are enterprise-only.
+  sovereignty_notes: Self-hosting under AGPL-3.0 gives genuine control, and the docs state self-hosted deployments share no data-source or user data externally; ToolJet Cloud routes AI prompts and app metadata to third-party LLM providers (Anthropic, OpenAI), so the deployment choice, not the license, sets the sovereignty ceiling.
 agent_operability:
   api_quality: partial
   webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  oauth_support: partial
+  granular_permissions: true
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
   structured_data_quality: partial
-  natural_language_interface: unknown
+  natural_language_interface: partial
   mcp_support: unknown
   automation_surfaces:
     - api
