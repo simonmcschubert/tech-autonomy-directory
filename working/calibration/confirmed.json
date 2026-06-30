@@ -1,0 +1,497 @@
+{
+  "totalFlagged": 118,
+  "confirmedCount": 48,
+  "byDimension": {
+    "agent_actionability": 7,
+    "agent_governance": 8,
+    "agent_readiness": 3,
+    "agent_recovery": 7,
+    "gdpr_conformity": 11,
+    "lock_in_risk": 5,
+    "modern_ui": 1,
+    "complexity": 2,
+    "ease_of_use": 4
+  },
+  "confirmed": [
+    {
+      "dimension": "agent_actionability",
+      "tool": "pipedrive",
+      "current_score": 3,
+      "suggested_score": 4,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Its bespoke reason ('deal hygiene, activity creation, enrichment, and routing through API and automation integrations') describes broad coverage through stable documented interfaces, matching the level-4 anchor; CRM peers attio and twenty with equivalent API+webhook evidence are scored 4, not 3.",
+      "verify_note": "Bespoke reason describes broad coverage via stable API/automation, matching the level-4 anchor; CRM peers attio/twenty with equivalent API+webhook evidence are 4."
+    },
+    {
+      "dimension": "agent_actionability",
+      "tool": "monday-crm",
+      "current_score": 3,
+      "suggested_score": 4,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Reason states agents can update boards, trigger workflows, and coordinate work with only a minor caveat ('CRM semantics may need extra structure') \u2014 a level-4 'broad coverage with caveat' picture; peer zoho-crm uses near-identical conditional language ('when the implementation is well structured') yet scored 4.",
+      "verify_note": "Reason is a level-4 'broad coverage with minor caveat' picture mirroring zoho-crm's conditional language, which scored 4; monday has a robust documented API."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "caprover",
+      "current_score": 3,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Rubric 3 requires partial permission scoping, partial audit logs, and some OAuth/sandbox evidence, but the reason states 'no permission controls, no audit logs, no OAuth evidence' which matches rubric level 1 ('no audit logs, no approval points').",
+      "suggested_score": 1,
+      "verify_note": "Reason 'no permission controls, no audit logs, no OAuth' matches level 1, not level 3's required partial scoping/logs + some OAuth/sandbox."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "chatgpt-team",
+      "current_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Rubric 4 requires scoped permissions AND audit logs, but the reason says 'partial permission controls, no audit logs' \u2014 with no audit trail it cannot satisfy level 4 and fits level 3 at best.",
+      "suggested_score": 3,
+      "verify_note": "Level 4 requires audit logs; with 'no audit logs' it cannot be 4, and no-logs/strong-OAuth peers (mattermost, librechat) sit at 3."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "mumble",
+      "current_score": 2,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Reason cites 'strong permission controls' yet scored 2, while peers with merely 'partial permission controls, partial audit logs' (e.g. nextcloud, sogo) score 3; strong permissions plus partial logs fits rubric 3.",
+      "suggested_score": 3,
+      "verify_note": "'strong permission controls' clearly exceeds level 2's coarse permissions; strong perms + partial logs fits level 3 better than 2."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "openproject",
+      "current_score": 4,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Reason 'partial permission controls, partial audit logs, unclear OAuth, unclear sandbox' is the exact level-3 'usable' template used by dozens of score-3 tools (e.g. plane, leantime), so a 4 ('good controls, scoped permissions') is unsupported.",
+      "suggested_score": 3,
+      "verify_note": "'partial/partial, unclear OAuth, unclear sandbox' is the exact level-3 template used by plane/leantime/nextcloud; no level-4 evidence."
+    },
+    {
+      "dimension": "agent_readiness",
+      "tool": "windmill",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Level 5 requires stable API, webhooks, AND scoped permissions plus audit/recovery, but the reason describes only 'partial API, partial webhook support, partial permission controls' \u2014 three partials, which is weaker than most level-4 tools and contradicts the 'full surface' anchor.",
+      "verify_note": "Three partials is the weakest possible profile and clearly below level-5's full-surface anchor; weaker than partial/partial/partial peers synapse/node-red sitting at 4."
+    },
+    {
+      "dimension": "agent_readiness",
+      "tool": "syncthing",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Reason states 'strong API' yet scored 2 ('partial or unstable API and little structure'); a strong, usable API matches level 3's 'documented API exists' and no other strong-API tool sits at 2.",
+      "verify_note": "A strong API contradicts level 2's 'partial or unstable API'; matches ollama (strong/no/no) which is correctly scored 3."
+    },
+    {
+      "dimension": "agent_readiness",
+      "tool": "wekan",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Reason is 'strong API, partial webhook, partial permission' \u2014 identical to level-3 peers like kanboard and taiga, yet scored 2; level 2's 'partial or unstable API' does not fit a strong API.",
+      "verify_note": "Strong API does not fit level 2; identical-or-weaker profiles (kanboard, taiga, leantime) all sit at 3."
+    },
+    {
+      "dimension": "agent_recovery",
+      "tool": "syncthing",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Level 5 requires change history and point-in-time restore/backups, but the reason explicitly says 'There is no built-in versioned backup format, so test file versioning and external backup separately' \u2014 a sync tool with no native backup/versioning cannot detect/undo a bad change, which fits level 3-4 at most, not 5.",
+      "verify_note": "Reason states no built-in versioning/backup format; a sync tool without native history/PITR cannot meet L5's change-history+backup bar."
+    },
+    {
+      "dimension": "agent_recovery",
+      "tool": "appsmith",
+      "current_score": 3,
+      "suggested_score": 4,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Reason describes JSON export, Git sync (versioning), and a full encrypted instance backup via appsmithctl \u2014 that is versioning plus reliable export and backup (level 4), yet it scored 3 while peers with only export+DB-backup (e.g. baserow, directus) scored 4.",
+      "verify_note": "JSON export + Git versioning + full encrypted instance backup via appsmithctl is L4 versioning+export+backup, matching/exceeding baserow/directus at 4."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "mailcow",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Rubric 5 requires complete, current evidence including a DPA and a named subprocessor list, yet the reason states 'No public DPA found and no public subprocessor list found' \u2014 that evidence cannot satisfy level 5 and is identical to dozens of self-hosted tools scored 4.",
+      "verify_note": "Identical 'no DPA / no subprocessor' evidence as the 4-tier (keycloak, dokuwiki, mailu); rubric 5 requires a DPA and named subprocessors, so a 5 above equal-evidence 4s is unsupported."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "ollama",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Reason says 'No public DPA found and no public subprocessor list found', but rubric 5 explicitly demands a DPA plus a named subprocessor list; the absence of both makes a 5 indefensible and matches the 4-tier self-hosted cohort.",
+      "verify_note": "Same 'no DPA / no subprocessor list' evidence as the large self-hosted 4-tier; nothing in the reason justifies ranking it above those peers at 5."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "syncthing",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Scored 5 on 'No public DPA found and no public subprocessor list found', which contradicts rubric 5's requirement of complete DPA and named-subprocessor evidence; identical evidence elsewhere scores 4.",
+      "verify_note": "Evidence string matches the 4-tier exactly; rubric 5 demands DPA + named subprocessors, both absent, so 5 is indefensible."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "modoboa",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Modoboa's reason ('No public DPA found and no public subprocessor list found') is identical to many self-hosted tools scored 4 (e.g. keycloak, dokuwiki, mailu), so a 5 cannot be justified against the rubric or its peers.",
+      "verify_note": "Reason is word-for-word identical to many 4-scored self-hosted tools; no basis to seat it a tier higher."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "plausible-community-edition",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Same 'No public DPA found and no public subprocessor list found' evidence as the large 4-scored self-hosted group, yet scored 5; rubric 5 requires DPA and named subprocessors which are absent here.",
+      "verify_note": "Same 'no DPA / no subprocessor list' evidence as the 4-tier cohort; rubric 5 evidence requirements are not met."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "vaultwarden",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "Vaultwarden's reason matches the 'no DPA / no subprocessor list' 4-tier cohort exactly, so the 5 is inconsistent with peers and fails rubric 5's evidence requirements.",
+      "verify_note": "Matches the 'no DPA / no subprocessor' 4-tier exactly; a 5 is inconsistent with equal-evidence peers and the rubric."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "capsule",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "rationale": "Capsule is a managed cloud CRM (UK, eu/us hosting) with 'Unclear DPA status and unclear subprocessor status'; rubric 4 requires a published DPA, named subprocessors and transfer terms, so unclear core paperwork fits level 2-3, not 4.",
+      "verify_note": "Managed cloud CRM with unclear DPA and unclear subprocessor status is strictly weaker than all 3-tier managed peers (asana/zendesk/crisp); rubric 4 requires a published DPA + named subprocessors, so 3 fits."
+    },
+    {
+      "dimension": "lock_in_risk",
+      "tool": "freeipa",
+      "current_score": 1,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "suggested_score": 3,
+      "rationale": "Reason concedes 'migrating away to a non-IPA system means re-mapping Kerberos, HBAC, sudo, and certificate data, which is non-trivial' and 'restore must target the same FQDN' \u2014 that is integrations/logic that must be rebuilt to leave (level 3), not the 'afternoon' portability of level 1.",
+      "verify_note": "Its own reason concedes re-mapping Kerberos/HBAC/sudo/certificate data is non-trivial and restore is FQDN-bound \u2014 integration/logic rebuild to leave matches L3, and contradicts the L1 'afternoon' anchor."
+    },
+    {
+      "dimension": "lock_in_risk",
+      "tool": "node-red",
+      "current_score": 1,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "suggested_score": 2,
+      "rationale": "Reason ('flows export as JSON, but credentials and runtime environment must be rebuilt carefully') is materially identical to n8n, activepieces, and automatisch \u2014 all scored 2 \u2014 yet Node-RED was scored 1; the rebuild caveat contradicts the level-1 'fully portable, afternoon' anchor.",
+      "verify_note": "Reason (JSON flows export but credentials/runtime must be rebuilt) is materially identical to n8n/activepieces/automatisch, all scored 2; the rebuild caveat is inconsistent with L1."
+    },
+    {
+      "dimension": "lock_in_risk",
+      "tool": "wekan",
+      "current_score": 1,
+      "issue_type": "rubric_mismatch",
+      "severity": "high",
+      "suggested_score": 2,
+      "rationale": "Reason says 'No native CSV export' and 'Configuration and plugins must be rebuilt by hand on a new instance' plus full migration needs a MongoDB dump \u2014 explicit rebuild work places it at level 2 at best, while peer board tool focalboard with a similar story scored 2; level 1 requires no rebuild.",
+      "verify_note": "No native CSV export and 'configuration and plugins must be rebuilt by hand' plus MongoDB dump match peer focalboard at 2 and contradict L1's no-rebuild anchor."
+    },
+    {
+      "dimension": "modern_ui",
+      "tool": "openldap",
+      "current_score": 1,
+      "suggested_score": 2,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "high",
+      "rationale": "openldap ('weak', adoption 'established') is scored 1, yet specialist auth/infra peers authelia, keycloak and freeipa with the same 'specialist or older-feeling' reason and equal-or-higher adoption are scored 2; nothing distinguishes openldap as the level-1 'visibly slows the team' case.",
+      "verify_note": "Scored 1 ('weak') with 'established' adoption while same-category auth peers authelia/keycloak/freeipa with equal-or-higher adoption score 2 ('limited'); nothing distinguishes it as level-1."
+    },
+    {
+      "dimension": "agent_actionability",
+      "tool": "borgbackup",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Same backup task-family template ('check backup status, prepare restore reports, flag failed jobs') as kopia and rclone which scored 3; borg is a fully CLI-driven backup tool with documented commands covering those actions, so the level-2 'most useful actions still require manual UI work' anchor does not fit relative to its peers.",
+      "verify_note": "Fully CLI-driven, fully scriptable backup tool; the level-2 'manual UI work' anchor misfits, and CLI peers kopia/rclone scored 3."
+    },
+    {
+      "dimension": "agent_actionability",
+      "tool": "restic",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Identical backup task-family reason to kopia/rclone (scored 3); restic is a CLI-first tool whose documented interface covers status/restore/job actions, so the level-2 'most useful actions still require manual UI' anchor is inconsistent with the 3 given to equivalent CLI backup peers.",
+      "verify_note": "Canonical CLI-first, no-UI backup tool fully covered by documented commands; level-2 'manual UI' anchor is inapplicable while peers kopia/rclone are 3."
+    },
+    {
+      "dimension": "agent_actionability",
+      "tool": "openldap",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Same IAM task-family template ('prepare access changes, review groups, flag risky accounts') as freeipa/passbolt/vaultwarden which scored 3; OpenLDAP exposes a fully documented programmatic protocol and CLI for exactly these actions, so the level-2 'UI work required' anchor under-rates it versus its 3-scored peers.",
+      "verify_note": "Exposes documented LDAP protocol plus CLI covering the stated IAM actions; level-2 under-rates it versus IAM peers freeipa/passbolt/vaultwarden at 3."
+    },
+    {
+      "dimension": "agent_actionability",
+      "tool": "dokuwiki",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Same knowledge-base task-family reason ('draft pages, update knowledge records, flag stale content') as hedgedoc/joplin/nuclino (scored 3) and mediawiki (scored 4); DokuWiki ships a documented remote/XML-RPC API covering page edits, so the level-2 anchor is hard to square with similarly-evidenced wiki peers at 3-4.",
+      "verify_note": "Ships documented XML-RPC/remote API for page edits; level-2 is inconsistent with wiki peers hedgedoc/joplin/nuclino at 3 and mediawiki at 4."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "trello",
+      "current_score": 2,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Reason cites 'partial permission controls, partial audit logs, strong OAuth support' identical to score-3 asana/clickup/linear, yet trello scores 2; rubric 3 requires exactly this 'some OAuth evidence' profile.",
+      "suggested_score": 3,
+      "verify_note": "'strong OAuth support' clearly meets level 3's 'some OAuth evidence'; identical profile to score-3 asana/clickup/linear."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "uvdesk-community",
+      "current_score": 2,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Reason 'partial permission controls, partial audit logs, strong OAuth support' matches score-3 help-scout/zendesk peers, but it sits at 2; the strong OAuth plus partial logs satisfies rubric 3.",
+      "suggested_score": 3,
+      "verify_note": "Strong OAuth + partial perms/logs matches score-3 help-scout/zendesk exactly; 2 is inconsistent."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "basecamp",
+      "current_score": 2,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Reason cites 'partial permission controls, strong OAuth support' like score-3 asana/clickup, yet scored 2; strong OAuth plus partial permissions meets rubric 3's 'usable controls'.",
+      "suggested_score": 3,
+      "verify_note": "Identical profile (unclear logs + strong OAuth) to capsule which sits at 3; strong OAuth satisfies level 3."
+    },
+    {
+      "dimension": "agent_governance",
+      "tool": "stackstorm",
+      "current_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "medium",
+      "rationale": "Reason 'partial permission controls, partial audit logs, unclear OAuth, unclear sandbox' is the pure level-3 'usable' template; rubric 4 demands scoped permissions and clear approval points not evidenced here.",
+      "suggested_score": 3,
+      "verify_note": "'partial/partial, unclear OAuth, unclear sandbox' is the pure level-3 anchor (plane/leantime); no scoped-permission or approval evidence for level 4."
+    },
+    {
+      "dimension": "agent_recovery",
+      "tool": "nextcloud",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Reason gives only 'standard export depth' and 'strong control potential through self-hosting...provided backups and restore tests are owned' \u2014 no versioning/audit history evidence, which is the level-3 'reversing takes manual effort' profile, not the level-4 'versioning or audit history' requirement; peers with identical 'self-hosting helps but test migration' language (e.g. espocrm, taiga) sit at 3.",
+      "verify_note": "Reason cites only 'standard export depth' and self-hosting 'control potential' with no versioning/backup evidence; matches L3 peers espocrm/taiga."
+    },
+    {
+      "dimension": "agent_recovery",
+      "tool": "openproject",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Reason is only 'open-source and self-hosting improve control, but project migration can be complex if workflows are heavily customized' \u2014 no export depth, backup, or versioning evidence; this is materially identical to taiga/plane/twenty reasons that scored 3.",
+      "verify_note": "Reason is generic 'self-hosting improves control, migration complex' with no export/backup/versioning evidence; materially identical to taiga/plane/twenty at 3."
+    },
+    {
+      "dimension": "agent_recovery",
+      "tool": "umami",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Reason describes CSV export plus REST API but self-hosted has 'no official export tool, so backups rely on PostgreSQL dumps or community scripts' \u2014 equivalent to many analytics peers (open-web-analytics, countly-community) at level 3; no versioning/audit-history justifies the level-4 score.",
+      "verify_note": "Export + API + DIY PG-dump backup but no versioning/audit history; same profile as countly-community/open-web-analytics at 3, no L4 history bar met."
+    },
+    {
+      "dimension": "complexity",
+      "tool": "freescout",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Self-hosted Customer Support tool whose reason states 'on_premise deployment... upgrade and backup ownership' but scored 2, while every other self-hosted Customer Support peer (chatwoot, osticket, papercups, zammad) with the same wording is scored 3.",
+      "verify_note": "Self-hosted LAMP helpdesk directly comparable to osTicket/Zammad/Chatwoot/Papercups/Mibew (all 3) with no distinguishing simplicity; lone outlier at 2."
+    },
+    {
+      "dimension": "complexity",
+      "tool": "cryptpad",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Reason cites 'on_premise deployment with Workspace Suites configuration, upgrade and backup ownership' (level-3+ signal) yet scored 2, while self-hosted Workspace Suite peers appflowy, collabora-online and onlyoffice-docs with identical wording are scored 3.",
+      "verify_note": "E2EE workspace suite with notoriously fiddly sandbox/cross-domain setup; not simpler than AppFlowy/Collabora/OnlyOffice (all 3), so 2 is an unjustified outlier."
+    },
+    {
+      "dimension": "ease_of_use",
+      "tool": "passbolt-community",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "rubric_mismatch",
+      "severity": "medium",
+      "rationale": "Rubric 4 means 'common workflows are obvious, first weeks need little hand-holding.' The reason flags that the team must 'staff OpenPGP key management' plus keys/backups/updates \u2014 OpenPGP key handling is exactly the non-obvious, hand-holding-heavy friction of rubric 3, and it is harder than peer vaultwarden (also 4) which has no key-management ceremony.",
+      "verify_note": "Reason flags teams that 'cannot staff OpenPGP key management' \u2014 hand-holding-heavy friction that contradicts rubric 4 and exceeds same-score peer vaultwarden's ceremony-free vault."
+    },
+    {
+      "dimension": "ease_of_use",
+      "tool": "syncthing",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "rubric_mismatch",
+      "severity": "medium",
+      "rationale": "Rubric 4 ('common workflows obvious, people adopt it readily') sits above peers like seafile (3) and nextcloud (3) for self-hosted file sync. Syncthing's reason concedes it lacks versioned/restorable backups and central administration and requires wiring device-to-device sync manually, which is the 'some effort, a few rough edges' of rubric 3 rather than near-frictionless adoption.",
+      "verify_note": "Lacks versioned backups/central admin and needs manual device pairing \u2014 more fiddly than peers seafile/nextcloud at 3, so 4 overstates frictionless adoption."
+    },
+    {
+      "dimension": "ease_of_use",
+      "tool": "zitadel",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Zitadel (4) is a self-hostable IAM whose reason says it needs 'engineering capacity to run it' and is not for teams wanting 'point-and-click SSO administration,' which is the same profile as authentik and keycloak \u2014 both scored lower (3 and 2). Rubric 4 ('little hand-holding, adopt readily') overstates an identity platform that explicitly excludes non-engineering admins.",
+      "verify_note": "IAM whose reason excludes non-engineering admins and needs engineering capacity matches authentik's profile (3); a 4 is inconsistent with that peer cluster."
+    },
+    {
+      "dimension": "ease_of_use",
+      "tool": "twenty",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Twenty (4) is an early-stage self-hosted CRM whose own reason warns the day-two risk is teams needing 'low-admin hosted reliability today,' matching rubric 3's 'rough edges in daily use.' Peer open-source CRMs espocrm and suitecrm scored 3 and 2; a 4 ('common workflows obvious, adopt readily') is generous for an immature self-hosted CRM.",
+      "verify_note": "Early-stage self-hosted CRM whose own reason warns of needing 'low-admin hosted reliability today' sits above mature EspoCRM (3); 4 is unsupported for an immature CRM."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "zammad",
+      "current_score": 5,
+      "suggested_score": 4,
+      "issue_type": "rubric_mismatch",
+      "severity": "medium",
+      "rationale": "Reason is 'DPA available on request and no public subprocessor list found' \u2014 a missing subprocessor list and on-request-only DPA do not meet rubric 5's 'complete, current, easy-to-find' standard; comparable self-hosted tools with full public DPA + subprocessor list (e.g. openproject) sit at the same 5.",
+      "verify_note": "DPA-on-request + no subprocessor list is weaker than 4-tier tools with full public DPA + subprocessor list (e.g. espocrm, xwiki), so a 5 is miscalibrated."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "nuclino",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Nuclino has EU-resident hosting plus a public subprocessor list and DPA-on-request, matching rubric 3 ('DPA exists and EU data residency possible'); it is scored 2 while peers with weaker EU stories (e.g. crisp, google-workspace) get 3.",
+      "verify_note": "EU (DE) vendor with EU-default hosting, public subprocessor list, and DPA-on-request matches rubric 3 and beats several 2-tier US tools; 2 is too low."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "linear",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Linear offers a selectable EU data region plus public DPA and public subprocessor list, which matches rubric 3, yet it scores 2 alongside US-only tools like relay-app and basecamp that have no EU region at all.",
+      "verify_note": "EU region selectable at workspace creation on any plan, plus public DPA and subprocessor list, is less gated than asana/zendesk at 3, so a 2 is inconsistent with peers."
+    },
+    {
+      "dimension": "gdpr_conformity",
+      "tool": "intercom",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "medium",
+      "rationale": "Intercom provides EU Regional Data Hosting (AWS Dublin), public DPA and public subprocessor list \u2014 rubric 3 evidence \u2014 but is scored 2, below peers such as asana and zendesk (3) whose EU residency is similarly add-on/plan-gated.",
+      "verify_note": "EU Regional Data Hosting addendum plus public DPA and subprocessor list is comparable to asana/zendesk (3) and far stronger than the US-only 2-tier, so 3 is better supported."
+    },
+    {
+      "dimension": "lock_in_risk",
+      "tool": "chatgpt-team",
+      "current_score": 5,
+      "issue_type": "rubric_mismatch",
+      "severity": "medium",
+      "suggested_score": 4,
+      "rationale": "Level 5 requires data, logic, integrations, and daily operations 'deeply entangled,' but the reason describes only conversation/content export with 'prompts/work product portable as text' and no proprietary logic or integration layer \u2014 the real gap is backup/restore, which fits level 4 (high risk, no self-host fallback) better than level 5.",
+      "verify_note": "Reason describes only text content export plus a backup/restore gap with no proprietary logic or integration layer \u2014 that fits L4 (high risk, no self-host fallback), not L5's 'deeply entangled logic/integrations.'"
+    },
+    {
+      "dimension": "lock_in_risk",
+      "tool": "dolibarr",
+      "current_score": 1,
+      "issue_type": "rubric_mismatch",
+      "severity": "medium",
+      "suggested_score": 2,
+      "rationale": "Reason ends 'configuration and custom modules still need rebuilding on migration,' which contradicts the level-1 'afternoon, no rebuild' anchor; comparable ERP suites erpnext and odoo-community with the same custom-module rebuild caveat scored 2 and 3.",
+      "verify_note": "Reason's 'configuration and custom modules still need rebuilding on migration' matches the same caveat in erpnext (2)/odoo-community (3) and contradicts L1's no-rebuild afternoon anchor."
+    },
+    {
+      "dimension": "agent_actionability",
+      "tool": "capsule",
+      "current_score": 2,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "low",
+      "rationale": "Uses the CRM task-family template ('create or update contacts, change deals, log sales activity') identical to brevo-crm/dolibarr/espocrm/folk which all scored 3; Capsule is a hosted CRM with a documented REST API, so the lone level-2 placement is inconsistent with every same-phrase CRM peer.",
+      "verify_note": "Hosted CRM with a documented REST API; sole CRM at 2 while every same-template CRM peer (brevo/dolibarr/espocrm/folk) sits at 3 \u2014 clear outlier."
+    },
+    {
+      "dimension": "agent_recovery",
+      "tool": "mailcow",
+      "current_score": 4,
+      "suggested_score": 3,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "low",
+      "rationale": "Reason cites IMAP portability, helper-script backups, and admin API \u2014 materially the same evidence as mailu, modoboa-adjacent peers and iredmail which scored 3; only 'standard export depth' is claimed, with no versioning/history meeting the level-4 bar.",
+      "verify_note": "Standard IMAP export + helper-script backups + admin API but no versioning/audit history; materially the same as L3 mail peers mailu/iredmail."
+    },
+    {
+      "dimension": "agent_recovery",
+      "tool": "mediawiki",
+      "current_score": 4,
+      "suggested_score": 5,
+      "issue_type": "inconsistent_with_peers",
+      "severity": "low",
+      "rationale": "Reason claims 'strong export depth and strong backup/recovery signals' with full XML/DB dumps plus version-history-native wikitext content; this matches the level-5 profile (change history + backups + complete export) and peers with 'strong/strong' signals like evidence and proxmox-ve, yet it scored 4.",
+      "verify_note": "Native page revision history (change history) + full XML/DB export + DB/image backups satisfies all three L5 elements; revision history is the L5 differentiator the 'strong/strong' peers at 4 lack."
+    }
+  ]
+}

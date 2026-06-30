@@ -115,12 +115,26 @@ Confidence values are intentionally **not** populated: assigning them is an
 editorial judgement per score, not something to fabricate in bulk. The mechanism
 is ready for the next review pass to fill in.
 
-## 6. Consistency / calibration pass
-Periodic cross-tool calibration against the rubrics (#1): "show every tool scored
-4 on agent_readiness and confirm they're comparable". Natural fit for a Workflow
-fan-out using the anchored rubrics as the shared standard.
+## 6. Consistency / calibration pass  ✅ DONE (pass run; applying fixes is editorial)
+Ran a Workflow fan-out: one finder per editorial dimension flagged scores that
+don't match the rubric or peers, then a second agent adversarially re-checked
+each. Reusable: rebuild inputs with the extract step, re-run the workflow.
 
-## 7. Independence disclosure
-One paragraph on the methodology hub: how tools are selected, whether any links
-are affiliate/sponsored, and that scoring is not pay-to-play. (Disclosures data
-already exists in `src/_data/disclosures/`; surface the policy.)
+**Result:** 48 confirmed miscalibrations (from 118 flagged), 9 dimensions, 22
+high / 23 medium / 3 low. Report: `working/calibration-report.md`; machine-
+readable: `working/calibration/confirmed.json`.
+
+**Headline systemic issue:** GDPR conformity score compression — several
+self-hosted tools scored 5/5 while their own reason says "no DPA / no
+subprocessor list", which the rubric reserves for level 4. They belong at 4.
+
+**Not yet applied:** changing 48 editorial sub-scores affects recommendations,
+so it's gated on owner review. Apply path: edit the sub-score `value` (and
+`reason` where it contradicts), then `node scripts/recompute-ratings.js --apply`
+so directory_rating self-corrects. directory_rating itself needs no calibration
+(derived by formula).
+
+## 7. Independence disclosure → moved
+Tracked together with affiliate-link implementation in
+`working/affiliate-and-disclosure-task.md` (blocked on the owner's commercial
+policy).
