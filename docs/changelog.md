@@ -8,6 +8,12 @@ Do not update it for routine content additions, content-only rewrites, new tool 
 
 ## Unreleased
 
+## 2026-06-30
+
+### Data Validation
+
+- Added `OSL-3.0` (Open Software License 3.0) to the license allowlist in `scripts/validate-data.js` to support the UVdesk Community tool profile; the allowlist previously only covered common permissive and copyleft SPDX identifiers.
+
 ### Changed
 
 - Added draft-preview behavior for local builds through `CONTENT_PREVIEW=true`, so local testing can include draft Markdown, draft agent workflow records, and unpublished data records while production output remains gated to publishable content.

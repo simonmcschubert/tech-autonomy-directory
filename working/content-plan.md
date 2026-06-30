@@ -31,7 +31,7 @@ The durable editorial lens is practical control:
 
 ## Current Reality
 
-As of 2026-06-28, the repo already has the first sovereignty foundation live or prepared:
+As of 2026-06-30, the repo already has the first sovereignty foundation live or prepared:
 
 - CRM category, CRM tool profiles, CRM comparisons, and CRM alternatives.
 - `/guides/gdpr-compliant-crm/`
@@ -40,6 +40,7 @@ As of 2026-06-28, the repo already has the first sovereignty foundation live or 
 - `/guides/resilient-software-stack-smb/`
 - Methodology notes for GDPR conformity, lock-in risk, source review, costs, complexity, ease of use, modern UI, European context, and AI readiness.
 - Automation source records, review records, scorecards, sovereignty notes, and use-case data for n8n, Make, Zapier, and Activepieces.
+- **82 FOSS and open-core tool profiles** researched and published on 2026-06-30, covering support desk, analytics, BI, identity, backup/recovery, deployment foundations, AI workbench, communication, and internal tools clusters. Each has real-world scorecard data (pricing, jurisdiction, GDPR evidence, agent operability), a full 6-section editorial body, and at least one source file. Buckets 5–11, 13, and 15 in the FOSS candidate backlog are now fully published; see the backlog table below.
 - The automation cluster still needs more true FOSS/open-source tools before the category hub should publish as sovereignty-aware. n8n is source-available rather than cleanly FOSS; Make and Zapier are proprietary hosted benchmarks. Add popular open-source options such as Huginn, Node-RED, Activepieces, Windmill, Automatisch, and Kestra before treating the hub as credible for open-source/control intent.
 
 The main content job is no longer breadth. The job is to make sovereignty, privacy, resilience, portability, and governed automation the first decision lens across the highest-value clusters.
@@ -187,20 +188,20 @@ All tools in this backlog are `Open`. Bucket order is the working priority for d
 |---:|---|---|---|---|
 | 1 | P0 | Open | Automation And Agent Control Core | n8n, Activepieces, Node-RED, Huginn, Windmill, Kestra, Automatisch, StackStorm |
 | 2 | P0 | Open | CRM And ERP Operating Systems | Odoo Community, ERPNext, Dolibarr, SuiteCRM, EspoCRM, Twenty, YetiForce, Vtiger CRM Community |
-| 3 | P0 | Open | Files, Workspace, And Docs Control | Nextcloud, ownCloud, Seafile, CryptPad, ONLYOFFICE Docs, Collabora Online, Etherpad, HedgeDoc |
+| 3 | P0 | Partial | Files, Workspace, And Docs Control | Nextcloud, ownCloud, Seafile, CryptPad, ONLYOFFICE Docs, Collabora Online, Etherpad, HedgeDoc |
 | 4 | P0 | Open | Knowledge Base And Wiki Ownership | BookStack, Wiki.js, Outline, DokuWiki, XWiki, MediaWiki, Logseq, Joplin Server |
-| 5 | P0 | Open | Support Desk And Customer Conversation Data | Zammad, FreeScout, Chatwoot, Papercups, Helpy, UVdesk Community, osTicket, Mibew Messenger |
-| 6 | P0 | Open | Analytics And Product Telemetry | Matomo, Plausible Community Edition, Umami, PostHog, Countly Community, Open Web Analytics, Keila, Listmonk |
-| 7 | P0 | Open | BI And Operational Reporting | Metabase, Apache Superset, Redash, Grafana, Evidence, Lightdash, Cube, Rill |
-| 8 | P0 | Open | Identity, Access, And Secrets | Keycloak, Authelia, Authentik, Zitadel, OpenLDAP, FreeIPA, Vaultwarden, Passbolt Community |
-| 9 | P1 | Open | Backup, Sync, And Recovery | Restic, BorgBackup, Kopia, Duplicati, UrBackup, Syncthing, Rclone, Velero |
-| 10 | P1 | Open | Self-Hosted Deployment Foundations | Docker, Kubernetes, k3s, Proxmox VE, Ansible, Terraform/OpenTofu, CapRover, Dokku |
-| 11 | P1 | Open | AI Workbench And Agent Runtime | Ollama, LocalAI, Open WebUI, LibreChat, AnythingLLM, Dify, Langfuse, Flowise |
+| 5 | P0 | Published | Support Desk And Customer Conversation Data | Zammad, FreeScout, Chatwoot, Papercups, Helpy, UVdesk Community, osTicket, Mibew Messenger |
+| 6 | P0 | Published | Analytics And Product Telemetry | Matomo, Plausible Community Edition, Umami, PostHog, Countly Community, Open Web Analytics, Keila, Listmonk |
+| 7 | P0 | Published | BI And Operational Reporting | Metabase, Apache Superset, Redash, Grafana, Evidence, Lightdash, Cube, Rill |
+| 8 | P0 | Published | Identity, Access, And Secrets | Keycloak, Authelia, Authentik, Zitadel, OpenLDAP, FreeIPA, Vaultwarden, Passbolt Community |
+| 9 | P1 | Published | Backup, Sync, And Recovery | Restic, BorgBackup, Kopia, Duplicati, UrBackup, Syncthing, Rclone, Velero |
+| 10 | P1 | Published | Self-Hosted Deployment Foundations | Docker, Kubernetes, k3s, Proxmox VE, Ansible, Terraform/OpenTofu, CapRover, Dokku |
+| 11 | P1 | Published | AI Workbench And Agent Runtime | Ollama, LocalAI, Open WebUI, LibreChat, AnythingLLM, Dify, Langfuse, Flowise |
 | 12 | P1 | Open | Project And Delivery Management | OpenProject, Plane, Taiga, Leantime, Kanboard, Redmine, Wekan, Focalboard |
-| 13 | P1 | Open | Communication And Team Chat | Element/Matrix, Synapse, Rocket.Chat, Zulip, Mattermost Team Edition, Jitsi Meet, BigBlueButton, Mumble |
+| 13 | P1 | Published | Communication And Team Chat | Element/Matrix, Synapse, Rocket.Chat, Zulip, Mattermost Team Edition, Jitsi Meet, BigBlueButton, Mumble |
 | 14 | P1 | Open | Email, Calendar, And Contacts | Mailcow, Mailu, Modoboa, iRedMail, Roundcube, SOGo, Radicale, DAViCal |
-| 15 | P1 | Open | Internal Tools And App Builders | Appsmith, Budibase, ToolJet, NocoDB, Baserow, Directus, Strapi, Formbricks |
-| 16 | P1 | Open | Developer Platforms And CI | GitLab Community Edition, Forgejo, Gitea, Gerrit, Jenkins, Woodpecker CI, Drone Community, Buildbot |
+| 15 | P1 | Published | Internal Tools And App Builders | Appsmith, Budibase, ToolJet, NocoDB, Baserow, Directus, Strapi, Formbricks |
+| 16 | P1 | Partial | Developer Platforms And CI | GitLab Community Edition, Forgejo, Gitea, Gerrit, Jenkins, Woodpecker CI, Drone Community, Buildbot |
 | 17 | P1 | Open | Databases, Search, And Durable Storage | PostgreSQL, MariaDB, MySQL Community, SQLite, Redis/Valkey, MinIO, OpenSearch, Meilisearch |
 | 18 | P1 | Open | Monitoring, Logs, And Uptime | Prometheus, Grafana Loki, VictoriaMetrics, Netdata, Uptime Kuma, Zabbix, Icinga, Graylog Open |
 | 19 | P2 | Open | Commerce, Invoicing, And Finance | Akaunting, Invoice Ninja, Crater, FrontAccounting, Firefly III, Saleor, Medusa, PrestaShop |
@@ -209,7 +210,7 @@ All tools in this backlog are `Open`. Bucket order is the working priority for d
 | 22 | P2 | Open | Advanced Orchestration And Data Governance | Temporal, Apache Airflow, OpenMetadata, DataHub, Typesense, Qdrant, OpenCTI, Wazuh |
 | 23 | P2 | Open | Ops Expansion And Hosting Simplicity | Proxmox Backup Server, Bareos, Coolify, YunoHost, Postal, Stalwart Mail Server, OhMyForm, LimeSurvey |
 | 24 | P3 | Open | Developer Quality And Observability Expansion | SonarQube Community, Sentry Self-Hosted, OpenObserve, SigNoz, Mautic, LangChain, LlamaIndex, Solidus |
-| 25 | P3 | Open | Workspace And Knowledge Expansion | AppFlowy, AFFiNE, Trilium Notes, SilverBullet, Mailtrain, OroCRM, CiviCRM, WooCommerce |
+| 25 | P3 | Partial | Workspace And Knowledge Expansion | AppFlowy, AFFiNE, Trilium Notes, SilverBullet, Mailtrain, OroCRM, CiviCRM, WooCommerce |
 | 26 | P3 | Open | Individual Endpoint Security And Diagnostics | [ClamAV](https://www.clamav.net/), [TaskExplorer](https://xanasoft.com/TaskExplorer/) ([GitHub](https://github.com/DavidXanatos/TaskExplorer)), [KnockKnock](https://objective-see.org/products/knockknock.html), [LuLu](https://github.com/objective-see/LuLu) |
 
 ## P3: Later Expansion
