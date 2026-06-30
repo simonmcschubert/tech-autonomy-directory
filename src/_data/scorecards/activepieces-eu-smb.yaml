@@ -18,16 +18,30 @@ scores:
       and subprocessors are not documented in our data.
   gdpr_conformity:
     value: 3
+    confidence: medium
     reason: >-
       Activepieces scores 3/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Unclear DPA status and unclear subprocessor status still matter for any managed service.
       This is not legal certification.
+    evidence:
+      - source_id: source_activepieces_overview_2026_06
+        claim: >-
+          Self-hosting is documented, so a buyer can keep flow data on EU-controlled infrastructure; the managed
+          cloud's DPA and subprocessor list are not published on the vendor pages reviewed.
+        checked_at: 2026-06-28
   agent_readiness:
     value: 4
+    confidence: medium
     reason: >-
       Activepieces has strong agent readiness for trigger flows and route payloads because the reviewed action
       surface is partial API, strong webhook support, partial permission controls, and automation surfaces:
       api, webhooks, native_workflows.
+    evidence:
+      - source_id: source_activepieces_overview_2026_06
+        claim: >-
+          Vendor documentation describes webhook triggers, an API, and native workflow automation surfaces that
+          an agent can drive.
+        checked_at: 2026-06-28
   agent_governance:
     value: 3
     reason: >-
@@ -72,6 +86,13 @@ scores:
       connected services.
   costs:
     value: 3
+    confidence: high
     reason: >-
       Activepieces cost burden is moderate. MIT licensing reduces subscription pressure, but Activepieces
       still costs operator time for hosting, patching, backup, and support.
+    evidence:
+      - source_id: source_activepieces_overview_2026_06
+        claim: >-
+          The MIT licence and self-hosting remove per-seat subscription pressure; the remaining cost is operator
+          time for hosting, patching, and backup.
+        checked_at: 2026-06-28

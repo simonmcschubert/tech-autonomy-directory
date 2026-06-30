@@ -542,7 +542,25 @@ scores:
     reason: Entry plans are accessible, but costs can rise materially with contacts, seats, and hubs.
 ```
 
-Use 1-5 scores. For fit dimensions, higher is better. For burden dimensions such as complexity, lock-in risk, and costs, lower is better.
+Use 1-5 scores. For fit dimensions, higher is better. For burden dimensions such as complexity, lock-in risk, and costs, lower is better. The anchored definition of what each level means per dimension lives in `src/_data/rubrics.yaml` and is published at `/methodology/scoring-rubrics/`; score against the rubric so the same evidence lands on the same number. `validate-data.js` enforces that the rubric covers exactly the required dimensions.
+
+#### Optional per-score fields
+
+Each score may carry two optional fields. Existing scorecards without them stay valid; add them as evidence is gathered.
+
+- `confidence`: `high`, `medium`, or `low` — the strength of the evidence behind the score. Use it to admit thin evidence instead of implying false precision. Rendered as a badge on the tool profile.
+- `evidence`: a list of `{ source_id, claim, checked_at }` entries that tie this specific dimension to the source(s) backing it. `source_id` must reference a real source record; `claim` states what that source supports; `checked_at` is the date it was verified. This is what lets a reader see which source supports which dimension rather than trusting the number.
+
+```yaml
+  gdpr_conformity:
+    value: 3
+    confidence: medium
+    reason: Self-hosting can keep data on buyer-controlled infrastructure; managed-cloud DPA and subprocessor status are unclear.
+    evidence:
+      - source_id: source_activepieces_overview_2026_06
+        claim: Self-hosting is documented; the managed cloud's DPA and subprocessor list are not published on the vendor pages reviewed.
+        checked_at: 2026-06-28
+```
 
 | Score | Meaning |
 |---|---|

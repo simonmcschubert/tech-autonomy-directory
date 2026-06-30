@@ -594,6 +594,33 @@ for (const scorecard of data.scorecards) {
     if (score.confidence && !["high", "medium", "low"].includes(score.confidence)) {
       fail(`${scorecard.__file}: score "${dimension}" confidence must be high, medium, or low`);
     }
+    // evidence is optional and per score (existing scorecards without it stay
+    // valid). When present, each entry must point at a real source and state
+    // both the claim it backs and when that claim was checked, so a reader can
+    // verify which source supports which dimension.
+    if (score.evidence !== undefined) {
+      if (!Array.isArray(score.evidence)) {
+        fail(`${scorecard.__file}: score "${dimension}" evidence must be a list`);
+      } else {
+        for (const ev of score.evidence) {
+          if (!ev || typeof ev !== "object") {
+            fail(`${scorecard.__file}: score "${dimension}" evidence entries must be mappings`);
+            continue;
+          }
+          if (!ev.source_id) {
+            fail(`${scorecard.__file}: score "${dimension}" evidence entry is missing source_id`);
+          } else {
+            requireKnownId(scorecard.__file, `score "${dimension}" evidence source_id`, ev.source_id);
+          }
+          if (!ev.claim) {
+            fail(`${scorecard.__file}: score "${dimension}" evidence entry is missing a claim`);
+          }
+          if (!ev.checked_at) {
+            fail(`${scorecard.__file}: score "${dimension}" evidence entry is missing checked_at`);
+          }
+        }
+      }
+    }
   }
 }
 

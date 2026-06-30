@@ -31,11 +31,28 @@ AI agent apply them consistently across the corpus on every review.
   cannot drift.
 - Linked from the methodology hub.
 
-## 2. Per-score evidence, not just per-review
-Move/duplicate sourcing down to each score: `evidence: [{source_id, claim,
-checked_at}]`. Lets a reader see which source backs which dimension — "here's the
-checklist, verify it yourself" instead of "trust our judgment". Extend scorecard
-schema + validation + `score-list.njk` rendering.
+## 2. Per-score evidence, not just per-review  ✅ DONE
+Optional per-score `evidence: [{source_id, claim, checked_at}]` ties a specific
+dimension to the source backing it — "here's the checklist, verify it yourself"
+instead of "trust our judgment". Strictly optional: existing scorecards without
+it stay valid and render unchanged.
+
+**Delivered:**
+- `scripts/validate-data.js` — when `evidence` is present, each entry must have a
+  real `source_id` (cross-checked against the id set), a `claim`, and `checked_at`.
+- `src/_includes/components/score-list.njk` — renders each evidence entry as the
+  claim + a link to the source + the checked date.
+- `src/assets/css/main.css` — `.score-evidence*`.
+- `src/_data/scorecards/activepieces-eu-smb.yaml` — reference example: evidence +
+  confidence on gdpr_conformity, agent_readiness, costs, using the tool's existing
+  source.
+- Docs: `docs/data-model.md` Scorecard section documents the optional `evidence`
+  and `confidence` fields and the rubric link.
+- Skill: `revise-directory-post/SKILL.md` now instructs authors to score against
+  the rubric and attach per-score evidence/confidence.
+
+Corpus-wide backfill of evidence remains editorial work (one source-checked claim
+per dimension per tool); the mechanism and the reference example are in place.
 
 ## 3. Fix inverse-scale display  ✅ DONE
 `complexity` / `lock_in_risk` / `costs` rendered identically to higher-is-better
