@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,75 @@ entity_id: tool_seafile
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Seafile
-summary: A draft profile for self-hosted file sync and sharing focused on performance, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams that need controlled sync, sharing, and restore testing.
-avoid_if: Teams that need broad document collaboration more than file control.
+summary: A self-hosted file sync and sharing platform built on its own block storage engine, assessed for European SMBs through control, residency, export, recovery, and agent-governance trade-offs.
+best_for: Teams that want a fast, self-hosted file sync and sharing server they fully control, and have someone to own hosting, backups, and restore tests.
+avoid_if: Teams that want real-time document co-editing and a broad collaboration suite more than raw file sync and storage control.
 permalink: false
 source_ids:
   - source_seafile_overview_2026_06
 seo:
   primary_query: Seafile review
   secondary_queries:
+    - Seafile self hosted file sync
     - Seafile open source review
     - Seafile for small business
-    - Seafile self hosted
   search_intent: comparison
   target_question: Is Seafile a good file storage tool for European SMBs?
   direct_answer: >-
-    Seafile is a draft shortlist candidate for European SMBs evaluating file storage with more operational control. It can fit teams that need controlled sync, sharing, and restore testing, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Seafile is worth shortlisting for European SMBs that want a fast, self-hosted file sync server they control, with someone to own hosting, backups, and restore tests. It is a weaker fit if you need real-time document co-editing or a broad collaboration suite. The catch: files live in Seafile's own block storage, not plain files on disk, so export and backup need a documented, tested procedure.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Seafile is a draft file storage candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Seafile is an AGPL-licensed, self-hostable file sync and sharing server with strong performance and version history, but files sit in its own block storage rather than plain files, so plan and test export and restore, and note the vendor is a Chinese developer with a Singapore-operated cloud.
   follow_up_questions:
     - What is Seafile best for?
-    - Is Seafile self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Seafile with personal data?
+    - Is Seafile self-hostable and free?
+    - How do you get your data out of Seafile?
+    - What should European SMBs verify before using Seafile with personal data?
 ---
 
 ## Short Answer
 
-Seafile is a useful draft candidate for teams that want more control over file storage than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Seafile is a self-hosted file sync and sharing server, in the same problem space as Nextcloud and ownCloud but narrower and faster. Its core, released under AGPL-3.0 since 2012, stores files in its own block-and-object format with a Git-like version history, which is what makes syncing large and frequently changed files quick. For a European SMB, the appeal is a sync tool you can run inside infrastructure you control, with library-level sharing, file versioning, and snapshots.
 
-For a small European operator, the practical question is whether Seafile is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+The real catch is that storage format. Because data lives in Seafile's block store and a SQL database rather than as plain files in a directory, you cannot just copy a folder to back up or migrate. Export and restore both require following the documented procedure and testing it on real libraries before you depend on it.
 
 ## Best For
 
-Teams that need controlled sync, sharing, and restore testing. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Teams that want fast, controlled file sync and sharing and have someone accountable for the server: a small ops owner or contracted host who will handle upgrades, monitoring, backups, and restore tests. Seafile is strongest when the job is genuinely file storage and sync rather than document collaboration, and when you value EU-controlled residency through self-hosting.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the AGPL Community edition is free to self-host. The Professional edition adds admin features like the four audit logs (login, file access, file update, permission change) and is free for up to 3 users, then about €44 per user per year (roughly $48 USD) in the 10-249 tier, with a 50% education discount and 25% off for public institutions. The licence cost is modest; the real spend is hosting, backup storage, and admin time.
 
 ## Avoid If
 
-Teams that need broad document collaboration more than file control. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams whose actual need is real-time co-editing of documents, wikis, and a broad collaboration suite. Seafile syncs and shares files well but is not a Google-Workspace-style editing environment; if that is the centre of gravity, Nextcloud's app ecosystem or a managed SaaS fits better.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is medium to high, and ongoing. The deeper lock-in risk is not the AGPL licence but the storage engine: there is no single-click full-account archive, so migration means pulling content out through the desktop sync client, WebDAV (SeafDAV), or the Web API v2.1 and verifying it. Treat backup and restore as a project, not a checkbox: back up the database first, then the data directory, then test a real restore.
 
 ## Agent Fit
 
-Delegatable actions: an agent can classify files into agreed folders and flag stale or risky shares when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can reconcile and report on share links and library permissions through the Web API v2.1 (flagging stale or externally shared links for review), and it can move or organise files into agreed library folders via the API or a WebDAV mount when inputs and destinations are tightly scoped. Keep early automation read-and-report or staged, not direct production deletes.
 
-Human approval trigger: require approval before deleting files or changing external sharing permissions. That boundary keeps Seafile useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to sign off before deleting libraries or files and before creating or changing external (public) share links. Those two actions are where an agent can quietly cause data loss or a data exposure incident, so they belong behind an explicit gate.
 
-Audit and recovery: review share links, file versions, access logs, and restore points. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: on the Professional edition, the admin panel exposes login, file access, file update, and permission-change logs (off by default; enable them), and file version history plus library snapshots give a rollback path. The Community edition lacks those audit logs, which weakens after-the-fact review. After a bad run, use version history or a snapshot to restore affected libraries, check the audit logs for what changed, and narrow the API token's scope before re-enabling.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate on the Professional edition where the API and audit logs exist, but limited on Community until logging and a tested restore are in place; never confuse Seafile's automation surface with managed approval controls.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** the software is developed and licensed by Seafile Ltd. (Beijing, China); the hosted SeafilePlus/Seafile cloud is operated by SEACLOUD LABS PTE. LTD. (Singapore). If you self-host, you are your own data controller. Treat the developer and the cloud operator both as non-EU.
+- **EU data region:** self-hosting lets you keep data in EU infrastructure you control. For the hosted cloud, the privacy policy says personal data is stored by hosting providers in the EU but names neither the providers nor the region, so get the specific region and entity in writing on your plan.
+- **DPA:** no public DPA document was found. The cloud privacy policy claims data processing agreements exist with its vendors, but no copy or link is published; request one before using the hosted service with personal data.
+- **Subprocessor list:** not published. Only Stripe (payments) is named in the privacy policy; ask the operator for the full current list for the hosted plan.
+- **Most important diligence action:** decide self-host versus cloud first. If residency matters, self-host in your own EU infrastructure and document where libraries, database, and backups physically sit; if you use the hosted cloud, get the DPA, subprocessor list, and EU region confirmed in writing.
 
-Diligence action: before using Seafile with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance, security, or sovereignty. Self-hosting puts residency and access in your hands but also makes your team responsible for backups, restore tests, patching, and access reviews.
 
 ## Alternatives
 
-- Compare with other file storage tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Seafile adds more platform surface than the workflow needs.
+- [Nextcloud](/tools/nextcloud/) — a broader self-hosted suite with file sync plus docs, calendar, and a large app ecosystem if you want collaboration around files, not just fast sync.
+- [ownCloud](/tools/owncloud/) — the closest direct alternative for self-hosted file sync and sharing, worth comparing on storage model, performance, and current maintenance direction.
+- A managed SaaS storage option when nobody can own self-hosting; the trade-off is residency and control for less operational burden.
+- See the [scoring methodology](/methodology/) behind these judgments.
