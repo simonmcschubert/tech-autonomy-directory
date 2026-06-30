@@ -8,6 +8,7 @@
   const resultsNode = root.querySelector("[data-search-results]");
   const emptyNode = root.querySelector("[data-search-empty]");
   const closeButton = root.querySelector("[data-search-close]");
+  const dialog = root.querySelector("[role='dialog']");
   let index = [];
   let isLoaded = false;
   let activeIndex = 0;
@@ -69,15 +70,17 @@
 
     activeIndex = (nextIndex + links.length) % links.length;
     links.forEach((link, index) => {
-      link.classList.toggle("site-search__result--active", index === activeIndex);
-      link.setAttribute("aria-selected", index === activeIndex ? "true" : "false");
+      const isActive = index === activeIndex;
+      link.classList.toggle("site-search__result--active", isActive);
+      link.setAttribute("aria-selected", isActive ? "true" : "false");
+      if (isActive && input) input.setAttribute("aria-activedescendant", link.id);
     });
   }
 
   function renderResults() {
     const results = rankedResults(input.value);
     resultsNode.innerHTML = results.map((item, index) => `
-      <a class="site-search__result" href="${escapeHtml(item.url)}" data-search-result aria-selected="${index === 0 ? "true" : "false"}">
+      <a class="site-search__result" id="site-search-option-${index}" role="option" href="${escapeHtml(item.url)}" data-search-result aria-selected="${index === 0 ? "true" : "false"}">
         <span class="site-search__result-type">${escapeHtml(item.type)}</span>
         <strong>${escapeHtml(item.title)}</strong>
         ${item.summary ? `<span>${escapeHtml(item.summary)}</span>` : ""}
@@ -85,6 +88,7 @@
     `).join("");
 
     emptyNode.hidden = results.length !== 0;
+    if (!results.length && input) input.removeAttribute("aria-activedescendant");
     setActiveResult(0);
   }
 
@@ -96,10 +100,16 @@
     isLoaded = true;
   }
 
+  function setExpanded(state) {
+    openButtons.forEach((button) => button.setAttribute("aria-expanded", state ? "true" : "false"));
+    if (input) input.setAttribute("aria-expanded", state ? "true" : "false");
+  }
+
   async function openSearch() {
     lastFocused = document.activeElement;
     root.hidden = false;
     document.body.classList.add("site-search-open");
+    setExpanded(true);
     input.value = "";
     resultsNode.innerHTML = "";
     emptyNode.hidden = true;
@@ -117,6 +127,8 @@
   function closeSearch() {
     root.hidden = true;
     document.body.classList.remove("site-search-open");
+    setExpanded(false);
+    if (input) input.removeAttribute("aria-activedescendant");
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
   }
 
@@ -141,6 +153,23 @@
     if (event.key === "Escape") {
       event.preventDefault();
       closeSearch();
+      return;
+    }
+
+    if (event.key === "Tab" && dialog) {
+      const focusable = Array.from(
+        dialog.querySelectorAll('a[href], button, input, [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.hidden && el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
       return;
     }
 

@@ -12,6 +12,13 @@ Do not update it for routine content additions, content-only rewrites, new tool 
 
 - Tool profile pages now link their category eyebrow to the category hub, adding reciprocal tool ↔ category-hub internal linking (hubs already list their tools). The link renders only when the category is published, so tools in unpublished categories fall back to plain text.
 
+### Accessibility
+
+- Restored a visible keyboard focus indicator on the site-search field (the modal's input previously suppressed its focus ring) by moving the ring to the search bar's `:focus-within` state.
+- Added an `aria-live="polite"` status region to the tool directory result count so filtering is announced to screen readers.
+- Implemented the listbox/combobox ARIA pattern for site search: the input is a `combobox` with `aria-expanded` and `aria-activedescendant`, results are `option`s, and the search trigger exposes `aria-haspopup`/`aria-expanded`.
+- Added a focus trap to the search modal so keyboard focus cannot move to the page behind the open dialog.
+
 ## 2026-06-30
 
 ### Data Validation
