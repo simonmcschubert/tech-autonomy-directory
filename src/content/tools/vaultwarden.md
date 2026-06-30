@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,68 +7,75 @@ entity_id: tool_vaultwarden
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Vaultwarden
-summary: A draft profile for self-hosted password manager server compatible with Bitwarden clients, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams wanting low-cost controlled password management.
-avoid_if: Teams needing official enterprise password-management support.
+summary: An unofficial, lightweight Bitwarden-compatible password server in Rust that you self-host, giving small European teams a low-cost, EU-resident vault at the price of owning all security operations themselves.
+best_for: Cost-sensitive European SMBs up to roughly 200 people who want a self-hosted, EU-resident password manager and have someone to own patching, backups, and restore tests.
+avoid_if: Teams that need SAML/SCIM, a signed DPA, SOC 2 attestation, or a vendor to call when the password vault breaks.
 permalink: false
 source_ids:
   - source_vaultwarden_overview_2026_06
 seo:
   primary_query: Vaultwarden review
   secondary_queries:
-    - Vaultwarden open source review
+    - Vaultwarden vs Bitwarden self-hosted
     - Vaultwarden for small business
-    - Vaultwarden self hosted
+    - Vaultwarden self hosted password manager
   search_intent: comparison
   target_question: Is Vaultwarden a good identity and access tool for European SMBs?
   direct_answer: >-
-    Vaultwarden is a draft shortlist candidate for European SMBs evaluating identity and access with more operational control. It can fit teams wanting low-cost controlled password management, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Vaultwarden is worth shortlisting for cost-sensitive European SMBs up to roughly 200 people who want a self-hosted, EU-resident password manager and have someone to own patching and backups. It runs the full Bitwarden client feature set from one lightweight container. The real catch: it is a volunteer project with no legal entity, no DPA, no SOC 2, and no SAML or SCIM.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Vaultwarden is a draft identity and access candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Vaultwarden is an unofficial, AGPL-licensed Bitwarden-compatible server you self-host in a single lightweight container, unlocking organizations, 2FA, and attachments for free, but it ships no DPA, no SOC 2 audit, and no SAML/SCIM, so it fits small teams that own their own patching and backups.
   follow_up_questions:
     - What is Vaultwarden best for?
-    - Is Vaultwarden self-hostable and suitable for European SMBs?
-    - What should a buyer verify before using Vaultwarden with personal data?
+    - How is Vaultwarden different from official Bitwarden self-hosting?
+    - Does Vaultwarden support SSO, SAML, or SCIM?
+    - What should European SMBs verify before using Vaultwarden for company passwords?
 ---
 
 ## Short Answer
 
-Vaultwarden is a useful draft candidate for teams that want more control over identity and access than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Vaultwarden is an unofficial, community-built password server written in Rust that speaks the full Bitwarden client API, so the official Bitwarden desktop, mobile, browser, and CLI apps all connect to it unchanged. Formerly called bitwarden_rs and AGPL-3.0 licensed, it runs the whole stack in a single lightweight container (tens of MB of RAM) instead of the official server's multi-container deployment, and it unlocks features Bitwarden gates behind paid self-host licences — organizations, 2FA, file attachments, Send, emergency access — at no cost.
 
-For a small European operator, the practical question is whether Vaultwarden is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+For a European SMB, the appeal is concrete: a self-hosted, EU-resident vault that costs almost nothing in licence terms and works with first-party clients your staff already know. The catch is governance. It is maintained by volunteers with no legal entity, has no SOC 2 audit, no signed DPA to offer, and no SAML or SCIM. The licence is free; the operational and compliance burden is the price.
 
 ## Best For
 
-Teams wanting low-cost controlled password management. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+Cost-sensitive European teams up to roughly 200 people who want their password vault inside infrastructure they control, in an EU region they choose, with first-party Bitwarden clients. It is strongest where you have at least one person who treats the instance as production: patching it, backing up the database, and actually testing a restore. The single-container footprint makes it cheap to run on a small VPS or existing homelab-grade hardware.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: the software is free under AGPL-3.0, and unlike official Bitwarden it charges nothing for organizations, 2FA, or attachments. Real cost is operational — budget for a small server (a single-container instance runs comfortably on a sub-€10/month VPS), TLS/reverse-proxy setup, backup storage, monitoring, and the admin hours to keep it patched. The project shipped many releases and several security advisories in recent months, so a working update process is not optional.
 
 ## Avoid If
 
-Teams needing official enterprise password-management support. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need SAML, SCIM provisioning, Active Directory sync, or a vendor attestation for an audit. Native SSO via OpenID Connect only arrived in v1.35.0 (December 2025); SAML and SCIM remain out of scope, and there is no SOC 2 Type II report or signed DPA because there is no company behind the upstream code. If your compliance story requires those, official Bitwarden Enterprise (or another commercial manager) is the correct answer.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Also avoid it if nobody is clearly accountable for security updates and restore testing — an unpatched, internet-exposed password vault is worse than a governed SaaS one, and the project itself declines to endorse public instances. Setup burden is medium: one container is easy, but TLS, the Argon2-hashed admin token, backups, and hardening are all on you. Lock-in is low — exports import straight into official Bitwarden — but migration still means moving a live secrets store carefully.
 
 ## Agent Fit
 
-Delegatable actions: an agent can prepare access review reports and flag dormant accounts when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can run scheduled backups of the SQLite/MySQL/PostgreSQL database plus the attachments and RSA-key folders, verify the dump, and ship it to off-site storage; and it can poll the `/admin` diagnostics and version endpoint to flag when a new release or security advisory means you are behind on patches. Both are read-or-copy operations against a tightly scoped instance, not vault edits.
 
-Human approval trigger: require approval before granting admin roles or rotating production secrets. That boundary keeps Vaultwarden useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person before any agent invites or disables users, resets a member's account from the admin panel, changes organization membership, or rotates the admin token — these are master-of-the-keys actions where a silent mistake locks people out of every credential they own.
 
-Audit and recovery: review audit logs, role changes, recovery accounts, and backup access. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: organization-level event logs record member and item actions, and the admin backend shows users and orgs, but logging is thinner than a commercial IAM platform and there is no built-in point-in-time rollback. Recovery is your tested database restore: stop the service, replace the db file, delete any stale WAL file, restart. After a bad run, check event logs and admin actions, restore from the most recent verified backup, and narrow the agent's reach before re-enabling.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: limited. Vaultwarden has an API and CLI surface and is reversible through disciplined backups, but the absence of webhooks, fine-grained API scopes, and rich audit trails means agents should stay on operational chores (backup, patch-watch, reporting), not vault mutations.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** none in the usual sense — Vaultwarden is an unofficial, volunteer-led project maintained by Daniel García and contributors, with no legal entity. There is no vendor to contract with; any hosting, support, or managed-service provider you bring in is a separate vendor whose jurisdiction you must assess.
+- **EU data region:** entirely your choice. There is no vendor cloud and no default region; self-hosting on EU infrastructure keeps all vault data inside an EU-controlled environment you own.
+- **DPA:** none available from the project, because there is no controller/processor relationship with it. If you use a managed Vaultwarden host or a cloud provider, get the DPA from that provider.
+- **Subprocessor list:** not applicable upstream; for self-hosting, your subprocessors are whatever infrastructure (server host, backup storage, email relay) you choose, so document them yourself.
+- **Most important diligence action:** treat this as a security-operations decision, not a procurement one — confirm who owns patching against the project's advisory stream, where the encrypted database and backups live, and run a real restore test before putting company secrets in it.
 
-Diligence action: before using Vaultwarden with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance, security, or sovereignty. Self-hosting puts residency and access in your hands but makes your team responsible for patching, backups, hardening, and access reviews.
 
 ## Alternatives
 
-- Compare with other identity and access tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Vaultwarden adds more platform surface than the workflow needs.
+- [Authentik](/tools/authentik/) — a self-hostable identity provider if your real need is SSO, SAML, and provisioning rather than a shared password vault; pair it with Vaultwarden via OpenID Connect.
+- Official Bitwarden self-hosted or Enterprise — the supported route when you need a signed DPA, SOC 2 attestation, SAML/SCIM, and a vendor to call, at the cost of a heavier deployment and paid licences.
+- [Authelia](/tools/authelia/) — a lightweight self-hosted authentication and access-control layer to sit in front of internal apps, complementary to a password manager rather than a replacement.
+- See the [scoring methodology](/methodology/) behind these judgments.
