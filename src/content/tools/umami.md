@@ -1,5 +1,5 @@
 ---
-status: draft
+status: online
 content_type: tool_profile
 tags:
   - toolContent
@@ -7,9 +7,9 @@ entity_id: tool_umami
 layout: layouts/article.njk
 eyebrow: Tool Profile
 title: Umami
-summary: A draft profile for simple open-source web analytics, assessed through control, privacy, recovery, and agent-governance trade-offs.
-best_for: Teams needing lightweight self-hosted website analytics.
-avoid_if: Teams that need enterprise marketing attribution.
+summary: A lightweight, MIT-licensed, privacy-focused web analytics tool that self-hosts on a single PostgreSQL database, assessed for European SMBs through control, data-region, recovery, and agent-governance trade-offs.
+best_for: European SMBs that want simple, cookie-free website analytics they can self-host on modest infrastructure and keep entirely in an EU region.
+avoid_if: Teams that need deep marketing attribution, funnels, or product analytics, or that have no one to own a self-hosted database.
 permalink: false
 source_ids:
   - source_umami_overview_2026_06
@@ -19,56 +19,72 @@ seo:
     - Umami open source review
     - Umami for small business
     - Umami self hosted
+    - Umami GDPR
   search_intent: comparison
   target_question: Is Umami a good web analytics tool for European SMBs?
   direct_answer: >-
-    Umami is a draft shortlist candidate for European SMBs evaluating web analytics with more operational control. It can fit teams needing lightweight self-hosted website analytics, but it should not be treated as publish-ready until license, hosting, DPA or support-provider terms, export, backup, and recovery evidence are reviewed. Its agent-readiness depends on narrow actions, approval gates, and logs.
+    Umami is worth shortlisting for European SMBs that want simple, cookie-free
+    website analytics they can self-host on a single PostgreSQL database and keep
+    in an EU region. It is a weak fit if you need marketing attribution, funnels,
+    or product analytics. The real trade-off is depth versus control: Umami Cloud
+    runs on US infrastructure, so EU-residency buyers should self-host and own
+    backups themselves.
   schema_type: SoftwareApplication
-  last_updated: 2026-06-28
+  last_updated: 2026-06-29
 aeo:
-  answer_summary: Umami is a draft web analytics candidate; verify hosting, license, export, backup, and governance evidence before recommending it.
+  answer_summary: >-
+    Umami is a lightweight, MIT-licensed, cookie-free web analytics tool that
+    self-hosts on a single PostgreSQL database, giving European SMBs full EU data
+    control; the managed Umami Cloud is US-primary, and the product trades
+    marketing-attribution depth for simplicity.
   follow_up_questions:
     - What is Umami best for?
-    - Is Umami self-hostable and suitable for European SMBs?
+    - Is Umami self-hostable and GDPR-friendly for European SMBs?
+    - Where is Umami Cloud data stored?
     - What should a buyer verify before using Umami with personal data?
 ---
 
 ## Short Answer
 
-Umami is a useful draft candidate for teams that want more control over web analytics than a purely proprietary SaaS default may provide. It is not a ready recommendation yet: the page still needs source review for licensing, hosting, support-provider terms, export depth, backup/restore evidence, and current maintenance signals.
+Umami is a simple, fast, privacy-focused web analytics tool: page views, referrers, events, and a clean dashboard, with no cookies and no IP addresses stored. It is MIT-licensed, built on Next.js, and self-hosts on a single PostgreSQL database that runs comfortably on a 2 GB VPS, which makes it one of the easier open-source analytics tools to actually run. For a European SMB, the appeal is a cookie-banner-free Google Analytics alternative you can keep entirely on EU infrastructure.
 
-For a small European operator, the practical question is whether Umami is sovereign enough for this workflow after counting admin burden. Control is only valuable if someone owns updates, access reviews, backups, restore tests, and incident cleanup.
+The catch is depth and hosting. Umami deliberately stays shallow: it shows you what happened, not multi-step funnels, cohort retention, or marketing attribution. And the managed Umami Cloud runs on US-based infrastructure, so if data residency is the point, you self-host and take on the database yourself.
 
 ## Best For
 
-Teams needing lightweight self-hosted website analytics. It is most attractive when the team can run or contract the infrastructure, document where personal data sits, and keep recovery procedures boring enough to test.
+European SMBs that want straightforward website traffic insight without a consent banner and without surrendering data to Google. The cookie-free, no-IP-storage design means most EU readings let it run on a legitimate-interest basis, and self-hosting keeps every byte in a region you choose. The single-database stack (no ClickHouse, Redis, or queue) is genuinely lightweight to operate compared with heavier open-source analytics.
 
-Pricing signal: the software is commonly evaluated as open-source or self-hostable, so license cost may be low, but the real cost is operations. Budget for hosting, upgrades, monitoring, backup storage, admin time, and support if internal ownership is thin.
+Pricing signal: self-hosting the MIT build is free of license cost. Umami Cloud has a permanent free Hobby plan (3 websites, 100k events per month, 6-month retention), a Pro plan at about $20 per month for 1 million events, and a Business plan at about $200 per month for 10 million events, with overage billed per event rather than cutting off collection. The free self-host build is a control signal, not proof of lower total cost once you count your own VPS, upgrades, and backups.
 
 ## Avoid If
 
-Teams that need enterprise marketing attribution. Also avoid it when nobody is clearly accountable for security updates, access reviews, and restore testing; unmanaged self-hosting can create more risk than a well-governed hosted tool.
+Teams that need marketing attribution, multi-touch funnels, session recordings, or product analytics. Umami is reporting, not investigation; if you are optimizing acquisition spend or studying in-product behavior, a deeper tool will frustrate you less. Also avoid the self-hosted path if nobody owns the database: there is no official export or restore tool for self-hosted instances, so backups and recovery are entirely your team's discipline.
 
-Setup burden is medium to high until proven otherwise. Lock-in may be lower if data and configuration exports are usable, but migration still depends on formats, plugins, custom scripts, and the surrounding stack.
+Setup burden is low for the dashboard but real for operations: a self-hosted instance is yours to patch, upgrade, monitor, and back up. Lock-in is mild. Umami Cloud offers a built-in CSV export and the REST API returns all data as JSON, and there is a documented community path to migrate cloud data into a self-hosted instance, but self-hosted backups depend on raw PostgreSQL dumps.
 
 ## Agent Fit
 
-Delegatable actions: an agent can label events from a tracking plan and draft anomaly summaries when inputs, credentials, and destination systems are tightly scoped. Keep early automation in draft, queue, or review mode rather than direct production writes.
+Delegatable actions: an agent can pull stats through the REST API (every UI operation is available as a JSON endpoint, authenticated with an API key on Cloud) to draft weekly traffic summaries, and it can register or rename websites and create event tracking definitions from an approved tracking plan. Keep reporting read-only and keep configuration changes scoped to a named project.
 
-Human approval trigger: require approval before changing tracking scripts or deleting historical reports. That boundary keeps Umami useful for acceleration without letting an agent create a silent operational incident.
+Human approval trigger: require a person to sign off before deleting a website or its history, rotating or issuing API keys, or changing data-retention settings. Those are the actions where an agent can quietly destroy analytics history that cannot be recovered without a backup.
 
-Audit and recovery: review event definitions, report changes, exports, and retention settings. After a bad run, the operator should identify changed records or configuration, restore from a tested backup where needed, and narrow the agent's permissions before re-enabling the workflow.
+Audit and recovery: Umami logs user and team activity and the API exposes account and team management, so you can review who changed what. After a bad run, restore from a recent CSV export or a PostgreSQL dump, re-scope the API key's team permissions, and confirm tracking is still firing on the live site. Because self-hosted instances have no built-in restore, a tested backup is the only real rollback path.
 
-Agent readiness verdict: limited to adequate until the API surface, permission model, logging, and rollback path are reviewed against the real deployment.
+Agent readiness verdict: adequate for read-only reporting and narrow configuration through a clean REST API, but limited for autonomous operation, with no official MCP server, no webhooks, and recovery that depends entirely on your own backups.
 
 ## GDPR And Data Handling
 
-Vendor jurisdiction: independent open-source project or project-led ecosystem; confirm the legal entity if buying hosted service, support, or enterprise features. EU data region: available only if the chosen deployment or provider keeps the workload in the EU; confirm on plan. DPA status: not applicable for pure self-hosting, but required from any processor or managed provider. Subprocessor list: confirm with the provider, host, and support vendor.
+- **Vendor jurisdiction:** Umami Software, Inc. is a Delaware C-corporation headquartered in San Francisco. Treat the company and Umami Cloud as a US vendor.
+- **EU data region:** self-hosting on EU infrastructure keeps all data in a region you control. Umami Cloud is US-primary (Vercel and Cloudflare in the US, with ClickHouse and a Hetzner secondary), so EU-residency buyers should self-host rather than use Cloud.
+- **DPA:** a Data Processing Agreement is publicly available at umami.is/dpa, with subprocessors listed in its Annex 3. Self-hosting needs no DPA from Umami; Cloud does.
+- **Subprocessor list:** disclosed within the published DPA (Annex 3); confirm the current US/EU split before committing Cloud to personal data.
+- **Most important diligence action:** decide on residency first. If EU data control matters, self-host on your own EU infrastructure and document backups; if you use Umami Cloud, get the DPA, subprocessor locations, and your legitimate-interest assessment in writing.
 
-Diligence action: before using Umami with personal data, verify the license, legal/support vendor, hosting region, DPA, subprocessors, backup location, export format, and restore procedure. This draft does not certify GDPR compliance, security, sovereignty, or legal suitability.
+This is not legal advice and does not certify GDPR compliance. Umami's cookie-free, no-IP-storage design reduces consent obligations under common EU readings, but stricter regulators (for example Germany and Italy) and your own processing context can change that conclusion.
 
 ## Alternatives
 
-- Compare with other web analytics tools in the directory once this category has a published hub.
-- Consider a managed SaaS option when admin capacity is the real bottleneck.
-- Consider a simpler self-hosted option when Umami adds more platform surface than the workflow needs.
+- [Plausible Community Edition](/tools/plausible-community-edition/) — a similarly lightweight, cookie-free, self-hostable analytics tool; compare the dashboard, licensing, and AGPL terms against Umami's MIT license.
+- [Matomo](/tools/matomo/) — more mature and far deeper (goals, funnels, e-commerce, longer track record) if you need real marketing analytics and can run a heavier self-hosted stack.
+- [PostHog](/tools/posthog/) — choose this if you actually need product analytics, funnels, and session recording rather than simple website traffic reporting.
+- See the [scoring methodology](/methodology/) behind these judgments.

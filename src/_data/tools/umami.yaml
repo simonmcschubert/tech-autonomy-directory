@@ -3,22 +3,22 @@ vendor_id: vendor_umami
 name: Umami
 slug: umami
 status: active
-published: false
+published: true
 primary_category_id: category_web_analytics
 secondary_category_ids: []
 homepage_url: https://umami.is
-pricing_url: https://umami.is
+pricing_url: https://umami.is/pricing
 license: MIT
-launch_year: unknown
+launch_year: 2020
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: mainstream
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_umami_overview_2026_06
+  notes: umami-software/umami has roughly 37k GitHub stars, making it one of the most widely adopted open-source, privacy-focused analytics tools; vendor is VC-backed (Umami Software, Inc., $1.5M seed in 2022).
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,34 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: true
+  api: true
+  notes: Umami Cloud has a built-in CSV export (gzip-compressed) under Account > Data; the full REST API returns all UI data as JSON. Self-hosted has no official export tool, so backups rely on PostgreSQL dumps or community scripts.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting on EU infrastructure (a 2GB VPS with PostgreSQL is enough) keeps all analytics data in an EU-controlled environment. Umami Cloud is US-primary (Vercel and Cloudflare in the US; ClickHouse and a Hetzner secondary), so EU-residency buyers should self-host.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Cloud CSV export and a complete REST API make data portable; cloud-to-self-host migration is a documented community path. Self-hosting controls backups via PostgreSQL but there is no official restore tooling, so restore must be tested.
+  sovereignty_notes: MIT license plus a lightweight single-database stack make self-hosting genuinely achievable for an SMB, but the buyer then owns hosting, upgrades, backups, and restore tests; the license alone is not a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: false
+  mcp_support: false
   automation_surfaces:
     - api
-    - webhooks
