@@ -3,22 +3,22 @@ vendor_id: vendor_zitadel
 name: Zitadel
 slug: zitadel
 status: active
-published: false
+published: true
 primary_category_id: category_identity_access
 secondary_category_ids: []
 homepage_url: https://zitadel.com
-pricing_url: https://zitadel.com
+pricing_url: https://zitadel.com/pricing
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2020
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: growing
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_zitadel_overview_2026_06
+  notes: zitadel/zitadel has roughly 14,200 GitHub stars and an ADOPTERS.md of production users; an established open-source IAM project but smaller than Keycloak, and positioned as a modern Auth0/Keycloak alternative.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: API-first (gRPC, connectRPC, HTTP/JSON) gives full programmatic access to users, projects and config; the event store keeps complete history and can be streamed out, but there is no one-click CSV/full-tenant export, so plan migration via the API or database backup.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: ZITADEL Cloud lets you pick a data region (Switzerland, EU, or Global) at instance setup; self-hosting keeps data wherever you run it. Choosing EU or Switzerland keeps data in those locations.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: API-first access plus an append-only event store make state inspectable and scriptable; self-hosting on CockroachDB/Postgres means backups and restore are your responsibility, and there is no packaged full-tenant export, so test a real restore before relying on it.
+  sovereignty_notes: Vendor is Swiss (CAOS AG, St. Gallen); Switzerland has an EU adequacy decision. Self-hosting maximises control but transfers hosting, upgrades, backups and security operations to the buyer; Cloud control depends on the chosen region, DPA and subprocessor terms.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
-  audit_logs: partial
-  sandbox_environment: unknown
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: true
+  audit_logs: true
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
-  mcp_support: unknown
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: partial
   automation_surfaces:
     - api
     - webhooks
