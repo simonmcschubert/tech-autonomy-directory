@@ -94,6 +94,7 @@ const licenseValues = new Set([
   "0BSD",
   "ISC",
   "MPL-2.0",
+  "OSL-3.0",
   "EPL-2.0",
   "EUPL-1.2",
   "CDDL-1.0",
