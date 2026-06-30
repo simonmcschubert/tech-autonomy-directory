@@ -3,22 +3,22 @@ vendor_id: vendor_uvdesk_community
 name: UVdesk Community
 slug: uvdesk-community
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://www.uvdesk.com
-pricing_url: https://www.uvdesk.com
-license: MIT
-launch_year: unknown
+pricing_url: https://www.uvdesk.com/en/pricing/
+license: OSL-3.0
+launch_year: 2017
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_uvdesk_community_overview_2026_06
+  notes: The uvdesk/community-skeleton repository has roughly 19k GitHub stars; the project is backed by Webkul and aimed at eCommerce/multichannel support teams, but it is a smaller community than the largest open-source helpdesks.
 hosting_model:
   - cloud
   - on_premise
@@ -30,31 +30,31 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
+  api: true
   webhooks: partial
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: REST API can read and export tickets, customers, and agents; SaaS account owners can download their helpdesk data from the profile section. No documented one-click full-instance backup/restore - for self-hosting you back up the MySQL database and files yourself.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: self-hosting on EU infrastructure keeps data in an environment you control; the UVdesk SaaS does not publicly document an EU data region or data-center location.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Open data model (Symfony app on MySQL) plus a REST API make data extractable; there is no documented turnkey export/restore, so migration depends on database dumps and API scripting. Test a real ticket-and-attachment migration before committing.
+  sovereignty_notes: The vendor (Webkul) is India-based; self-hosting the OSL-3.0 community edition on EU infrastructure is the practical sovereignty path, but the buyer then owns hosting, upgrades, backups, and security operations.
 agent_operability:
-  api_quality: partial
+  api_quality: true
   webhook_support: partial
-  oauth_support: unknown
+  oauth_support: true
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
-  bulk_actions: partial
+  bulk_actions: unknown
   reversible_actions: partial
   structured_data_quality: partial
   natural_language_interface: unknown
