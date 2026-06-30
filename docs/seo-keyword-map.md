@@ -202,7 +202,7 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 75 | best project management tools small business | `/categories/project-management/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 75 | best project management tools small business | `/categories/project-management/` | LIVE — answer-first category hub published 2026-06-30; spoke comparisons/alternatives/stack to follow |
 | 76 | Asana review | `/tools/asana/` | AUTHORED (draft) |
 | 77 | Trello review | `/tools/trello/` | AUTHORED (draft) |
 | 78 | ClickUp review | `/tools/clickup/` | AUTHORED (draft) |
@@ -212,11 +212,11 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | — | Plane review | `/tools/plane/` | AUTHORED (draft) |
 | — | Taiga review | `/tools/taiga/` | AUTHORED (draft) |
 | — | Leantime review | `/tools/leantime/` | AUTHORED (draft) |
-| 81 | Asana vs monday | `/comparisons/asana-vs-monday/` | PLANNED |
-| 82 | Trello vs Asana | `/comparisons/trello-vs-asana/` | PLANNED |
-| 83 | ClickUp vs Notion | `/comparisons/clickup-vs-notion/` | PLANNED — cross-cluster (Notion is #60) |
-| 84 | ClickUp alternative | `/alternatives/clickup-alternative/` | PLANNED |
-| 85 | sales delivery stack agency | `/stacks/sales-delivery-stack-agency/` | PLANNED |
+| 81 | Asana vs monday | `/comparisons/asana-vs-monday/` | BLOCKED — no `monday` work-management tool profile exists (only `monday-crm`); needs a profile before authoring |
+| 82 | Trello vs Asana | `/comparisons/trello-vs-asana/` | LIVE — published 2026-06-30 |
+| 83 | ClickUp vs Notion | `/comparisons/clickup-vs-notion/` | LIVE — published 2026-06-30; cross-cluster (Notion is #60) |
+| 84 | ClickUp alternative | `/alternatives/clickup-alternative/` | LIVE — published 2026-06-30 |
+| 85 | sales delivery stack agency | `/stacks/sales-delivery-stack-agency/` | LIVE — published 2026-06-30 |
 | 86 | CRM project handoff agent | `/agent-workflows/crm-project-handoff-agent/` | PLANNED |
 | 87 | work management governance | `/guides/work-management-governance/` | PLANNED |
 | 88 | project management permissions AI agents | `/guides/project-management-permissions-ai-agents/` | PLANNED |
