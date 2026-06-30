@@ -9,6 +9,7 @@
         </dt>
         <dd>
           <strong>{{ score | scoreLabel }}</strong>
+          {% if score.confidence %}<span class="score-confidence score-confidence--{{ score.confidence }}" title="Evidence strength behind this score">{{ score.confidence }} confidence</span>{% endif %}
           {% if score.reason %}<span>{{ score.reason }}</span>{% endif %}
         </dd>
       </div>

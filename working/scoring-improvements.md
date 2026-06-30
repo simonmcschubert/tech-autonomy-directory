@@ -57,10 +57,25 @@ Decide and state whether overall is a weighted roll-up of sub-scores or an
 independent holistic call. If roll-up, publish the weights (EU-SMB lens justifies
 weighting GDPR + lock-in heavier). Document on methodology hub.
 
-## 5. Surface freshness + confidence
+## 5. Surface freshness + confidence  ✅ DONE (freshness) / mechanism ready (confidence)
 Show `reviewed_at` / `next_review_due` on profiles and flag overdue scores. Add a
 per-score `confidence` (high/medium/low by evidence strength) so thin evidence is
-admitted rather than implying false precision. Schema + `review-meta.njk` + validation.
+admitted rather than implying false precision.
+
+**Delivered:**
+- `.eleventy.js` — `isOverdue` filter (build-time date comparison).
+- `src/tools/tool.njk` — adds a "Review due" row and a "review overdue" flag when
+  `next_review_due` has passed. The review data already exists corpus-wide, so
+  this lights up on every profile with no backfill. (No reviews are overdue as of
+  2026-06-30, so nothing is falsely flagged yet.)
+- `src/_includes/components/score-list.njk` — renders an optional per-score
+  `confidence` badge **when present**.
+- `scripts/validate-data.js` — `confidence` is optional, but must be high/medium/low.
+- `src/assets/css/main.css` — `.score-confidence*` and `.review-flag--overdue`.
+
+Confidence values are intentionally **not** populated: assigning them is an
+editorial judgement per score, not something to fabricate in bulk. The mechanism
+is ready for the next review pass to fill in.
 
 ## 6. Consistency / calibration pass
 Periodic cross-tool calibration against the rubrics (#1): "show every tool scored

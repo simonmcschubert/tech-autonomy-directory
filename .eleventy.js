@@ -33,6 +33,15 @@ module.exports = function(eleventyConfig) {
     return Number.isNaN(date.getTime()) ? "" : date.toISOString();
   });
 
+  // True when a review's next_review_due date has passed at build time, so the
+  // template can flag a score as stale. Static rebuilds refresh the comparison.
+  eleventyConfig.addFilter("isOverdue", function(value) {
+    if (!value) return false;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return false;
+    return date.getTime() < Date.now();
+  });
+
   eleventyConfig.addFilter("scoreLabel", function(score) {
     if (!score || typeof score.value === "undefined") return "Not scored";
     return `${score.value}/5`;

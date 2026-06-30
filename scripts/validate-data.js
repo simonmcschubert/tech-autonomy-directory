@@ -589,6 +589,11 @@ for (const scorecard of data.scorecards) {
     if (!score.reason) {
       fail(`${scorecard.__file}: score "${dimension}" is missing a reason`);
     }
+    // confidence is optional, but when present it must be a known evidence-
+    // strength level so the badge on the score never renders a stray value.
+    if (score.confidence && !["high", "medium", "low"].includes(score.confidence)) {
+      fail(`${scorecard.__file}: score "${dimension}" confidence must be high, medium, or low`);
+    }
   }
 }
 

@@ -42,6 +42,7 @@ eleventyComputed:
       {% if vendor %}<div><dt>Jurisdiction</dt><dd>{{ vendor.jurisdiction or "Unknown" }}</dd></div>{% endif %}
       <div><dt>Status</dt><dd>{{ tool.status }}</dd></div>
       {% if review %}<div><dt>Last reviewed</dt><dd>{{ review.reviewed_at | readableDate }}</dd></div>{% endif %}
+      {% if review and review.next_review_due %}<div><dt>Review due</dt><dd>{{ review.next_review_due | readableDate }}{% if review.next_review_due | isOverdue %} <span class="review-flag review-flag--overdue" title="This review is past its due date — re-check the vendor's current pages before relying on these scores">review overdue</span>{% endif %}</dd></div>{% endif %}
       {% if tool.homepage_url %}<div><dt>Homepage</dt><dd><a href="{{ tool.homepage_url }}">{{ tool.homepage_url }}</a></dd></div>{% endif %}
     </dl>
 
