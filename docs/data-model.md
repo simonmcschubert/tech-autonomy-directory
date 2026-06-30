@@ -544,6 +544,17 @@ scores:
 
 Use 1-5 scores. For fit dimensions, higher is better. For burden dimensions such as complexity, lock-in risk, and costs, lower is better. The anchored definition of what each level means per dimension lives in `src/_data/rubrics.yaml` and is published at `/methodology/scoring-rubrics/`; score against the rubric so the same evidence lands on the same number. `validate-data.js` enforces that the rubric covers exactly the required dimensions.
 
+#### directory_rating is derived, not hand-scored
+
+`directory_rating` is **not** an independent judgement. It is the weighted roll-up of the other ten dimensions, defined once in `lib/rating.js`:
+
+- Each sub-score is normalized so higher is better (burden dimensions — complexity, lock-in risk, costs — are flipped to `6 - value`).
+- The normalized scores are combined with the EU-SMB weights (GDPR conformity `3`, lock-in risk `2.5`, costs `2`, agent readiness `2`, agent governance / actionability / recovery / ease of use / complexity `1.5` each, Modern UI `0.5`), then rounded to a 1-5 integer.
+
+An editor may override the computed value by at most **1 point** when overall fit genuinely differs from the arithmetic (e.g. a capable but narrowly single-purpose tool). An override **must** carry `directory_rating.override_reason`. `validate-data.js` fails the build if a stored rating differs from the formula by more than 1, if a 1-point difference has no `override_reason`, or if a matching rating still carries a stale `override_reason`.
+
+After changing any sub-score, refresh the ratings with `node scripts/recompute-ratings.js --apply` (run it without `--apply` first to preview). Do not hand-edit `directory_rating.value`; let the script set it.
+
 #### Optional per-score fields
 
 Each score may carry two optional fields. Existing scorecards without them stay valid; add them as evidence is gathered.
@@ -574,7 +585,7 @@ Each score may carry two optional fields. Existing scorecards without them stay 
 
 | Dimension | Meaning |
 |---|---|
-| Directory rating | Combined practical recommendation based on the other rating dimensions and the target buyer context |
+| Directory rating | Weighted roll-up of the other ten dimensions (see "directory_rating is derived" above). Not hand-scored. |
 | GDPR conformity | Practical suitability for GDPR-conscious use, based on vendor posture, data handling, and public legal material |
 | Sovereignty fit | Practical control over jurisdiction, hosting/data residency, portability, admin controls, recovery, and vendor dependency |
 | Agent readiness | Overall suitability as an operating environment for human-plus-agent work |

@@ -12,6 +12,23 @@ description: The anchored 1–5 criteria behind every score in the directory —
 
     <p>For most dimensions a higher number is better. Three of them — complexity, lock-in risk, and costs — measure a burden or risk, so a high number is a warning, not praise. Each rubric below states its direction.</p>
 
+    <h2 id="overall-rating">How the overall rating is calculated</h2>
+    <p>The <strong>directory rating</strong> is not scored by hand. It is the weighted average of the ten dimensions below, with the burden dimensions flipped so that higher always means better for the buyer, then rounded to a 1–5 score. The weights reflect what matters most to a European SMB choosing agent-ready software: data protection and the cost of leaving carry the most weight, the agent dimensions next, day-to-day operability after that, and visual polish the least.</p>
+    <table>
+      <thead>
+        <tr><th scope="col">Dimension</th><th scope="col">Weight</th></tr>
+      </thead>
+      <tbody>
+        {% for key, weight in rubrics.formula.weights %}
+          <tr>
+            <th scope="row">{{ rubrics.dimensions[key].label or (key | labelize) }}{% if key in rubrics.formula.inverse %} <span class="score-direction" title="Flipped before averaging">↓ flipped</span>{% endif %}</th>
+            <td>{{ weight }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p>An editor may override the calculated rating by at most {{ rubrics.formula.overrideLimit }} point when a tool's overall fit genuinely differs from the arithmetic — for example a capable but narrowly single-purpose tool. Any override is recorded with a stated reason, and the build fails if a stored rating drifts further than that from the formula. Modern UI is deliberately the lowest weight: a polished interface should never outvote data protection, lock-in, or cost.</p>
+
     {% for key, rubric in rubrics.dimensions %}
       <section>
         <h2 id="{{ key | replace('_', '-') }}">{{ rubric.label }}</h2>

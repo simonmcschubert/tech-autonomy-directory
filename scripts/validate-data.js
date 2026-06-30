@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
 const { entityFolders, readYamlDir } = require("../lib/entities");
+const { computeRating, OVERRIDE_LIMIT } = require("../lib/rating");
 
 const root = path.join(process.cwd(), "src", "_data");
 const contentRoot = path.join(process.cwd(), "src", "content");
@@ -620,6 +621,24 @@ for (const scorecard of data.scorecards) {
           }
         }
       }
+    }
+  }
+
+  // directory_rating is derived from the sub-scores by the roll-up formula in
+  // lib/rating.js. Enforce it so every scorecard stays formula-consistent: a
+  // stored value may differ from the formula by at most OVERRIDE_LIMIT, and only
+  // with a recorded override_reason. Run `node scripts/recompute-ratings.js
+  // --apply` after changing sub-scores to refresh it.
+  const ratingScore = scorecard.scores?.directory_rating;
+  const expectedRating = computeRating(scorecard.scores);
+  if (expectedRating !== null && ratingScore && Number.isInteger(ratingScore.value)) {
+    const gap = Math.abs(ratingScore.value - expectedRating);
+    if (gap > OVERRIDE_LIMIT) {
+      fail(`${scorecard.__file}: directory_rating ${ratingScore.value} differs from the formula ${expectedRating} by more than ${OVERRIDE_LIMIT} (run scripts/recompute-ratings.js)`);
+    } else if (gap > 0 && !ratingScore.override_reason) {
+      fail(`${scorecard.__file}: directory_rating ${ratingScore.value} overrides the formula ${expectedRating}; add an override_reason`);
+    } else if (gap === 0 && ratingScore.override_reason) {
+      fail(`${scorecard.__file}: directory_rating matches the formula ${expectedRating}; remove the stale override_reason`);
     }
   }
 }

@@ -69,10 +69,31 @@ whole corpus. The label is driven by the `direction` field in `rubrics.yaml`.
 - Agent-score grid in `tool.njk` left unchanged (its 4 dimensions are all
   higher-is-better).
 
-## 4. Make `directory_rating` explainable
-Decide and state whether overall is a weighted roll-up of sub-scores or an
-independent holistic call. If roll-up, publish the weights (EU-SMB lens justifies
-weighting GDPR + lock-in heavier). Document on methodology hub.
+## 4. Make `directory_rating` explainable  ✅ DONE
+Empirical finding: the hand-assigned `directory_rating` was already ≈ a rounded
+mean of the direction-normalized sub-scores (71% exact, ~100% within ±1). So we
+formalized it as a **weighted roll-up** with the EU-SMB weighting, plus a bounded
+±1 editorial override (chosen by the user).
+
+**Decision:** EU-SMB weights (GDPR 3, lock-in 2.5, costs 2, agent_readiness 2,
+governance/actionability/recovery/ease/complexity 1.5, Modern UI 0.5);
+burden dims flipped (`6 - value`); rounded to 1–5. Editor may override by ≤1 with
+an `override_reason`; build fails otherwise.
+
+**Delivered:**
+- `lib/rating.js` — single source for weights + `computeRating()`.
+- `scripts/validate-data.js` — enforces |stored − formula| ≤ 1, requires
+  `override_reason` for any deviation, rejects stale override reasons.
+- `scripts/recompute-ratings.js` — applies the formula across all scorecards
+  (surgical YAML edits; dry-run by default, `--apply` to write).
+- `src/_data/rubrics.js` + `scoring-rubrics.njk` — publish the weights table and
+  override policy at `/methodology/scoring-rubrics/`.
+- `score-list.njk` + `main.css` — render `override_reason` on the profile.
+- Recomputed all 153 scorecards: 32 up, 10 down, 108 unchanged, 3 bounded
+  overrides (etherpad/logseq/stackstorm: niche self-host tools held at 3, one
+  below their formula 4, with a stated reason).
+- Docs: `docs/data-model.md`; Skill: `revise-directory-post/SKILL.md` (don't
+  hand-score directory_rating; run the recompute script).
 
 ## 5. Surface freshness + confidence  ✅ DONE (freshness) / mechanism ready (confidence)
 Show `reviewed_at` / `next_review_due` on profiles and flag overdue scores. Add a

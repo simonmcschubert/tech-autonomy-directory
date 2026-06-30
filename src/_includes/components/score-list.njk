@@ -11,6 +11,7 @@
           <strong>{{ score | scoreLabel }}</strong>
           {% if score.confidence %}<span class="score-confidence score-confidence--{{ score.confidence }}" title="Evidence strength behind this score">{{ score.confidence }} confidence</span>{% endif %}
           {% if score.reason %}<span>{{ score.reason }}</span>{% endif %}
+          {% if score.override_reason %}<span class="score-override"><strong>Editorial override:</strong> {{ score.override_reason }}</span>{% endif %}
           {% if score.evidence and score.evidence.length %}
             <ul class="score-evidence">
               {% for ev in score.evidence %}

@@ -30,11 +30,12 @@ Read these before editing — they are authoritative; do not re-derive their rul
 9. Replace generic feature summaries with operational judgment for European SMBs: setup burden, admin effort, cost, GDPR diligence, agent readiness, agent governance, recovery, lock-in, and adoption risk.
 10. Add at least one high-value insight or non-obvious trade-off a reader would not get from vendor pages, and cut filler that could fit any software article.
 11. Verify every factual buying claim against primary sources already cited or available in repo data. If a claim is unsupported, source it, soften it, or remove it.
-12. For tool profiles, update the scorecard values and reasons when the revision changes the recommendation, evidence, pricing posture, GDPR diligence, agent fit, complexity, lock-in, or cost judgment. Keep `review_id`, review date, and source coverage aligned with the revised claims; add or update the scorecard if it is missing. Score each dimension against the anchored rubric in `src/_data/rubrics.yaml` (published at `/methodology/scoring-rubrics/`) so a number is defensible, not vibes.
-13. Where a score rests on a checkable fact, attach per-score `evidence` (`{ source_id, claim, checked_at }`, `source_id` must be a real source) so the reader can see which source backs that dimension. Set `confidence` (`high`/`medium`/`low`) when evidence is thin rather than implying false precision. Both fields are optional and per score — see the Scorecard section of `docs/data-model.md`.
-14. Improve headings, tables, and lists so they are extractable by answer engines and useful to busy operators.
-15. Ensure `seo.*` and `aeo.*` fields match the visible article after revision.
-16. Confirm the revision passes the **Final Quality Gate** in `docs/quality-checklist.md`.
+12. For tool profiles, update the scorecard values and reasons when the revision changes the recommendation, evidence, pricing posture, GDPR diligence, agent fit, complexity, lock-in, or cost judgment. Keep `review_id`, review date, and source coverage aligned with the revised claims; add or update the scorecard if it is missing. Score each of the ten sub-dimensions against the anchored rubric in `src/_data/rubrics.yaml` (published at `/methodology/scoring-rubrics/`) so a number is defensible, not vibes.
+13. Do **not** hand-score `directory_rating` — it is derived from the ten sub-dimensions by the formula in `lib/rating.js`. After changing any sub-score, run `node scripts/recompute-ratings.js --apply` to refresh it (preview without `--apply` first), and make sure the directory_rating reason text matches the resulting number. Only override the computed rating when overall fit genuinely differs from the arithmetic, by at most 1 point, and only with a `directory_rating.override_reason`; the build enforces this.
+14. Where a score rests on a checkable fact, attach per-score `evidence` (`{ source_id, claim, checked_at }`, `source_id` must be a real source) so the reader can see which source backs that dimension. Set `confidence` (`high`/`medium`/`low`) when evidence is thin rather than implying false precision. Both fields are optional and per score — see the Scorecard section of `docs/data-model.md`.
+15. Improve headings, tables, and lists so they are extractable by answer engines and useful to busy operators.
+16. Ensure `seo.*` and `aeo.*` fields match the visible article after revision.
+17. Confirm the revision passes the **Final Quality Gate** in `docs/quality-checklist.md`.
 
 ## Editing Rules
 
