@@ -227,7 +227,7 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 89 | best customer support software small business | `/categories/customer-support/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 89 | best customer support software small business | `/categories/customer-support/` | LIVE — answer-first sovereignty-lens hub published 2026-06-30; links 12 support tool profiles; spoke comparisons/alternatives to follow |
 | 90 | Intercom review | `/tools/intercom/` | AUTHORED (draft) |
 | 91 | Zendesk review | `/tools/zendesk/` | AUTHORED (draft) |
 | 92 | Help Scout review | `/tools/help-scout/` | AUTHORED (draft) |
