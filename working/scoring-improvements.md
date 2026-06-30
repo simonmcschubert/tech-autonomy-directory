@@ -128,11 +128,11 @@ readable: `working/calibration/confirmed.json`.
 self-hosted tools scored 5/5 while their own reason says "no DPA / no
 subprocessor list", which the rubric reserves for level 4. They belong at 4.
 
-**Not yet applied:** changing 48 editorial sub-scores affects recommendations,
-so it's gated on owner review. Apply path: edit the sub-score `value` (and
-`reason` where it contradicts), then `node scripts/recompute-ratings.js --apply`
-so directory_rating self-corrects. directory_rating itself needs no calibration
-(derived by formula).
+**Applied** (owner approved all 48): `scripts/apply-calibration.js --apply`
+changed the 48 sub-score values (swapping the "N/5" in the 11 GDPR reasons that
+restate the number), then `scripts/recompute-ratings.js --apply` recomputed
+directory_rating (7 shifted; stackstorm's override dropped as its formula moved).
+All checks pass. directory_rating itself needs no calibration (derived).
 
 ## 7. Independence disclosure → moved
 Tracked together with affiliate-link implementation in
