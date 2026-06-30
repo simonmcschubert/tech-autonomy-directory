@@ -37,7 +37,7 @@ aeo:
 
 ## Short Answer
 
-ownCloud is a mature self-hostable file sync and share platform: shared drives, sync clients, file links, and team spaces you can run on your own infrastructure. The original PHP server launched in 2010; the current product is ownCloud Infinite Scale (oCIS), a Go rewrite released under the Apache-2.0 licence that stores files as plain files on disk. For a European SMB, the appeal is straightforward file collaboration that can stay inside infrastructure you control. The real catch is ownership: ownCloud GmbH is based in Germany but was acquired by US-based Kiteworks in November 2023, and much of the original Infinite Scale engineering team then left to found the German [OpenCloud](/tools/opencloud/) fork. So "German file storage" no longer describes the commercial vendor cleanly.
+ownCloud is a mature self-hostable file sync and share platform: shared drives, sync clients, file links, and team spaces you can run on your own infrastructure. The original PHP server launched in 2010; the current product is ownCloud Infinite Scale (oCIS), a Go rewrite released under the Apache-2.0 licence that stores files as plain files on disk. For a European SMB, the appeal is straightforward file collaboration that can stay inside infrastructure you control. The real catch is ownership: ownCloud GmbH is based in Germany but was acquired by US-based Kiteworks in November 2023, and much of the original Infinite Scale engineering team then left to found the German OpenCloud fork. So "German file storage" no longer describes the commercial vendor cleanly.
 
 ## Best For
 
@@ -47,7 +47,7 @@ Pricing signal: the Community edition is free and open source with unlimited use
 
 ## Avoid If
 
-Teams that want a fully managed productivity suite with documents, mail, and chat in one bill, or that have nobody to own updates, access reviews, and restore tests. Unmanaged self-hosting can create more risk than a well-governed SaaS. Also avoid it if your sovereignty requirement is that the *vendor* be EU-owned, not merely that the data can sit in the EU: the Kiteworks acquisition makes the commercial entity US-owned, which can matter for CLOUD Act exposure even with German hosting. In that case the independent [OpenCloud](/tools/opencloud/) fork or [Nextcloud](/tools/nextcloud/) is the closer fit.
+Teams that want a fully managed productivity suite with documents, mail, and chat in one bill, or that have nobody to own updates, access reviews, and restore tests. Unmanaged self-hosting can create more risk than a well-governed SaaS. Also avoid it if your sovereignty requirement is that the *vendor* be EU-owned, not merely that the data can sit in the EU: the Kiteworks acquisition makes the commercial entity US-owned, which can matter for CLOUD Act exposure even with German hosting. In that case the independent OpenCloud fork or [Nextcloud](/tools/nextcloud/) is the closer fit.
 
 Setup burden is medium to high for self-hosting: Infinite Scale is a microservices stack to deploy, monitor, upgrade, and back up. Lock-in is low on files (they are plain files) but real on shares, versions, and configuration, which live in server state a naive copy will miss.
 
@@ -67,13 +67,13 @@ Agent readiness verdict: adequate for scoped filing and share-hygiene tasks give
 - **EU data region:** self-hosting keeps data wherever you deploy it, including the EU; the managed ownCloud.online service is hosted in Germany. US ownership of the vendor is a separate consideration from where files physically sit.
 - **DPA:** the privacy statement documents data-processing agreements (e.g. with Google and HubSpot for website services) and references the EU-US Data Privacy Framework; request a DPA covering your specific managed-service or support arrangement before processing personal data.
 - **Subprocessor list:** no single consolidated subprocessor page was found; individual processors appear in the privacy statement. Ask for the current list for whichever service you buy.
-- **Most important diligence action:** decide whether vendor ownership matters to you. If EU vendor control is the requirement, self-host or evaluate [OpenCloud](/tools/opencloud/); if EU residency alone suffices, get the German managed-service DPA, hosting region, and subprocessor list in writing.
+- **Most important diligence action:** decide whether vendor ownership matters to you. If EU vendor control is the requirement, self-host or evaluate OpenCloud; if EU residency alone suffices, get the German managed-service DPA, hosting region, and subprocessor list in writing.
 
 This is not legal advice and does not certify GDPR compliance. Self-hosting puts residency and access in your hands but makes your team responsible for backups, patching, and access reviews.
 
 ## Alternatives
 
-- [OpenCloud](/tools/opencloud/) — the independent Apache-2.0/AGPL fork of Infinite Scale by Germany's Heinlein Group; the closest match if you want the same architecture from an EU-owned vendor.
+- OpenCloud — the independent Apache-2.0/AGPL fork of Infinite Scale by Germany's Heinlein Group; the closest match if you want the same architecture from an EU-owned vendor.
 - [Nextcloud](/tools/nextcloud/) — the larger ownCloud sibling project with a broader app ecosystem (docs, calendar, chat) and a German vendor, if you want more than file sync and can manage more surface.
 - [Seafile](/tools/seafile/) — a self-hostable sync-and-share alternative focused on fast, reliable file sync if you do not need the wider collaboration features.
 - See the [scoring methodology](/methodology/) behind these judgments.
