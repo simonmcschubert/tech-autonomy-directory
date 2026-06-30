@@ -53,14 +53,14 @@ Confirmed on 2026-06-28: each active sprint page in `working/content-plan.md` ha
 
 | Primary keyword | Route | Status |
 |---|---|---|
-| software sovereignty score | `/guides/software-sovereignty-score/` | PLANNED |
-| data residency vs jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | PLANNED |
-| software vendor diligence checklist Europe | `/guides/vendor-diligence-checklist-european-smb/` | PLANNED |
-| CRM data export checklist | `/guides/crm-data-export-migration-checklist/` | PLANNED |
-| open source automation tools | `/guides/open-source-automation-tools-smb/` | PLANNED |
+| software sovereignty score | `/guides/software-sovereignty-score/` | LIVE |
+| data residency vs jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | LIVE — published 2026-06-30 |
+| software vendor diligence checklist Europe | `/guides/vendor-diligence-checklist-european-smb/` | LIVE — published 2026-06-30 |
+| CRM data export checklist | `/guides/crm-data-export-migration-checklist/` | LIVE — published 2026-06-30 |
+| open source automation tools | `/guides/open-source-automation-tools-smb/` | LIVE — published 2026-06-30 |
 | best automation tools for small business | `/categories/automation/` | DATA |
-| n8n vs Activepieces | `/comparisons/n8n-vs-activepieces/` | PLANNED |
-| n8n vs Make | `/comparisons/n8n-vs-make/` | PLANNED |
+| n8n vs Activepieces | `/comparisons/n8n-vs-activepieces/` | LIVE — published 2026-06-30 |
+| n8n vs Make | `/comparisons/n8n-vs-make/` | LIVE — published 2026-06-30 |
 
 No keyword conflict blocks the first content sprint. Scope update: the automation hub should not publish as only n8n, Make, Zapier, and Activepieces. Reserve open-source automation intent first, then publish the broader automation hub with true FOSS/open-source options represented.
 
@@ -92,10 +92,10 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | digital sovereignty software stack SMB | `/guides/digital-sovereignty-software-stack-smb/` | LIVE | New sovereignty pillar. |
 | software sovereignty checklist SMB | `/guides/software-sovereignty-checklist-smb/` | LIVE | Reusable vendor/control diligence checklist. |
 | resilient software stack SMB | `/guides/resilient-software-stack-smb/` | LIVE | Resilience and recovery checklist. |
-| software sovereignty score | `/guides/software-sovereignty-score/` | PLANNED | Next sprint methodology page. |
-| data residency vs jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | PLANNED | Next sprint definition page. |
-| software vendor diligence checklist Europe | `/guides/vendor-diligence-checklist-european-smb/` | PLANNED | Next sprint diligence checklist. |
-| CRM data export checklist | `/guides/crm-data-export-migration-checklist/` | PLANNED | Next sprint CRM resilience page. |
+| software sovereignty score | `/guides/software-sovereignty-score/` | LIVE | Next sprint methodology page. |
+| data residency vs jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | LIVE | Next sprint definition page. |
+| software vendor diligence checklist Europe | `/guides/vendor-diligence-checklist-european-smb/` | LIVE | Next sprint diligence checklist. |
+| CRM data export checklist | `/guides/crm-data-export-migration-checklist/` | LIVE | Next sprint CRM resilience page. |
 | service business CRM stack | `/stacks/service-business-crm-automation/` | LIVE | |
 | _none_ | `/vendors/{hubspot,pipedrive,zoho,monday,capsule,attio,folk,brevo}/` | NONE | Company profiles. No search target — must not compete with tool profiles. |
 | _none_ | `/methodology/{ai-readiness,complexity,costs,ease-of-use,european-context,gdpr-conformity,lock-in-risk,modern-ui,source-review}/` | NONE | Internal scoring notes. Public-facing keyword versions live as items 26–29. |
@@ -124,15 +124,15 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 18 | CRM lead triage automation | `/agent-workflows/crm-lead-triage-automation/` | AUTHORED (draft) |
 | 19 | CRM data cleanup agent | `/agent-workflows/crm-data-cleanup-agent/` | AUTHORED (draft) |
 | 20 | AI sales follow-up CRM | `/agent-workflows/ai-sales-follow-up-crm/` | AUTHORED (draft) |
-| 21 | choose CRM small business | `/guides/choose-crm-small-business/` | PLANNED |
-| 22 | CRM migration checklist | `/guides/crm-migration-checklist/` | PLANNED |
-| 23 | CRM fields small business | `/guides/crm-fields-small-business/` | PLANNED |
-| 24 | CRM pipeline stages service business | `/guides/crm-pipeline-stages-service-business/` | PLANNED |
-| 25 | CRM automation approval workflow | `/guides/crm-automation-approval-workflow/` | PLANNED |
-| 26 | agent ready CRM | `/guides/agent-ready-crm/` | PLANNED — extends methodology/ai-readiness |
-| 27 | AI agent recovery software | `/guides/ai-agent-recovery-software/` | PLANNED |
-| 28 | AI features vs agent readiness | `/guides/ai-features-vs-agent-readiness/` | PLANNED |
-| 29 | CRM software review checklist | `/guides/crm-software-review-checklist/` | PLANNED |
+| 21 | choose CRM small business | `/guides/choose-crm-small-business/` | LIVE — published 2026-06-30 |
+| 22 | CRM migration checklist | `/guides/crm-migration-checklist/` | LIVE — published 2026-06-30 |
+| 23 | CRM fields small business | `/guides/crm-fields-small-business/` | LIVE — published 2026-06-30 |
+| 24 | CRM pipeline stages service business | `/guides/crm-pipeline-stages-service-business/` | LIVE — published 2026-06-30 |
+| 25 | CRM automation approval workflow | `/guides/crm-automation-approval-workflow/` | LIVE — published 2026-06-30 |
+| 26 | agent ready CRM | `/guides/agent-ready-crm/` | LIVE — published 2026-06-30 |
+| 27 | AI agent recovery software | `/guides/ai-agent-recovery-software/` | LIVE — published 2026-06-30 |
+| 28 | AI features vs agent readiness | `/guides/ai-features-vs-agent-readiness/` | LIVE — published 2026-06-30 |
+| 29 | CRM software review checklist | `/guides/crm-software-review-checklist/` | LIVE — published 2026-06-30 |
 | 30 | CRM shortlist 2026 | `/reports/crm-shortlist-2026/` | PLANNED |
 
 ---
@@ -153,22 +153,22 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 40 | Windmill review | `/tools/windmill/` | AUTHORED (draft) |
 | 41 | Automatisch review | `/tools/automatisch/` | AUTHORED (draft) |
 | 42 | Kestra review | `/tools/kestra/` | AUTHORED (draft) |
-| 43 | open source automation tools | `/guides/open-source-automation-tools-smb/` | PLANNED — owns FOSS/source-available automation intent |
-| 44 | n8n vs Activepieces | `/comparisons/n8n-vs-activepieces/` | PLANNED |
-| 45 | Activepieces vs Node-RED | `/comparisons/activepieces-vs-node-red/` | PLANNED |
-| 46 | n8n vs Make | `/comparisons/n8n-vs-make/` | PLANNED |
-| 47 | Zapier vs Make | `/comparisons/zapier-vs-make/` | PLANNED |
-| 48 | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | PLANNED |
-| 49 | Power Automate vs Zapier | `/comparisons/power-automate-vs-zapier/` | PLANNED |
-| 50 | Zapier alternative | `/alternatives/zapier-alternative/` | PLANNED |
-| 51 | Make alternative | `/alternatives/make-alternative/` | PLANNED |
-| 52 | n8n alternative | `/alternatives/n8n-alternative/` | PLANNED |
-| 53 | CRM automation stack | `/stacks/crm-automation-stack/` | PLANNED — distinct from #15 / service stack |
+| 43 | open source automation tools | `/guides/open-source-automation-tools-smb/` | LIVE — published 2026-06-30 |
+| 44 | n8n vs Activepieces | `/comparisons/n8n-vs-activepieces/` | LIVE — published 2026-06-30 |
+| 45 | Activepieces vs Node-RED | `/comparisons/activepieces-vs-node-red/` | LIVE — published 2026-06-30 |
+| 46 | n8n vs Make | `/comparisons/n8n-vs-make/` | LIVE — published 2026-06-30 |
+| 47 | Zapier vs Make | `/comparisons/zapier-vs-make/` | LIVE — published 2026-06-30 |
+| 48 | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | LIVE — published 2026-06-30 |
+| 49 | Power Automate vs Zapier | `/comparisons/power-automate-vs-zapier/` | LIVE — published 2026-06-30 |
+| 50 | Zapier alternative | `/alternatives/zapier-alternative/` | LIVE — published 2026-06-30 |
+| 51 | Make alternative | `/alternatives/make-alternative/` | LIVE — published 2026-06-30 |
+| 52 | n8n alternative | `/alternatives/n8n-alternative/` | LIVE — published 2026-06-30 |
+| 53 | CRM automation stack | `/stacks/crm-automation-stack/` | LIVE — published 2026-06-30 |
 | 54 | lead enrichment automation CRM | `/agent-workflows/lead-enrichment-automation-crm/` | PLANNED |
 | 55 | form to CRM automation | `/agent-workflows/form-to-crm-automation/` | PLANNED |
 | 56 | sales to delivery handoff automation | `/agent-workflows/sales-to-delivery-handoff-automation/` | PLANNED |
-| 57 | small business automation mistakes | `/guides/small-business-automation-mistakes/` | PLANNED |
-| 58 | automation governance checklist | `/guides/automation-governance-checklist/` | PLANNED |
+| 57 | small business automation mistakes | `/guides/small-business-automation-mistakes/` | LIVE — published 2026-06-30 |
+| 58 | automation governance checklist | `/guides/automation-governance-checklist/` | LIVE — published 2026-06-30 |
 
 ---
 
@@ -186,15 +186,15 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | — | AppFlowy review | `/tools/appflowy/` | AUTHORED (draft) |
 | — | BookStack review | `/tools/bookstack/` | AUTHORED (draft) |
 | — | Wiki.js review | `/tools/wiki-js/` | AUTHORED (draft) |
-| 66 | Notion vs Confluence | `/comparisons/notion-vs-confluence/` | PLANNED |
-| 67 | Notion vs Slite | `/comparisons/notion-vs-slite/` | PLANNED |
-| 68 | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | PLANNED |
-| 69 | Notion alternative | `/alternatives/notion-alternative/` | PLANNED |
-| 70 | Confluence alternative | `/alternatives/confluence-alternative/` | PLANNED |
-| 71 | remote team knowledge base stack | `/stacks/remote-team-knowledge-base-stack/` | PLANNED |
+| 66 | Notion vs Confluence | `/comparisons/notion-vs-confluence/` | LIVE — published 2026-06-30 |
+| 67 | Notion vs Slite | `/comparisons/notion-vs-slite/` | LIVE — published 2026-06-30 |
+| 68 | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | LIVE — published 2026-06-30 |
+| 69 | Notion alternative | `/alternatives/notion-alternative/` | LIVE — published 2026-06-30 |
+| 70 | Confluence alternative | `/alternatives/confluence-alternative/` | LIVE — published 2026-06-30 |
+| 71 | remote team knowledge base stack | `/stacks/remote-team-knowledge-base-stack/` | LIVE — published 2026-06-30 |
 | 72 | knowledge base AI cleanup | `/agent-workflows/knowledge-base-ai-cleanup/` | PLANNED |
 | 73 | internal knowledge AI assistant | `/agent-workflows/internal-knowledge-ai-assistant/` | PLANNED |
-| 74 | agent readable knowledge base | `/guides/agent-readable-knowledge-base/` | PLANNED |
+| 74 | agent readable knowledge base | `/guides/agent-readable-knowledge-base/` | LIVE — published 2026-06-30 |
 
 ---
 
@@ -218,8 +218,8 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 84 | ClickUp alternative | `/alternatives/clickup-alternative/` | LIVE — published 2026-06-30 |
 | 85 | sales delivery stack agency | `/stacks/sales-delivery-stack-agency/` | LIVE — published 2026-06-30 |
 | 86 | CRM project handoff agent | `/agent-workflows/crm-project-handoff-agent/` | PLANNED |
-| 87 | work management governance | `/guides/work-management-governance/` | PLANNED |
-| 88 | project management permissions AI agents | `/guides/project-management-permissions-ai-agents/` | PLANNED |
+| 87 | work management governance | `/guides/work-management-governance/` | LIVE — published 2026-06-30 |
+| 88 | project management permissions AI agents | `/guides/project-management-permissions-ai-agents/` | LIVE — published 2026-06-30 |
 
 ---
 
@@ -235,8 +235,8 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | — | Zammad review | `/tools/zammad/` | AUTHORED (draft) |
 | — | Chatwoot review | `/tools/chatwoot/` | AUTHORED (draft) |
 | — | FreeScout review | `/tools/freescout/` | AUTHORED (draft) |
-| 94 | Intercom vs Zendesk | `/comparisons/intercom-vs-zendesk/` | PLANNED |
-| 95 | Intercom alternative | `/alternatives/intercom-alternative/` | PLANNED |
+| 94 | Intercom vs Zendesk | `/comparisons/intercom-vs-zendesk/` | LIVE — published 2026-06-30 |
+| 95 | Intercom alternative | `/alternatives/intercom-alternative/` | LIVE — published 2026-06-30 |
 | 96 | support triage AI agent | `/agent-workflows/support-triage-ai-agent/` | PLANNED |
 
 ---
@@ -246,19 +246,19 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
 | 97 | best workspace suite for small business | `/categories/workspace-suites/` | LIVE — answer-first sovereignty-lens hub published 2026-06-30; links 7 workspace tools. Distinct from #98. |
-| 98 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | PLANNED |
+| 98 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | LIVE — published 2026-06-30 |
 | 99 | Google Workspace review | `/tools/google-workspace/` | AUTHORED (draft) |
 | 100 | Microsoft 365 review | `/tools/microsoft-365/` | AUTHORED (draft) |
 | — | CryptPad review | `/tools/cryptpad/` | AUTHORED (draft) |
 | — | Nextcloud review | `/tools/nextcloud/` | AUTHORED (draft) |
 | 101 | best AI productivity tools business | `/categories/ai-productivity/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
-| 102 | ChatGPT Team vs Microsoft Copilot | `/comparisons/chatgpt-team-vs-microsoft-copilot/` | PLANNED |
+| 102 | ChatGPT Team vs Microsoft Copilot | `/comparisons/chatgpt-team-vs-microsoft-copilot/` | LIVE — published 2026-06-30 |
 | — | ChatGPT Team review | `/tools/chatgpt-team/` | AUTHORED (draft) — tool profile to support item 102 |
 | — | Microsoft Copilot review | `/tools/microsoft-copilot/` | AUTHORED (draft) — tool profile to support item 102 |
 | — | Twenty CRM review | `/tools/twenty/` | AUTHORED (draft) |
 | — | EspoCRM review | `/tools/espocrm/` | AUTHORED (draft) |
 | — | SuiteCRM review | `/tools/suitecrm/` | AUTHORED (draft) |
-| 103 | AI tool policy small business | `/guides/ai-tool-policy-small-business/` | PLANNED |
+| 103 | AI tool policy small business | `/guides/ai-tool-policy-small-business/` | LIVE — published 2026-06-30 |
 | 104 | best HR software small business Europe | `/categories/hr-software/` | PLANNED — cluster hub (entity route) |
 | 105 | best accounting software small business Europe | `/categories/accounting-software/` | PLANNED — cluster hub (entity route) |
 
