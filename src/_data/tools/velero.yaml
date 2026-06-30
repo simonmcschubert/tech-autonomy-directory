@@ -3,25 +3,25 @@ vendor_id: vendor_velero
 name: Velero
 slug: velero
 status: active
-published: false
+published: true
 primary_category_id: category_backup_resilience
 secondary_category_ids: []
 homepage_url: https://velero.io
 pricing_url: https://velero.io
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2017
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_velero_overview_2026_06
+  notes: velero-io/velero carries roughly 10.1k GitHub stars; created at Heptio in 2017 (as Ark), maintained by Broadcom, Red Hat, and Microsoft, and donated to the CNCF as a Sandbox project at KubeCon EU 2026. It is the de facto open-source Kubernetes backup tool and the documented backup path for VMware Tanzu.
 hosting_model:
-  - cloud
   - on_premise
+  - cloud
 hosting_regions:
   - eu_optional
 open_source: true
@@ -30,35 +30,35 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: false
   zapier: false
   make: false
-  n8n: partial
+  n8n: false
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Velero is itself the export and restore tool. Backups are written to S3-compatible object storage as Kubernetes resource manifests plus persistent-volume snapshots or restic/kopia file-system data; there is no CSV. Restore is via the velero CLI or Restore CRD; always test a real restore, not just a successful backup.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: backups live in whatever object storage bucket you point Velero at; EU residency depends entirely on choosing an EU-region or EU-headquartered bucket (e.g. Hetzner, Scaleway, OVHcloud, or an EU AWS/GCP region), not on Velero itself
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Backups are portable across clusters and providers by design (Velero's main use case is migration); data lands in standard S3-compatible storage. The main risk is restore fidelity for stateful workloads and CSI snapshots, so test restores on a real cluster before relying on them.
+  sovereignty_notes: Velero has no vendor SaaS or telemetry plane to assess; the sovereignty question is entirely about where the backup bucket lives, who holds its credentials, and the DPA/subprocessor terms of that storage provider. The buyer owns upgrades, RBAC, and restore testing.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: false
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
-  sandbox_environment: unknown
-  bulk_actions: partial
+  sandbox_environment: partial
+  bulk_actions: true
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: true
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
     - api
-    - webhooks
+    - cli
