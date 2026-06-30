@@ -23,6 +23,11 @@ scores:
     reason: >-
       Etherpad has limited agent readiness for draft pages and update knowledge records because the reviewed
       action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_etherpad_overview_2026_06
+        claim: "Reviewed automation surface is a partial API with no webhook support and partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 2
     reason: >-
@@ -63,8 +68,19 @@ scores:
       Etherpad lock-in risk is very low. Standard export depth helps, but migration still depends on: Pads
       export as HTML and plain text via UI and HTTP API; revisions are retained server-side; backup and
       restore depend on the buyer-chosen database and ueberDB store.
+    confidence: high
+    evidence:
+      - source_id: source_etherpad_overview_2026_06
+        claim: "Pads export as HTML and plain text via UI and HTTP API; revisions retained server-side; backup/restore depend on buyer-chosen database via ueberDB."
+        checked_at: 2026-06-29
   costs:
     value: 1
     reason: >-
       Etherpad cost burden is very low. Apache-2.0 licensing reduces subscription pressure, but Etherpad still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_etherpad_overview_2026_06
+        claim: "Etherpad is Apache-2.0 licensed, which reduces subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

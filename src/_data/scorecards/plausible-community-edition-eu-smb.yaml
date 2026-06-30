@@ -19,12 +19,22 @@ scores:
       Plausible Community Edition scores 4/5 for GDPR diligence because self-hosting can keep data on
       buyer-controlled infrastructure. No public DPA found and no public subprocessor list found still matter
       for any managed service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_plausible_community_edition_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Plausible Community Edition has usable agent readiness for prepare reports and flag anomalous traffic
       because the reviewed action surface is no API evidence, no webhook support, partial permission controls, and automation
       surfaces: events_api.
+    confidence: medium
+    evidence:
+      - source_id: source_plausible_community_edition_overview_2026_06
+        claim: "No API evidence, no webhook support, and only partial permission controls for the reviewed action surface."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -69,8 +79,19 @@ scores:
       depends on: CSV export (per-report ZIP and full data export) plus direct ClickHouse access make
       analytics data portable, but there is no built-in one-click backup/restore; the operator must back up
       Postgres (accounts/config) and ClickHouse (events) separately and test restores.
+    confidence: high
+    evidence:
+      - source_id: source_plausible_community_edition_overview_2026_06
+        claim: "CSV export (per-report ZIP and full data export) plus direct ClickHouse access; no built-in one-click backup/restore, requiring separate Postgres and ClickHouse backups."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Plausible Community Edition cost burden is low. AGPL-3.0-only licensing reduces subscription pressure,
       but Plausible Community Edition still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_plausible_community_edition_overview_2026_06
+        claim: "Licensed under AGPL-3.0-only, reducing subscription pressure; cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

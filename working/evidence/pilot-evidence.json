@@ -1,0 +1,184 @@
+{
+  "asana": [
+    {
+      "dim": "gdpr_conformity",
+      "claim": "EU (Frankfurt, AWS) data region is an Enterprise add-on, included in Enterprise+; lower tiers US-hosted. Public DPA and subprocessor list exist; some profile/auth data stays in US.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "costs",
+      "claim": "Asana is proprietary SaaS; cost is driven by per-seat pricing across tiers plus paid add-ons.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Asana provides a documented API and webhook support for automation, with partial permission controls.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "agent_recovery",
+      "claim": "Projects export to CSV and JSON and via the API; backup/recovery is partial and cross-tool structure may need rework.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "Tasks, projects, and comments export to CSV/JSON and via API, but rules, portfolios, and custom fields are Asana-specific and need rebuilding.",
+      "confidence": "medium"
+    }
+  ],
+  "hubspot-crm": [
+    {
+      "dim": "gdpr_conformity",
+      "claim": "HubSpot CRM is a US-led cloud platform with a broad product surface, requiring careful configuration and data-flow review for GDPR.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "costs",
+      "claim": "HubSpot CRM costs scale with added hubs, seats, contact volume, and automation needs, so spend can climb quickly.",
+      "confidence": "medium"
+    }
+  ],
+  "nextcloud": [
+    {
+      "dim": "costs",
+      "claim": "Nextcloud is licensed AGPL-3.0-only, which reduces subscription pressure; the remaining cost is operator time for hosting, patching, backup, and support.",
+      "confidence": "high"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Nextcloud exposes a partial API and partial webhook support, with partial permission controls, as its agent automation surfaces.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "Nextcloud offers strong control potential through self-hosting and standard file access, provided backups and restore tests are owned by the operator.",
+      "confidence": "medium"
+    }
+  ],
+  "etherpad": [
+    {
+      "dim": "costs",
+      "claim": "Etherpad is Apache-2.0 licensed, which reduces subscription pressure; remaining cost is operator time for hosting, patching, backup, and support.",
+      "confidence": "high"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Reviewed automation surface is a partial API with no webhook support and partial permission controls.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "Pads export as HTML and plain text via UI and HTTP API; revisions retained server-side; backup/restore depend on buyer-chosen database via ueberDB.",
+      "confidence": "high"
+    }
+  ],
+  "ollama": [
+    {
+      "dim": "costs",
+      "claim": "Ollama is MIT-licensed, which reduces subscription cost pressure.",
+      "confidence": "high"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Ollama offers a strong API, no webhook support, and no permission controls; automation surface is API only.",
+      "confidence": "high"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "Self-hosted state (models, Modelfiles, config) are files on disk, portable by copying directories; no first-party backup tooling; Cloud has no documented export beyond account deletion.",
+      "confidence": "medium"
+    }
+  ],
+  "mailcow": [
+    {
+      "dim": "costs",
+      "claim": "Mailcow is licensed GPL-3.0-only, reducing subscription pressure; remaining cost is operator time for hosting, patching, and backup.",
+      "confidence": "high"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Mailcow exposes a partial API with weak webhook support and partial permission controls as its automation surface.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "Mailboxes are portable over standard IMAP/POP3; documented helper scripts back up config and data; admin API reads account and domain state; no project-run cloud.",
+      "confidence": "high"
+    }
+  ],
+  "pipedrive": [],
+  "attio": [],
+  "syncthing": [
+    {
+      "dim": "costs",
+      "claim": "Licensed under MPL-2.0, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support.",
+      "confidence": "high"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Provides a strong API as its automation surface, with no webhook support and no permission controls.",
+      "confidence": "high"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "Files remain in native form on disk on every node; configuration is plain XML/JSON via the API. Sync is not backup.",
+      "confidence": "high"
+    }
+  ],
+  "vaultwarden": [
+    {
+      "dim": "gdpr_conformity",
+      "claim": "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "costs",
+      "claim": "Vaultwarden is licensed AGPL-3.0-only; self-hosting reduces subscription pressure, with cost being operator time for hosting, patching, backup, and support.",
+      "confidence": "high"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Automation surfaces are API and CLI, but the API is partial, there is no webhook support, and permission controls are partial.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "Bitwarden-compatible API gives full client portability; exports import into official Bitwarden or another Vaultwarden; database is portable across SQLite/MySQL/PostgreSQL.",
+      "confidence": "high"
+    }
+  ],
+  "n8n": [
+    {
+      "dim": "costs",
+      "claim": "n8n's managed offering is proprietary SaaS, so cost reflects seats, tiers, and add-ons.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "Documented automation surfaces include a strong API, strong webhook support, and native workflows.",
+      "confidence": "high"
+    }
+  ],
+  "plausible-community-edition": [
+    {
+      "dim": "gdpr_conformity",
+      "claim": "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "costs",
+      "claim": "Licensed under AGPL-3.0-only, reducing subscription pressure; cost is operator time for hosting, patching, backup, and support.",
+      "confidence": "high"
+    },
+    {
+      "dim": "agent_readiness",
+      "claim": "No API evidence, no webhook support, and only partial permission controls for the reviewed action surface.",
+      "confidence": "medium"
+    },
+    {
+      "dim": "lock_in_risk",
+      "claim": "CSV export (per-report ZIP and full data export) plus direct ClickHouse access; no built-in one-click backup/restore, requiring separate Postgres and ClickHouse backups.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -24,6 +24,11 @@ scores:
     reason: >-
       Syncthing has limited agent readiness for check backup status and prepare restore reports because the
       reviewed action surface is strong API, no webhook support, no permission controls, and automation surfaces: api.
+    confidence: high
+    evidence:
+      - source_id: source_syncthing_overview_2026_06
+        claim: "Provides a strong API as its automation surface, with no webhook support and no permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 2
     reason: >-
@@ -67,8 +72,19 @@ scores:
       remain in native form on disk on every node, so there is no lock-in or migration step; configuration is
       plain XML/JSON via the API. But Syncthing is sync, not backup, so deletions and corruption propagate
       unless file versioning and a separate backup are configured and tested.
+    confidence: high
+    evidence:
+      - source_id: source_syncthing_overview_2026_06
+        claim: "Files remain in native form on disk on every node; configuration is plain XML/JSON via the API. Sync is not backup."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Syncthing cost burden is very low. MPL-2.0 licensing reduces subscription pressure, but Syncthing still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_syncthing_overview_2026_06
+        claim: "Licensed under MPL-2.0, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

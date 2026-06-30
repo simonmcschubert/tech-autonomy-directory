@@ -23,6 +23,11 @@ scores:
     reason: >-
       Mailcow has usable agent readiness for prepare mailbox changes and sync contacts because the reviewed
       action surface is partial API, weak webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_mailcow_overview_2026_06
+        claim: "Mailcow exposes a partial API with weak webhook support and partial permission controls as its automation surface."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -65,8 +70,19 @@ scores:
       with the documented helper scripts, and the admin API can read account and domain state. No project-run
       cloud, so there is no upstream processor agreement; a managed host or support contract needs its own
       DPA.
+    confidence: high
+    evidence:
+      - source_id: source_mailcow_overview_2026_06
+        claim: "Mailboxes are portable over standard IMAP/POP3; documented helper scripts back up config and data; admin API reads account and domain state; no project-run cloud."
+        checked_at: 2026-06-29
   costs:
     value: 3
     reason: >-
       Mailcow cost burden is moderate. GPL-3.0-only licensing reduces subscription pressure, but Mailcow still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_mailcow_overview_2026_06
+        claim: "Mailcow is licensed GPL-3.0-only, reducing subscription pressure; remaining cost is operator time for hosting, patching, and backup."
+        checked_at: 2026-06-29

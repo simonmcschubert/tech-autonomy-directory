@@ -23,12 +23,22 @@ scores:
       in the US. Some profile and authentication data remains in the US even when EU residency is enabled.
       Confirm the data region for your plan. Evidence: public DPA and public subprocessor list. This is not
       legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_asana_overview_2026_06
+        claim: "EU (Frankfurt, AWS) data region is an Enterprise add-on, included in Enterprise+; lower tiers US-hosted. Public DPA and subprocessor list exist; some profile/auth data stays in US."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 4
     reason: >-
       Asana has strong agent readiness for create tasks and move work between statuses because the reviewed
       action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_asana_overview_2026_06
+        claim: "Asana provides a documented API and webhook support for automation, with partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -46,6 +56,11 @@ scores:
       Asana recovery is usable because standard export depth and partial backup/recovery signals sit behind
       this note: Projects export to CSV and JSON and through the API; cross-tool structure, rules, and
       portfolios may need rework on migration.
+    confidence: medium
+    evidence:
+      - source_id: source_asana_overview_2026_06
+        claim: "Projects export to CSV and JSON and via the API; backup/recovery is partial and cross-tool structure may need rework."
+        checked_at: 2026-06-29
   modern_ui:
     value: 4
     reason: 'Asana UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: mainstream.'
@@ -69,8 +84,19 @@ scores:
       Asana lock-in risk is moderate. Standard export depth helps, but migration still depends on: Tasks,
       projects, and comments export to CSV/JSON and via the API, but rules, portfolios, and custom field
       structure are Asana-specific and need rebuilding when migrating.
+    confidence: medium
+    evidence:
+      - source_id: source_asana_overview_2026_06
+        claim: "Tasks, projects, and comments export to CSV/JSON and via API, but rules, portfolios, and custom fields are Asana-specific and need rebuilding."
+        checked_at: 2026-06-29
   costs:
     value: 4
     reason: >-
       Asana cost burden is high. Asana is proprietary SaaS, so the cost score reflects seats, tiers, add-ons,
       and the admin time needed to keep usage under control.
+
+    confidence: medium
+    evidence:
+      - source_id: source_asana_overview_2026_06
+        claim: "Asana is proprietary SaaS; cost is driven by per-seat pricing across tiers plus paid add-ons."
+        checked_at: 2026-06-29

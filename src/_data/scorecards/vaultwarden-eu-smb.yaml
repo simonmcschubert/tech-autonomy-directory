@@ -19,11 +19,21 @@ scores:
       Vaultwarden scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_vaultwarden_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Vaultwarden has usable agent readiness for prepare access changes and review groups because the reviewed
       action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api, cli.
+    confidence: medium
+    evidence:
+      - source_id: source_vaultwarden_overview_2026_06
+        claim: "Automation surfaces are API and CLI, but the API is partial, there is no webhook support, and permission controls are partial."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -67,8 +77,19 @@ scores:
       Bitwarden-compatible API means full client portability (the same export imports straight into official
       Bitwarden or another Vaultwarden); database is portable across SQLite/MySQL/PostgreSQL. Backup and
       restore are entirely operator-owned and must be scripted and tested.
+    confidence: high
+    evidence:
+      - source_id: source_vaultwarden_overview_2026_06
+        claim: "Bitwarden-compatible API gives full client portability; exports import into official Bitwarden or another Vaultwarden; database is portable across SQLite/MySQL/PostgreSQL."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Vaultwarden cost burden is very low. AGPL-3.0-only licensing reduces subscription pressure, but
       Vaultwarden still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_vaultwarden_overview_2026_06
+        claim: "Vaultwarden is licensed AGPL-3.0-only; self-hosting reduces subscription pressure, with cost being operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

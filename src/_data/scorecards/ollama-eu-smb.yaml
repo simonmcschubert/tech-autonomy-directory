@@ -24,6 +24,11 @@ scores:
     reason: >-
       Ollama has usable agent readiness for prepare model or agent workflows and summarize runs because the
       reviewed action surface is strong API, no webhook support, no permission controls, and automation surfaces: api.
+    confidence: high
+    evidence:
+      - source_id: source_ollama_overview_2026_06
+        claim: "Ollama offers a strong API, no webhook support, and no permission controls; automation surface is API only."
+        checked_at: 2026-06-30
   agent_governance:
     value: 2
     reason: >-
@@ -67,8 +72,19 @@ scores:
       state (models, Modelfiles, config) is just files on disk, so backup and migration are straightforward by
       copying directories; there is no first-party backup tooling, and Cloud has no documented export beyond
       account deletion.
+    confidence: medium
+    evidence:
+      - source_id: source_ollama_overview_2026_06
+        claim: "Self-hosted state (models, Modelfiles, config) are files on disk, portable by copying directories; no first-party backup tooling; Cloud has no documented export beyond account deletion."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Ollama cost burden is very low. MIT licensing reduces subscription pressure, but Ollama still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_ollama_overview_2026_06
+        claim: "Ollama is MIT-licensed, which reduces subscription cost pressure."
+        checked_at: 2026-06-30
