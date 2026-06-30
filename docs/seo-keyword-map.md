@@ -141,7 +141,7 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 31 | best automation tools for small business | `/categories/automation/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 31 | best automation tools for small business | `/categories/automation/` | LIVE — answer-first sovereignty-lens hub published 2026-06-30; links 12 automation tools incl. full FOSS set; spoke comparisons to follow |
 | 32 | Make review | `/tools/make/` | AUTHORED (draft) |
 | 33 | n8n review | `/tools/n8n/` | AUTHORED (draft) |
 | 34 | Zapier review | `/tools/zapier/` | AUTHORED (draft) |
@@ -176,7 +176,7 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 59 | best knowledge base software | `/categories/knowledge-base/` | DATA — category YAML seeded (`published: false`); editorial content page still needed |
+| 59 | best knowledge base software | `/categories/knowledge-base/` | LIVE — answer-first sovereignty-lens hub published 2026-06-30; links 15 knowledge-base tools; spoke comparisons/alternatives to follow |
 | 60 | Notion review | `/tools/notion/` | AUTHORED (draft) |
 | 61 | Confluence review | `/tools/confluence/` | AUTHORED (draft) |
 | 62 | Slite review | `/tools/slite/` | AUTHORED (draft) |
@@ -245,7 +245,7 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 
 | Plan # | Primary keyword | Page (proposed slug) | Status |
 |---:|---|---|---|
-| 97 | best workspace suite for small business | `/categories/workspace-suites/` | DATA — category YAML seeded (`published: false`); editorial content page still needed. Distinct from #98. |
+| 97 | best workspace suite for small business | `/categories/workspace-suites/` | LIVE — answer-first sovereignty-lens hub published 2026-06-30; links 7 workspace tools. Distinct from #98. |
 | 98 | Google Workspace vs Microsoft 365 | `/comparisons/google-workspace-vs-microsoft-365/` | PLANNED |
 | 99 | Google Workspace review | `/tools/google-workspace/` | AUTHORED (draft) |
 | 100 | Microsoft 365 review | `/tools/microsoft-365/` | AUTHORED (draft) |
@@ -263,6 +263,24 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 105 | best accounting software small business Europe | `/categories/accounting-software/` | PLANNED — cluster hub (entity route) |
 
 > **#97 vs #98 watch:** the backlog's stated intent for item 97 was "Google Workspace vs Microsoft 365 SMB," which collides with item 98. Resolved here by giving the **category guide (97)** the head term "best workspace suite for small business" and the **comparison (98)** the head-to-head term. Keep them distinct or merge into one.
+
+---
+
+## FOSS Sovereignty Category Hubs
+
+These category hubs were published 2026-06-30 to give the 82 newly-published FOSS/open-core tool profiles a crawlable, internally-linked home. Each owns a distinct category head term (no overlap with the CRM/automation/knowledge/support/workspace hubs above). Spoke comparisons and alternatives are follow-on work.
+
+| Plan # | Primary keyword | Page (proposed slug) | Status |
+|---:|---|---|---|
+| 109 | best self-hosting platform for small business | `/categories/infrastructure-hosting/` | LIVE — links 8 infrastructure tools (Docker, Kubernetes, k3s, Proxmox VE, Ansible, OpenTofu, CapRover, Dokku) |
+| 110 | best open source identity and access management | `/categories/identity-access/` | LIVE — links 8 identity tools (Keycloak, Zitadel, Authelia, Authentik, FreeIPA, OpenLDAP, Vaultwarden, Passbolt) |
+| 111 | best self-hosted email server for business | `/categories/email-calendar-contacts/` | LIVE — links 8 mail/groupware tools (mailcow, iRedMail, Mailu, SOGo, Modoboa, Roundcube, Radicale, DAViCal) |
+| 112 | best open source team chat for business | `/categories/communication-meetings/` | LIVE — links 8 chat/meeting tools (Element/Matrix, Synapse, Mattermost, Rocket.Chat, Zulip, Jitsi, BigBlueButton, Mumble) |
+| 113 | best open source business intelligence tools | `/categories/bi-dashboards/` | LIVE — links 8 BI tools (Metabase, Superset, Grafana, Lightdash, Cube, Evidence, Redash, Rill) |
+| 114 | best backup software for small business | `/categories/backup-resilience/` | LIVE — links 8 backup tools (restic, BorgBackup, Kopia, Duplicati, UrBackup, Velero, Rclone, Syncthing) |
+| 115 | best self-hosted AI tools for business | `/categories/ai-agents/` | LIVE — links 8 AI tools (Ollama, LocalAI, Open WebUI, LibreChat, AnythingLLM, Langfuse, Dify, Flowise) |
+| 116 | best privacy-friendly web analytics | `/categories/web-analytics/` | LIVE — links 6 analytics tools (Matomo, Plausible CE, Umami, PostHog, Countly, Open Web Analytics) |
+| 117 | best open source internal tools builder | `/categories/internal-tools/` | LIVE — links 6 builders (Appsmith, Budibase, ToolJet, Baserow, NocoDB, Directus) |
 
 ---
 
