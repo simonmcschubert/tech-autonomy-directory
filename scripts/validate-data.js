@@ -544,6 +544,34 @@ for (const [dirName, items] of Object.entries(data)) {
   }
 }
 
+// Anchored rubrics (src/_data/rubrics.yaml) define what each 1–5 level means
+// per dimension. They are only meaningful if they cover exactly the dimensions
+// every scorecard is required to carry, so assert parity here — a renamed score
+// dimension or a forgotten rubric fails the build instead of shipping a score
+// the rubric page does not explain.
+const rubrics = yaml.load(fs.readFileSync(path.join(root, "rubrics.yaml"), "utf8")) || {};
+const rubricDimensions = Object.keys(rubrics.dimensions || {});
+for (const dimension of requiredScoreDimensions) {
+  if (!rubricDimensions.includes(dimension)) {
+    fail(`rubrics.yaml: missing rubric for required score dimension "${dimension}"`);
+  }
+}
+for (const dimension of rubricDimensions) {
+  if (!requiredScoreDimensions.includes(dimension)) {
+    fail(`rubrics.yaml: rubric "${dimension}" is not a required score dimension`);
+    continue;
+  }
+  const rubric = rubrics.dimensions[dimension];
+  if (!["higher_is_better", "lower_is_better"].includes(rubric.direction)) {
+    fail(`rubrics.yaml: rubric "${dimension}" must set direction to higher_is_better or lower_is_better`);
+  }
+  for (const level of ["1", "2", "3", "4", "5"]) {
+    if (!rubric.levels?.[level]) {
+      fail(`rubrics.yaml: rubric "${dimension}" is missing level "${level}"`);
+    }
+  }
+}
+
 for (const scorecard of data.scorecards) {
   requireId(scorecard, "entity_id");
   requireId(scorecard, "review_id");

@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+title: Scoring Rubrics for European SMB Software
+description: The anchored 1–5 criteria behind every score in the directory — what each level means, in checkable terms, for all eleven scorecard dimensions.
+---
+
+<article class="section">
+  <div class="section-inner section-inner--reading article">
+    <p class="eyebrow">Trust layer</p>
+    <h1>Scoring rubrics</h1>
+    <p class="lead">Every tool is scored 1–5 on eleven dimensions. These are the anchored definitions of what each level means, written as conditions a buyer can check against a vendor's own evidence. Scores are editorial judgements measured against this shared standard, not algorithmic outputs — and not legal, security, or compliance certifications.</p>
+
+    <p>For most dimensions a higher number is better. Three of them — complexity, lock-in risk, and costs — measure a burden or risk, so a high number is a warning, not praise. Each rubric below states its direction.</p>
+
+    {% for key, rubric in rubrics.dimensions %}
+      <section>
+        <h2 id="{{ key | replace('_', '-') }}">{{ rubric.label }}</h2>
+        <p>{{ rubric.measures }}</p>
+        <p>
+          <strong>Scale direction:</strong>
+          {% if rubric.direction == "lower_is_better" %}
+            lower is better — this measures a burden or risk, so 5 is the warning.
+          {% else %}
+            higher is better — 5 is the strongest outcome for the buyer.
+          {% endif %}
+        </p>
+        <table>
+          <thead>
+            <tr><th scope="col">Score</th><th scope="col">What it means</th></tr>
+          </thead>
+          <tbody>
+            {% for level in ["1", "2", "3", "4", "5"] %}
+              <tr>
+                <th scope="row">{{ level }}/5</th>
+                <td>{{ rubric.levels[level] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    {% endfor %}
+
+    <p>Each dimension also has a methodology note explaining the lens in prose. The rubric here is the operational definition the reviewer and the directory's AI agent apply when assigning or re-checking a score.</p>
+  </div>
+</article>

@@ -1,0 +1,65 @@
+# Scoring improvements — accuracy & trust
+
+Goal: make the 11-dimension tool scorecards more **accurate** (reproducible, less
+single-reviewer drift) and more **trustworthy** (verifiable, honest about
+uncertainty and freshness). Ordered by leverage.
+
+Current state (for reference):
+- Scores live in `src/_data/scorecards/*.yaml`, 11 dimensions, 1–5, each with a
+  free-text `reason`. Required dimensions enforced in `scripts/validate-data.js`
+  (`requiredScoreDimensions`).
+- Methodology notes in `src/content/methodology/*.md` describe *what* each
+  dimension measures, but define no level-by-level criteria.
+- Sourcing is attached at the **review** level (`review.source_ids`), not per score.
+- `complexity`, `lock_in_risk`, `costs` are inverse-scale (higher = worse) but
+  render as plain `X/5`, same as the "higher = better" dimensions.
+
+---
+
+## 1. Anchored rubrics — define what each 1–5 level means  ✅ DONE
+Publish a 5-level rubric per dimension where each level is a set of observable,
+checkable conditions, plus an explicit scale direction. Turns subjective numbers
+into reproducible ones, makes scores explainable by construction, and lets the
+AI agent apply them consistently across the corpus on every review.
+
+**Delivered:**
+- `src/_data/rubrics.yaml` — anchored criteria + `direction` for all 11 dimensions.
+- `src/_data/rubrics.js` — Eleventy data loader (mirrors `toolFilters.js`).
+- `src/methodology/scoring-rubrics.njk` — rendered reference page at
+  `/methodology/scoring-rubrics/`.
+- `scripts/validate-data.js` — guard so rubric keys and `requiredScoreDimensions`
+  cannot drift.
+- Linked from the methodology hub.
+
+## 2. Per-score evidence, not just per-review
+Move/duplicate sourcing down to each score: `evidence: [{source_id, claim,
+checked_at}]`. Lets a reader see which source backs which dimension — "here's the
+checklist, verify it yourself" instead of "trust our judgment". Extend scorecard
+schema + validation + `score-list.njk` rendering.
+
+## 3. Fix inverse-scale display
+`complexity` / `lock_in_risk` / `costs` render identically to higher-is-better
+dimensions, so "Costs 4/5" is ambiguous. Either normalize everything to
+"higher = better for the buyer", or label direction (↓ lower is better) using the
+`direction` field now present in `rubrics.yaml`. Touches `scoreLabel` filter,
+`score-list.njk`, `tool.njk`, tools listing. Cheap, removes a real confusion.
+
+## 4. Make `directory_rating` explainable
+Decide and state whether overall is a weighted roll-up of sub-scores or an
+independent holistic call. If roll-up, publish the weights (EU-SMB lens justifies
+weighting GDPR + lock-in heavier). Document on methodology hub.
+
+## 5. Surface freshness + confidence
+Show `reviewed_at` / `next_review_due` on profiles and flag overdue scores. Add a
+per-score `confidence` (high/medium/low by evidence strength) so thin evidence is
+admitted rather than implying false precision. Schema + `review-meta.njk` + validation.
+
+## 6. Consistency / calibration pass
+Periodic cross-tool calibration against the rubrics (#1): "show every tool scored
+4 on agent_readiness and confirm they're comparable". Natural fit for a Workflow
+fan-out using the anchored rubrics as the shared standard.
+
+## 7. Independence disclosure
+One paragraph on the methodology hub: how tools are selected, whether any links
+are affiliate/sponsored, and that scoring is not pay-to-play. (Disclosures data
+already exists in `src/_data/disclosures/`; surface the policy.)

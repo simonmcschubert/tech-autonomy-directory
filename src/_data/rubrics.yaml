@@ -1,0 +1,170 @@
+# Anchored scoring rubrics.
+#
+# The durable definition of what each 1–5 level means per scorecard dimension.
+# Scores in src/_data/scorecards/*.yaml are editorial judgments; this file is the
+# shared standard those judgments are measured against, so two reviewers (or the
+# AI agent on a re-review) land on the same number from the same evidence.
+#
+# Consumed by:
+#   - src/methodology/scoring-rubrics.njk  (the public reference page)
+#   - scripts/validate-data.js             (keys must match requiredScoreDimensions)
+#
+# `direction` records which way the scale runs for the buyer:
+#   higher_is_better — 5 is the best outcome (e.g. gdpr_conformity).
+#   lower_is_better  — 1 is the best outcome; the dimension measures a burden or
+#                      risk, so a high number is a warning (complexity, lock_in_risk,
+#                      costs). Scorecard values already follow this convention.
+#
+# Each level is written as observable, checkable conditions, not adjectives, so a
+# reader can audit the score against the vendor's own evidence.
+
+meta:
+  scale: "1-5"
+  updated: 2026-06-30
+
+dimensions:
+  directory_rating:
+    label: Directory rating
+    direction: higher_is_better
+    measures: >-
+      Overall suitability of the tool for a European SMB in this context, read
+      across the other ten dimensions through the European buyer lens.
+    levels:
+      "1": Poor fit — fails the EU-SMB lens on several core dimensions at once (for example thin privacy evidence plus high lock-in plus a steep cost path). Recommended only in narrow exceptions.
+      "2": Weak fit — workable but carries a serious unresolved drawback most small teams will feel, such as sparse GDPR evidence, a sharp cost cliff, or heavy operating burden.
+      "3": Conditional fit — a sound choice for a clearly defined buyer who accepts a named trade-off. Both the best-fit case and the avoid-if case are real; not a default pick.
+      "4": Strong fit — clears the core dimensions for most European SMBs with only minor caveats. A safe shortlist candidate.
+      "5": Excellent fit — strong on privacy evidence, portability, governance, and cost with no significant SMB-level drawback. A default recommendation in its category.
+
+  gdpr_conformity:
+    label: GDPR conformity
+    direction: higher_is_better
+    measures: >-
+      Strength of the reviewable controls and documents that make compliant
+      operation realistic for a small team. Not a legal certification.
+    levels:
+      "1": No published DPA, no subprocessor list, US-only or undisclosed hosting, and no usable export or deletion path. The buyer carries nearly all of the diligence.
+      "2": Sparse evidence — for example a privacy policy but no plain DPA, vague subprocessors, no EU hosting option, or an unclear deletion path.
+      "3": Core paperwork partly in place — a DPA exists and EU data residency is possible, but at least one of the subprocessor list, transfer terms, or export/deletion path is incomplete or hard to act on.
+      "4": Most checkable controls present and current — published DPA, named subprocessors, EU hosting option, transfer terms, and working export and deletion — with only minor gaps.
+      "5": Complete, current, easy-to-find evidence — DPA, named subprocessor list, EU data residency, SCCs or equivalent transfer terms, account access controls, and verified export and deletion paths.
+
+  agent_readiness:
+    label: Agent readiness
+    direction: higher_is_better
+    measures: >-
+      Whether delegated work has a governable surface to act on — structured
+      data, stable interfaces, scoped permissions — not whether the tool ships an
+      AI feature.
+    levels:
+      "1": No dependable action surface — no usable API or webhooks and messy or unstructured data. Delegating work to an agent is unsafe.
+      "2": Minimal surface — partial or unstable API and little structure; an agent might read state but acting reliably is doubtful.
+      "3": Usable surface for scoped tasks — a documented API or webhooks exist with gaps, and the data is structured enough for specific flows.
+      "4": Strong surface — stable API and/or webhooks, structured data, and scoped permissions cover most delegated work, with minor limits.
+      "5": Full surface — stable documented API, webhooks, scoped permissions, audit logs, and recovery, so an operator can hand off workflows and keep control.
+
+  agent_governance:
+    label: Agent governance
+    direction: higher_is_better
+    measures: >-
+      Control over what a delegated agent can do — permission scoping, approval
+      points, supervision, and audit trail.
+    levels:
+      "1": All-or-nothing access, no audit logs, and no approval points. An agent run is invisible and ungovernable.
+      "2": Coarse permissions and thin logging; little ability to scope or supervise what an agent does.
+      "3": Usable controls — partial permission scoping, partial audit logs, and some OAuth or sandbox evidence. Sensitive actions still need a human approval step.
+      "4": Good controls — scoped permissions, audit logs, and clear approval points for most sensitive actions, with minor gaps.
+      "5": Granular permissions, a complete audit trail, and enforceable approval and supervision points for every sensitive action.
+
+  agent_actionability:
+    label: Agent actionability
+    direction: higher_is_better
+    measures: >-
+      Whether stable, documented interfaces let an agent do real work rather than
+      drive the UI by hand.
+    levels:
+      "1": No documented interface for real work — UI-only. Agents cannot act without brittle screen automation.
+      "2": Limited interface — few documented endpoints; most useful actions still require manual UI work.
+      "3": Usable — documented interfaces cover common actions such as trigger, route, and pause or rerun, with notable gaps.
+      "4": Broad coverage — most operational actions are reachable through stable, documented interfaces.
+      "5": Comprehensive, stable interfaces cover the full operating surface; agents can do real work with no UI workarounds.
+
+  agent_recovery:
+    label: Agent recovery
+    direction: higher_is_better
+    measures: >-
+      Whether a bad change made by an agent can be detected and reversed —
+      history, backups, and export depth.
+    levels:
+      "1": No export, no version history, and no backup or restore. A bad change is effectively permanent.
+      "2": Minimal recovery — basic export only; no undo or history to detect and reverse a mistake.
+      "3": Usable — standard export depth and some backup or restore signals; reversing a bad run takes manual effort.
+      "4": Strong — versioning or audit history plus reliable export and backup make most mistakes detectable and reversible.
+      "5": Full recovery — change history, point-in-time restore or backups, and complete export make bad changes easy to detect and undo.
+
+  modern_ui:
+    label: Modern UI
+    direction: higher_is_better
+    measures: >-
+      Interaction quality of the interface that ships today — clarity,
+      consistency, and how fast a small team moves in it. The lowest-weight signal.
+    levels:
+      "1": Dated, cluttered, or inconsistent interface that visibly slows a small team and depresses adoption.
+      "2": Below-average interface — heavy or admin-shaped; routine tasks feel like friction.
+      "3": Adequate interface — functional and consistent enough for daily use without standing out.
+      "4": Polished, coherent interface; common actions are obvious and the team moves fast with little training.
+      "5": Current, refined interface that feels best in class; state and navigation are clear and adoption is effortless.
+
+  ease_of_use:
+    label: Ease of use
+    direction: higher_is_better
+    measures: >-
+      How quickly a non-expert small team learns the tool and keeps using it day
+      to day — the end-user experience, distinct from admin burden.
+    levels:
+      "1": Steep learning curve; needs constant explanation and tends to fall out of use in favour of a spreadsheet.
+      "2": Hard for a non-expert team — meaningful onboarding friction, and routine tasks fight the user.
+      "3": Usable for its best-fit buyer — learnable with some effort, with a few rough edges in daily use.
+      "4": Easy — common workflows are obvious, the first weeks need little hand-holding, and people adopt it readily.
+      "5": Very easy — near-intuitive for a non-expert small team, with minimal training and low ongoing friction.
+
+  complexity:
+    label: Complexity
+    direction: lower_is_better
+    measures: >-
+      Setup effort and ongoing operational burden on a small team — can one
+      person own this without it becoming a platform project? Higher is heavier.
+    levels:
+      "1": Minimal burden — a generalist sets it up and keeps it tidy; sane defaults and a small admin surface.
+      "2": Light burden — some configuration, but one person can own it without specialist help.
+      "3": Moderate burden — real setup and ongoing administration; benefits from a designated owner.
+      "4": High burden — combines self-hosting or deep configuration with upgrade and backup ownership; needs a dedicated owner.
+      "5": Very high burden — platform-project territory; specialist ownership or outside help is required to keep it coherent.
+
+  lock_in_risk:
+    label: Lock-in risk
+    direction: lower_is_better
+    measures: >-
+      The practical cost of leaving — data plus configuration, workflows,
+      integrations, and reports — not just whether a CSV export exists. Higher is
+      harder to leave.
+    levels:
+      "1": Easy exit — data and configuration are fully portable; replacing the tool is an afternoon, not a project.
+      "2": Low risk — standard export plus reasonable configuration portability; migration needs planning but no rebuild.
+      "3": Moderate risk — data exports cleanly, but workflow logic, integrations, or reports must be rebuilt to leave.
+      "4": High risk — the tool absorbs much of the operating surface; exit is a deliberate project with testing and ownership.
+      "5": Very high risk — data, logic, integrations, and daily operations are deeply entangled; leaving means a major migration.
+
+  costs:
+    label: Costs
+    direction: lower_is_better
+    measures: >-
+      The realistic total spend path for a small team — seats, usage, plan
+      thresholds, and required add-ons — and how predictable it is. Higher is
+      more expensive or less forecastable.
+    levels:
+      "1": Low, predictable spend for a small team, with no significant cost cliff.
+      "2": Modest spend — affordable, with only gentle increases as the team grows.
+      "3": Moderate spend — meaningful but forecastable; some add-ons or tiers add up.
+      "4": High or hard-to-forecast spend — cost climbs quickly with seats, usage, or required add-ons and hubs.
+      "5": Very high or unpredictable spend — steep cliffs and bundled hubs make the bill escalate fast.
