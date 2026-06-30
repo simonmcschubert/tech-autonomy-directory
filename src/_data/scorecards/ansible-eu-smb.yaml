@@ -19,12 +19,22 @@ scores:
       Ansible scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_ansible_overview_2026_06
+        claim: "Self-hosting Ansible can keep data on buyer-controlled infrastructure; a public DPA and public subprocessor list still matter for any managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Ansible has strong agent readiness for prepare infrastructure changes and run checks because the
       reviewed action surface is partial API, partial webhook support, partial permission controls, and automation surfaces:
       api, webhooks, cli.
+    confidence: medium
+    evidence:
+      - source_id: source_ansible_overview_2026_06
+        claim: "Ansible exposes automation surfaces of api, webhooks, and cli, with partial API, partial webhook support, and partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       roles, and inventory are plain-text files versioned in Git, which makes the automation code itself
       highly portable and easy to back up. Backup/restore of the commercial Automation Platform (controller
       database, credentials, projects) is your responsibility and should be tested with a real restore.
+    confidence: high
+    evidence:
+      - source_id: source_ansible_overview_2026_06
+        claim: "Playbooks, roles, and inventory are plain-text files versioned in Git, making automation code portable; commercial Automation Platform backup/restore is the user's responsibility."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Ansible cost burden is moderate. GPL-3.0-or-later licensing reduces subscription pressure, but Ansible
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_ansible_overview_2026_06
+        claim: "Ansible is licensed under GPL-3.0-or-later, reducing subscription pressure; operator time for hosting, patching, backup, and support remains."
+        checked_at: 2026-06-30

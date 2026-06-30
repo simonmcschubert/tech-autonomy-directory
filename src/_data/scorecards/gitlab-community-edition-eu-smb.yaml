@@ -25,6 +25,11 @@ scores:
       GitLab Community Edition has excellent agent readiness for create issues or merge requests and run
       checks because the reviewed action surface is strong API, strong webhook support, strong permission controls, and
       automation surfaces: api, webhooks.
+    confidence: high
+    evidence:
+      - source_id: source_gitlab_community_edition_overview_2026_06
+        claim: "GitLab Community Edition provides a documented API and webhook support as automation surfaces for agent actions."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -70,8 +75,19 @@ scores:
       depends on: Strong export surface (project export/import API, CSV exports, full gitlab-backup tar), but
       restore is version- and edition-locked and needs the secrets file; configuration, CI variables, and
       integrations are not fully captured by a plain repo export, so a restore must be rehearsed.
+    confidence: medium
+    evidence:
+      - source_id: source_gitlab_community_edition_overview_2026_06
+        claim: "GitLab CE offers project export/import API, CSV exports, and full gitlab-backup tar; restore is version- and edition-locked and requires the secrets file."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       GitLab Community Edition cost burden is moderate. MIT licensing reduces subscription pressure, but
       GitLab Community Edition still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_gitlab_community_edition_overview_2026_06
+        claim: "GitLab Community Edition uses MIT licensing, reducing subscription cost, though self-hosting, patching, backup, and support require operator time."
+        checked_at: 2026-06-30

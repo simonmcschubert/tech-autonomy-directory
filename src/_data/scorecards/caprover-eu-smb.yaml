@@ -19,12 +19,22 @@ scores:
       CapRover scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_caprover_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       CapRover has usable agent readiness for prepare infrastructure changes and run checks because the
       reviewed action surface is partial API, partial webhook support, no permission controls, and automation surfaces:
       api, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_caprover_overview_2026_06
+        claim: "Automation surfaces are API and webhooks, both partial; no permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 1
     reason: >-
@@ -68,6 +78,11 @@ scores:
       lock-in: CapRover wraps standard Docker and nginx, so apps keep running if you remove it. Config exports
       via backup.tar; but image and volume data must be handled separately (registry or manual migration), and
       there is no managed-cloud recovery guarantee because there is no managed cloud.
+    confidence: high
+    evidence:
+      - source_id: source_caprover_overview_2026_06
+        claim: "Wraps standard Docker and nginx; config exports via backup.tar, but image and volume data must be handled separately (registry or manual migration)."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-

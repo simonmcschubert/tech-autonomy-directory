@@ -20,12 +20,22 @@ scores:
       Element / Matrix scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_element_matrix_overview_2026_06
+        claim: "Self-hosting Element / Matrix can keep data on buyer-controlled infrastructure; a public DPA and subprocessor list still matter for any managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Element / Matrix has strong agent readiness for route messages and summarize conversations because the
       reviewed action surface is strong API, partial webhook support, partial permission controls, and automation surfaces:
       api, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_element_matrix_overview_2026_06
+        claim: "Element / Matrix exposes a strong API with partial webhook support as automation surfaces."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -71,8 +81,19 @@ scores:
       configuration are portable between Synapse deployments and hosts; the Client-Server API allows
       programmatic data access. Recovery on self-hosted deployments is your responsibility and depends on
       tested database and media backups.
+    confidence: high
+    evidence:
+      - source_id: source_element_matrix_overview_2026_06
+        claim: "Matrix is an open federated protocol; the PostgreSQL homeserver database, media store, and config are portable between Synapse hosts, and the Client-Server API enables programmatic data access."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Element / Matrix cost burden is moderate. AGPL-3.0-only licensing reduces subscription pressure, but
       Element / Matrix still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_element_matrix_overview_2026_06
+        claim: "Element / Matrix is licensed AGPL-3.0-only, reducing subscription pressure while leaving self-hosting operational costs."
+        checked_at: 2026-06-30

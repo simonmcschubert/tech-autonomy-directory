@@ -18,12 +18,22 @@ scores:
       Authentik scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_authentik_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Authentik has strong agent readiness for prepare access changes and review groups because the reviewed
       action surface is strong API, strong webhook support, strong permission controls, and automation surfaces: api,
       webhooks, terraform.
+    confidence: medium
+    evidence:
+      - source_id: source_authentik_overview_2026_06
+        claim: "Authentik exposes automation surfaces: API, webhooks, and Terraform support."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -67,8 +77,19 @@ scores:
       blueprints give a diff-able, declarative export of flows, policies, and providers; PostgreSQL holds the
       durable state and restores with standard pg_restore. Migration is well-supported in principle, but a
       clean restore must be rehearsed because media files and certificates live outside the database dump.
+    confidence: medium
+    evidence:
+      - source_id: source_authentik_overview_2026_06
+        claim: "YAML blueprints give a declarative export of flows, policies, and providers; PostgreSQL state restores via standard pg_restore, but media files and certificates live outside the dump so a clean restore must be rehearsed."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Authentik cost burden is moderate. MIT licensing reduces subscription pressure, but Authentik still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_authentik_overview_2026_06
+        claim: "Authentik uses MIT licensing, reducing subscription pressure; self-hosting still costs operator time for hosting, patching, and backup."
+        checked_at: 2026-06-30

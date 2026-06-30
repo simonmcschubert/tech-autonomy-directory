@@ -23,12 +23,22 @@ scores:
       the security page, so confirm regional storage for your account. Cross-border transfers rely on EU SCCs
       and EU-US Data Privacy Framework self-certification per the vendor. Evidence: DPA available on request
       and no public subprocessor list found. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_guru_overview_2026_06
+        claim: "Content stored in AWS with disaster-recovery backups copied to a separate region; no documented EU-only data region. Cross-border transfers rely on EU SCCs and EU-US DPF self-certification. DPA on request; no public subprocessor list."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 4
     reason: >-
       Guru has strong agent readiness for draft pages and update knowledge records because the reviewed action
       surface is partial API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks,
       mcp.
+    confidence: medium
+    evidence:
+      - source_id: source_guru_overview_2026_06
+        claim: "Guru exposes a partial API, strong webhook support, partial permission controls, and an MCP automation surface."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -46,6 +56,11 @@ scores:
       Guru recovery is usable because a basic export path and partial backup/recovery signals sit behind this
       note: Card-based content is reachable through the REST API; bulk export and full workspace portability
       are not clearly documented, so confirm before relying on it.
+    confidence: medium
+    evidence:
+      - source_id: source_guru_overview_2026_06
+        claim: "Card-based content is reachable through the REST API; bulk export and full workspace portability are not clearly documented."
+        checked_at: 2026-06-29
   modern_ui:
     value: 4
     reason: 'Guru UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: established.'
@@ -69,8 +84,19 @@ scores:
       Guru lock-in risk is high. Basic export path helps, but migration still depends on: Cards and
       collections come out through the API, but verification rules, board structure, and AI Agent Center
       configuration are platform-bound and would need rebuilding on another system.
+    confidence: medium
+    evidence:
+      - source_id: source_guru_overview_2026_06
+        claim: "Cards and collections export via the API, but verification rules, board structure, and AI Agent Center config are platform-bound and must be rebuilt elsewhere."
+        checked_at: 2026-06-29
   costs:
     value: 4
     reason: >-
       Guru cost burden is high. Guru is proprietary SaaS, so the cost score reflects seats, tiers, add-ons,
       and the admin time needed to keep usage under control.
+
+    confidence: medium
+    evidence:
+      - source_id: source_guru_overview_2026_06
+        claim: "Guru is proprietary SaaS priced on seats, tiers, and add-ons."
+        checked_at: 2026-06-29

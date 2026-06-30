@@ -19,12 +19,22 @@ scores:
       Flowise scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and unclear subprocessor status still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_flowise_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and subprocessor status unclear for any managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Flowise has strong agent readiness for prepare model or agent workflows and summarize runs because the
       reviewed action surface is strong API, partial webhook support, partial permission controls, and automation surfaces:
       api, webhooks, mcp.
+    confidence: medium
+    evidence:
+      - source_id: source_flowise_overview_2026_06
+        claim: "Flowise exposes a strong API with partial webhook support and MCP automation surfaces, plus partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -70,8 +80,19 @@ scores:
       backed up and restored conventionally; however, secrets/credentials are encrypted and tied to an
       encryption key, and custom-tool code plus external vector stores must be migrated separately, so
       portability is good for logic but partial for a full working environment.
+    confidence: medium
+    evidence:
+      - source_id: source_flowise_overview_2026_06
+        claim: "Flow definitions export/import as JSON; self-hosted Postgres/MySQL backs up conventionally, but encrypted secrets tied to a key and custom tools migrate separately."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Flowise cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Flowise still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_flowise_overview_2026_06
+        claim: "Flowise is licensed under Apache-2.0, reducing subscription pressure, though self-hosting still incurs operator time for hosting, patching, and backup."
+        checked_at: 2026-06-30

@@ -25,6 +25,11 @@ scores:
       Cube has strong agent readiness for refresh dashboards and run saved queries because the reviewed action
       surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api, mcp,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_cube_overview_2026_06
+        claim: "Cube exposes a strong API, MCP, and partial webhook support, plus permission controls for automation."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +73,19 @@ scores:
       model lives as version-controlled code (YAML/JS) in your own Git repo, so the high-value configuration
       is fully portable and recoverable. Cube does not store source data; it queries your warehouse. For Cube
       Cloud, confirm pre-aggregation/cache backup and tenant restore procedures.
+    confidence: high
+    evidence:
+      - source_id: source_cube_overview_2026_06
+        claim: "Semantic data model lives as version-controlled YAML/JS in your own Git repo; Cube does not store source data, querying your warehouse instead."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Cube cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Cube still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_cube_overview_2026_06
+        claim: "Cube is licensed under Apache-2.0, reducing subscription pressure; operator time for hosting, patching, backup, and support remains."
+        checked_at: 2026-06-30

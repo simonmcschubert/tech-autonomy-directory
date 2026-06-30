@@ -19,12 +19,22 @@ scores:
       Baserow scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. DPA available on request and no public subprocessor list found still matter for any
       managed service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_baserow_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; DPA available on request; no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Baserow has strong agent readiness for update internal records and trigger admin workflows because the
       reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
       api, webhooks, mcp.
+    confidence: high
+    evidence:
+      - source_id: source_baserow_overview_2026_06
+        claim: "Baserow exposes automation surfaces: API, webhooks, and MCP, with partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -66,8 +76,19 @@ scores:
       a full REST API and (when self-hosted) direct Postgres access make data portable; Baserow Cloud states
       regular backups with point-in-time recovery and encryption at rest, but does not publish customer-facing
       restore RPO/RTO guarantees, so confirm on plan or own backups when self-hosting.
+    confidence: medium
+    evidence:
+      - source_id: source_baserow_overview_2026_06
+        claim: "CSV export plus full REST API and (self-hosted) direct Postgres access; Baserow Cloud offers backups with point-in-time recovery and encryption at rest but no published RPO/RTO."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Baserow cost burden is moderate. MIT licensing reduces subscription pressure, but Baserow still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_baserow_overview_2026_06
+        claim: "Baserow is MIT-licensed, reducing subscription pressure, though self-hosting still costs operator time."
+        checked_at: 2026-06-30

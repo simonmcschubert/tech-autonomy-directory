@@ -18,12 +18,22 @@ scores:
       Focalboard scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_focalboard_overview_2026_06
+        claim: "Self-hosting can keep Focalboard data on buyer-controlled infrastructure; no public DPA and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 2
     reason: >-
       Focalboard has limited agent readiness for create tasks and move work between statuses because the
       reviewed action surface is partial API, partial webhook support, partial permission controls, and automation surfaces:
       api, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_focalboard_overview_2026_06
+        claim: "Focalboard offers partial API and partial webhook support as automation surfaces."
+        checked_at: 2026-06-29
   agent_governance:
     value: 2
     reason: >-
@@ -63,8 +73,19 @@ scores:
       Focalboard lock-in risk is low. Basic export path helps, but migration still depends on: Boards export
       as a portable archive and CSV; backup and restore depend entirely on the self-hosted database and file
       store the operator runs. No vendor-managed backup exists.
+    confidence: high
+    evidence:
+      - source_id: source_focalboard_overview_2026_06
+        claim: "Boards export as a portable archive and CSV; backup and restore depend on the operator's self-hosted database and file store, with no vendor-managed backup."
+        checked_at: 2026-06-29
   costs:
     value: 1
     reason: >-
       Focalboard cost burden is very low. MIT licensing reduces subscription pressure, but Focalboard still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_focalboard_overview_2026_06
+        claim: "Focalboard uses MIT licensing, which reduces subscription pressure."
+        checked_at: 2026-06-29

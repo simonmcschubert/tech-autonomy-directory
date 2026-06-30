@@ -19,12 +19,22 @@ scores:
       EspoCRM scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_espocrm_overview_2026_06
+        claim: "Self-hosting EspoCRM can keep data on buyer-controlled infrastructure; a public DPA and public subprocessor list still matter for any managed service."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       EspoCRM has usable agent readiness for create or update contacts and change deals because the reviewed
       action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_espocrm_overview_2026_06
+        claim: "EspoCRM provides documented API and webhooks as automation surfaces, with partial API and partial webhook support."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -63,8 +73,19 @@ scores:
     reason: >-
       EspoCRM lock-in risk is low. Standard export depth helps, but migration still depends on: self-hosted
       database control helps, but custom modules and extensions can make migration harder.
+    confidence: medium
+    evidence:
+      - source_id: source_espocrm_overview_2026_06
+        claim: "EspoCRM offers standard export depth and self-hosted database control, though custom modules and extensions can complicate migration."
+        checked_at: 2026-06-29
   costs:
     value: 2
     reason: >-
       EspoCRM cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but EspoCRM still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_espocrm_overview_2026_06
+        claim: "EspoCRM is licensed AGPL-3.0-only, reducing subscription cost pressure."
+        checked_at: 2026-06-29

@@ -21,12 +21,22 @@ scores:
       (Netherlands) and plugin infrastructure in Frankfurt (Germany), both on DigitalOcean. Relay servers
       outside the EU store only connection logs. Evidence: public DPA and public subprocessor list. This is
       not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_crisp_overview_2026_06
+        claim: "Crisp (Crisp IM SARL, France) hosts all data in the EU (Amsterdam, Frankfurt on DigitalOcean); non-EU relay servers store only connection logs. Public DPA and subprocessor list exist."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Crisp has strong agent readiness for triage tickets and draft replies because the reviewed action
       surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks,
       mcp.
+    confidence: high
+    evidence:
+      - source_id: source_crisp_overview_2026_06
+        claim: "Crisp provides a documented API, webhook support, and an MCP integration surface."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       Crisp lock-in risk is high. Standard export depth helps, but migration still depends on: CSV contact
       export plus a full REST API make data portable, but there is no self-service full-account export or
       restore; recovery of deleted conversations and version history is not publicly documented.
+    confidence: medium
+    evidence:
+      - source_id: source_crisp_overview_2026_06
+        claim: "Crisp offers CSV contact export and a full REST API, but no self-service full-account export or restore."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Crisp cost burden is moderate. Crisp is proprietary SaaS, so the cost score reflects seats, tiers,
       add-ons, and the admin time needed to keep usage under control.
+
+    confidence: high
+    evidence:
+      - source_id: source_crisp_overview_2026_06
+        claim: "Crisp is proprietary SaaS priced by seats, tiers, and add-ons."
+        checked_at: 2026-06-30

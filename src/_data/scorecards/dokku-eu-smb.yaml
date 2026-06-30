@@ -19,12 +19,22 @@ scores:
       Dokku scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_dokku_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Dokku has usable agent readiness for prepare infrastructure changes and run checks because the reviewed
       action surface is partial API, no webhook support, partial permission controls, and automation surfaces: cli, ssh,
       rest_api.
+    confidence: medium
+    evidence:
+      - source_id: source_dokku_overview_2026_06
+        claim: "Dokku exposes a partial API with no webhook support; automation surfaces are CLI, SSH, and REST API."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -70,8 +80,19 @@ scores:
       per-plugin export/import, so workloads are portable. But restore is manual (rebuild apps, re-run plugin
       hooks, restart datastores), point-in-time service backups may be partially written, and tar/image-based
       apps may need redeployment from source.
+    confidence: medium
+    evidence:
+      - source_id: source_dokku_overview_2026_06
+        claim: "Apps are standard Git repos plus Docker images/Dockerfiles, and config/datastores are exportable via tar and per-plugin export/import."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Dokku cost burden is very low. MIT licensing reduces subscription pressure, but Dokku still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_dokku_overview_2026_06
+        claim: "Dokku is MIT-licensed, which reduces subscription pressure."
+        checked_at: 2026-06-30

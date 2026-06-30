@@ -25,6 +25,11 @@ scores:
       Docker has strong agent readiness for prepare infrastructure changes and run checks because the reviewed
       action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
       webhooks, cli.
+    confidence: medium
+    evidence:
+      - source_id: source_docker_overview_2026_06
+        claim: "Docker exposes automation surfaces: API, webhooks, and CLI, with partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +73,19 @@ scores:
       Dockerfiles, and Compose files are open, standardized, and portable across registries and runtimes, so
       engine-level lock-in is low. Persistent state lives in volumes you must back up yourself; restore
       depends on your own backup discipline, not a Docker-provided recovery guarantee.
+    confidence: high
+    evidence:
+      - source_id: source_docker_overview_2026_06
+        claim: "OCI images, Dockerfiles, and Compose files are open, standardized, and portable across registries and runtimes; volume state requires self-managed backups."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Docker cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Docker still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_docker_overview_2026_06
+        claim: "Docker is licensed under Apache-2.0, reducing subscription pressure; operating costs are operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

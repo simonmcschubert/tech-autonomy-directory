@@ -19,12 +19,22 @@ scores:
       AnythingLLM scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and unclear subprocessor status still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_anythingllm_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and subprocessor status unclear for any managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       AnythingLLM has usable agent readiness for prepare model or agent workflows and summarize runs because
       the reviewed action surface is strong API, partial webhook support, partial permission controls, and automation
       surfaces: api, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_anythingllm_overview_2026_06
+        claim: "AnythingLLM exposes a strong API with partial webhook support and partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       Workspaces, documents, and vectors are reachable through the developer API, and self-hosted data sits in
       a local database and storage volume you can back up directly. No native one-click full-account export;
       migration depends on the API, the vector DB choice, and any custom agent skills or MCP wiring.
+    confidence: medium
+    evidence:
+      - source_id: source_anythingllm_overview_2026_06
+        claim: "Workspaces, documents, and vectors reachable via developer API; self-hosted data in local database/storage backable directly; no native one-click full-account export."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       AnythingLLM cost burden is low. MIT licensing reduces subscription pressure, but AnythingLLM still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_anythingllm_overview_2026_06
+        claim: "AnythingLLM uses MIT licensing, reducing subscription pressure; operator time still needed for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

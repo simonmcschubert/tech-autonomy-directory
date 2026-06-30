@@ -22,11 +22,21 @@ scores:
       Illinois). Data-region signal: Cloud-only and US-hosted; the published Basecamp subprocessor list shows
       all subprocessors located in the United States, with no EU data region option documented. Evidence:
       public DPA and public subprocessor list. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_basecamp_overview_2026_06
+        claim: "US vendor (37signals LLC, Chicago, Illinois); cloud-only and US-hosted; all listed subprocessors are in the US with no documented EU data region. Public DPA and subprocessor list exist."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Basecamp has usable agent readiness for create tasks and move work between statuses because the reviewed
       action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_basecamp_overview_2026_06
+        claim: "Basecamp offers partial API and partial webhook support, with partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -44,6 +54,11 @@ scores:
       Basecamp recovery is usable because a basic export path and partial backup/recovery signals sit behind
       this note: Account-level export is supported and the API can pull data; confirm format and completeness
       before migration.
+    confidence: medium
+    evidence:
+      - source_id: source_basecamp_overview_2026_06
+        claim: "Account-level export is supported and the API can pull data; export format and completeness are unconfirmed."
+        checked_at: 2026-06-29
   modern_ui:
     value: 4
     reason: >-
@@ -69,8 +84,19 @@ scores:
       Basecamp lock-in risk is moderate. Basic export path helps, but migration still depends on: Account
       export plus API access exist, but project structure, message threads, and to-dos do not map cleanly into
       other tools, so a migration is largely a manual rebuild.
+    confidence: medium
+    evidence:
+      - source_id: source_basecamp_overview_2026_06
+        claim: "Account export and API access exist, but project structure, message threads, and to-dos do not map cleanly into other tools."
+        checked_at: 2026-06-29
   costs:
     value: 2
     reason: >-
       Basecamp cost burden is low. Basecamp is proprietary SaaS, so the cost score reflects seats, tiers,
       add-ons, and the admin time needed to keep usage under control.
+
+    confidence: high
+    evidence:
+      - source_id: source_basecamp_overview_2026_06
+        claim: "Basecamp is proprietary SaaS, priced via seats, tiers, and add-ons."
+        checked_at: 2026-06-29

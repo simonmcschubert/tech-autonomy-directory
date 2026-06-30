@@ -19,12 +19,22 @@ scores:
       Authelia scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_authelia_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 2
     reason: >-
       Authelia has limited agent readiness for prepare access changes and review groups because the reviewed
       action surface is partial API, no webhook support, strong permission controls, and automation surfaces: api, cli,
       config_as_code.
+    confidence: medium
+    evidence:
+      - source_id: source_authelia_overview_2026_06
+        claim: "Automation surfaces are partial API, CLI, and config-as-code, with no webhook support."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -69,8 +79,19 @@ scores:
       (SQLite/MySQL/PostgreSQL) with sensitive fields encrypted via AES-GCM-256; portability is excellent
       because everything is yours, but backup/restore is entirely operator-owned and must be tested, including
       the encryption key and any LDAP/AD directory it depends on.
+    confidence: high
+    evidence:
+      - source_id: source_authelia_overview_2026_06
+        claim: "Config is declarative YAML; auth state is in standard SQL (SQLite/MySQL/PostgreSQL) with AES-GCM-256 encrypted fields; backup/restore is operator-owned."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Authelia cost burden is very low. Apache-2.0 licensing reduces subscription pressure, but Authelia still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_authelia_overview_2026_06
+        claim: "Authelia is licensed under Apache-2.0, reducing subscription pressure; operating costs are hosting, patching, backup, and support."
+        checked_at: 2026-06-30

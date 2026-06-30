@@ -19,12 +19,22 @@ scores:
       Evidence scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_evidence_overview_2026_06
+        claim: "Self-hosting Evidence can keep data on buyer-controlled infrastructure, but no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Evidence has usable agent readiness for refresh dashboards and run saved queries because the reviewed
       action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api, cli,
       git.
+    confidence: medium
+    evidence:
+      - source_id: source_evidence_overview_2026_06
+        claim: "Evidence offers a partial API, no webhook support, and automation surfaces via API, CLI, and Git."
+        checked_at: 2026-06-30
   agent_governance:
     value: 2
     reason: >-
@@ -69,8 +79,19 @@ scores:
       source control; the data lives in your warehouse, and the Parquet cache is regenerated from `npm run
       sources`. Recovery is essentially redeploy-from-Git, which is a genuinely strong rollback story for
       self-hosting.
+    confidence: high
+    evidence:
+      - source_id: source_evidence_overview_2026_06
+        claim: "Reports are version-controlled Markdown plus SQL in Git; data lives in your warehouse and the Parquet cache regenerates from npm run sources."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Evidence cost burden is very low. MIT licensing reduces subscription pressure, but Evidence still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_evidence_overview_2026_06
+        claim: "Evidence is MIT-licensed, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

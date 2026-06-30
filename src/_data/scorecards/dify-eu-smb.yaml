@@ -19,12 +19,22 @@ scores:
       Dify scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. DPA available on request and unclear subprocessor status still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_dify_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; DPA available on request, but subprocessor status for managed service is unclear."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Dify has strong agent readiness for prepare model or agent workflows and summarize runs because the
       reviewed action surface is strong API, partial webhook support, partial permission controls, and automation surfaces:
       api, webhooks, mcp.
+    confidence: medium
+    evidence:
+      - source_id: source_dify_overview_2026_06
+        claim: "Dify exposes automation surfaces including a strong API, partial webhook support, MCP, and partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -66,8 +76,19 @@ scores:
       export/import (per app, plus console-API bulk download) makes app and workflow configuration portable
       across workspaces; data, vector stores, and logs depend on the underlying database and object store you
       control when self-hosting, with no documented one-click full-tenant export on Cloud.
+    confidence: medium
+    evidence:
+      - source_id: source_dify_overview_2026_06
+        claim: "DSL YAML export/import per app plus console-API bulk download; no documented one-click full-tenant export on Cloud."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Dify cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Dify still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_dify_overview_2026_06
+        claim: "Dify is licensed under Apache-2.0, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

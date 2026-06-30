@@ -18,11 +18,21 @@ scores:
       DokuWiki scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_dokuwiki_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 2
     reason: >-
       DokuWiki has limited agent readiness for draft pages and update knowledge records because the reviewed
       action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_dokuwiki_overview_2026_06
+        claim: "Reviewed action surface is a partial API with no webhook support and partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 2
     reason: >-
@@ -64,8 +74,19 @@ scores:
       stored as plain UTF-8 text files in a flat-file structure with no database, so content and configuration
       move with a simple file copy; built-in per-page revision history aids rollback, but off-host backup and
       restore testing are buyer-owned.
+    confidence: high
+    evidence:
+      - source_id: source_dokuwiki_overview_2026_06
+        claim: "Pages stored as plain UTF-8 text files in a flat-file structure with no database; built-in per-page revision history aids rollback."
+        checked_at: 2026-06-29
   costs:
     value: 1
     reason: >-
       DokuWiki cost burden is very low. GPL-2.0-only licensing reduces subscription pressure, but DokuWiki
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_dokuwiki_overview_2026_06
+        claim: "DokuWiki is licensed GPL-2.0-only, reducing subscription pressure; operator time remains for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

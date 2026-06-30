@@ -25,6 +25,11 @@ scores:
       Apache Superset has strong agent readiness for refresh dashboards and run saved queries because the
       reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
       api, webhooks, mcp.
+    confidence: medium
+    evidence:
+      - source_id: source_apache_superset_overview_2026_06
+        claim: "Provides a REST API and partial webhook support, with automation surfaces spanning api, webhooks, and mcp."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -69,8 +74,19 @@ scores:
       definitions portable; underlying data lives in your connected databases, not Superset. Self-hosting puts
       backup and restore on you; Preset Cloud runs on AWS with SOC 2 Type 2 attestation but does not publish
       customer-facing restore RPO/RTO guarantees.
+    confidence: medium
+    evidence:
+      - source_id: source_apache_superset_overview_2026_06
+        claim: "Full ZIP/YAML export of dashboards, charts, datasets, and database connections via UI and REST API; Preset Cloud on AWS with SOC 2 Type 2 but no published RPO/RTO."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Apache Superset cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Apache
       Superset still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_apache_superset_overview_2026_06
+        claim: "Apache Superset is licensed under Apache-2.0, which reduces subscription pressure; costs are operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30
