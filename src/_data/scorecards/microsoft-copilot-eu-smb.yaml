@@ -24,12 +24,22 @@ scores:
       routing and Anthropic models are out of scope; new tenants since March 2026 may have Flex Routing
       enabled by default, which can send data outside the EU. Evidence: public DPA and public subprocessor
       list. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_copilot_overview_2026_06
+        claim: "Microsoft 365 Copilot is an EU Data Boundary service with Advanced Data Residency/Multi-Geo commitments since 1 March 2024; a public DPA and subprocessor list exist, but worldwide-capacity routing is out of scope and Flex Routing (default on some newer tenants) can send data outside the EU."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Microsoft Copilot has strong agent readiness for draft internal content and summarize files because the
       reviewed action surface is partial API, partial webhook support, strong permission controls, and automation surfaces:
       api, graph_connectors, agents.
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_copilot_overview_2026_06
+        claim: "Microsoft Copilot offers partial API and partial webhook support, with automation surfaces including API, Graph connectors, and agents."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -75,8 +85,19 @@ scores:
       on: Portability is the Microsoft 365 portability story, not a separate Copilot one - content stays in
       Exchange, SharePoint, and OneDrive and exports through those tools. Copilot adds no proprietary store,
       but the assistant capability and configuration are not portable off Microsoft 365.
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_copilot_overview_2026_06
+        claim: "Copilot adds no proprietary store; content stays in Exchange, SharePoint, and OneDrive and exports through those Microsoft 365 tools, but assistant configuration is not portable."
+        checked_at: 2026-06-30
   costs:
     value: 4
     reason: >-
       Microsoft Copilot cost burden is high. Microsoft Copilot is proprietary SaaS, so the cost score reflects
       seats, tiers, add-ons, and the admin time needed to keep usage under control.
+
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_copilot_overview_2026_06
+        claim: "Microsoft Copilot is proprietary SaaS priced via per-seat licences, tiers, and add-ons."
+        checked_at: 2026-06-30

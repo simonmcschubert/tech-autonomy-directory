@@ -24,6 +24,11 @@ scores:
     reason: >-
       Umami has usable agent readiness for prepare reports and flag anomalous traffic because the reviewed
       action surface is strong API, no webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_umami_overview_2026_06
+        claim: "Umami has a strong REST API but no webhook support and only partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -64,8 +69,19 @@ scores:
       export and a complete REST API make data portable; cloud-to-self-host migration is a documented
       community path. Self-hosting controls backups via PostgreSQL but there is no official restore tooling,
       so restore must be tested.
+    confidence: medium
+    evidence:
+      - source_id: source_umami_overview_2026_06
+        claim: "Umami offers Cloud CSV export and a complete REST API; PostgreSQL backups exist but there is no official restore tooling."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Umami cost burden is very low. MIT licensing reduces subscription pressure, but Umami still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_umami_overview_2026_06
+        claim: "Umami is MIT-licensed, reducing subscription pressure; self-hosting still incurs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

@@ -18,11 +18,21 @@ scores:
       Modoboa scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_modoboa_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Modoboa has usable agent readiness for prepare mailbox changes and sync contacts because the reviewed
       action surface is partial API, unclear webhooks, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_modoboa_overview_2026_06
+        claim: "Reviewed action surface is a partial API with an api automation surface, unclear webhooks, and partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -64,8 +74,19 @@ scores:
       Modoboa lock-in risk is very low. Strong export depth helps, but migration still depends on: Mail lives
       in standard IMAP/Maildir formats and the REST API plus migration tools cover accounts and domains, so
       portability is high; backup location and restore procedure are entirely buyer-owned.
+    confidence: high
+    evidence:
+      - source_id: source_modoboa_overview_2026_06
+        claim: "Mail lives in standard IMAP/Maildir formats; REST API plus migration tools cover accounts and domains; backup and restore are buyer-owned."
+        checked_at: 2026-06-29
   costs:
     value: 2
     reason: >-
       Modoboa cost burden is low. ISC licensing reduces subscription pressure, but Modoboa still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_modoboa_overview_2026_06
+        claim: "Modoboa uses ISC licensing, reducing subscription pressure; operator time still required for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

@@ -19,12 +19,22 @@ scores:
       Langfuse scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_langfuse_overview_2026_06
+        claim: "Self-hosting Langfuse can keep data on buyer-controlled infrastructure; a public DPA and subprocessor list still matter for the managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 5
     reason: >-
       Langfuse has excellent agent readiness for prepare model or agent workflows and summarize runs because
       the reviewed action surface is strong API, partial webhook support, partial permission controls, and automation
       surfaces: api, webhooks, mcp.
+    confidence: medium
+    evidence:
+      - source_id: source_langfuse_overview_2026_06
+        claim: "Langfuse offers a strong API, partial webhook support, partial permission controls, and MCP automation surfaces."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -68,8 +78,19 @@ scores:
       full REST API, and typed SDKs make trace, prompt, evaluation, and dataset data portable; self-hosting
       controls backups via the underlying Postgres and ClickHouse stores, but Langfuse does not publish
       managed-cloud restore RTO/RPO guarantees on lower tiers.
+    confidence: medium
+    evidence:
+      - source_id: source_langfuse_overview_2026_06
+        claim: "Batch exports, full REST API, and typed SDKs make trace/prompt/evaluation/dataset data portable; self-hosting controls backups via Postgres and ClickHouse; no managed-cloud restore RTO/RPO on lower tiers."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Langfuse cost burden is moderate. MIT licensing reduces subscription pressure, but Langfuse still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_langfuse_overview_2026_06
+        claim: "Langfuse uses MIT licensing, reducing subscription pressure, but self-hosting costs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

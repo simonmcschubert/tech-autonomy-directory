@@ -19,12 +19,22 @@ scores:
       Kopia scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_kopia_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Kopia has usable agent readiness for check backup status and prepare restore reports because the
       reviewed action surface is partial API, no webhook support, partial permission controls, and automation surfaces:
       cli, api.
+    confidence: medium
+    evidence:
+      - source_id: source_kopia_overview_2026_06
+        claim: "Kopia exposes a partial API with no webhook support and partial permission controls; automation surfaces are CLI and API."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -69,8 +79,19 @@ scores:
       snapshot as a filesystem; consistency checks and redundant index storage aid recovery. Lock-in to the
       repository format and password is real, so keep the password recoverable and test restores on a second
       machine.
+    confidence: high
+    evidence:
+      - source_id: source_kopia_overview_2026_06
+        claim: "Backups restore as your own files in original formats via full restore, selective file restore, or mounting a snapshot as a filesystem; consistency checks and redundant index storage aid recovery."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Kopia cost burden is very low. Apache-2.0 licensing reduces subscription pressure, but Kopia still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_kopia_overview_2026_06
+        claim: "Kopia is licensed under Apache-2.0, reducing subscription pressure; cost is operator time for hosting, patching, and support."
+        checked_at: 2026-06-30

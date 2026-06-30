@@ -20,12 +20,22 @@ scores:
       Velero scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_velero_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure, but no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Velero has strong agent readiness for check backup status and prepare restore reports because the
       reviewed action surface is strong API, no webhook support, partial permission controls, and automation surfaces: api,
       cli.
+    confidence: medium
+    evidence:
+      - source_id: source_velero_overview_2026_06
+        claim: "Velero exposes an API and CLI automation surfaces with no webhook support and partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -70,8 +80,19 @@ scores:
       portable across clusters and providers by design (Velero's main use case is migration); data lands in
       standard S3-compatible storage. The main risk is restore fidelity for stateful workloads and CSI
       snapshots, so test restores on a real cluster before relying on them.
+    confidence: high
+    evidence:
+      - source_id: source_velero_overview_2026_06
+        claim: "Backups are portable across clusters and providers by design, landing in standard S3-compatible storage."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Velero cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Velero still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_velero_overview_2026_06
+        claim: "Velero is Apache-2.0 licensed, reducing subscription pressure, though self-hosting costs operator time for hosting, patching, and support."
+        checked_at: 2026-06-30

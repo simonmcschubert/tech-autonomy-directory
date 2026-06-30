@@ -18,12 +18,22 @@ scores:
       Taiga scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and subprocessor detail on request still matter for any managed service. This
       is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_taiga_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; DPA and subprocessor detail are only available on request, which matters for any managed service."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Taiga has usable agent readiness for create tasks and move work between statuses because the reviewed
       action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: high
+    evidence:
+      - source_id: source_taiga_overview_2026_06
+        claim: "Taiga provides a strong API and webhook support for automation."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -62,8 +72,19 @@ scores:
     reason: >-
       Taiga lock-in risk is low. Standard export depth helps, but migration still depends on: open-source
       control helps, but migration should test epics, stories, comments, and attachments.
+    confidence: medium
+    evidence:
+      - source_id: source_taiga_overview_2026_06
+        claim: "Taiga offers standard data export and is open-source, though migration must verify epics, stories, comments, and attachments."
+        checked_at: 2026-06-29
   costs:
     value: 2
     reason: >-
       Taiga cost burden is low. MPL-2.0 licensing reduces subscription pressure, but Taiga still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_taiga_overview_2026_06
+        claim: "Taiga is licensed under MPL-2.0, reducing subscription cost pressure."
+        checked_at: 2026-06-29

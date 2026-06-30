@@ -19,12 +19,22 @@ scores:
       Open Web Analytics scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_open_web_analytics_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 2
     reason: >-
       Open Web Analytics has limited agent readiness for prepare reports and flag anomalous traffic because
       the reviewed action surface is partial API, no webhook support, partial permission controls, and automation surfaces:
       api.
+    confidence: medium
+    evidence:
+      - source_id: source_open_web_analytics_overview_2026_06
+        claim: "Action surface is a partial API with no webhook support and partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 2
     reason: >-
@@ -67,8 +77,19 @@ scores:
       on: Data lives in a MySQL database you own, so backup/restore and export are standard database
       operations plus the JSON REST API; there is no one-click archive, and migrating config, modules, and
       custom tracking remains your responsibility.
+    confidence: high
+    evidence:
+      - source_id: source_open_web_analytics_overview_2026_06
+        claim: "Data lives in a MySQL database you own; backup/restore/export are standard database operations plus a JSON REST API; no one-click archive."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Open Web Analytics cost burden is very low. GPL-2.0-only licensing reduces subscription pressure, but
       Open Web Analytics still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_open_web_analytics_overview_2026_06
+        claim: "Licensed under GPL-2.0-only, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

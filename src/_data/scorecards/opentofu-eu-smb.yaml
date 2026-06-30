@@ -19,12 +19,22 @@ scores:
       OpenTofu scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_opentofu_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       OpenTofu has strong agent readiness for prepare infrastructure changes and run checks because the
       reviewed action surface is partial API, no webhook support, no permission controls, and automation surfaces: cli,
       api.
+    confidence: medium
+    evidence:
+      - source_id: source_opentofu_overview_2026_06
+        claim: "Automation surfaces are CLI and API, with partial API, no webhook support, and no permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -70,8 +80,19 @@ scores:
       remains broadly compatible with Terraform 1.5.x configurations. Backup and restore depend entirely on
       how you version-control config and how you snapshot/lock the state backend, both of which are the
       operator's responsibility.
+    confidence: high
+    evidence:
+      - source_id: source_opentofu_overview_2026_06
+        claim: "HCL configuration and JSON state are open, documented formats; OpenTofu remains broadly compatible with Terraform 1.5.x configurations."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       OpenTofu cost burden is very low. MPL-2.0 licensing reduces subscription pressure, but OpenTofu still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_opentofu_overview_2026_06
+        claim: "OpenTofu is licensed under MPL-2.0, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

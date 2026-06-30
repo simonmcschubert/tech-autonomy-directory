@@ -19,12 +19,22 @@ scores:
       UVdesk Community scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_uvdesk_community_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       UVdesk Community has usable agent readiness for triage tickets and draft replies because the reviewed
       action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_uvdesk_community_overview_2026_06
+        claim: "UVdesk Community offers a REST API with partial webhook support and partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -67,8 +77,19 @@ scores:
       data model (Symfony app on MySQL) plus a REST API make data extractable; there is no documented turnkey
       export/restore, so migration depends on database dumps and API scripting. Test a real
       ticket-and-attachment migration before committing.
+    confidence: medium
+    evidence:
+      - source_id: source_uvdesk_community_overview_2026_06
+        claim: "Symfony app on MySQL plus a REST API make data extractable, but there is no documented turnkey export/restore; migration relies on database dumps and API scripting."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       UVdesk Community cost burden is very low. OSL-3.0 licensing reduces subscription pressure, but UVdesk
       Community still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_uvdesk_community_overview_2026_06
+        claim: "UVdesk Community is licensed under OSL-3.0, reducing subscription pressure though it still requires operator time for hosting, patching, and backup."
+        checked_at: 2026-06-30

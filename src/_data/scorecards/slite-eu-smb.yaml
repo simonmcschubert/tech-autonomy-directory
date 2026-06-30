@@ -22,11 +22,21 @@ scores:
       source_slite_overview_2026_06). Data-region signal: Vendor materials describe EU hosting on AWS; confirm
       the exact data region and whether AI "Ask"/connected-tool processing stays in the EU for your plan.
       Evidence: DPA available on request and subprocessor detail on request. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_slite_overview_2026_06
+        claim: "Slite is a France-based vendor (HQ Paris) with EU hosting on AWS; DPA and subprocessor detail available on request."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Slite has usable agent readiness for draft pages and update knowledge records because the reviewed
       action surface is partial API, no webhook support, weak permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_slite_overview_2026_06
+        claim: "Slite offers a partial API and no webhook support."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -44,6 +54,11 @@ scores:
       Slite recovery is usable because standard export depth and partial backup/recovery signals sit behind
       this note: Documents export as Markdown and can be read or written through the public API; confirm
       whole-workspace bulk export before relying on it for migration.
+    confidence: medium
+    evidence:
+      - source_id: source_slite_overview_2026_06
+        claim: "Slite documents export as Markdown and can be read or written through the public API; whole-workspace bulk export is unconfirmed."
+        checked_at: 2026-06-29
   modern_ui:
     value: 4
     reason: 'Slite UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: niche.'
@@ -66,8 +81,19 @@ scores:
       Slite lock-in risk is high. Standard export depth helps, but migration still depends on: Per-document
       Markdown export is genuinely portable, but workspace structure, permissions, and AI configuration do not
       carry over and must be rebuilt elsewhere.
+    confidence: high
+    evidence:
+      - source_id: source_slite_overview_2026_06
+        claim: "Slite supports per-document Markdown export, but workspace structure, permissions, and AI configuration do not carry over."
+        checked_at: 2026-06-29
   costs:
     value: 3
     reason: >-
       Slite cost burden is moderate. Slite is proprietary SaaS, so the cost score reflects seats, tiers,
       add-ons, and the admin time needed to keep usage under control.
+
+    confidence: high
+    evidence:
+      - source_id: source_slite_overview_2026_06
+        claim: "Slite is proprietary SaaS, priced by seats, tiers, and add-ons."
+        checked_at: 2026-06-29

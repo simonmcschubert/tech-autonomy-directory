@@ -19,12 +19,22 @@ scores:
       k3s scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled infrastructure.
       no public DPA found and no public subprocessor list found still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_k3s_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure, but no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       k3s has strong agent readiness for prepare infrastructure changes and run checks because the reviewed
       action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_k3s_overview_2026_06
+        claim: "k3s exposes a strong API and partial webhook support, with automation surfaces: api and webhooks."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -69,8 +79,19 @@ scores:
       Kubernetes distribution, so workloads move to and from other distributions with little change. etcd
       snapshots (scheduled by default, optional S3 upload) and a documented cluster-reset restore path give a
       concrete recovery procedure.
+    confidence: high
+    evidence:
+      - source_id: source_k3s_overview_2026_06
+        claim: "Manifests, Helm charts, and kubeconfig are portable; etcd snapshots scheduled by default with optional S3 upload and a documented cluster-reset restore path."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       k3s cost burden is low. Apache-2.0 licensing reduces subscription pressure, but k3s still costs operator
       time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_k3s_overview_2026_06
+        claim: "k3s is licensed under Apache-2.0, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

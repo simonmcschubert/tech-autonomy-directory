@@ -18,12 +18,22 @@ scores:
       Wekan scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_wekan_overview_2026_06
+        claim: "Wekan can be self-hosted, keeping data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Wekan has limited agent readiness for create tasks and move work between statuses because the reviewed
       action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_wekan_overview_2026_06
+        claim: "Wekan exposes a REST API and partial webhook support as automation surfaces for agents."
+        checked_at: 2026-06-29
   agent_governance:
     value: 2
     reason: >-
@@ -64,8 +74,19 @@ scores:
       Wekan lock-in risk is very low. Standard export depth helps, but migration still depends on: Boards
       export to JSON via REST API and the board menu; full migration depends on a MongoDB dump plus
       attachments. No native CSV export. Configuration and plugins must be rebuilt by hand on a new instance.
+    confidence: high
+    evidence:
+      - source_id: source_wekan_overview_2026_06
+        claim: "Wekan boards export to JSON via REST API and board menu; full migration needs a MongoDB dump plus attachments. No native CSV export."
+        checked_at: 2026-06-29
   costs:
     value: 1
     reason: >-
       Wekan cost burden is very low. MIT licensing reduces subscription pressure, but Wekan still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_wekan_overview_2026_06
+        claim: "Wekan is MIT-licensed, reducing subscription pressure; self-hosting still requires operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

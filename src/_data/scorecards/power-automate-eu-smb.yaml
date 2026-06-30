@@ -23,12 +23,22 @@ scores:
       EU/EFTA, Customer Data and pseudonymized personal data are stored and processed in EU/EFTA data centers;
       tenant Geo is set by billing address, so confirm the environment region per account. Evidence: public
       DPA and public subprocessor list. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_power_automate_overview_2026_06
+        claim: "Covered by Microsoft EU Data Boundary; with EU/EFTA tenant Geo, Customer Data and pseudonymized personal data stored/processed in EU/EFTA data centers. Public DPA and public subprocessor list."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 4
     reason: >-
       Power Automate has strong agent readiness for trigger flows and route payloads because the reviewed
       action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
       webhooks, native_workflows.
+    confidence: medium
+    evidence:
+      - source_id: source_power_automate_overview_2026_06
+        claim: "Partial API and partial webhook support; automation surfaces include API, webhooks, and native workflows."
+        checked_at: 2026-06-29
   agent_governance:
     value: 4
     reason: >-
@@ -46,6 +56,11 @@ scores:
       Power Automate recovery is usable because a basic export path and partial backup/recovery signals sit
       behind this note: Flows live inside the Power Platform; blueprints and Dataverse data export through the
       API, but logic is platform-bound and rebuilds outside the Microsoft ecosystem.
+    confidence: medium
+    evidence:
+      - source_id: source_power_automate_overview_2026_06
+        claim: "Flow blueprints and Dataverse data export through the API, but logic is platform-bound to Power Platform."
+        checked_at: 2026-06-29
   modern_ui:
     value: 3
     reason: >-
@@ -75,3 +90,9 @@ scores:
     reason: >-
       Power Automate cost burden is high. Power Automate is proprietary SaaS, so the cost score reflects
       seats, tiers, add-ons, and the admin time needed to keep usage under control.
+
+    confidence: medium
+    evidence:
+      - source_id: source_power_automate_overview_2026_06
+        claim: "Proprietary SaaS priced by seats, tiers, and add-ons."
+        checked_at: 2026-06-29

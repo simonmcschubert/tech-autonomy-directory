@@ -24,6 +24,11 @@ scores:
     reason: >-
       Keila has usable agent readiness for prepare campaigns and segment contacts because the reviewed action
       surface is strong API, no webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_keila_overview_2026_06
+        claim: "Keila exposes a strong API with no webhook support and partial permission controls as its automation surface."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -65,8 +70,19 @@ scores:
       plus full JSON:API access make subscriber and campaign data portable; self-hosting gives Postgres-level
       backup control. Managed-cloud backup/restore guarantees are not publicly documented, so confirm RPO/RTO
       if you rely on the hosted service.
+    confidence: medium
+    evidence:
+      - source_id: source_keila_overview_2026_06
+        claim: "CSV contact export plus full JSON:API access make subscriber and campaign data portable; managed-cloud backup/restore guarantees are not publicly documented."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Keila cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but Keila still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_keila_overview_2026_06
+        claim: "Keila is licensed AGPL-3.0-only, reducing subscription pressure; operator still bears hosting, patching, backup, and support time."
+        checked_at: 2026-06-30

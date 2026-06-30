@@ -19,11 +19,21 @@ scores:
       Papercups scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_papercups_overview_2026_06
+        claim: "Papercups self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Papercups has usable agent readiness for triage tickets and draft replies because the reviewed action
       surface is partial API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_papercups_overview_2026_06
+        claim: "Papercups exposes partial API and strong webhook support as automation surfaces (api, webhooks), with partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 2
     reason: >-
@@ -65,8 +75,19 @@ scores:
       Papercups lock-in risk is low. Basic export path helps, but migration still depends on: Data lives in
       PostgreSQL, so self-hosters can back up and restore at the database level; there is no documented
       packaged export/import flow, so test a real backup-and-restore before relying on it.
+    confidence: medium
+    evidence:
+      - source_id: source_papercups_overview_2026_06
+        claim: "Papercups data lives in PostgreSQL, allowing database-level backup/restore; no documented packaged export/import flow exists."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Papercups cost burden is very low. MIT licensing reduces subscription pressure, but Papercups still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_papercups_overview_2026_06
+        claim: "Papercups uses MIT licensing, reducing subscription pressure; operator time still required for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

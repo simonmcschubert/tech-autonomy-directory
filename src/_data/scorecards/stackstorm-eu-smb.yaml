@@ -19,12 +19,22 @@ scores:
       StackStorm scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_stackstorm_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 5
     reason: >-
       StackStorm has excellent agent readiness for trigger flows and route payloads because the reviewed
       action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_stackstorm_overview_2026_06
+        claim: "StackStorm provides a strong API and webhook support, with partial permission controls; automation surfaces include api and webhooks."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -66,8 +76,19 @@ scores:
       workflows, and actions are defined as files (YAML/Python) in packs that live in version control, and
       there is a REST API, so workflow logic is portable; full recovery still depends on the buyer backing up
       the StackStorm datastore, configuration, and credentials and testing restore.
+    confidence: high
+    evidence:
+      - source_id: source_stackstorm_overview_2026_06
+        claim: "Rules, workflows, and actions are YAML/Python files in version-controlled packs, plus a REST API; full recovery needs buyer backup of datastore, config, and credentials."
+        checked_at: 2026-06-29
   costs:
     value: 3
     reason: >-
       StackStorm cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but StackStorm
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_stackstorm_overview_2026_06
+        claim: "StackStorm uses Apache-2.0 licensing, reducing subscription pressure; operator time still needed for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

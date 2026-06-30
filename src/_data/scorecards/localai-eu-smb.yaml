@@ -19,6 +19,11 @@ scores:
       LocalAI scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_localai_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
@@ -68,8 +73,19 @@ scores:
       and YAML config are plain files on disk you can copy, version, and move between hosts; the
       OpenAI-compatible API means client code can repoint to OpenAI, Anthropic, or another compatible server
       with minimal change, which limits lock-in.
+    confidence: high
+    evidence:
+      - source_id: source_localai_overview_2026_06
+        claim: "Model files and YAML config are plain files you can copy/move; OpenAI-compatible API lets clients repoint to other compatible servers."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       LocalAI cost burden is low. MIT licensing reduces subscription pressure, but LocalAI still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_localai_overview_2026_06
+        claim: "LocalAI is MIT-licensed, reducing subscription pressure, but still costs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

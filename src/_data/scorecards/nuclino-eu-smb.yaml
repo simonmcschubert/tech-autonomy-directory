@@ -22,11 +22,21 @@ scores:
       list also includes Heroku (US) and other EU/US providers, so confirm where your workspace data and
       support data are processed during diligence. Evidence: DPA available on request and public subprocessor
       list. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_nuclino_overview_2026_06
+        claim: "Primary infrastructure runs on AWS (EMEA SARL, Luxembourg) with data in Europe; subprocessor list also includes Heroku (US). DPA available on request; public subprocessor list exists."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Nuclino has usable agent readiness for draft pages and update knowledge records because the reviewed
       action surface is partial API, unclear webhooks, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_nuclino_overview_2026_06
+        claim: "Nuclino exposes a partial REST API; webhooks are unclear and permission controls are partial."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -44,6 +54,11 @@ scores:
       Nuclino recovery is usable because standard export depth and partial backup/recovery signals sit behind
       this note: Item content is exposed as CommonMark Markdown through the REST API and can be exported in
       open formats; confirm full-workspace bulk export before relying on portability.
+    confidence: medium
+    evidence:
+      - source_id: source_nuclino_overview_2026_06
+        claim: "Item content is exposed as CommonMark Markdown via the REST API and can be exported in open formats; full-workspace bulk export unconfirmed."
+        checked_at: 2026-06-29
   modern_ui:
     value: 4
     reason: 'Nuclino UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: niche.'
@@ -66,8 +81,19 @@ scores:
       Nuclino lock-in risk is high. Standard export depth helps, but migration still depends on: Markdown
       export via API and UI covers document content; page history is versioned, but verify whole-workspace
       restore and structure portability before production use.
+    confidence: medium
+    evidence:
+      - source_id: source_nuclino_overview_2026_06
+        claim: "Markdown export via API and UI covers document content; page history is versioned, but whole-workspace restore and structure portability are unverified."
+        checked_at: 2026-06-29
   costs:
     value: 3
     reason: >-
       Nuclino cost burden is moderate. Nuclino is proprietary SaaS, so the cost score reflects seats, tiers,
       add-ons, and the admin time needed to keep usage under control.
+
+    confidence: medium
+    evidence:
+      - source_id: source_nuclino_overview_2026_06
+        claim: "Nuclino is proprietary SaaS priced via seats, tiers, and add-ons."
+        checked_at: 2026-06-29

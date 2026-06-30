@@ -20,11 +20,21 @@ scores:
       Kestra scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_kestra_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 5
     reason: >-
       Kestra has excellent agent readiness for trigger flows and route payloads because the reviewed action
       surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks.
+    confidence: high
+    evidence:
+      - source_id: source_kestra_overview_2026_06
+        claim: "Kestra provides a documented API and webhook support for triggering flows and routing payloads, with partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 4
     reason: >-
@@ -70,3 +80,9 @@ scores:
     reason: >-
       Kestra cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Kestra still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_kestra_overview_2026_06
+        claim: "Kestra uses Apache-2.0 licensing, reducing subscription pressure, though self-hosting still costs operator time."
+        checked_at: 2026-06-29

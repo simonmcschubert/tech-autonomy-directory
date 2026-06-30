@@ -18,12 +18,22 @@ scores:
       iRedMail scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_iredmail_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 2
     reason: >-
       iRedMail has limited agent readiness for prepare mailbox changes and sync contacts because the reviewed
       action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_iredmail_overview_2026_06
+        claim: "Automation surfaces are API and webhooks, but support is partial: partial API, partial webhook support, partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -66,8 +76,19 @@ scores:
       Underlying components (Postfix, Dovecot, MySQL/MariaDB/PostgreSQL or OpenLDAP, Roundcube) are standard
       and portable; mailboxes and accounts move with normal mail-migration tooling, which keeps lock-in low.
       Backup and restore are the buyer's responsibility.
+    confidence: high
+    evidence:
+      - source_id: source_iredmail_overview_2026_06
+        claim: "Components (Postfix, Dovecot, MySQL/MariaDB/PostgreSQL or OpenLDAP, Roundcube) are standard; mailboxes and accounts move with normal mail-migration tooling. Backup/restore is buyer's responsibility."
+        checked_at: 2026-06-29
   costs:
     value: 2
     reason: >-
       iRedMail cost burden is low. GPL-3.0-only licensing reduces subscription pressure, but iRedMail still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_iredmail_overview_2026_06
+        claim: "iRedMail is licensed under GPL-3.0-only, reducing subscription pressure; operator time for hosting, patching, backup, and support remains."
+        checked_at: 2026-06-29

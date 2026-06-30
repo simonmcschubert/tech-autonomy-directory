@@ -19,12 +19,22 @@ scores:
       PostHog scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_posthog_overview_2026_06
+        claim: "Self-hosting PostHog can keep data on buyer-controlled infrastructure; a public DPA and subprocessor list still matter for the managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 5
     reason: >-
       PostHog has excellent agent readiness for prepare reports and flag anomalous traffic because the
       reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
       api, webhooks, mcp.
+    confidence: high
+    evidence:
+      - source_id: source_posthog_overview_2026_06
+        claim: "PostHog provides documented API, webhook support, and MCP automation surfaces."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -67,8 +77,19 @@ scores:
       exports (S3, Postgres, BigQuery, Snowflake), the query API, and CSV insight exports make event and
       person data portable; dashboards and config are less cleanly portable. Self-hosting controls backups,
       but managed-cloud restore guarantees are not separately published.
+    confidence: medium
+    evidence:
+      - source_id: source_posthog_overview_2026_06
+        claim: "Batch exports (S3, Postgres, BigQuery, Snowflake), query API, and CSV insight exports enable data portability; managed-cloud restore guarantees not published."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       PostHog cost burden is moderate. MIT licensing reduces subscription pressure, but PostHog still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_posthog_overview_2026_06
+        claim: "PostHog uses MIT licensing, which reduces subscription pressure but adds operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

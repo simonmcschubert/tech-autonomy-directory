@@ -19,11 +19,21 @@ scores:
       osTicket scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_osticket_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       osTicket has usable agent readiness for triage tickets and draft replies because the reviewed action
       surface is partial API, no webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_osticket_overview_2026_06
+        claim: "osTicket offers a partial API with no webhook support and partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -67,8 +77,19 @@ scores:
       portable via CSV exports and full MySQL dumps; restore is a standard database restore. Migration
       friction comes from custom fields, plugins, attachments stored on disk, and configuration that does not
       travel in a CSV. Test a real dump-and-restore before relying on it.
+    confidence: medium
+    evidence:
+      - source_id: source_osticket_overview_2026_06
+        claim: "Data is portable via CSV exports and full MySQL dumps; restore is a standard database restore, though custom fields, plugins, on-disk attachments, and configuration may not travel cleanly, so test a real dump-and-restore."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       osTicket cost burden is very low. GPL-2.0-only licensing reduces subscription pressure, but osTicket
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_osticket_overview_2026_06
+        claim: "osTicket is licensed GPL-2.0-only, reducing subscription pressure; operator time is still needed for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

@@ -23,12 +23,22 @@ scores:
       tenants are out of scope and limited transfers outside the boundary still occur, so confirm tenant
       region and Multi-Geo status for your account. Evidence: public DPA and public subprocessor list. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_365_overview_2026_06
+        claim: "EU/EFTA sign-up tenants are in scope for the EU Data Boundary, storing/processing Customer Data inside EU/EFTA; Multi-Geo tenants out of scope. Public DPA and subprocessor list exist."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 4
     reason: >-
       Microsoft 365 has strong agent readiness for prepare documents and move files because the reviewed
       action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_365_overview_2026_06
+        claim: "Microsoft 365 offers a documented API with partial webhook support and permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 4
     reason: >-
@@ -46,6 +56,11 @@ scores:
       Microsoft 365 recovery is usable because standard export depth and partial backup/recovery signals sit
       behind this note: Microsoft 365 admin and Graph APIs support export; identity and compliance structure
       need migration planning.
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_365_overview_2026_06
+        claim: "Microsoft 365 admin and Microsoft Graph APIs support data export; backup/recovery signals are partial."
+        checked_at: 2026-06-29
   modern_ui:
     value: 4
     reason: >-
@@ -71,8 +86,19 @@ scores:
       Mail, files, calendars, and directory data are reachable via the Microsoft Graph API and admin export
       tools, but identity, security policy, and compliance configuration are Microsoft-specific and must be
       rebuilt on migration.
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_365_overview_2026_06
+        claim: "Mail, files, calendars, and directory data are reachable via Microsoft Graph API and admin export tools, but identity, security, and compliance config are Microsoft-specific."
+        checked_at: 2026-06-29
   costs:
     value: 4
     reason: >-
       Microsoft 365 cost burden is high. Microsoft 365 is proprietary SaaS, so the cost score reflects seats,
       tiers, add-ons, and the admin time needed to keep usage under control.
+
+    confidence: medium
+    evidence:
+      - source_id: source_microsoft_365_overview_2026_06
+        claim: "Microsoft 365 is proprietary SaaS priced on seats, tiers, and add-ons."
+        checked_at: 2026-06-29

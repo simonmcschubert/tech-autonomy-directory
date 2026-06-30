@@ -19,12 +19,22 @@ scores:
       Redash scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_redash_overview_2026_06
+        claim: "Self-hosting Redash can keep data on buyer-controlled infrastructure, but no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Redash has usable agent readiness for refresh dashboards and run saved queries because the reviewed
       action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_redash_overview_2026_06
+        claim: "Redash exposes a strong API with partial webhook support and partial permission controls for automation."
+        checked_at: 2026-06-30
   agent_governance:
     value: 2
     reason: >-
@@ -68,8 +78,19 @@ scores:
       results export as CSV/TSV/Excel and via the REST API, and the PostgreSQL metadata store is yours to back
       up, but there is no first-class workspace export/import; migrating dashboards between instances relies
       on the API or database-level copies. Recovery quality depends entirely on your own backup discipline.
+    confidence: medium
+    evidence:
+      - source_id: source_redash_overview_2026_06
+        claim: "Query results export as CSV/TSV/Excel and via the REST API; the PostgreSQL metadata store is yours to back up, but no first-class workspace export/import exists."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Redash cost burden is very low. BSD-2-Clause licensing reduces subscription pressure, but Redash still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_redash_overview_2026_06
+        claim: "Redash uses BSD-2-Clause licensing, reducing subscription pressure, though self-hosting still costs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

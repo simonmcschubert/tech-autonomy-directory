@@ -18,12 +18,22 @@ scores:
       Kanboard scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_kanboard_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Kanboard has usable agent readiness for create tasks and move work between statuses because the reviewed
       action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: high
+    evidence:
+      - source_id: source_kanboard_overview_2026_06
+        claim: "Kanboard provides a documented API and webhook support as automation surfaces, with partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -63,8 +73,19 @@ scores:
       Kanboard lock-in risk is very low. Standard export depth helps, but migration still depends on: Tasks
       and boards export via CSV and the JSON-RPC API; configuration and full data live in your database, so
       backup/restore quality is whatever your operations discipline provides.
+    confidence: high
+    evidence:
+      - source_id: source_kanboard_overview_2026_06
+        claim: "Tasks and boards export via CSV and the JSON-RPC API; configuration and full data live in your database."
+        checked_at: 2026-06-29
   costs:
     value: 1
     reason: >-
       Kanboard cost burden is very low. MIT licensing reduces subscription pressure, but Kanboard still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_kanboard_overview_2026_06
+        claim: "Kanboard uses MIT licensing, reducing subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

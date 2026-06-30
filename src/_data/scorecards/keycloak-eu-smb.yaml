@@ -19,12 +19,22 @@ scores:
       Keycloak scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_keycloak_overview_2026_06
+        claim: "Self-hosting Keycloak can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Keycloak has strong agent readiness for prepare access changes and review groups because the reviewed
       action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_keycloak_overview_2026_06
+        claim: "Keycloak exposes a strong API as an automation surface for access changes and group review."
+        checked_at: 2026-06-30
   agent_governance:
     value: 5
     reason: >-
@@ -68,8 +78,19 @@ scores:
       exports to JSON via CLI and REST give strong configuration portability; full recovery depends on backing
       up and restoring the external database yourself, plus any custom themes, SPIs, and provider config. Test
       a real realm import including users before trusting it.
+    confidence: high
+    evidence:
+      - source_id: source_keycloak_overview_2026_06
+        claim: "Keycloak exports realm/config to JSON via CLI and REST; full recovery requires self-backing-up the external database plus custom themes, SPIs, and provider config."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Keycloak cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Keycloak still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_keycloak_overview_2026_06
+        claim: "Keycloak is licensed under Apache-2.0, reducing subscription pressure; operator time for hosting, patching, backup, and support remains."
+        checked_at: 2026-06-30

@@ -19,12 +19,22 @@ scores:
       Rclone scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_rclone_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Rclone has usable agent readiness for check backup status and prepare restore reports because the
       reviewed action surface is partial API, no webhook support, partial permission controls, and automation surfaces:
       api, cli.
+    confidence: medium
+    evidence:
+      - source_id: source_rclone_overview_2026_06
+        claim: "Rclone offers a partial API, no webhook support, partial permission controls, with api and cli automation surfaces."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       plain-text/portable. Restore is the inverse copy/sync operation, but Rclone is a transport tool, not a
       versioned backup system; point-in-time recovery requires --backup-dir, backend versioning, or pairing
       with a backup tool like Restic.
+    confidence: high
+    evidence:
+      - source_id: source_rclone_overview_2026_06
+        claim: "Files are written in native format on the backend and rclone.conf is plain-text/portable; point-in-time recovery requires --backup-dir, backend versioning, or a separate backup tool."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Rclone cost burden is very low. MIT licensing reduces subscription pressure, but Rclone still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_rclone_overview_2026_06
+        claim: "Rclone uses MIT licensing, which reduces subscription pressure, but still costs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

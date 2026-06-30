@@ -19,12 +19,22 @@ scores:
       Kubernetes scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_kubernetes_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 5
     reason: >-
       Kubernetes has excellent agent readiness for prepare infrastructure changes and run checks because the
       reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
       api, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_kubernetes_overview_2026_06
+        claim: "Reviewed action surface includes a strong API and partial webhook support."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -69,8 +79,19 @@ scores:
       lock-in reducer. etcd snapshots and Velero cover cluster-state backup/restore, but persistent-volume
       data, cloud-specific load balancers, storage classes, and IAM bindings need separate handling and rarely
       migrate cleanly.
+    confidence: medium
+    evidence:
+      - source_id: source_kubernetes_overview_2026_06
+        claim: "Declarative YAML/JSON manifests are portable across CNCF-conformant clusters and etcd snapshots and Velero cover cluster-state backup/restore, but persistent-volume data, cloud-specific load balancers, storage classes, and IAM bindings need separate handling and rarely migrate cleanly."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Kubernetes cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Kubernetes
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_kubernetes_overview_2026_06
+        claim: "Apache-2.0 licensing reduces subscription pressure, but operator time is still required for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

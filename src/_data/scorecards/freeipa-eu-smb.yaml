@@ -79,6 +79,11 @@ scores:
       (online over LDAP or offline via LDIF). Backups via ipa-backup/ipa-restore are well documented. Caveat:
       restore must target the same FQDN, and migrating away to a non-IPA system means re-mapping Kerberos,
       HBAC, sudo, and certificate data, which is non-trivial.
+    confidence: high
+    evidence:
+      - source_id: source_freeipa_overview_2026_06
+        claim: "Identity data is portable via LDIF export and ipa-to-ipa migration (online over LDAP or offline via LDIF); backups via documented ipa-backup/ipa-restore, though restore must target the same FQDN."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-

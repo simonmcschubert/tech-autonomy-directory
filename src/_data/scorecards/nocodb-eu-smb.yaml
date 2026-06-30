@@ -19,12 +19,22 @@ scores:
       NocoDB scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. DPA available on request and no public subprocessor list found still matter for any
       managed service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_nocodb_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; DPA available on request; no public subprocessor list found. Not a legal certification."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       NocoDB has strong agent readiness for update internal records and trigger admin workflows because the
       reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
       api, webhooks, mcp.
+    confidence: high
+    evidence:
+      - source_id: source_nocodb_overview_2026_06
+        claim: "NocoDB has a strong API, webhook support, and an MCP automation surface (automation surfaces: api, webhooks, mcp); permission controls are partial."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -67,8 +77,19 @@ scores:
       exports plus a full REST API make table data portable; self-hosting puts backup and restore in your
       hands (the metadata store and any external DB connections), while NocoDB Cloud recovery guarantees are
       not publicly documented.
+    confidence: medium
+    evidence:
+      - source_id: source_nocodb_overview_2026_06
+        claim: "CSV/Excel/JSON exports plus a full REST API make data portable; self-hosting controls backup/restore, but NocoDB Cloud recovery guarantees are not publicly documented."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       NocoDB cost burden is low. NocoDB is proprietary SaaS, so the cost score reflects seats, tiers, add-ons,
       and the admin time needed to keep usage under control.
+
+    confidence: high
+    evidence:
+      - source_id: source_nocodb_overview_2026_06
+        claim: "NocoDB is proprietary SaaS, with costs driven by seats, tiers, and add-ons."
+        checked_at: 2026-06-30

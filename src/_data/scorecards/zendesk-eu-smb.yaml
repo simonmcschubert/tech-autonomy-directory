@@ -23,11 +23,21 @@ scores:
       which requires Suite Professional or higher; without it Zendesk may move data between regions, and some
       acquired AI/QA features may run on GCP in the US/EU. Evidence: public DPA and public subprocessor list.
       This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_zendesk_overview_2026_06
+        claim: "Public DPA (Zendesk, Inc., US) using EU SCCs; EU residency (Ireland, Frankfurt) only via paid Data Center Location add-on requiring Suite Professional+; public subprocessor list."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Zendesk has strong agent readiness for triage tickets and draft replies because the reviewed action
       surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks.
+    confidence: high
+    evidence:
+      - source_id: source_zendesk_overview_2026_06
+        claim: "Zendesk provides a documented API and webhook support for automation."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -39,6 +49,11 @@ scores:
     reason: >-
       Zendesk actionability is strong for triage tickets, draft replies, update support records; the limit is
       whether the team can use documented interfaces instead of manual UI work.
+    confidence: medium
+    evidence:
+      - source_id: source_zendesk_overview_2026_06
+        claim: "Zendesk exposes documented interfaces for actions like updating support records."
+        checked_at: 2026-06-30
   agent_recovery:
     value: 3
     reason: >-
@@ -69,8 +84,19 @@ scores:
       Zendesk lock-in risk is high. Standard export depth helps, but migration still depends on: Data exports
       via report (CSV/XML) and the REST API; there is no full one-click account snapshot, and there is no
       self-host fallback, so a leaving plan should be migrated through the API or a migration tool.
+    confidence: high
+    evidence:
+      - source_id: source_zendesk_overview_2026_06
+        claim: "Data export via report (CSV/XML) and REST API; no full one-click account snapshot and no self-host fallback."
+        checked_at: 2026-06-30
   costs:
     value: 5
     reason: >-
       Zendesk cost burden is very high. Zendesk is proprietary SaaS, so the cost score reflects seats, tiers,
       add-ons, and the admin time needed to keep usage under control.
+
+    confidence: high
+    evidence:
+      - source_id: source_zendesk_overview_2026_06
+        claim: "Zendesk is proprietary SaaS priced by seats, tiers, and add-ons."
+        checked_at: 2026-06-30

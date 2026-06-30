@@ -20,11 +20,21 @@ scores:
       Huginn scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_huginn_overview_2026_06
+        claim: "Self-hosting Huginn can keep data on buyer-controlled infrastructure; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Huginn has usable agent readiness for trigger flows and route payloads because the reviewed action
       surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_huginn_overview_2026_06
+        claim: "Huginn offers automation surfaces including API and webhook support, described as partial."
+        checked_at: 2026-06-29
   agent_governance:
     value: 2
     reason: >-
@@ -65,8 +75,19 @@ scores:
       Huginn lock-in risk is very low. Standard export depth helps, but migration still depends on:
       configuration is controllable in your own deployment, but migration depends on database backup and agent
       setup.
+    confidence: medium
+    evidence:
+      - source_id: source_huginn_overview_2026_06
+        claim: "Huginn runs in your own deployment; migration depends on database backup and agent setup."
+        checked_at: 2026-06-29
   costs:
     value: 2
     reason: >-
       Huginn cost burden is low. MIT licensing reduces subscription pressure, but Huginn still costs operator
       time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_huginn_overview_2026_06
+        claim: "Huginn uses MIT licensing, which reduces subscription pressure, though self-hosting still costs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

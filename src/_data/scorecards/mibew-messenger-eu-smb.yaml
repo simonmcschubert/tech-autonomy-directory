@@ -20,12 +20,22 @@ scores:
       Mibew Messenger scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_mibew_messenger_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 2
     reason: >-
       Mibew Messenger has limited agent readiness for triage tickets and draft replies because the reviewed
       action surface is no API evidence, no webhook support, partial permission controls, and automation surfaces: plugins,
       database.
+    confidence: medium
+    evidence:
+      - source_id: source_mibew_messenger_overview_2026_06
+        claim: "No API evidence and no webhook support; automation surfaces are limited to plugins and database."
+        checked_at: 2026-06-30
   agent_governance:
     value: 2
     reason: >-
@@ -70,8 +80,19 @@ scores:
       Data is a standard MySQL database plus a YAML config file and plugin folder, so backup and migration use
       ordinary database and file tooling. The chat-logs plugin adds search-scoped export/delete. No
       vendor-managed backup or restore exists; recovery discipline is entirely the operator's responsibility.
+    confidence: high
+    evidence:
+      - source_id: source_mibew_messenger_overview_2026_06
+        claim: "Data is a standard MySQL database plus YAML config and plugin folder; chat-logs plugin adds search-scoped export/delete; no vendor-managed backup/restore."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Mibew Messenger cost burden is very low. Apache-2.0 licensing reduces subscription pressure, but Mibew
       Messenger still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_mibew_messenger_overview_2026_06
+        claim: "Mibew Messenger is licensed under Apache-2.0, reducing subscription cost pressure."
+        checked_at: 2026-06-30

@@ -19,12 +19,22 @@ scores:
       Zitadel scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_zitadel_overview_2026_06
+        claim: "Self-hosting Zitadel can keep data on buyer-controlled infrastructure; a public DPA and subprocessor list still matter for any managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Zitadel has strong agent readiness for prepare access changes and review groups because the reviewed
       action surface is strong API, strong webhook support, strong permission controls, and automation surfaces: api,
       webhooks.
+    confidence: high
+    evidence:
+      - source_id: source_zitadel_overview_2026_06
+        claim: "Zitadel provides a documented API and webhook support as automation surfaces for permission and access changes."
+        checked_at: 2026-06-30
   agent_governance:
     value: 5
     reason: >-
@@ -65,8 +75,19 @@ scores:
       access plus an append-only event store make state inspectable and scriptable; self-hosting on
       CockroachDB/Postgres means backups and restore are your responsibility, and there is no packaged
       full-tenant export, so test a real restore before relying on it.
+    confidence: medium
+    evidence:
+      - source_id: source_zitadel_overview_2026_06
+        claim: "API-first access plus an append-only event store; self-hosting on CockroachDB/Postgres puts backups/restore on the user, with no packaged full-tenant export."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Zitadel cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Zitadel still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_zitadel_overview_2026_06
+        claim: "Zitadel is licensed under Apache-2.0, reducing subscription pressure, though self-hosting still costs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

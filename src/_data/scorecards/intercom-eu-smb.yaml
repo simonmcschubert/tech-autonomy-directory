@@ -23,12 +23,22 @@ scores:
       region (AWS Dublin, eu-west-1) under the European Data Hosting Addendum; US workspaces run in AWS
       us-east-1. Region is fixed at workspace creation, so confirm EU hosting before onboarding. Evidence:
       public DPA and public subprocessor list. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_intercom_overview_2026_06
+        claim: "EU contracting/hosting entity Intercom R&D Unlimited Company (Dublin); Regional Data Hosting pins workspace to EU (AWS eu-west-1), fixed at creation; public DPA and subprocessor list."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Intercom has strong agent readiness for triage tickets and draft replies because the reviewed action
       surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks,
       mcp.
+    confidence: medium
+    evidence:
+      - source_id: source_intercom_overview_2026_06
+        claim: "Intercom provides a documented API, webhook support, and MCP; permission controls are partial."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -74,8 +84,19 @@ scores:
       S3 Data Export both omit message bodies/transcripts/attachments, and there is no self-host or
       single-file account download; managed-cloud backup/restore guarantees are not publicly detailed, so rely
       on your own scheduled API exports.
+    confidence: medium
+    evidence:
+      - source_id: source_intercom_overview_2026_06
+        claim: "Conversations REST API exports contact/conversation data, but CSV export and S3 Data Export omit message bodies/transcripts/attachments; no self-host or single-file download."
+        checked_at: 2026-06-30
   costs:
     value: 5
     reason: >-
       Intercom cost burden is very high. Intercom is proprietary SaaS, so the cost score reflects seats,
       tiers, add-ons, and the admin time needed to keep usage under control.
+
+    confidence: high
+    evidence:
+      - source_id: source_intercom_overview_2026_06
+        claim: "Intercom is proprietary SaaS priced via seats, tiers, and add-ons."
+        checked_at: 2026-06-30

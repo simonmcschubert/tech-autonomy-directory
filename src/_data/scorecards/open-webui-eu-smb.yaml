@@ -19,12 +19,22 @@ scores:
       Open WebUI scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_open_webui_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Open WebUI has strong agent readiness for prepare model or agent workflows and summarize runs because
       the reviewed action surface is strong API, partial webhook support, strong permission controls, and automation
       surfaces: api, webhooks, mcp.
+    confidence: medium
+    evidence:
+      - source_id: source_open_webui_overview_2026_06
+        claim: "Provides a strong API and partial webhook support, with automation surfaces covering API, webhooks, and MCP."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,9 +78,20 @@ scores:
       chat export plus admin data/db export (SQLite only) and ChatGPT-export import give reasonable
       portability for conversations and settings; full recovery on a PostgreSQL backend depends on your own
       database backups, and model/RAG configuration lives in env vars and volumes you must back up separately.
+    confidence: medium
+    evidence:
+      - source_id: source_open_webui_overview_2026_06
+        claim: "Native JSON chat export plus admin data/db export (SQLite only) and ChatGPT-export import; PostgreSQL recovery depends on your own database backups."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Open WebUI cost burden is low. Open WebUI License (BSD-3-Clause + branding clause) licensing reduces
       subscription pressure, but Open WebUI still costs operator time for hosting, patching, backup, and
       support.
+
+    confidence: high
+    evidence:
+      - source_id: source_open_webui_overview_2026_06
+        claim: "Licensed under the Open WebUI License (BSD-3-Clause plus a branding clause)."
+        checked_at: 2026-06-30

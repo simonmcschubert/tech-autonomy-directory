@@ -18,11 +18,21 @@ scores:
       Mailu scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_mailu_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 2
     reason: >-
       Mailu has limited agent readiness for prepare mailbox changes and sync contacts because the reviewed
       action surface is partial API, no webhook support, weak permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_mailu_overview_2026_06
+        claim: "Mailu exposes a partial API with no webhook support and weak permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -64,8 +74,19 @@ scores:
       data is standards-based and portable over IMAP; configuration lives in mailu.env and Docker volumes, and
       the RESTful admin API can read and recreate domains, users, and aliases. Backup and restore are
       buyer-operated (volume snapshots), so test the restore path before production use.
+    confidence: high
+    evidence:
+      - source_id: source_mailu_overview_2026_06
+        claim: "Mailbox data is portable over IMAP; config lives in mailu.env and Docker volumes; a RESTful admin API can recreate domains, users, and aliases; backup/restore is buyer-operated via volume snapshots."
+        checked_at: 2026-06-29
   costs:
     value: 2
     reason: >-
       Mailu cost burden is low. MIT licensing reduces subscription pressure, but Mailu still costs operator
       time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_mailu_overview_2026_06
+        claim: "Mailu uses MIT licensing, reducing subscription pressure, but still costs operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-29

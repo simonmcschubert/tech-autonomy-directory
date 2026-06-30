@@ -18,11 +18,21 @@ scores:
       Redmine scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_redmine_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 3
     reason: >-
       Redmine has usable agent readiness for create tasks and move work between statuses because the reviewed
       action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_redmine_overview_2026_06
+        claim: "Redmine offers a partial REST API with no webhook support and partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -62,8 +72,19 @@ scores:
       Redmine lock-in risk is very low. Standard export depth helps, but migration still depends on: Issues,
       projects, users, and time entries are reachable through the REST API; issue data exports to CSV.
       Plugin-specific data and configuration portability vary by plugin and must be checked per deployment.
+    confidence: high
+    evidence:
+      - source_id: source_redmine_overview_2026_06
+        claim: "Issues, projects, users, and time entries are reachable via the REST API; issue data exports to CSV."
+        checked_at: 2026-06-29
   costs:
     value: 1
     reason: >-
       Redmine cost burden is very low. GPL-2.0-or-later licensing reduces subscription pressure, but Redmine
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_redmine_overview_2026_06
+        claim: "Redmine is licensed under GPL-2.0-or-later, reducing subscription pressure; operator time still required for hosting, patching, and backup."
+        checked_at: 2026-06-29

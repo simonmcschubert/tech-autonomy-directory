@@ -19,11 +19,21 @@ scores:
       ownCloud scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and unclear subprocessor status still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_owncloud_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure, but public DPA and subprocessor status still matter and are not clearly resolved."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       ownCloud has usable agent readiness for file documents and audit shares because the reviewed action
       surface is strong API, no webhook support, strong permission controls, and automation surfaces: api, webdav.
+    confidence: medium
+    evidence:
+      - source_id: source_owncloud_overview_2026_06
+        claim: "ownCloud exposes a strong API and WebDAV automation surfaces with permission controls, but has no webhook support."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -67,8 +77,19 @@ scores:
       plain files on disk, so file-level portability is good and migration to forks like OpenCloud is a
       documented path. Shares, versions, and configuration are server state that a naive file copy will not
       capture; back up the storage backend and config together and test a restore.
+    confidence: medium
+    evidence:
+      - source_id: source_owncloud_overview_2026_06
+        claim: "Files are plain files on disk giving good file-level portability with a documented migration path to OpenCloud; shares, versions, and config are server state requiring separate backup."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       ownCloud cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but ownCloud still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_owncloud_overview_2026_06
+        claim: "ownCloud is Apache-2.0 licensed, reducing subscription pressure; operators still bear hosting, patching, backup, and support costs."
+        checked_at: 2026-06-30

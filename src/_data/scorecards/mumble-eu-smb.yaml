@@ -19,11 +19,21 @@ scores:
       Mumble scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_mumble_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure. No public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 2
     reason: >-
       Mumble has limited agent readiness for route messages and summarize conversations because the reviewed
       action surface is partial API, no webhook support, strong permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_mumble_overview_2026_06
+        claim: "Partial API with no webhook support; automation surface is API only."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       restore are a file copy of mumble-server.sqlite plus mumble-server.ini; this is simple and portable but
       there is no managed snapshot/restore guarantee unless your host provides one. Test a restore on a clean
       server.
+    confidence: high
+    evidence:
+      - source_id: source_mumble_overview_2026_06
+        claim: "Backup and restore are a file copy of mumble-server.sqlite plus mumble-server.ini; no managed snapshot/restore guarantee."
+        checked_at: 2026-06-30
   costs:
     value: 1
     reason: >-
       Mumble cost burden is very low. BSD-3-Clause licensing reduces subscription pressure, but Mumble still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_mumble_overview_2026_06
+        claim: "BSD-3-Clause licensing reduces subscription pressure, though operator time for hosting, patching, backup, and support remains."
+        checked_at: 2026-06-30

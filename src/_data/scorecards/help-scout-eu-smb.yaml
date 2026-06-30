@@ -21,12 +21,22 @@ scores:
       AWS in the United States with no EU data-residency option; the DPA permits processing in the US and
       anywhere Help Scout or its subprocessors operate. Evidence: public DPA and public subprocessor list.
       This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_help_scout_overview_2026_06
+        claim: "US vendor (Delaware PBC, Boston) with EDPO as Article 27 EU rep; hosted on AWS US with no EU data-residency; public DPA and subprocessor list."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Help Scout has strong agent readiness for triage tickets and draft replies because the reviewed action
       surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks,
       zapier, make.
+    confidence: high
+    evidence:
+      - source_id: source_help_scout_overview_2026_06
+        claim: "Provides documented API, webhook support, and Zapier and Make integrations."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -70,8 +80,19 @@ scores:
       articles is API-only (Inbox API returns conversations, Docs API returns articles as HTML). No native
       full-account export or built-in restore; test an end-to-end extraction with real data before relying on
       it.
+    confidence: high
+    evidence:
+      - source_id: source_help_scout_overview_2026_06
+        claim: "Reports and customer lists export as CSV/XLSX; conversations via Inbox API and Docs articles as HTML via Docs API; no native full-account export or restore."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Help Scout cost burden is moderate. Help Scout is proprietary SaaS, so the cost score reflects seats,
       tiers, add-ons, and the admin time needed to keep usage under control.
+
+    confidence: medium
+    evidence:
+      - source_id: source_help_scout_overview_2026_06
+        claim: "Help Scout is proprietary SaaS, priced by seats, tiers, and add-ons."
+        checked_at: 2026-06-30

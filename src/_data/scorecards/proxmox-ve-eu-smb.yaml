@@ -20,12 +20,22 @@ scores:
       Proxmox VE scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_proxmox_ve_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Proxmox VE has strong agent readiness for prepare infrastructure changes and run checks because the
       reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
       api, cli, webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_proxmox_ve_overview_2026_06
+        claim: "Proxmox VE exposes API and CLI automation surfaces with partial webhook support."
+        checked_at: 2026-06-30
   agent_governance:
     value: 4
     reason: >-
@@ -70,8 +80,19 @@ scores:
       backups plus qmrestore/pct restore and plain-text config under /etc/pve make VMs, containers, and
       cluster config portable between Proxmox hosts; migration off Proxmox to another hypervisor still
       requires disk-image conversion and reconfiguration.
+    confidence: medium
+    evidence:
+      - source_id: source_proxmox_ve_overview_2026_06
+        claim: "vzdump full backups plus qmrestore/pct restore and plain-text config under /etc/pve make VMs, containers, and cluster config portable between Proxmox hosts."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Proxmox VE cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but Proxmox VE
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_proxmox_ve_overview_2026_06
+        claim: "Proxmox VE is licensed under AGPL-3.0-only, reducing subscription pressure."
+        checked_at: 2026-06-30

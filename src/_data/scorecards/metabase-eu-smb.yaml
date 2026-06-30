@@ -19,12 +19,22 @@ scores:
       Metabase scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_metabase_overview_2026_06
+        claim: "Self-hosting Metabase can keep data on buyer-controlled infrastructure; a public DPA and subprocessor list still matter for any managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       Metabase has strong agent readiness for refresh dashboards and run saved queries because the reviewed
       action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api,
       webhooks.
+    confidence: medium
+    evidence:
+      - source_id: source_metabase_overview_2026_06
+        claim: "Metabase exposes a strong documented API plus partial webhook support as automation surfaces for refreshing dashboards and running saved queries."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       (YAML) makes the full configuration portable and version-controllable; query results export to
       CSV/JSON/XLSX. Self-hosting puts backup/restore of the app Postgres in your hands; Metabase Cloud
       manages the app database via AWS RDS but recovery SLAs should be confirmed on plan.
+    confidence: high
+    evidence:
+      - source_id: source_metabase_overview_2026_06
+        claim: "Metabase serialization (YAML) makes full configuration portable; query results export to CSV/JSON/XLSX. Self-hosting controls Postgres backup; Cloud uses AWS RDS."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Metabase cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but Metabase still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_metabase_overview_2026_06
+        claim: "Metabase uses AGPL-3.0-only licensing, reducing subscription cost pressure, though self-hosting still incurs operator time for hosting, patching, and backup."
+        checked_at: 2026-06-30

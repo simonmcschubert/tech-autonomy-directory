@@ -19,11 +19,21 @@ scores:
       Seafile scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_seafile_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Seafile has usable agent readiness for file documents and audit shares because the reviewed action
       surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api, webdav.
+    confidence: medium
+    evidence:
+      - source_id: source_seafile_overview_2026_06
+        claim: "Seafile offers a strong API, partial webhook support, partial permission controls, and automation surfaces including API and WebDAV."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       aid recovery. Because data lives in Seafile's block storage and SQL database rather than as plain files,
       backup/restore requires following the documented procedure (back up the database first, then the data
       directory) and testing it; there is no plain-filesystem fallback.
+    confidence: high
+    evidence:
+      - source_id: source_seafile_overview_2026_06
+        claim: "WebDAV, desktop sync, and Web API provide export paths; data lives in block storage plus SQL database, so backup follows a documented procedure (database first, then data directory)."
+        checked_at: 2026-06-30
   costs:
     value: 3
     reason: >-
       Seafile cost burden is moderate. AGPL-3.0-only licensing reduces subscription pressure, but Seafile
       still costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_seafile_overview_2026_06
+        claim: "Seafile is licensed under AGPL-3.0-only, reducing subscription pressure; operator time remains for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

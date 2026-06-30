@@ -23,12 +23,22 @@ scores:
       Union or the United States; the region is chosen at workspace creation, so confirm it for your account
       before migrating data. Evidence: public DPA and public subprocessor list. This is not legal
       certification.
+    confidence: medium
+    evidence:
+      - source_id: source_linear_overview_2026_06
+        claim: "Linear (US vendor, Delaware corp, SF HQ) offers EU or US data-region storage chosen at workspace creation; publishes a public DPA and subprocessor list."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 5
     reason: >-
       Linear has excellent agent readiness for create tasks and move work between statuses because the
       reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
       api, webhooks.
+    confidence: high
+    evidence:
+      - source_id: source_linear_overview_2026_06
+        claim: "Linear provides a documented API and webhook support."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -46,6 +56,11 @@ scores:
       Linear recovery is usable because standard export depth and partial backup/recovery signals sit behind
       this note: Issues export via CSV and a documented GraphQL API supports structured access; workspace
       configuration and view logic stay Linear-specific.
+    confidence: high
+    evidence:
+      - source_id: source_linear_overview_2026_06
+        claim: "Linear supports issue export via CSV and structured access through a documented GraphQL API."
+        checked_at: 2026-06-29
   modern_ui:
     value: 5
     reason: >-
@@ -70,8 +85,19 @@ scores:
       Linear lock-in risk is moderate. Standard export depth helps, but migration still depends on: Issues,
       comments, labels, and cycles are reachable via CSV and the GraphQL API, but views, workflows, and
       automations are Linear-specific and must be rebuilt on migration.
+    confidence: high
+    evidence:
+      - source_id: source_linear_overview_2026_06
+        claim: "Linear issues, comments, labels, and cycles are reachable via CSV and the GraphQL API; views, workflows, and automations are Linear-specific."
+        checked_at: 2026-06-29
   costs:
     value: 4
     reason: >-
       Linear cost burden is high. Linear is proprietary SaaS, so the cost score reflects seats, tiers,
       add-ons, and the admin time needed to keep usage under control.
+
+    confidence: high
+    evidence:
+      - source_id: source_linear_overview_2026_06
+        claim: "Linear is proprietary SaaS priced by seats, tiers, and add-ons."
+        checked_at: 2026-06-29

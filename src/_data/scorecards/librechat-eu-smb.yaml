@@ -19,12 +19,22 @@ scores:
       LibreChat scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_librechat_overview_2026_06
+        claim: "LibreChat can be self-hosted on buyer-controlled infrastructure, keeping data in-house; no public DPA and no public subprocessor list were found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 4
     reason: >-
       LibreChat has strong agent readiness for prepare model or agent workflows and summarize runs because the
       reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
       api, mcp, actions.
+    confidence: medium
+    evidence:
+      - source_id: source_librechat_overview_2026_06
+        claim: "LibreChat exposes documented automation surfaces including an API, MCP, and actions, with partial webhook support and permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       Configuration lives in version-controllable .env and librechat.yaml files and data lives in MongoDB plus
       a local or S3 file store, so the deployment is portable; backups and restore are entirely the operator's
       responsibility when self-hosting.
+    confidence: high
+    evidence:
+      - source_id: source_librechat_overview_2026_06
+        claim: "LibreChat config lives in version-controllable .env and librechat.yaml; data lives in MongoDB plus local or S3 file store; backups/restore are operator-managed when self-hosting."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       LibreChat cost burden is low. MIT licensing reduces subscription pressure, but LibreChat still costs
       operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_librechat_overview_2026_06
+        claim: "LibreChat is MIT licensed, which reduces subscription licensing pressure; self-hosting still requires operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

@@ -22,12 +22,22 @@ scores:
       US-based vendor; the DPA states personal data may be processed and stored in the United States and other
       locations, with no EU data region offered. SCCs are incorporated by reference for EU transfers.
       Evidence: public DPA and public subprocessor list. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_relay_app_overview_2026_06
+        claim: "US-based vendor; DPA states personal data may be processed/stored in the US and other locations with no EU data region; SCCs incorporated by reference; public DPA and subprocessor list."
+        checked_at: 2026-06-29
   agent_readiness:
     value: 4
     reason: >-
       Relay.app has strong agent readiness for trigger flows and route payloads because the reviewed action
       surface is partial API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks,
       native_workflows.
+    confidence: medium
+    evidence:
+      - source_id: source_relay_app_overview_2026_06
+        claim: "Automation surfaces include a partial API, strong webhook support, and native workflows, with partial permission controls."
+        checked_at: 2026-06-29
   agent_governance:
     value: 3
     reason: >-
@@ -45,6 +55,11 @@ scores:
       Relay.app recovery is limited because a basic export path and weak backup/recovery signals sit behind this
       note: Newer platform with no documented bulk export or backup path; confirm workflow and data
       portability before relying on it.
+    confidence: medium
+    evidence:
+      - source_id: source_relay_app_overview_2026_06
+        claim: "No documented bulk export or backup path on this newer platform; data portability unconfirmed."
+        checked_at: 2026-06-29
   modern_ui:
     value: 4
     reason: >-
@@ -68,8 +83,19 @@ scores:
     reason: >-
       Relay.app lock-in risk is high. Basic export path helps, but migration still depends on: Workflow logic
       is platform-bound; AI steps and approval branches would need a manual rebuild on another platform.
+    confidence: low
+    evidence:
+      - source_id: source_relay_app_overview_2026_06
+        claim: "A basic export path exists, but workflow logic, AI steps, and approval branches are platform-bound and need manual rebuild to migrate."
+        checked_at: 2026-06-29
   costs:
     value: 3
     reason: >-
       Relay.app cost burden is moderate. Relay.app is proprietary SaaS, so the cost score reflects seats,
       tiers, add-ons, and the admin time needed to keep usage under control.
+
+    confidence: low
+    evidence:
+      - source_id: source_relay_app_overview_2026_06
+        claim: "Relay.app is proprietary SaaS priced on seats, tiers, and add-ons."
+        checked_at: 2026-06-29

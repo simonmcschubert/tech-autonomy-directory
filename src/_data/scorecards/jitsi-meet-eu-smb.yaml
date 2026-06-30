@@ -19,12 +19,22 @@ scores:
       Jitsi Meet scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
       not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_jitsi_meet_overview_2026_06
+        claim: "Self-hosting Jitsi Meet can keep data on buyer-controlled infrastructure; a public DPA and subprocessor list still matter for any managed service."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 3
     reason: >-
       Jitsi Meet has usable agent readiness for route messages and summarize conversations because the
       reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
       api, webhooks, iframe_api.
+    confidence: medium
+    evidence:
+      - source_id: source_jitsi_meet_overview_2026_06
+        claim: "Jitsi Meet provides documented automation surfaces: API, webhooks, and iframe_api, with partial permission controls."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -68,8 +78,19 @@ scores:
       ephemeral, so the portability question is mostly about recordings, transcripts, and deployment config
       rather than a content database. Self-hosting makes backup and restore your responsibility; JaaS exposes
       recordings/transcripts via webhook download but no bulk historical export.
+    confidence: medium
+    evidence:
+      - source_id: source_jitsi_meet_overview_2026_06
+        claim: "Self-hosted Jitsi backup/restore is operator's responsibility; JaaS exposes recordings/transcripts via webhook download but no bulk historical export."
+        checked_at: 2026-06-30
   costs:
     value: 2
     reason: >-
       Jitsi Meet cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Jitsi Meet still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_jitsi_meet_overview_2026_06
+        claim: "Jitsi Meet is Apache-2.0 licensed, reducing subscription pressure; operator time still required for hosting, patching, backup, and support."
+        checked_at: 2026-06-30

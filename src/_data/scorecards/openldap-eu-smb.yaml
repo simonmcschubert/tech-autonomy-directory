@@ -19,11 +19,21 @@ scores:
       OpenLDAP scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
       infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
       service. This is not legal certification.
+    confidence: medium
+    evidence:
+      - source_id: source_openldap_overview_2026_06
+        claim: "Self-hosting can keep data on buyer-controlled infrastructure; no public DPA found and no public subprocessor list found."
+        checked_at: 2026-06-30
   agent_readiness:
     value: 2
     reason: >-
       OpenLDAP has limited agent readiness for prepare access changes and review groups because the reviewed
       action surface is partial API, no webhook support, strong permission controls, and automation surfaces: api.
+    confidence: medium
+    evidence:
+      - source_id: source_openldap_overview_2026_06
+        claim: "OpenLDAP offers a partial API and no webhook support for automation."
+        checked_at: 2026-06-30
   agent_governance:
     value: 3
     reason: >-
@@ -72,3 +82,9 @@ scores:
     reason: >-
       OpenLDAP cost burden is very low. OLDAP-2.8 licensing reduces subscription pressure, but OpenLDAP still
       costs operator time for hosting, patching, backup, and support.
+
+    confidence: high
+    evidence:
+      - source_id: source_openldap_overview_2026_06
+        claim: "OLDAP-2.8 licence reduces subscription pressure; remaining cost is operator time for hosting, patching, backup, and support."
+        checked_at: 2026-06-30
