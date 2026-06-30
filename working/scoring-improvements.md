@@ -37,12 +37,20 @@ checked_at}]`. Lets a reader see which source backs which dimension — "here's 
 checklist, verify it yourself" instead of "trust our judgment". Extend scorecard
 schema + validation + `score-list.njk` rendering.
 
-## 3. Fix inverse-scale display
-`complexity` / `lock_in_risk` / `costs` render identically to higher-is-better
-dimensions, so "Costs 4/5" is ambiguous. Either normalize everything to
-"higher = better for the buyer", or label direction (↓ lower is better) using the
-`direction` field now present in `rubrics.yaml`. Touches `scoreLabel` filter,
-`score-list.njk`, `tool.njk`, tools listing. Cheap, removes a real confusion.
+## 3. Fix inverse-scale display  ✅ DONE
+`complexity` / `lock_in_risk` / `costs` rendered identically to higher-is-better
+dimensions, so "Costs 4/5" was ambiguous. Chose to label direction (keeps the
+data and methodology meaning intact) rather than re-normalize and re-score the
+whole corpus. The label is driven by the `direction` field in `rubrics.yaml`.
+
+**Delivered:**
+- `src/_includes/components/score-list.njk` — each score now shows "↑ higher is
+  better" / "↓ lower is better", read from `rubrics.dimensions[key].direction`.
+- `src/tools/index.njk` — tool-card "Lock-in" score carries a ↓ marker with a
+  title explaining it is a risk.
+- `src/assets/css/main.css` — `.score-direction` and `.tool-card__scores .score-dir`.
+- Agent-score grid in `tool.njk` left unchanged (its 4 dimensions are all
+  higher-is-better).
 
 ## 4. Make `directory_rating` explainable
 Decide and state whether overall is a weighted roll-up of sub-scores or an

@@ -114,7 +114,7 @@ description: Software tools evaluated for European SMB sovereignty, privacy, res
                       <dl class="tool-card__scores">
                         {% if scorecard.scores.directory_rating %}<div><dt>Rating</dt><dd>{{ scorecard.scores.directory_rating.value }}/5</dd></div>{% endif %}
                         {% if scorecard.scores.gdpr_conformity %}<div><dt>GDPR</dt><dd>{{ scorecard.scores.gdpr_conformity.value }}/5</dd></div>{% endif %}
-                        {% if scorecard.scores.lock_in_risk %}<div><dt>Lock-in</dt><dd>{{ scorecard.scores.lock_in_risk.value }}/5</dd></div>{% endif %}
+                        {% if scorecard.scores.lock_in_risk %}<div><dt>Lock-in <span class="score-dir" title="Lower is better — lock-in is a risk, so a high number is a warning">↓</span></dt><dd>{{ scorecard.scores.lock_in_risk.value }}/5</dd></div>{% endif %}
                       </dl>
                     {% endif %}
                   </div>

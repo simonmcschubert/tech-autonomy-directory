@@ -1,8 +1,12 @@
 {% if scores %}
   <dl class="score-list">
     {% for key, score in scores %}
+      {% set direction = rubrics.dimensions[key].direction if rubrics and rubrics.dimensions[key] else "higher_is_better" %}
       <div class="score-list__item">
-        <dt>{{ key | labelize }}</dt>
+        <dt>
+          {{ key | labelize }}
+          {% if direction == "lower_is_better" %}<span class="score-direction" title="Lower is better — this dimension measures a burden or risk, so a high number is a warning">↓ lower is better</span>{% else %}<span class="score-direction" title="Higher is better — 5 is the strongest outcome for the buyer">↑ higher is better</span>{% endif %}
+        </dt>
         <dd>
           <strong>{{ score | scoreLabel }}</strong>
           {% if score.reason %}<span>{{ score.reason }}</span>{% endif %}
