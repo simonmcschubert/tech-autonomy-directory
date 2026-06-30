@@ -93,7 +93,7 @@ That is why readiness is a risk question, not a feature question. The five tests
 
 ## Related Pages
 
-- [Agent readiness methodology](/methodology/ai-readiness/) — how we score the infrastructure behind delegation: data, action surface, governance, and recovery.
+- [Agent readiness methodology](/methodology/scoring-rubrics/#agent-readiness) — how we score the infrastructure behind delegation: data, action surface, governance, and recovery.
 - [AI agent recovery software for SMBs](/guides/ai-agent-recovery-software/) — undo, rollback, and audit trails when an agent run goes wrong.
 - [Agent-ready CRM for European SMBs](/guides/agent-ready-crm/) — what the readiness tests look like applied to one category.
 - [How we score software sovereignty fit](/guides/software-sovereignty-score/) — where automation governance sits in the wider control picture.

@@ -118,5 +118,5 @@ This guide is an editorial decision aid for choosing and governing software, not
 
 - [AI features vs agent readiness](/guides/ai-features-vs-agent-readiness/) — why a native AI feature is not the same as a governable, recoverable action surface.
 - [Resilient SMB software stack checklist](/guides/resilient-software-stack-smb/) — export, backup, and recovery across the whole stack.
-- [Agent readiness methodology](/methodology/ai-readiness/) — how recovery is scored as one of four agent signals.
+- [Agent readiness methodology](/methodology/scoring-rubrics/#agent-readiness) — how recovery is scored as one of four agent signals.
 - [Automation governance checklist](/guides/automation-governance-checklist/) — approval boundaries and least privilege that keep recovery bounded.
