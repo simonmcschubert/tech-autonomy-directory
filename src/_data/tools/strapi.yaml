@@ -3,22 +3,22 @@ vendor_id: vendor_strapi
 name: Strapi
 slug: strapi
 status: active
-published: false
+published: true
 primary_category_id: category_cms_publishing
 secondary_category_ids: []
 homepage_url: https://strapi.io
-pricing_url: https://strapi.io
+pricing_url: https://strapi.io/pricing-cms
 license: MIT
-launch_year: unknown
+launch_year: 2015
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
-  claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  signal: established
+  claimed_customer_count: 3000
+  source_id: source_strapi_overview_2026_06
+  notes: strapi/strapi has roughly 70,000 GitHub stars and 750+ contributors, with 20M+ downloads and 3,000+ companies in production (including NBCUniversal, Tesco, and Airbus); described as the most popular open-source headless CMS and #4 headless CMS by domain count.
 hosting_model:
   - cloud
   - on_premise
@@ -30,33 +30,33 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
+  api: true
+  webhooks: true
   zapier: false
   make: false
   n8n: partial
 data_export:
   csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  api: true
+  notes: The Strapi CLI exports the full application (content and files) to an encrypted, compressed archive via `strapi export`, restores it with `strapi import`, and moves data between instances with `strapi transfer` (SHA-256 integrity checks). Caveat - export omits admin users, API tokens, and third-party content, and import requires identical schemas; content is also reachable through REST/GraphQL APIs. No native one-click CSV export of all content.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Self-hosting (MIT Community Edition) keeps content in infrastructure the buyer chooses, including EU. Strapi Cloud offers a Europe region; confirm the exact provider/region in the dashboard before committing.
+  dpa_status: on_request
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: CLI export/import/transfer produces portable encrypted archives covering content and files; schemas must match on restore and admin users/API tokens are excluded. Self-hosting puts backup discipline on the buyer; Strapi Cloud backup/restore guarantees should be confirmed on plan.
+  sovereignty_notes: Open core (MIT core, proprietary Enterprise Edition under ee/). Self-hosting can improve practical control, but the buyer owns hosting, upgrades, backups, monitoring, and security operations unless using Strapi Cloud or a managed provider. Do not treat the license alone as a sovereignty verdict.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
-  granular_permissions: partial
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
+  granular_permissions: true
   audit_logs: partial
-  sandbox_environment: unknown
+  sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: true
   natural_language_interface: unknown
   mcp_support: unknown
   automation_surfaces:
