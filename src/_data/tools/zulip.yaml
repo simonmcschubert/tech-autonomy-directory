@@ -3,22 +3,22 @@ vendor_id: vendor_zulip
 name: Zulip
 slug: zulip
 status: active
-published: false
+published: true
 primary_category_id: category_communications
 secondary_category_ids: []
 homepage_url: https://zulip.com
-pricing_url: https://zulip.com
+pricing_url: https://zulip.com/plans/
 license: Apache-2.0
-launch_year: unknown
+launch_year: 2012
 non_profit_discount:
-  available: unknown
-  details: null
-  source_id: null
+  available: true
+  details: Zulip Cloud Standard is free or heavily discounted for registered non-profits, open-source projects, education, and organizations in the developing world; apply via support.
+  source_id: source_zulip_overview_2026_06
 adoption:
-  signal: unknown
+  signal: established
   claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  source_id: source_zulip_overview_2026_06
+  notes: zulip/zulip has roughly 25.4k GitHub stars with 1,500+ contributors and 70k+ commits since being open-sourced in 2015; a nonprofit Zulip Foundation became project steward in 2026. Well established in open-source and technical-team circles rather than mainstream SMB office use.
 hosting_model:
   - cloud
   - on_premise
@@ -30,35 +30,36 @@ target_customer_size:
   min_employees: 1
   max_employees: 250
 integrations:
-  api: partial
-  webhooks: partial
-  zapier: false
+  api: true
+  webhooks: true
+  zapier: true
   make: false
   n8n: partial
 data_export:
-  csv: partial
-  api: partial
-  notes: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  csv: false
+  api: true
+  notes: Organization export produces a .tar.gz archive of database data as JSON plus uploaded files, importable into Zulip Cloud or a self-hosted server on the same version; export is also available via the REST API. Migration is disruptive (logs all users out, resets passwords, renumbers IDs, invalidates bot API keys). No native CSV export.
 sovereignty:
-  data_residency_notes: self-hosted or self-managed deployment can keep data in an EU-controlled environment if the buyer chooses suitable infrastructure
-  dpa_status: unknown
-  subprocessor_status: unknown
-  export_depth: unknown
-  backup_recovery_signal: unknown
-  portability_notes: Verify export formats, configuration portability, and restore procedure before production use.
-  sovereignty_notes: Control depends on deployment, maintenance ownership, backup discipline, and support arrangements; do not treat the license alone as a sovereignty verdict.
+  data_residency_notes: Zulip Cloud is hosted on AWS/Google infrastructure with no documented EU data region; self-hosting on EU-controlled infrastructure is the route to EU residency.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Full logical export to JSON + files (.tar.gz) and self-hosted PostgreSQL backups give a real portability path, but cross-version import constraints and the disruptive cutover (password resets, ID renumbering, bot key invalidation) make migration a tested project, not a one-click move.
+  sovereignty_notes: Apache-2.0 and self-hosting allow strong control of residency and access, but the buyer then owns upgrades, backups, restore testing, and security operations; Zulip Cloud is a US (Kandra Labs) processor under CLOUD Act exposure.
 agent_operability:
-  api_quality: partial
-  webhook_support: partial
-  oauth_support: unknown
+  api_quality: true
+  webhook_support: true
+  oauth_support: false
   granular_permissions: partial
   audit_logs: partial
   sandbox_environment: unknown
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
-  natural_language_interface: unknown
+  structured_data_quality: true
+  natural_language_interface: false
   mcp_support: unknown
   automation_surfaces:
     - api
     - webhooks
+    - bots
