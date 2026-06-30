@@ -3,22 +3,22 @@ vendor_id: vendor_zendesk
 name: Zendesk
 slug: zendesk
 status: active
-published: false
+published: true
 primary_category_id: category_customer_support
 secondary_category_ids: []
 homepage_url: https://www.zendesk.com
 pricing_url: https://www.zendesk.com/pricing
 license: proprietary
-launch_year: unknown
+launch_year: 2007
 non_profit_discount:
   available: unknown
   details: null
   source_id: null
 adoption:
-  signal: unknown
-  claimed_customer_count: null
-  source_id: null
-  notes: Replace with sourced evidence before publishing as a factual claim.
+  signal: enterprise_standard
+  claimed_customer_count: 100000
+  source_id: source_zendesk_overview_2026_06
+  notes: Zendesk reports more than 100,000 paid customer accounts and roughly $1.93B in 2024 revenue; it is a de facto benchmark in ticketing-led customer support.
 hosting_model:
   - cloud
 hosting_regions:
@@ -39,7 +39,15 @@ integrations:
 data_export:
   csv: true
   api: true
-  notes: Tickets and users export via API and reports; large instances need migration planning.
+  notes: Tickets, users, and organizations export via CSV/XML reports and the REST API; account-level API rate limits (200 req/min on Team rising to 2,500 on Enterprise Plus with the High Volume add-on) make large bulk exports and migrations a planning exercise.
+sovereignty:
+  data_residency_notes: EU residency (EEA Ireland, EEA Frankfurt) is available but only guaranteed with the paid Data Center Location add-on, which requires Suite Professional or higher; without it Zendesk may move data between regions, and some acquired AI/QA features may run on GCP in the US/EU.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Data exports via report (CSV/XML) and the REST API; there is no full one-click account snapshot, and there is no self-host fallback, so a leaving plan should be migrated through the API or a migration tool.
+  sovereignty_notes: US vendor (Zendesk, Inc.) running on AWS; EU data residency is contractual via a paid add-on rather than the default, so sovereignty depends on buying the right plan and the DPA, not on architecture.
 agent_operability:
   api_quality: strong
   webhook_support: true
@@ -49,7 +57,7 @@ agent_operability:
   sandbox_environment: partial
   bulk_actions: partial
   reversible_actions: partial
-  structured_data_quality: partial
+  structured_data_quality: strong
   natural_language_interface: partial
   mcp_support: unknown
   automation_surfaces:
