@@ -18,7 +18,7 @@ adoption:
   signal: growing
   claimed_customer_count: null
   source_id: source_rill_overview_2026_06
-  notes: rilldata/rill has roughly 2.7k GitHub stars and active releases (v0.87.7 in June 2026). Built by the founders of Metamarkets (acquired by Snap), who open-sourced Apache Druid; Rill launched in 2020 and has raised about $12M. Niche but credible in operational/event analytics.
+  notes: rilldata/rill has roughly 2.7k GitHub stars and active releases (v0.87.7 on 26 June 2026). Founded in 2020 by Mike Driscoll and Nishant Bangarwa of Metamarkets (acquired by Snap in 2017), the team behind Apache Druid; Rill raised about $12M in a 2022 seed round. Niche but credible in real-time operational/event analytics; pitches itself as agent-first BI.
 hosting_model:
   - cloud
   - on_premise
@@ -40,13 +40,13 @@ data_export:
   api: true
   notes: Dashboards and query results export to CSV, XLSX, and Parquet; data imports support CSV, TSV, and Parquet from S3, GCS, HTTPS, and local files. The whole project (sources, models, metrics, dashboards) is defined as SQL and YAML in a Git repo, so the definitions are fully portable even if the warehouse data is not.
 sovereignty:
-  data_residency_notes: Rill Developer runs locally so data can stay in an EU-controlled environment; Rill Cloud is a US-operated managed service and its privacy policy states EU data is transferred to the US for processing. Confirm region/residency options on plan before using Rill Cloud with personal data.
+  data_residency_notes: Rill Developer runs locally so data can stay in an EU-controlled environment. Rill Cloud is a US-operated managed service (Rill Data, Inc., San Francisco); no EU data region is publicly documented. Confirm region/residency options in writing before using Rill Cloud with personal data.
   dpa_status: public
   subprocessor_status: on_request
   export_depth: strong
   backup_recovery_signal: partial
-  portability_notes: BI-as-code (SQL + YAML in Git) makes the full project definition portable and version-controlled; result/data export is CSV/XLSX/Parquet. Underlying warehouse data and Rill Cloud operational backups remain the buyer's or the vendor's responsibility depending on deployment, so test restore.
-  sovereignty_notes: Rill Developer is open source and self-hostable, giving real control over where data sits; Rill Cloud trades that for a managed US service. The license alone is not a sovereignty verdict, the deployment choice is.
+  portability_notes: BI-as-code (SQL + YAML in Git) makes the full project definition portable and version-controlled; result/data export is CSV/XLSX/Parquet. Underlying warehouse data and Rill Cloud operational backups remain the buyer's or the vendor's responsibility depending on deployment, so test restore before relying on it.
+  sovereignty_notes: Rill Developer is open source (Apache-2.0) and self-hostable, giving real control over where data sits; Rill Cloud trades that for a managed US service with no documented EU region. The license alone is not a sovereignty verdict, the deployment choice is.
 agent_operability:
   api_quality: true
   webhook_support: partial
