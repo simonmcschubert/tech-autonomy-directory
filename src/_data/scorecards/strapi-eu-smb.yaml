@@ -1,0 +1,76 @@
+id: scorecard_strapi_eu_smb
+entity_type: tool
+entity_id: tool_strapi
+context:
+  category_id: category_cms_publishing
+  segment_id: segment_eu_smb
+review_id: review_2026_06_strapi
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Strapi scores 4/5 overall for European SMBs. Best fit: Developer-led European teams that want a
+      self-hostable, API-first CMS with content kept in infrastructure they control, and who can own hosting
+      and upgrades. Avoid if: Non-technical teams that want a ready-made website builder, or anyone without
+      someone accountable for hosting, upgrades, backups, and restore testing.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Strapi scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and no public subprocessor list found still matter for any
+      managed service. This is not legal certification.
+  agent_readiness:
+    value: 5
+    reason: >-
+      Strapi has excellent agent readiness for prepare content changes and update entries because the reviewed
+      action surface is strong API, strong webhook support, strong permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Strapi governance is strong: strong permission controls, partial audit logs, partial OAuth evidence, and partial sandbox
+      evidence. Route update entries and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 5
+    reason: >-
+      Strapi actionability is excellent for prepare content changes, update entries, flag publication risks;
+      the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Strapi recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: The Strapi CLI exports the full application (content and files) to an encrypted, compressed
+      archive via `strapi export`, restores it with `strapi import`, and moves data between instances with
+      `strapi transfer` (SHA-256 integrity checks). Caveat - export omits admin users, API tokens, and
+      third-party content, and import requires identical schemas; content is also reachable through
+      REST/GraphQL APIs. No native one-click CSV export of all content.
+  modern_ui:
+    value: 4
+    reason: >-
+      Strapi UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Strapi ease of use is usable for its best-fit buyer: Developer-led European teams that want a
+      self-hostable, API-first CMS with content kept in infrastructure they control, and who can own hosting
+      and upgrades. The day-two risk is: Non-technical teams that want a ready-made website builder, or anyone
+      without someone accountable for hosting, upgrades, backups, and restore testing.
+  complexity:
+    value: 4
+    reason: >-
+      Strapi complexity is high because it combines cloud, on_premise deployment with CMS and Publishing
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Strapi lock-in risk is low. Strong export depth helps, but migration still depends on: CLI
+      export/import/transfer produces portable encrypted archives covering content and files; schemas must
+      match on restore and admin users/API tokens are excluded. Self-hosting puts backup discipline on the
+      buyer; Strapi Cloud backup/restore guarantees should be confirmed on plan.
+  costs:
+    value: 3
+    reason: >-
+      Strapi cost burden is moderate. MIT licensing reduces subscription pressure, but Strapi still costs
+      operator time for hosting, patching, backup, and support.

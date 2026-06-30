@@ -1,0 +1,72 @@
+id: scorecard_kestra_eu_smb
+entity_type: tool
+entity_id: tool_kestra
+context:
+  category_id: category_automation
+  segment_id: segment_eu_smb
+  use_case_id: usecase_small_business_workflow_automation
+review_id: review_2026_06_kestra
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Kestra scores 3/5 overall for European SMBs. Best fit: Technical and data-engineering-leaning teams
+      coordinating scheduled jobs, scripts, and data pipelines that need explicit, replayable execution
+      history. Avoid if: Small non-technical teams looking for a lightweight, no-code Zapier replacement they
+      can run without engineering support.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Kestra scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 5
+    reason: >-
+      Kestra has excellent agent readiness for trigger flows and route payloads because the reviewed action
+      surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Kestra governance is strong: partial permission controls, partial audit logs, partial OAuth evidence, and unclear sandbox
+      evidence. Route workflow payload writes and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 5
+    reason: >-
+      Kestra actionability is excellent for trigger flows, route payloads, pause or rerun jobs; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Kestra recovery is usable because strong export depth and partial backup/recovery signals sit behind
+      this note: flows are declared in portable YAML and can be synced to Git or managed via the REST API, but
+      runtime dependencies, secrets, and plugin versions must be migrated.
+  modern_ui:
+    value: 3
+    reason: >-
+      Kestra UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Kestra ease of use is limited for its best-fit buyer: Technical and data-engineering-leaning teams
+      coordinating scheduled jobs, scripts, and data pipelines that need explicit, replayable execution
+      history. The day-two risk is: Small non-technical teams looking for a lightweight, no-code Zapier
+      replacement they can run without engineering support.
+  complexity:
+    value: 4
+    reason: >-
+      Kestra complexity is high because it combines cloud, on_premise deployment with Workflow Automation
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Kestra lock-in risk is low. Strong export depth helps, but migration still depends on: flows are
+      declared in portable YAML and can be version-controlled with Git, but runtime dependencies, secrets, and
+      plugin versions must be migrated.
+  costs:
+    value: 3
+    reason: >-
+      Kestra cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Kestra still
+      costs operator time for hosting, patching, backup, and support.

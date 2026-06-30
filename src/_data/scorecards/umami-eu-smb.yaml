@@ -1,0 +1,71 @@
+id: scorecard_umami_eu_smb
+entity_type: tool
+entity_id: tool_umami
+context:
+  category_id: category_web_analytics
+  segment_id: segment_eu_smb
+review_id: review_2026_06_umami
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Umami scores 4/5 overall for European SMBs. Best fit: European SMBs that want simple, cookie-free
+      website analytics they can self-host on modest infrastructure and keep entirely in an EU region. Avoid
+      if: Teams that need deep marketing attribution, funnels, or product analytics, or that have no one to
+      own a self-hosted database.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Umami scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Umami has usable agent readiness for prepare reports and flag anomalous traffic because the reviewed
+      action surface is strong API, no webhook support, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Umami governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route flag anomalous traffic and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Umami actionability is usable for prepare reports, flag anomalous traffic, annotate dashboards; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Umami recovery is strong because standard export depth and partial backup/recovery signals sit behind
+      this note: Umami Cloud has a built-in CSV export (gzip-compressed) under Account > Data; the full REST
+      API returns all UI data as JSON. Self-hosted has no official export tool, so backups rely on PostgreSQL
+      dumps or community scripts.
+  modern_ui:
+    value: 4
+    reason: 'Umami UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: mainstream.'
+  ease_of_use:
+    value: 5
+    reason: >-
+      Umami ease of use is excellent for its best-fit buyer: European SMBs that want simple, cookie-free
+      website analytics they can self-host on modest infrastructure and keep entirely in an EU region. The
+      day-two risk is: Teams that need deep marketing attribution, funnels, or product analytics, or that have
+      no one to own a self-hosted database.
+  complexity:
+    value: 2
+    reason: >-
+      Umami complexity is low because it combines cloud, on_premise deployment with Web Analytics
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Umami lock-in risk is very low. Standard export depth helps, but migration still depends on: Cloud CSV
+      export and a complete REST API make data portable; cloud-to-self-host migration is a documented
+      community path. Self-hosting controls backups via PostgreSQL but there is no official restore tooling,
+      so restore must be tested.
+  costs:
+    value: 1
+    reason: >-
+      Umami cost burden is very low. MIT licensing reduces subscription pressure, but Umami still costs
+      operator time for hosting, patching, backup, and support.

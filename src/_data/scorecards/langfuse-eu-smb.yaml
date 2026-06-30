@@ -1,0 +1,75 @@
+id: scorecard_langfuse_eu_smb
+entity_type: tool
+entity_id: tool_langfuse
+context:
+  category_id: category_ai_agents
+  segment_id: segment_eu_smb
+review_id: review_2026_06_langfuse
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Langfuse scores 4/5 overall for European SMBs. Best fit: Engineering-led European SMBs running AI
+      features in production that need traces, evaluations, and prompt management, and want either an
+      EU-hosted cloud or full self-hosting control. Avoid if: Teams not yet running production AI workflows,
+      or without anyone to own a Postgres plus ClickHouse self-hosted stack.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Langfuse scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 5
+    reason: >-
+      Langfuse has excellent agent readiness for prepare model or agent workflows and summarize runs because
+      the reviewed action surface is strong API, partial webhook support, partial permission controls, and automation
+      surfaces: api, webhooks, mcp.
+  agent_governance:
+    value: 4
+    reason: >-
+      Langfuse governance is strong: partial permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route summarize runs and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 5
+    reason: >-
+      Langfuse actionability is excellent for prepare model or agent workflows, summarize runs, flag unsafe
+      outputs; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Langfuse recovery is usable because strong export depth and partial backup/recovery signals sit behind
+      this note: most tables support batch exports (CSV/JSON); all data is also available via a comprehensive
+      REST API (OpenAPI spec, Postman collection) and typed Python and JS/TS SDKs; dedicated export paths
+      exist for fine-tuning datasets. Self-hosting runs the same stack as Langfuse Cloud, but test restore
+      from your own ClickHouse/Postgres backups before relying on it.
+  modern_ui:
+    value: 4
+    reason: >-
+      Langfuse UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Langfuse ease of use is usable for its best-fit buyer: Engineering-led European SMBs running AI features
+      in production that need traces, evaluations, and prompt management, and want either an EU-hosted cloud
+      or full self-hosting control. The day-two risk is: Teams not yet running production AI workflows, or
+      without anyone to own a Postgres plus ClickHouse self-hosted stack.
+  complexity:
+    value: 4
+    reason: >-
+      Langfuse complexity is high because it combines cloud, on_premise deployment with AI, LLM Ops, and
+      Agents configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Langfuse lock-in risk is low. Strong export depth helps, but migration still depends on: Batch exports,
+      full REST API, and typed SDKs make trace, prompt, evaluation, and dataset data portable; self-hosting
+      controls backups via the underlying Postgres and ClickHouse stores, but Langfuse does not publish
+      managed-cloud restore RTO/RPO guarantees on lower tiers.
+  costs:
+    value: 3
+    reason: >-
+      Langfuse cost burden is moderate. MIT licensing reduces subscription pressure, but Langfuse still costs
+      operator time for hosting, patching, backup, and support.

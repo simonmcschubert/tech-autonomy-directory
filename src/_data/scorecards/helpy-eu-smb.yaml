@@ -1,0 +1,74 @@
+id: scorecard_helpy_eu_smb
+entity_type: tool
+entity_id: tool_helpy
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_helpy
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Helpy scores 2/5 overall for European SMBs. Best fit: Small European teams that want a self-hosted
+      support portal (tickets, knowledge base, forums) on their own EU infrastructure and have someone to run
+      a Rails and Postgres app. Avoid if: Teams that need actively maintained software, modern support
+      automation, or a hands-off managed tool with EU data residency.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Helpy scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and subprocessor detail on request still matter for any managed service. This
+      is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Helpy has limited agent readiness for triage tickets and draft replies because the reviewed action
+      surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api, webhooks.
+  agent_governance:
+    value: 2
+    reason: >-
+      Helpy governance is limited: partial permission controls, partial audit logs, unclear OAuth, and unclear sandbox
+      evidence. Route draft replies and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Helpy actionability is limited for triage tickets, draft replies, update support records; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Helpy recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Helpy is a Ruby on Rails app on PostgreSQL, so self-hosters get full database access for
+      export and backup. The REST API and self-hosted DB are the reliable export paths; a one-click, supported
+      full-account export from the cloud edition is not clearly documented, so confirm cloud export format
+      before committing personal data.
+  modern_ui:
+    value: 2
+    reason: >-
+      Helpy UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: niche.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Helpy ease of use is limited for its best-fit buyer: Small European teams that want a self-hosted
+      support portal (tickets, knowledge base, forums) on their own EU infrastructure and have someone to run
+      a Rails and Postgres app. The day-two risk is: Teams that need actively maintained software, modern
+      support automation, or a hands-off managed tool with EU data residency.
+  complexity:
+    value: 4
+    reason: >-
+      Helpy complexity is high because it combines cloud, on_premise deployment with Customer Support
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Helpy lock-in risk is very low. Standard export depth helps, but migration still depends on:
+      Self-hosters control PostgreSQL backups and restore. The data model is a standard Rails/Postgres schema,
+      which aids migration, but configuration, theming, and knowledge-base content portability should be
+      tested with a real restore before production.
+  costs:
+    value: 1
+    reason: >-
+      Helpy cost burden is very low. MIT licensing reduces subscription pressure, but Helpy still costs
+      operator time for hosting, patching, backup, and support.

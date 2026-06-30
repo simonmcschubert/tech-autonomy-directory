@@ -1,0 +1,75 @@
+id: scorecard_mumble_eu_smb
+entity_type: tool
+entity_id: tool_mumble
+context:
+  category_id: category_communications
+  segment_id: segment_eu_smb
+review_id: review_2026_06_mumble
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Mumble scores 2/5 overall for European SMBs. Best fit: Teams that want a self-hosted, low-latency
+      push-to-talk voice server for live operations, on-call rooms, or field coordination, fully under their
+      own infrastructure. Avoid if: Teams that need persistent chat history, recordings, or an out-of-the-box
+      hosted meetings product with screen share and a vendor to hold accountable.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Mumble scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Mumble has limited agent readiness for route messages and summarize conversations because the reviewed
+      action surface is partial API, no webhook support, strong permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 2
+    reason: >-
+      Mumble governance is limited: strong permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route summarize conversations and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Mumble actionability is limited for route messages, summarize conversations, flag moderation or access
+      issues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Mumble recovery is usable because a basic export path and partial backup/recovery signals sit behind this
+      note: No first-class export feature. The mumble-server stores users, channels and ACLs in a single
+      SQLite file (mumble-server.sqlite), which you can copy as a full backup; configuration lives in
+      mumble-server.ini. There is no message or transcript history to export because Mumble does not persist
+      voice or store chat by default. Server state can also be read/written via the ZeroC Ice or gRPC
+      scripting interface.
+  modern_ui:
+    value: 2
+    reason: >-
+      Mumble UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Mumble ease of use is usable for its best-fit buyer: Teams that want a self-hosted, low-latency
+      push-to-talk voice server for live operations, on-call rooms, or field coordination, fully under their
+      own infrastructure. The day-two risk is: Teams that need persistent chat history, recordings, or an
+      out-of-the-box hosted meetings product with screen share and a vendor to hold accountable.
+  complexity:
+    value: 3
+    reason: >-
+      Mumble complexity is moderate because it combines cloud, on_premise deployment with Communication and
+      Meetings configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Mumble lock-in risk is very low. Basic export path helps, but migration still depends on: Backup and
+      restore are a file copy of mumble-server.sqlite plus mumble-server.ini; this is simple and portable but
+      there is no managed snapshot/restore guarantee unless your host provides one. Test a restore on a clean
+      server.
+  costs:
+    value: 1
+    reason: >-
+      Mumble cost burden is very low. BSD-3-Clause licensing reduces subscription pressure, but Mumble still
+      costs operator time for hosting, patching, backup, and support.

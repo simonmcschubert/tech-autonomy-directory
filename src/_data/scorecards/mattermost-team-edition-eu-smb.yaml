@@ -1,0 +1,75 @@
+id: scorecard_mattermost_team_edition_eu_smb
+entity_type: tool
+entity_id: tool_mattermost_team_edition
+context:
+  category_id: category_communications
+  segment_id: segment_eu_smb
+review_id: review_2026_06_mattermost_team_edition
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Mattermost Team Edition scores 3/5 overall for European SMBs. Best fit: Technical European SMBs that can
+      run their own infrastructure and want a self-hosted Slack alternative with full data ownership for chat
+      around operations and development. Avoid if: Teams that need SSO, audit logs, or compliance exports out
+      of the box, or that have no one to own hosting, upgrades, and restore testing.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Mattermost Team Edition scores 4/5 for GDPR diligence because self-hosting can keep data on
+      buyer-controlled infrastructure. Public DPA and public subprocessor list still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Mattermost Team Edition has strong agent readiness for route messages and summarize conversations
+      because the reviewed action surface is strong API, strong webhook support, partial permission controls, and automation
+      surfaces: api, webhooks, bots, slash_commands.
+  agent_governance:
+    value: 3
+    reason: >-
+      Mattermost Team Edition governance is usable: partial permission controls, no audit logs, strong OAuth support, and
+      unclear sandbox evidence. Route summarize conversations and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Mattermost Team Edition actionability is strong for route messages, summarize conversations, flag
+      moderation or access issues; the limit is whether the team can use documented interfaces instead of
+      manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Mattermost Team Edition recovery is usable because strong export depth and partial backup/recovery
+      signals sit behind this note: Full bulk export (JSONL + attachments) via the mmctl export create command
+      produces a portable archive on Team Edition. CSV/Actiance XML/Global Relay EML compliance exports are an
+      Enterprise-only feature, not available in Team Edition. Test restore with real data and attachments.
+  modern_ui:
+    value: 3
+    reason: >-
+      Mattermost Team Edition UI fit is usable for small teams: workable, but not the deciding advantage.
+      Adoption signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Mattermost Team Edition ease of use is usable for its best-fit buyer: Technical European SMBs that can
+      run their own infrastructure and want a self-hosted Slack alternative with full data ownership for chat
+      around operations and development. The day-two risk is: Teams that need SSO, audit logs, or compliance
+      exports out of the box, or that have no one to own hosting, upgrades, and restore testing.
+  complexity:
+    value: 4
+    reason: >-
+      Mattermost Team Edition complexity is high because it combines cloud, on_premise deployment with
+      Communication and Meetings configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Mattermost Team Edition lock-in risk is low. Strong export depth helps, but migration still depends on:
+      Full mmctl bulk export plus standard PostgreSQL backups make a self-hosted instance portable; recovery
+      is the operator's responsibility (database dump, filestore, and config.json). No vendor-managed restore
+      guarantee applies to self-hosted Team Edition.
+  costs:
+    value: 3
+    reason: >-
+      Mattermost Team Edition cost burden is moderate. MIT licensing reduces subscription pressure, but
+      Mattermost Team Edition still costs operator time for hosting, patching, backup, and support.

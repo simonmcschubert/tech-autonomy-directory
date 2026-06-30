@@ -1,0 +1,73 @@
+id: scorecard_iredmail_eu_smb
+entity_type: tool
+entity_id: tool_iredmail
+context:
+  category_id: category_email_calendar_contacts
+  segment_id: segment_eu_smb
+review_id: review_2026_06_iredmail
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      iRedMail scores 3/5 overall for European SMBs. Best fit: Technical teams that want to own a complete
+      self-hosted mail stack and have someone to run it. Avoid if: Teams with no appetite to operate mail
+      servers, manage deliverability, or own backups and patching.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      iRedMail scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      iRedMail has limited agent readiness for prepare mailbox changes and sync contacts because the reviewed
+      action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      iRedMail governance is usable: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route sync contacts and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      iRedMail actionability is limited for prepare mailbox changes, sync contacts, flag access or
+      deliverability issues; the limit is whether the team can use documented interfaces instead of manual UI
+      work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      iRedMail recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Data lives in standard, portable components (Maildir/mbox via Dovecot, SQL or OpenLDAP
+      accounts, Roundcube config), so mailboxes and accounts can be migrated with standard mail-stack tooling;
+      the buyer owns backup scope and restore testing.
+  modern_ui:
+    value: 2
+    reason: >-
+      iRedMail UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      iRedMail ease of use is limited for its best-fit buyer: Technical teams that want to own a complete
+      self-hosted mail stack and have someone to run it. The day-two risk is: Teams with no appetite to
+      operate mail servers, manage deliverability, or own backups and patching.
+  complexity:
+    value: 5
+    reason: >-
+      iRedMail complexity is very high because it combines cloud, on_premise deployment with Email, Calendar,
+      and Contacts configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      iRedMail lock-in risk is very low. Standard export depth helps, but migration still depends on:
+      Underlying components (Postfix, Dovecot, MySQL/MariaDB/PostgreSQL or OpenLDAP, Roundcube) are standard
+      and portable; mailboxes and accounts move with normal mail-migration tooling, which keeps lock-in low.
+      Backup and restore are the buyer's responsibility.
+  costs:
+    value: 2
+    reason: >-
+      iRedMail cost burden is low. GPL-3.0-only licensing reduces subscription pressure, but iRedMail still
+      costs operator time for hosting, patching, backup, and support.

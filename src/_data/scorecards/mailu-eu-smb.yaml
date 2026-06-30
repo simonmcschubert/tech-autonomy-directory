@@ -1,0 +1,71 @@
+id: scorecard_mailu_eu_smb
+entity_type: tool
+entity_id: tool_mailu
+context:
+  category_id: category_email_calendar_contacts
+  segment_id: segment_eu_smb
+review_id: review_2026_06_mailu
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Mailu scores 3/5 overall for European SMBs. Best fit: Technical European SMBs that can run and maintain
+      their own mail stack and want full control over where email lives. Avoid if: Teams without the capacity
+      to own deliverability, patching, and restore testing for a production mail server.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Mailu scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Mailu has limited agent readiness for prepare mailbox changes and sync contacts because the reviewed
+      action surface is partial API, no webhook support, weak permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Mailu governance is usable: weak permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route sync contacts and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Mailu actionability is limited for prepare mailbox changes, sync contacts, flag access or deliverability
+      issues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Mailu recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Mailbox contents are portable over standard IMAP; the RESTful admin API exposes domains,
+      users, and aliases; configuration is plain mailu.env plus Docker volumes. No native CSV export, and
+      backup/restore is buyer-operated.
+  modern_ui:
+    value: 2
+    reason: >-
+      Mailu UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Mailu ease of use is limited for its best-fit buyer: Technical European SMBs that can run and maintain
+      their own mail stack and want full control over where email lives. The day-two risk is: Teams without
+      the capacity to own deliverability, patching, and restore testing for a production mail server.
+  complexity:
+    value: 5
+    reason: >-
+      Mailu complexity is very high because it combines on_premise deployment with Email, Calendar, and
+      Contacts configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Mailu lock-in risk is very low. Standard export depth helps, but migration still depends on: Mailbox
+      data is standards-based and portable over IMAP; configuration lives in mailu.env and Docker volumes, and
+      the RESTful admin API can read and recreate domains, users, and aliases. Backup and restore are
+      buyer-operated (volume snapshots), so test the restore path before production use.
+  costs:
+    value: 2
+    reason: >-
+      Mailu cost burden is low. MIT licensing reduces subscription pressure, but Mailu still costs operator
+      time for hosting, patching, backup, and support.

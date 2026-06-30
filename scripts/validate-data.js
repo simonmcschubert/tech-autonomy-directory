@@ -61,6 +61,17 @@ for (const [dirName, requiredFields] of Object.entries(requiredFieldsByEntity)) 
   }
 }
 
+const scoredToolIds = new Set(
+  data.scorecards
+    .filter((scorecard) => scorecard.entity_type === "tool")
+    .map((scorecard) => scorecard.entity_id)
+);
+for (const tool of data.tools) {
+  if (tool.published !== false && !scoredToolIds.has(tool.id)) {
+    fail(`${tool.__file}: published tools must have a scorecard before they render publicly`);
+  }
+}
+
 const ids = new Map();
 for (const [dirName, items] of Object.entries(data)) {
   for (const item of items) {

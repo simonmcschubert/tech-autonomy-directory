@@ -1,0 +1,75 @@
+id: scorecard_grafana_eu_smb
+entity_type: tool
+entity_id: tool_grafana
+context:
+  category_id: category_bi_dashboards
+  segment_id: segment_eu_smb
+review_id: review_2026_06_grafana
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Grafana scores 4/5 overall for European SMBs. Best fit: Technical European teams consolidating
+      operational dashboards over Prometheus, Loki, databases, and other live sources, with someone who owns
+      hosting or a managed plan. Avoid if: Non-technical teams wanting spreadsheet-style business reporting,
+      or anyone with no one accountable for upgrades, backups, and access reviews.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Grafana scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 5
+    reason: >-
+      Grafana has excellent agent readiness for refresh dashboards and run saved queries because the reviewed
+      action surface is strong API, strong webhook support, strong permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Grafana governance is strong: strong permission controls, partial audit logs, partial OAuth evidence, and partial sandbox
+      evidence. Route run saved queries and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 5
+    reason: >-
+      Grafana actionability is excellent for refresh dashboards, run saved queries, flag metric anomalies; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Grafana recovery is usable because strong export depth and partial backup/recovery signals sit behind
+      this note: Dashboards export and import as JSON (and provision from files); panel data exports to CSV;
+      the full HTTP API plus file-based provisioning makes dashboards, alerts, and data sources portable as
+      code. Self-hosted SQLite/Postgres/MySQL backend holds the rest; test a real backup/restore of the
+      database before relying on it.
+  modern_ui:
+    value: 4
+    reason: >-
+      Grafana UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      mainstream.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Grafana ease of use is usable for its best-fit buyer: Technical European teams consolidating operational
+      dashboards over Prometheus, Loki, databases, and other live sources, with someone who owns hosting or a
+      managed plan. The day-two risk is: Non-technical teams wanting spreadsheet-style business reporting, or
+      anyone with no one accountable for upgrades, backups, and access reviews.
+  complexity:
+    value: 4
+    reason: >-
+      Grafana complexity is high because it combines cloud, on_premise deployment with BI and Dashboards
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Grafana lock-in risk is low. Strong export depth helps, but migration still depends on: Dashboards,
+      alert rules, and data sources are portable as JSON/YAML via API and file provisioning, which is
+      genuinely strong config portability. Recovery of the underlying database (self-hosted) is the buyer's
+      responsibility; Grafana Cloud recovery guarantees should be confirmed on plan.
+  costs:
+    value: 3
+    reason: >-
+      Grafana cost burden is moderate. AGPL-3.0-only licensing reduces subscription pressure, but Grafana
+      still costs operator time for hosting, patching, backup, and support.

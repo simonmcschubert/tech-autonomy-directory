@@ -1,0 +1,75 @@
+id: scorecard_keycloak_eu_smb
+entity_type: tool
+entity_id: tool_keycloak
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_keycloak
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Keycloak scores 4/5 overall for European SMBs. Best fit: Technical European SMBs that want to own their
+      single sign-on, user directory, and identity data on their own infrastructure and have the admin
+      capacity to run it. Avoid if: Teams without dedicated capacity for identity operations, who would be
+      better served by a managed SSO provider with a DPA and support contract.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Keycloak scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Keycloak has strong agent readiness for prepare access changes and review groups because the reviewed
+      action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 5
+    reason: >-
+      Keycloak governance is excellent: strong permission controls, strong audit logs, strong OAuth support, and partial
+      sandbox evidence. Route review groups and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Keycloak actionability is strong for prepare access changes, review groups, flag risky accounts; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Keycloak recovery is usable because strong export depth and partial backup/recovery signals sit behind
+      this note: Realms export and import as JSON via the admin CLI (kc.sh export/import) and the admin REST
+      API partial-export endpoint, covering clients, roles, groups, and realm settings; user export is a
+      separate, opt-in strategy and is the part to test. No CSV export. Configuration is portable but the
+      underlying database (Postgres or similar) is yours to back up and restore.
+  modern_ui:
+    value: 2
+    reason: >-
+      Keycloak UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: enterprise_standard.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Keycloak ease of use is limited for its best-fit buyer: Technical European SMBs that want to own their
+      single sign-on, user directory, and identity data on their own infrastructure and have the admin
+      capacity to run it. The day-two risk is: Teams without dedicated capacity for identity operations, who
+      would be better served by a managed SSO provider with a DPA and support contract.
+  complexity:
+    value: 5
+    reason: >-
+      Keycloak complexity is very high because it combines cloud, on_premise deployment with Identity and
+      Access configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Keycloak lock-in risk is low. Strong export depth helps, but migration still depends on: Realm/config
+      exports to JSON via CLI and REST give strong configuration portability; full recovery depends on backing
+      up and restoring the external database yourself, plus any custom themes, SPIs, and provider config. Test
+      a real realm import including users before trusting it.
+  costs:
+    value: 2
+    reason: >-
+      Keycloak cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Keycloak still
+      costs operator time for hosting, patching, backup, and support.

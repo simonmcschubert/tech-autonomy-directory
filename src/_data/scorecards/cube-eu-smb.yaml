@@ -1,0 +1,75 @@
+id: scorecard_cube_eu_smb
+entity_type: tool
+entity_id: tool_cube
+context:
+  category_id: category_bi_dashboards
+  segment_id: segment_eu_smb
+review_id: review_2026_06_cube
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Cube scores 3/5 overall for European SMBs. Best fit: Data-capable European teams that want one governed,
+      version-controlled metrics definition feeding dashboards, embedded analytics, and AI agents from their
+      own warehouse. Avoid if: Small teams that want out-of-the-box reporting and charts without standing up a
+      semantic layer and warehouse.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Cube scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and subprocessor detail on request still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Cube has strong agent readiness for refresh dashboards and run saved queries because the reviewed action
+      surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api, mcp,
+      webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Cube governance is usable: strong permission controls, partial audit logs, strong OAuth support, and partial sandbox
+      evidence. Route run saved queries and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Cube actionability is strong for refresh dashboards, run saved queries, flag metric anomalies; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Cube recovery is usable because strong export depth and partial backup/recovery signals sit behind this
+      note: Cube is itself an API layer over your warehouse; query results return via SQL
+      (Postgres-compatible), REST (JSON), and GraphQL, and downstream tools export to CSV. The data model is
+      YAML/JS code you own in your repo, so the definitional layer is fully portable; the underlying data
+      stays in your own warehouse.
+  modern_ui:
+    value: 3
+    reason: >-
+      Cube UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Cube ease of use is limited for its best-fit buyer: Data-capable European teams that want one governed,
+      version-controlled metrics definition feeding dashboards, embedded analytics, and AI agents from their
+      own warehouse. The day-two risk is: Small teams that want out-of-the-box reporting and charts without
+      standing up a semantic layer and warehouse.
+  complexity:
+    value: 5
+    reason: >-
+      Cube complexity is very high because it combines cloud, on_premise deployment with BI and Dashboards
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Cube lock-in risk is low. Strong export depth helps, but migration still depends on: The semantic data
+      model lives as version-controlled code (YAML/JS) in your own Git repo, so the high-value configuration
+      is fully portable and recoverable. Cube does not store source data; it queries your warehouse. For Cube
+      Cloud, confirm pre-aggregation/cache backup and tenant restore procedures.
+  costs:
+    value: 2
+    reason: >-
+      Cube cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Cube still costs
+      operator time for hosting, patching, backup, and support.

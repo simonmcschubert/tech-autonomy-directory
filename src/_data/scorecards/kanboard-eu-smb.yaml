@@ -1,0 +1,70 @@
+id: scorecard_kanboard_eu_smb
+entity_type: tool
+entity_id: tool_kanboard
+context:
+  category_id: category_project_management
+  segment_id: segment_eu_smb
+review_id: review_2026_06_kanboard
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Kanboard scores 3/5 overall for European SMBs. Best fit: Small European teams that want a simple,
+      stable, self-hosted Kanban board without SaaS lock-in. Avoid if: Teams needing portfolio management,
+      polished client collaboration, or a vendor to sign a DPA with.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Kanboard scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Kanboard has usable agent readiness for create tasks and move work between statuses because the reviewed
+      action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Kanboard governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route move work between statuses and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Kanboard actionability is usable for create tasks, move work between statuses, assign owners; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Kanboard recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Boards and tasks are exportable via CSV and the JSON-RPC API; full data portability also
+      depends on direct database backup (SQLite/MySQL/PostgreSQL) since you control the deployment.
+  modern_ui:
+    value: 2
+    reason: >-
+      Kanboard UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Kanboard ease of use is usable for its best-fit buyer: Small European teams that want a simple, stable,
+      self-hosted Kanban board without SaaS lock-in. The day-two risk is: Teams needing portfolio management,
+      polished client collaboration, or a vendor to sign a DPA with.
+  complexity:
+    value: 3
+    reason: >-
+      Kanboard complexity is moderate because it combines on_premise deployment with Project Management
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Kanboard lock-in risk is very low. Standard export depth helps, but migration still depends on: Tasks
+      and boards export via CSV and the JSON-RPC API; configuration and full data live in your database, so
+      backup/restore quality is whatever your operations discipline provides.
+  costs:
+    value: 1
+    reason: >-
+      Kanboard cost burden is very low. MIT licensing reduces subscription pressure, but Kanboard still costs
+      operator time for hosting, patching, backup, and support.

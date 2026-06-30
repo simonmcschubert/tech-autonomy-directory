@@ -1,0 +1,77 @@
+id: scorecard_proxmox_ve_eu_smb
+entity_type: tool
+entity_id: tool_proxmox_ve
+context:
+  category_id: category_infrastructure_hosting
+  segment_id: segment_eu_smb
+review_id: review_2026_06_proxmox_ve
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Proxmox VE scores 4/5 overall for European SMBs. Best fit: European SMBs and MSPs that want to run their
+      own VMs and containers on owned or rented hardware with full control over data residency, and have the
+      operations capacity to patch, back up, and restore it. Avoid if: Teams that want fully managed
+      application hosting and have no one accountable for security updates, access reviews, and restore
+      testing.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Proxmox VE scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Proxmox VE has strong agent readiness for prepare infrastructure changes and run checks because the
+      reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
+      api, cli, webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Proxmox VE governance is strong: strong permission controls, strong audit logs, no OAuth evidence, and partial sandbox
+      evidence. Route run checks and any deletion, permission, billing, or external-message action to a human
+      approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Proxmox VE actionability is strong for prepare infrastructure changes, run checks, flag drift; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Proxmox VE recovery is strong because strong export depth and strong backup/recovery signals sit behind
+      this note: VMs and containers back up as full archives via vzdump (.vma / .tar with config), restorable
+      with qmrestore and pct restore for portable migration between hosts; the full REST API exposes VM,
+      backup, storage, and cluster operations. No native CSV export of inventory; config lives in plain-text
+      files under /etc/pve.
+  modern_ui:
+    value: 3
+    reason: >-
+      Proxmox VE UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Proxmox VE ease of use is limited for its best-fit buyer: European SMBs and MSPs that want to run their
+      own VMs and containers on owned or rented hardware with full control over data residency, and have the
+      operations capacity to patch, back up, and restore it. The day-two risk is: Teams that want fully
+      managed application hosting and have no one accountable for security updates, access reviews, and
+      restore testing.
+  complexity:
+    value: 5
+    reason: >-
+      Proxmox VE complexity is very high because it combines on_premise, cloud deployment with Infrastructure
+      Hosting configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Proxmox VE lock-in risk is low. Strong export depth helps, but migration still depends on: vzdump full
+      backups plus qmrestore/pct restore and plain-text config under /etc/pve make VMs, containers, and
+      cluster config portable between Proxmox hosts; migration off Proxmox to another hypervisor still
+      requires disk-image conversion and reconfiguration.
+  costs:
+    value: 2
+    reason: >-
+      Proxmox VE cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but Proxmox VE
+      still costs operator time for hosting, patching, backup, and support.

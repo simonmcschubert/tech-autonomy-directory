@@ -1,0 +1,74 @@
+id: scorecard_ollama_eu_smb
+entity_type: tool
+entity_id: tool_ollama
+context:
+  category_id: category_ai_agents
+  segment_id: segment_eu_smb
+review_id: review_2026_06_ollama
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Ollama scores 4/5 overall for European SMBs. Best fit: European SMBs and developers that want to run
+      open-weight LLMs on their own hardware so prompts and data never leave infrastructure they control.
+      Avoid if: Teams that need managed enterprise AI governance, hosted model SLAs, or audit logs and
+      role-based access out of the box.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Ollama scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Ollama has usable agent readiness for prepare model or agent workflows and summarize runs because the
+      reviewed action surface is strong API, no webhook support, no permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 2
+    reason: >-
+      Ollama governance is limited: no permission controls, no audit logs, no OAuth evidence, and partial sandbox
+      evidence. Route summarize runs and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Ollama actionability is usable for prepare model or agent workflows, summarize runs, flag unsafe
+      outputs; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Ollama recovery is usable because a basic export path and partial backup/recovery signals sit behind this
+      note: Local deployments store models and config under a known directory (model blobs and Modelfiles), so
+      data is portable by copying files; there is no document or record export because Ollama is an inference
+      runtime, not a content store. Cloud chat history can be deleted with the account but lacks a documented
+      bulk-export format.
+  modern_ui:
+    value: 3
+    reason: >-
+      Ollama UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      mainstream.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Ollama ease of use is usable for its best-fit buyer: European SMBs and developers that want to run
+      open-weight LLMs on their own hardware so prompts and data never leave infrastructure they control. The
+      day-two risk is: Teams that need managed enterprise AI governance, hosted model SLAs, or audit logs and
+      role-based access out of the box.
+  complexity:
+    value: 3
+    reason: >-
+      Ollama complexity is moderate because it combines cloud, on_premise deployment with AI, LLM Ops, and
+      Agents configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Ollama lock-in risk is very low. Basic export path helps, but migration still depends on: Self-hosted
+      state (models, Modelfiles, config) is just files on disk, so backup and migration are straightforward by
+      copying directories; there is no first-party backup tooling, and Cloud has no documented export beyond
+      account deletion.
+  costs:
+    value: 1
+    reason: >-
+      Ollama cost burden is very low. MIT licensing reduces subscription pressure, but Ollama still costs
+      operator time for hosting, patching, backup, and support.

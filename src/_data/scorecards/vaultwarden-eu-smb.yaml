@@ -1,0 +1,74 @@
+id: scorecard_vaultwarden_eu_smb
+entity_type: tool
+entity_id: tool_vaultwarden
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_vaultwarden
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Vaultwarden scores 4/5 overall for European SMBs. Best fit: Cost-sensitive European SMBs up to roughly
+      200 people who want a self-hosted, EU-resident password manager and have someone to own patching,
+      backups, and restore tests. Avoid if: Teams that need SAML/SCIM, a signed DPA, SOC 2 attestation, or a
+      vendor to call when the password vault breaks.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Vaultwarden scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Vaultwarden has usable agent readiness for prepare access changes and review groups because the reviewed
+      action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api, cli.
+  agent_governance:
+    value: 4
+    reason: >-
+      Vaultwarden governance is strong: partial permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route review groups and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Vaultwarden actionability is usable for prepare access changes, review groups, flag risky accounts; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Vaultwarden recovery is strong because strong export depth and partial backup/recovery signals sit
+      behind this note: Each user/org can export the vault as unencrypted CSV, JSON, encrypted JSON, or ZIP
+      with attachments via the Bitwarden client; full-instance backup is the SQLite/MySQL/PostgreSQL database
+      file plus the attachments/sends/RSA-key folders. No vendor-managed backup; restore is manual (stop,
+      replace db file, delete stale WAL, restart).
+  modern_ui:
+    value: 3
+    reason: >-
+      Vaultwarden UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Vaultwarden ease of use is strong for its best-fit buyer: Cost-sensitive European SMBs up to roughly 200
+      people who want a self-hosted, EU-resident password manager and have someone to own patching, backups,
+      and restore tests. The day-two risk is: Teams that need SAML/SCIM, a signed DPA, SOC 2 attestation, or a
+      vendor to call when the password vault breaks.
+  complexity:
+    value: 3
+    reason: >-
+      Vaultwarden complexity is moderate because it combines on_premise, cloud deployment with Identity and
+      Access configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Vaultwarden lock-in risk is low. Strong export depth helps, but migration still depends on:
+      Bitwarden-compatible API means full client portability (the same export imports straight into official
+      Bitwarden or another Vaultwarden); database is portable across SQLite/MySQL/PostgreSQL. Backup and
+      restore are entirely operator-owned and must be scripted and tested.
+  costs:
+    value: 1
+    reason: >-
+      Vaultwarden cost burden is very low. AGPL-3.0-only licensing reduces subscription pressure, but
+      Vaultwarden still costs operator time for hosting, patching, backup, and support.

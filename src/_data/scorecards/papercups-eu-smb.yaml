@@ -1,0 +1,72 @@
+id: scorecard_papercups_eu_smb
+entity_type: tool
+entity_id: tool_papercups
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_papercups
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Papercups scores 2/5 overall for European SMBs. Best fit: Small teams that want a self-hosted live-chat
+      widget they fully own and are comfortable maintaining an Elixir/PostgreSQL stack themselves. Avoid if:
+      Teams that need an actively developed, supported, omnichannel support platform or cannot run their own
+      infrastructure.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Papercups scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Papercups has usable agent readiness for triage tickets and draft replies because the reviewed action
+      surface is partial API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks.
+  agent_governance:
+    value: 2
+    reason: >-
+      Papercups governance is limited: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route draft replies and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Papercups actionability is usable for triage tickets, draft replies, update support records; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Papercups recovery is usable because a basic export path and partial backup/recovery signals sit behind
+      this note: A documented REST API (API key plus endpoints) and webhooks give programmatic access to
+      conversations and messages; there is no documented one-click full-account export, so self-hosters should
+      plan PostgreSQL backups as the real export/restore path.
+  modern_ui:
+    value: 3
+    reason: >-
+      Papercups UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      niche.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Papercups ease of use is usable for its best-fit buyer: Small teams that want a self-hosted live-chat
+      widget they fully own and are comfortable maintaining an Elixir/PostgreSQL stack themselves. The day-two
+      risk is: Teams that need an actively developed, supported, omnichannel support platform or cannot run
+      their own infrastructure.
+  complexity:
+    value: 3
+    reason: >-
+      Papercups complexity is moderate because it combines cloud, on_premise deployment with Customer Support
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Papercups lock-in risk is low. Basic export path helps, but migration still depends on: Data lives in
+      PostgreSQL, so self-hosters can back up and restore at the database level; there is no documented
+      packaged export/import flow, so test a real backup-and-restore before relying on it.
+  costs:
+    value: 1
+    reason: >-
+      Papercups cost burden is very low. MIT licensing reduces subscription pressure, but Papercups still
+      costs operator time for hosting, patching, backup, and support.

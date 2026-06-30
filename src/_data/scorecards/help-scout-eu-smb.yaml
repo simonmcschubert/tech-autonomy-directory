@@ -1,0 +1,77 @@
+id: scorecard_help_scout_eu_smb
+entity_type: tool
+entity_id: tool_help_scout
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_help_scout
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Help Scout scores 3/5 overall for European SMBs. Best fit: Small European support teams that want a
+      simple, email-first shared inbox and help centre with low admin and a gentle learning curve. Avoid if:
+      You need heavy multi-channel ticketing at scale, strict EU data residency, or self-hosting.
+  gdpr_conformity:
+    value: 3
+    reason: >-
+      Help Scout scores 3/5 for GDPR diligence. Vendor jurisdiction: United States (Help Scout, PBC, a
+      Delaware public benefit corporation headquartered in Boston, Massachusetts; appoints European Data
+      Protection Office (EDPO) as its Article 27 GDPR representative in the EU). Data-region signal: Hosted on
+      AWS in the United States with no EU data-residency option; the DPA permits processing in the US and
+      anywhere Help Scout or its subprocessors operate. Evidence: public DPA and public subprocessor list.
+      This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Help Scout has strong agent readiness for triage tickets and draft replies because the reviewed action
+      surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks,
+      zapier, make.
+  agent_governance:
+    value: 3
+    reason: >-
+      Help Scout governance is usable: partial permission controls, partial audit logs, strong OAuth support, and unclear
+      sandbox evidence. Route draft replies and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Help Scout actionability is strong for triage tickets, draft replies, update support records; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Help Scout recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: Reports export to CSV/XLSX in-app, and a customer list (names plus emails, no
+      conversation history) can be requested from support as CSV; full conversation content is only
+      retrievable via the Inbox API (OAuth, 48-hour tokens, plan-based rate limits) and Docs API. No one-click
+      full-account export, so plan an engineer-led extraction before migration.
+  modern_ui:
+    value: 5
+    reason: >-
+      Help Scout UI fit is excellent for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 5
+    reason: >-
+      Help Scout ease of use is excellent for its best-fit buyer: Small European support teams that want a
+      simple, email-first shared inbox and help centre with low admin and a gentle learning curve. The day-two
+      risk is: You need heavy multi-channel ticketing at scale, strict EU data residency, or self-hosting.
+  complexity:
+    value: 2
+    reason: >-
+      Help Scout complexity is low because it combines cloud deployment with Customer Support configuration,
+      roles, automations, data structure, and plan choices.
+  lock_in_risk:
+    value: 4
+    reason: >-
+      Help Scout lock-in risk is high. Standard export depth helps, but migration still depends on: Reports
+      and customer lists export as CSV/XLSX, but the durable migration path for conversations and Docs
+      articles is API-only (Inbox API returns conversations, Docs API returns articles as HTML). No native
+      full-account export or built-in restore; test an end-to-end extraction with real data before relying on
+      it.
+  costs:
+    value: 3
+    reason: >-
+      Help Scout cost burden is moderate. Help Scout is proprietary SaaS, so the cost score reflects seats,
+      tiers, add-ons, and the admin time needed to keep usage under control.

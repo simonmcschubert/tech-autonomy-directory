@@ -1,0 +1,82 @@
+id: scorecard_microsoft_copilot_eu_smb
+entity_type: tool
+entity_id: tool_microsoft_copilot
+context:
+  category_id: category_ai_productivity
+  segment_id: segment_eu_smb
+review_id: review_2026_06_microsoft_copilot
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Microsoft Copilot scores 3/5 overall for European SMBs. Best fit: Microsoft 365 organisations that want
+      AI assistance inside Office and Teams, governed by existing identity, permissions, and EU Data Boundary
+      controls. Avoid if: You are not on Microsoft 365, or you want the most capable standalone assistant
+      independent of a single ecosystem.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Microsoft Copilot scores 4/5 for GDPR diligence. Vendor jurisdiction: United States (Microsoft
+      Corporation, Redmond, Washington; EU customers contract with Microsoft Ireland Operations Limited,
+      Dublin). Data-region signal: For EU customers Microsoft 365 Copilot is an EU Data Boundary service and a
+      covered workload under Microsoft Product Terms data-residency commitments (Advanced Data Residency /
+      Multi-Geo) since 1 March 2024. EU traffic stays within the EU Data Boundary, but worldwide-capacity
+      routing and Anthropic models are out of scope; new tenants since March 2026 may have Flex Routing
+      enabled by default, which can send data outside the EU. Evidence: public DPA and public subprocessor
+      list. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Microsoft Copilot has strong agent readiness for draft internal content and summarize files because the
+      reviewed action surface is partial API, partial webhook support, strong permission controls, and automation surfaces:
+      api, graph_connectors, agents.
+  agent_governance:
+    value: 4
+    reason: >-
+      Microsoft Copilot governance is strong: strong permission controls, strong audit logs, strong OAuth support, and partial
+      sandbox evidence. Route summarize files and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Microsoft Copilot actionability is strong for draft internal content, summarize files, prepare
+      structured outputs; the limit is whether the team can use documented interfaces instead of manual UI
+      work.
+  agent_recovery:
+    value: 2
+    reason: >-
+      Microsoft Copilot recovery is limited because standard export depth and partial backup/recovery signals
+      sit behind this note: Copilot itself stores no separate document corpus; it operates on Microsoft 365
+      content, so export depth equals your underlying Microsoft 365 export (mailbox, SharePoint, OneDrive).
+      Copilot interaction history (prompts/responses) is retained in Exchange and exportable via Microsoft
+      Purview Content Search and the Office 365 Management/Teams Export APIs; users can delete their own
+      activity history.
+  modern_ui:
+    value: 5
+    reason: >-
+      Microsoft Copilot UI fit is excellent for small teams: polished enough for broad adoption. Adoption
+      signal: enterprise_standard.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Microsoft Copilot ease of use is strong for its best-fit buyer: Microsoft 365 organisations that want AI
+      assistance inside Office and Teams, governed by existing identity, permissions, and EU Data Boundary
+      controls. The day-two risk is: You are not on Microsoft 365, or you want the most capable standalone
+      assistant independent of a single ecosystem.
+  complexity:
+    value: 3
+    reason: >-
+      Microsoft Copilot complexity is moderate because it combines cloud deployment with AI Productivity
+      configuration, roles, automations, data structure, and plan choices.
+  lock_in_risk:
+    value: 5
+    reason: >-
+      Microsoft Copilot lock-in risk is very high. Standard export depth helps, but migration still depends
+      on: Portability is the Microsoft 365 portability story, not a separate Copilot one - content stays in
+      Exchange, SharePoint, and OneDrive and exports through those tools. Copilot adds no proprietary store,
+      but the assistant capability and configuration are not portable off Microsoft 365.
+  costs:
+    value: 4
+    reason: >-
+      Microsoft Copilot cost burden is high. Microsoft Copilot is proprietary SaaS, so the cost score reflects
+      seats, tiers, add-ons, and the admin time needed to keep usage under control.

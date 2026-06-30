@@ -1,0 +1,72 @@
+id: scorecard_collabora_online_eu_smb
+entity_type: tool
+entity_id: tool_collabora_online
+context:
+  category_id: category_workspace_suites
+  segment_id: segment_eu_smb
+review_id: review_2026_06_collabora_online
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Collabora Online scores 3/5 overall for European SMBs. Best fit: Teams that already run Nextcloud or
+      comparable storage and want self-hosted online editing of ODF and Office documents under their own
+      control. Avoid if: Teams that want a complete, low-admin SaaS office and file platform out of the box.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Collabora Online scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Collabora Online has usable agent readiness for prepare documents and move files because the reviewed
+      action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Collabora Online governance is usable: partial permission controls, partial audit logs, unclear OAuth, and
+      unclear sandbox evidence. Route move files and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Collabora Online actionability is usable for prepare documents, move files, coordinate shared workspace
+      changes; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Collabora Online recovery is usable because strong export depth and partial backup/recovery signals sit
+      behind this note: Documents stay in standard ODF and OOXML formats (odt, ods, odp, docx, xlsx, pptx)
+      plus PDF and CSV export; document files live in the host storage layer (e.g. Nextcloud) rather than a
+      Collabora-specific store, so portability depends mainly on the surrounding platform.
+  modern_ui:
+    value: 3
+    reason: >-
+      Collabora Online UI fit is usable for small teams: workable, but not the deciding advantage. Adoption
+      signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Collabora Online ease of use is usable for its best-fit buyer: Teams that already run Nextcloud or
+      comparable storage and want self-hosted online editing of ODF and Office documents under their own
+      control. The day-two risk is: Teams that want a complete, low-admin SaaS office and file platform out of
+      the box.
+  complexity:
+    value: 3
+    reason: >-
+      Collabora Online complexity is moderate because it combines cloud, on_premise deployment with Workspace
+      Suites configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Collabora Online lock-in risk is low. Strong export depth helps, but migration still depends on: Files
+      remain in ODF/OOXML, so document lock-in is low; backup and restore depend on the host storage platform
+      and the operator's own discipline, not on Collabora Online itself.
+  costs:
+    value: 3
+    reason: >-
+      Collabora Online cost burden is moderate. MPL-2.0 licensing reduces subscription pressure, but Collabora
+      Online still costs operator time for hosting, patching, backup, and support.

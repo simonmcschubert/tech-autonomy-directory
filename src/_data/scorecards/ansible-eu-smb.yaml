@@ -1,0 +1,75 @@
+id: scorecard_ansible_eu_smb
+entity_type: tool
+entity_id: tool_ansible
+context:
+  category_id: category_infrastructure_hosting
+  segment_id: segment_eu_smb
+review_id: review_2026_06_ansible
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Ansible scores 4/5 overall for European SMBs. Best fit: Technical European SMB teams that want
+      repeatable, version-controlled server setup, patching, and recovery without running agents on every
+      host. Avoid if: Teams without anyone who can own infrastructure-as-code, secrets, and restore testing,
+      or who want a click-to-run managed automation product out of the box.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Ansible scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Ansible has strong agent readiness for prepare infrastructure changes and run checks because the
+      reviewed action surface is partial API, partial webhook support, partial permission controls, and automation surfaces:
+      api, webhooks, cli.
+  agent_governance:
+    value: 3
+    reason: >-
+      Ansible governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and partial
+      sandbox evidence. Route run checks and any deletion, permission, billing, or external-message action to
+      a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Ansible actionability is strong for prepare infrastructure changes, run checks, flag drift; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Ansible recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Ansible is agentless and largely stateless; playbooks, inventory, and roles are plain-text
+      YAML/INI files you keep in your own Git repository, so configuration is fully portable. There is no
+      proprietary database to export from the open-source engine. Run state, job history, and RBAC live in the
+      commercial Automation Platform (AWX upstream), which exposes a REST API for export.
+  modern_ui:
+    value: 3
+    reason: >-
+      Ansible UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      enterprise_standard.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Ansible ease of use is usable for its best-fit buyer: Technical European SMB teams that want repeatable,
+      version-controlled server setup, patching, and recovery without running agents on every host. The
+      day-two risk is: Teams without anyone who can own infrastructure-as-code, secrets, and restore testing,
+      or who want a click-to-run managed automation product out of the box.
+  complexity:
+    value: 4
+    reason: >-
+      Ansible complexity is high because it combines cloud, on_premise deployment with Infrastructure Hosting
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Ansible lock-in risk is very low. Strong export depth helps, but migration still depends on: Playbooks,
+      roles, and inventory are plain-text files versioned in Git, which makes the automation code itself
+      highly portable and easy to back up. Backup/restore of the commercial Automation Platform (controller
+      database, credentials, projects) is your responsibility and should be tested with a real restore.
+  costs:
+    value: 3
+    reason: >-
+      Ansible cost burden is moderate. GPL-3.0-or-later licensing reduces subscription pressure, but Ansible
+      still costs operator time for hosting, patching, backup, and support.

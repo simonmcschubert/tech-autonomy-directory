@@ -1,0 +1,74 @@
+id: scorecard_appsmith_eu_smb
+entity_type: tool
+entity_id: tool_appsmith
+context:
+  category_id: category_internal_tools
+  segment_id: segment_eu_smb
+review_id: review_2026_06_appsmith
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Appsmith scores 4/5 overall for European SMBs. Best fit: Teams with some technical ownership that want
+      to build internal admin panels and operational dashboards over their existing databases and APIs,
+      self-hosted for data control. Avoid if: Teams with no engineering capacity to run, upgrade, and back up
+      the platform, or who need a turnkey EU-resident SaaS with a signed DPA out of the box.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Appsmith scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and subprocessor detail on request still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Appsmith has strong agent readiness for update internal records and trigger admin workflows because the
+      reviewed action surface is partial API, partial webhook support, strong permission controls, and automation surfaces:
+      api, webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Appsmith governance is strong: strong permission controls, strong audit logs, strong OAuth support, and partial sandbox
+      evidence. Route trigger admin workflows and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Appsmith actionability is strong for update internal records, trigger admin workflows, prepare approval
+      queues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Appsmith recovery is usable because strong export depth and strong backup/recovery signals sit behind
+      this note: applications export as JSON and sync to Git; a full instance backup (internal database,
+      docker.env, and Git data) is produced via appsmithctl as an encrypted archive. Datasource credentials
+      are deliberately excluded from exports, so plan to reconfigure connections after a migration or restore.
+  modern_ui:
+    value: 4
+    reason: >-
+      Appsmith UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Appsmith ease of use is usable for its best-fit buyer: Teams with some technical ownership that want to
+      build internal admin panels and operational dashboards over their existing databases and APIs,
+      self-hosted for data control. The day-two risk is: Teams with no engineering capacity to run, upgrade,
+      and back up the platform, or who need a turnkey EU-resident SaaS with a signed DPA out of the box.
+  complexity:
+    value: 3
+    reason: >-
+      Appsmith complexity is moderate because it combines cloud, on_premise deployment with Internal Tools
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Appsmith lock-in risk is low. Strong export depth helps, but migration still depends on: JSON
+      application export plus native Git version control make app definitions portable, and appsmithctl
+      produces a full encrypted instance backup/restore; note that datasource configs are not included in
+      exports and must be re-entered.
+  costs:
+    value: 3
+    reason: >-
+      Appsmith cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Appsmith still
+      costs operator time for hosting, patching, backup, and support.

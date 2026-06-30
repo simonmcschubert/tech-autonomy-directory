@@ -1,0 +1,75 @@
+id: scorecard_directus_eu_smb
+entity_type: tool
+entity_id: tool_directus
+context:
+  category_id: category_internal_tools
+  segment_id: segment_eu_smb
+review_id: review_2026_06_directus
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Directus scores 4/5 overall for European SMBs. Best fit: Small European teams with technical ownership
+      that want to expose an existing SQL database through governed admin tools and APIs they control. Avoid
+      if: Teams that need a turnkey SaaS, have no one to own hosting and upgrades, or sit above the
+      free-licence revenue and headcount thresholds.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Directus scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and public subprocessor list still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 5
+    reason: >-
+      Directus has excellent agent readiness for update internal records and trigger admin workflows because
+      the reviewed action surface is strong API, strong webhook support, strong permission controls, and automation surfaces:
+      api, webhooks, mcp.
+  agent_governance:
+    value: 4
+    reason: >-
+      Directus governance is strong: strong permission controls, strong audit logs, strong OAuth support, and partial sandbox
+      evidence. Route trigger admin workflows and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 5
+    reason: >-
+      Directus actionability is excellent for update internal records, trigger admin workflows, prepare
+      approval queues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Directus recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: items export to CSV/JSON/XML and the auto-generated REST and GraphQL APIs cover every
+      collection; schema and config are exportable as snapshots, but full self-managed backup/restore
+      (database plus file assets) is the operator's responsibility on self-hosted, and Cloud backups are
+      plan-dependent.
+  modern_ui:
+    value: 4
+    reason: >-
+      Directus UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Directus ease of use is usable for its best-fit buyer: Small European teams with technical ownership
+      that want to expose an existing SQL database through governed admin tools and APIs they control. The
+      day-two risk is: Teams that need a turnkey SaaS, have no one to own hosting and upgrades, or sit above
+      the free-licence revenue and headcount thresholds.
+  complexity:
+    value: 4
+    reason: >-
+      Directus complexity is high because it combines cloud, on_premise deployment with Internal Tools
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Directus lock-in risk is low. Strong export depth helps, but migration still depends on: data lives in
+      your own SQL database (PostgreSQL, MySQL, SQLite and others), exportable via SQL dumps and the full
+      REST/GraphQL API; schema snapshots make config portable, but custom extensions, Flows, and frontends are
+      migration work.
+  costs:
+    value: 3
+    reason: >-
+      Directus cost burden is moderate. Directus is proprietary SaaS, so the cost score reflects seats, tiers,
+      add-ons, and the admin time needed to keep usage under control.

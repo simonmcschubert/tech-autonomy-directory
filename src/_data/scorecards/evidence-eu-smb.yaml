@@ -1,0 +1,76 @@
+id: scorecard_evidence_eu_smb
+entity_type: tool
+entity_id: tool_evidence
+context:
+  category_id: category_bi_dashboards
+  segment_id: segment_eu_smb
+review_id: review_2026_06_evidence
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Evidence scores 3/5 overall for European SMBs. Best fit: Technical data teams that want
+      version-controlled, reproducible reports built in SQL and Markdown and deployed as a static site under
+      their own control. Avoid if: Business users who need to build and edit dashboards themselves without
+      writing SQL or touching a Git repo.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Evidence scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Evidence has usable agent readiness for refresh dashboards and run saved queries because the reviewed
+      action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api, cli,
+      git.
+  agent_governance:
+    value: 2
+    reason: >-
+      Evidence governance is limited: partial permission controls, partial audit logs, unclear OAuth, and partial
+      sandbox evidence. Route run saved queries and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Evidence actionability is usable for refresh dashboards, run saved queries, flag metric anomalies; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Evidence recovery is strong because strong export depth and strong backup/recovery signals sit behind
+      this note: Reports are plain Markdown/SQL files in a Git repo; data is extracted to Parquet files via
+      `npm run sources`, and rendered tables expose a Download Data (CSV) component. The source of truth stays
+      in your data warehouse, so portability is strong, but there is no single "export my BI app" button
+      beyond the Git repo itself.
+  modern_ui:
+    value: 3
+    reason: >-
+      Evidence UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      growing.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Evidence ease of use is limited for its best-fit buyer: Technical data teams that want
+      version-controlled, reproducible reports built in SQL and Markdown and deployed as a static site under
+      their own control. The day-two risk is: Business users who need to build and edit dashboards themselves
+      without writing SQL or touching a Git repo.
+  complexity:
+    value: 4
+    reason: >-
+      Evidence complexity is high because it combines cloud, on_premise deployment with BI and Dashboards
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Evidence lock-in risk is very low. Strong export depth helps, but migration still depends on: Reports
+      are version-controlled Markdown + SQL in Git, so the full project is reproducible and recoverable from
+      source control; the data lives in your warehouse, and the Parquet cache is regenerated from `npm run
+      sources`. Recovery is essentially redeploy-from-Git, which is a genuinely strong rollback story for
+      self-hosting.
+  costs:
+    value: 1
+    reason: >-
+      Evidence cost burden is very low. MIT licensing reduces subscription pressure, but Evidence still costs
+      operator time for hosting, patching, backup, and support.

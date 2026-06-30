@@ -1,0 +1,75 @@
+id: scorecard_librechat_eu_smb
+entity_type: tool
+entity_id: tool_librechat
+context:
+  category_id: category_ai_agents
+  segment_id: segment_eu_smb
+review_id: review_2026_06_librechat
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      LibreChat scores 3/5 overall for European SMBs. Best fit: European teams that want one self-hosted,
+      audited interface to multiple AI model providers, with user accounts and data kept in their own MongoDB.
+      Avoid if: Teams that want a vendor-managed, compliance-by-default AI assistant without running
+      infrastructure or owning model-provider data flows.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      LibreChat scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      LibreChat has strong agent readiness for prepare model or agent workflows and summarize runs because the
+      reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
+      api, mcp, actions.
+  agent_governance:
+    value: 3
+    reason: >-
+      LibreChat governance is usable: strong permission controls, no audit logs, strong OAuth support, and partial sandbox
+      evidence. Route summarize runs and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      LibreChat actionability is strong for prepare model or agent workflows, summarize runs, flag unsafe
+      outputs; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      LibreChat recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: Conversations export as JSON, Markdown, plain text, or screenshots, and import from
+      LibreChat/ChatGPT/Chatbot UI; the durable data store is your own MongoDB plus the file store (local or
+      S3), so a real backup means dumping MongoDB and the file store, not just exporting chats. Test a
+      restore.
+  modern_ui:
+    value: 4
+    reason: >-
+      LibreChat UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      LibreChat ease of use is usable for its best-fit buyer: European teams that want one self-hosted,
+      audited interface to multiple AI model providers, with user accounts and data kept in their own MongoDB.
+      The day-two risk is: Teams that want a vendor-managed, compliance-by-default AI assistant without
+      running infrastructure or owning model-provider data flows.
+  complexity:
+    value: 4
+    reason: >-
+      LibreChat complexity is high because it combines cloud, on_premise deployment with AI, LLM Ops, and
+      Agents configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      LibreChat lock-in risk is low. Standard export depth helps, but migration still depends on:
+      Configuration lives in version-controllable .env and librechat.yaml files and data lives in MongoDB plus
+      a local or S3 file store, so the deployment is portable; backups and restore are entirely the operator's
+      responsibility when self-hosting.
+  costs:
+    value: 2
+    reason: >-
+      LibreChat cost burden is low. MIT licensing reduces subscription pressure, but LibreChat still costs
+      operator time for hosting, patching, backup, and support.

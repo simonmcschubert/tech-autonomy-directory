@@ -1,0 +1,74 @@
+id: scorecard_matomo_eu_smb
+entity_type: tool
+entity_id: tool_matomo
+context:
+  category_id: category_web_analytics
+  segment_id: segment_eu_smb
+review_id: review_2026_06_matomo
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Matomo scores 4/5 overall for European SMBs. Best fit: European SMBs that want a Google Analytics
+      alternative with EU-hosted cloud or full self-hosting, consent-aware reporting, and data they actually
+      control. Avoid if: Teams that want a free, zero-admin hosted analytics setup and do not need data
+      ownership or consent control.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Matomo scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Matomo has strong agent readiness for prepare reports and flag anomalous traffic because the reviewed
+      action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Matomo governance is strong: strong permission controls, partial audit logs, unclear OAuth, and unclear sandbox
+      evidence. Route flag anomalous traffic and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Matomo actionability is strong for prepare reports, flag anomalous traffic, annotate dashboards; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Matomo recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Reporting API returns any report in CSV, TSV, XML, JSON, HTML, or RSS; Management APIs
+      create/update/delete sites, users, goals, segments, and more; self-hosted gives full raw-data and
+      database export. Test that exports plus config rebuild a working instance before relying on them.
+  modern_ui:
+    value: 3
+    reason: >-
+      Matomo UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      mainstream.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Matomo ease of use is usable for its best-fit buyer: European SMBs that want a Google Analytics
+      alternative with EU-hosted cloud or full self-hosting, consent-aware reporting, and data they actually
+      control. The day-two risk is: Teams that want a free, zero-admin hosted analytics setup and do not need
+      data ownership or consent control.
+  complexity:
+    value: 4
+    reason: >-
+      Matomo complexity is high because it combines cloud, on_premise deployment with Web Analytics
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Matomo lock-in risk is low. Strong export depth helps, but migration still depends on: Standard export
+      formats (CSV/TSV/XML/JSON) plus Management APIs and, for self-hosting, full database/raw-data export
+      keep data portable; Cloud includes daily backups, but self-hosted backup and restore are the buyer's
+      responsibility.
+  costs:
+    value: 3
+    reason: >-
+      Matomo cost burden is moderate. GPL-3.0-or-later licensing reduces subscription pressure, but Matomo
+      still costs operator time for hosting, patching, backup, and support.

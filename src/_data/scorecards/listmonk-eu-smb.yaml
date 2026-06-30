@@ -1,0 +1,75 @@
+id: scorecard_listmonk_eu_smb
+entity_type: tool
+entity_id: tool_listmonk
+context:
+  category_id: category_email_marketing
+  segment_id: segment_eu_smb
+review_id: review_2026_06_listmonk
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Listmonk scores 4/5 overall for European SMBs. Best fit: European SMBs with sysadmin capacity that send
+      high-volume newsletters or transactional mail and want subscriber data on EU infrastructure they
+      control. Avoid if: Teams that want drag-and-drop lifecycle automation, managed deliverability, and
+      support without running their own server.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Listmonk scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Listmonk has strong agent readiness for prepare campaigns and segment contacts because the reviewed
+      action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Listmonk governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route segment contacts and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Listmonk actionability is strong for prepare campaigns, segment contacts, flag consent issues; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Listmonk recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: CSV import is built in; a full REST API covers subscribers, lists, campaigns, and a
+      per-subscriber export endpoint (profile, subscriptions, campaign views, link clicks).
+      Bulk/whole-database export is via standard PostgreSQL pg_dump rather than a one-click UI button; SQL
+      queries can segment, delete, or blocklist subscribers directly.
+  modern_ui:
+    value: 3
+    reason: >-
+      Listmonk UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Listmonk ease of use is usable for its best-fit buyer: European SMBs with sysadmin capacity that send
+      high-volume newsletters or transactional mail and want subscriber data on EU infrastructure they
+      control. The day-two risk is: Teams that want drag-and-drop lifecycle automation, managed
+      deliverability, and support without running their own server.
+  complexity:
+    value: 3
+    reason: >-
+      Listmonk complexity is moderate because it combines cloud, on_premise deployment with Email Marketing
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Listmonk lock-in risk is very low. Strong export depth helps, but migration still depends on:
+      Subscribers, lists, and campaigns are in a standard PostgreSQL schema; backup and restore use ordinary
+      pg_dump/pg_restore, and config is a single TOML file plus environment variables. Portability is good,
+      but there is no managed restore guarantee, so the buyer owns backup scheduling and restore testing.
+  costs:
+    value: 1
+    reason: >-
+      Listmonk cost burden is very low. AGPL-3.0-only licensing reduces subscription pressure, but Listmonk
+      still costs operator time for hosting, patching, backup, and support.

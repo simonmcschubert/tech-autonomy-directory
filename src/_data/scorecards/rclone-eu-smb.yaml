@@ -1,0 +1,75 @@
+id: scorecard_rclone_eu_smb
+entity_type: tool
+entity_id: tool_rclone
+context:
+  category_id: category_backup_resilience
+  segment_id: segment_eu_smb
+review_id: review_2026_06_rclone
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Rclone scores 4/5 overall for European SMBs. Best fit: Technically capable European teams that want
+      self-owned, scriptable backup and migration between storage providers, with residency decided by the
+      backend they choose. Avoid if: Teams that need a managed backup product with catalogs, one-click
+      restore, and a UI rather than a CLI and cron.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Rclone scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Rclone has usable agent readiness for check backup status and prepare restore reports because the
+      reviewed action surface is partial API, no webhook support, partial permission controls, and automation surfaces:
+      api, cli.
+  agent_governance:
+    value: 3
+    reason: >-
+      Rclone governance is usable: partial permission controls, partial audit logs, strong OAuth support, and partial sandbox
+      evidence. Route prepare restore reports and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Rclone actionability is usable for check backup status, prepare restore reports, flag failed jobs; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 5
+    reason: >-
+      Rclone recovery is excellent because strong export depth and partial backup/recovery signals sit behind
+      this note: Rclone is itself a data-movement tool; configuration lives in a portable rclone.conf
+      (optionally encrypted) and every operation is scriptable via CLI or the rc HTTP/JSON API. There is no
+      proprietary store to export from; files stay in their native format on the target backend.
+  modern_ui:
+    value: 2
+    reason: >-
+      Rclone UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Rclone ease of use is usable for its best-fit buyer: Technically capable European teams that want
+      self-owned, scriptable backup and migration between storage providers, with residency decided by the
+      backend they choose. The day-two risk is: Teams that need a managed backup product with catalogs,
+      one-click restore, and a UI rather than a CLI and cron.
+  complexity:
+    value: 3
+    reason: >-
+      Rclone complexity is moderate because it combines on_premise deployment with Backup and Resilience
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Rclone lock-in risk is very low. Strong export depth helps, but migration still depends on: No lock-in
+      to Rclone itself - files are written in native format on the backend and the rclone.conf config is
+      plain-text/portable. Restore is the inverse copy/sync operation, but Rclone is a transport tool, not a
+      versioned backup system; point-in-time recovery requires --backup-dir, backend versioning, or pairing
+      with a backup tool like Restic.
+  costs:
+    value: 1
+    reason: >-
+      Rclone cost burden is very low. MIT licensing reduces subscription pressure, but Rclone still costs
+      operator time for hosting, patching, backup, and support.

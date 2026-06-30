@@ -1,0 +1,69 @@
+id: scorecard_automatisch_eu_smb
+entity_type: tool
+entity_id: tool_automatisch
+context:
+  category_id: category_automation
+  segment_id: segment_eu_smb
+  use_case_id: usecase_small_business_workflow_automation
+review_id: review_2026_06_automatisch
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Automatisch scores 3/5 overall for European SMBs. Best fit: SMBs that want self-hostable app-to-app
+      automation without starting from code-first orchestration. Avoid if: Teams that need the largest
+      connector catalogue, mature enterprise controls, or low-maintenance hosted operations.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Automatisch scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Automatisch has usable agent readiness for trigger flows and route payloads because the reviewed action
+      surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Automatisch governance is usable: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route workflow payload writes and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Automatisch actionability is usable for trigger flows, route payloads, pause or rerun jobs; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Automatisch recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: self-hosted control helps with backup, but connector-specific flow portability still
+      needs testing.
+  modern_ui:
+    value: 3
+    reason: >-
+      Automatisch UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      growing.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Automatisch ease of use is usable for its best-fit buyer: SMBs that want self-hostable app-to-app
+      automation without starting from code-first orchestration. The day-two risk is: Teams that need the
+      largest connector catalogue, mature enterprise controls, or low-maintenance hosted operations.
+  complexity:
+    value: 3
+    reason: >-
+      Automatisch complexity is moderate because it combines cloud, on_premise deployment with Workflow
+      Automation configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Automatisch lock-in risk is low. Standard export depth helps, but migration still depends on:
+      self-hosted control helps with backup, but connector-specific flow portability still needs testing.
+  costs:
+    value: 2
+    reason: >-
+      Automatisch cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but Automatisch
+      still costs operator time for hosting, patching, backup, and support.

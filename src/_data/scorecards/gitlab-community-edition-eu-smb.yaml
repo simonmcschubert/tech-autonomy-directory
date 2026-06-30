@@ -1,0 +1,77 @@
+id: scorecard_gitlab_community_edition_eu_smb
+entity_type: tool
+entity_id: tool_gitlab_community_edition
+context:
+  category_id: category_developer_platforms
+  segment_id: segment_eu_smb
+review_id: review_2026_06_gitlab_community_edition
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      GitLab Community Edition scores 4/5 overall for European SMBs. Best fit: Software teams that want Git
+      hosting, CI/CD, and issue tracking on infrastructure they control, and have someone to own upgrades,
+      backups, and restore tests. Avoid if: Teams that only need lightweight Git hosting, or that lack
+      capacity to run, patch, and back up a self-hosted platform.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      GitLab Community Edition scores 4/5 for GDPR diligence because self-hosting can keep data on
+      buyer-controlled infrastructure. Public DPA and public subprocessor list still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 5
+    reason: >-
+      GitLab Community Edition has excellent agent readiness for create issues or merge requests and run
+      checks because the reviewed action surface is strong API, strong webhook support, strong permission controls, and
+      automation surfaces: api, webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      GitLab Community Edition governance is strong: strong permission controls, partial audit logs, strong OAuth support, and
+      partial sandbox evidence. Route run checks and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 5
+    reason: >-
+      GitLab Community Edition actionability is excellent for create issues or merge requests, run checks,
+      flag risky changes; the limit is whether the team can use documented interfaces instead of manual UI
+      work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      GitLab Community Edition recovery is strong because strong export depth and partial backup/recovery
+      signals sit behind this note: Per-project export/import runs through the REST API and produces a
+      portable archive (repository, issues, merge requests, labels, wiki, metadata); issues and other lists
+      export to CSV; full-instance gitlab-backup creates a tar of repos, database, uploads, and config.
+      Restore requires the exact same GitLab version and edition plus the secrets file, so test migration end
+      to end before relying on it.
+  modern_ui:
+    value: 4
+    reason: >-
+      GitLab Community Edition UI fit is strong for small teams: polished enough for broad adoption. Adoption
+      signal: enterprise_standard.
+  ease_of_use:
+    value: 3
+    reason: >-
+      GitLab Community Edition ease of use is usable for its best-fit buyer: Software teams that want Git
+      hosting, CI/CD, and issue tracking on infrastructure they control, and have someone to own upgrades,
+      backups, and restore tests. The day-two risk is: Teams that only need lightweight Git hosting, or that
+      lack capacity to run, patch, and back up a self-hosted platform.
+  complexity:
+    value: 5
+    reason: >-
+      GitLab Community Edition complexity is very high because it combines cloud, on_premise deployment with
+      Developer Platforms configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      GitLab Community Edition lock-in risk is moderate. Strong export depth helps, but migration still
+      depends on: Strong export surface (project export/import API, CSV exports, full gitlab-backup tar), but
+      restore is version- and edition-locked and needs the secrets file; configuration, CI variables, and
+      integrations are not fully captured by a plain repo export, so a restore must be rehearsed.
+  costs:
+    value: 3
+    reason: >-
+      GitLab Community Edition cost burden is moderate. MIT licensing reduces subscription pressure, but
+      GitLab Community Edition still costs operator time for hosting, patching, backup, and support.

@@ -1,0 +1,77 @@
+id: scorecard_mibew_messenger_eu_smb
+entity_type: tool
+entity_id: tool_mibew_messenger
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_mibew_messenger
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Mibew Messenger scores 2/5 overall for European SMBs. Best fit: Small European teams that want a
+      self-hosted, no-cost live chat widget for their website and can run a PHP/MySQL server, prize data
+      control, and do not need omnichannel or modern API automation. Avoid if: Teams that need a multi-channel
+      helpdesk, a modern REST API and webhooks, or a vendor with commercial support, a DPA, and a release
+      cadence faster than once every few years.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Mibew Messenger scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Mibew Messenger has limited agent readiness for triage tickets and draft replies because the reviewed
+      action surface is no API evidence, no webhook support, partial permission controls, and automation surfaces: plugins,
+      database.
+  agent_governance:
+    value: 2
+    reason: >-
+      Mibew Messenger governance is limited: partial permission controls, partial audit logs, partial OAuth evidence, and
+      unclear sandbox evidence. Route draft replies and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Mibew Messenger actionability is limited for triage tickets, draft replies, update support records; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Mibew Messenger recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: A GDPR-oriented bulk-operations plugin lets an administrator export or delete chats
+      matched by a search query; underlying data lives in MySQL, so full export is whatever you can dump from
+      the database. There is no documented first-party REST API or webhook surface, so programmatic export
+      beyond the chat-logs plugin and direct DB access is not available out of the box.
+  modern_ui:
+    value: 2
+    reason: >-
+      Mibew Messenger UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS
+      tools. Adoption signal: niche.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Mibew Messenger ease of use is limited for its best-fit buyer: Small European teams that want a
+      self-hosted, no-cost live chat widget for their website and can run a PHP/MySQL server, prize data
+      control, and do not need omnichannel or modern API automation. The day-two risk is: Teams that need a
+      multi-channel helpdesk, a modern REST API and webhooks, or a vendor with commercial support, a DPA, and
+      a release cadence faster than once every few years.
+  complexity:
+    value: 3
+    reason: >-
+      Mibew Messenger complexity is moderate because it combines on_premise deployment with Customer Support
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Mibew Messenger lock-in risk is very low. Standard export depth helps, but migration still depends on:
+      Data is a standard MySQL database plus a YAML config file and plugin folder, so backup and migration use
+      ordinary database and file tooling. The chat-logs plugin adds search-scoped export/delete. No
+      vendor-managed backup or restore exists; recovery discipline is entirely the operator's responsibility.
+  costs:
+    value: 1
+    reason: >-
+      Mibew Messenger cost burden is very low. Apache-2.0 licensing reduces subscription pressure, but Mibew
+      Messenger still costs operator time for hosting, patching, backup, and support.

@@ -1,0 +1,75 @@
+id: scorecard_tooljet_eu_smb
+entity_type: tool
+entity_id: tool_tooljet
+context:
+  category_id: category_internal_tools
+  segment_id: segment_eu_smb
+review_id: review_2026_06_tooljet
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      ToolJet scores 3/5 overall for European SMBs. Best fit: Technical ops teams that want to build internal
+      dashboards and admin actions on a self-hostable platform they control, as an open-source alternative to
+      Retool. Avoid if: Teams that need a turnkey no-code SaaS process app, or that have no one to own
+      hosting, upgrades, and restore testing for a self-managed deployment.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      ToolJet scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and no public subprocessor list found still matter for any
+      managed service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      ToolJet has strong agent readiness for update internal records and trigger admin workflows because the
+      reviewed action surface is partial API, partial webhook support, strong permission controls, and automation surfaces:
+      api, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      ToolJet governance is usable: strong permission controls, partial audit logs, partial OAuth evidence, and partial sandbox
+      evidence. Route trigger admin workflows and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      ToolJet actionability is strong for update internal records, trigger admin workflows, prepare approval
+      queues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      ToolJet recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Applications export and import as portable JSON via the REST API (pages, queries, data
+      sources, environments, versions, metadata); table/query results can be exported to CSV from within apps.
+      Configuration travels, but the underlying business data lives in whatever databases you connect, so plan
+      migration around those data sources, not just the app definitions.
+  modern_ui:
+    value: 4
+    reason: >-
+      ToolJet UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      ToolJet ease of use is usable for its best-fit buyer: Technical ops teams that want to build internal
+      dashboards and admin actions on a self-hostable platform they control, as an open-source alternative to
+      Retool. The day-two risk is: Teams that need a turnkey no-code SaaS process app, or that have no one to
+      own hosting, upgrades, and restore testing for a self-managed deployment.
+  complexity:
+    value: 3
+    reason: >-
+      ToolJet complexity is moderate because it combines cloud, on_premise deployment with Internal Tools
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      ToolJet lock-in risk is low. Standard export depth helps, but migration still depends on: Apps
+      export/import as JSON through the REST API and CSV is available for tabular results; self-hosting puts
+      backups and restore in your hands, but ToolJet Cloud recovery guarantees are not publicly documented and
+      audit logs (used for forensic recovery) are enterprise-only.
+  costs:
+    value: 3
+    reason: >-
+      ToolJet cost burden is moderate. AGPL-3.0-only licensing reduces subscription pressure, but ToolJet
+      still costs operator time for hosting, patching, backup, and support.

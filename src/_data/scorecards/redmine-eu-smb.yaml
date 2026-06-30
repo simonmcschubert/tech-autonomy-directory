@@ -1,0 +1,69 @@
+id: scorecard_redmine_eu_smb
+entity_type: tool
+entity_id: tool_redmine
+context:
+  category_id: category_project_management
+  segment_id: segment_eu_smb
+review_id: review_2026_06_redmine
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Redmine scores 3/5 overall for European SMBs. Best fit: Technical teams that want a stable, self-hosted
+      issue tracker and project workspace they fully own. Avoid if: Non-technical teams that want a polished,
+      low-maintenance PM SaaS with vendor-managed compliance.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Redmine scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Redmine has usable agent readiness for create tasks and move work between statuses because the reviewed
+      action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Redmine governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route move work between statuses and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Redmine actionability is usable for create tasks, move work between statuses, assign owners; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Redmine recovery is strong because standard export depth and partial backup/recovery signals sit behind
+      this note: REST API (JSON/XML) supports CRUD on issues, projects, users, and time entries; issue lists
+      export to CSV. Self-host means the buyer owns the full database backup and restore path.
+  modern_ui:
+    value: 2
+    reason: >-
+      Redmine UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Redmine ease of use is limited for its best-fit buyer: Technical teams that want a stable, self-hosted
+      issue tracker and project workspace they fully own. The day-two risk is: Non-technical teams that want a
+      polished, low-maintenance PM SaaS with vendor-managed compliance.
+  complexity:
+    value: 4
+    reason: >-
+      Redmine complexity is high because it combines cloud, on_premise deployment with Project Management
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Redmine lock-in risk is very low. Standard export depth helps, but migration still depends on: Issues,
+      projects, users, and time entries are reachable through the REST API; issue data exports to CSV.
+      Plugin-specific data and configuration portability vary by plugin and must be checked per deployment.
+  costs:
+    value: 1
+    reason: >-
+      Redmine cost burden is very low. GPL-2.0-or-later licensing reduces subscription pressure, but Redmine
+      still costs operator time for hosting, patching, backup, and support.

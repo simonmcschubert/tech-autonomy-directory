@@ -1,0 +1,70 @@
+id: scorecard_focalboard_eu_smb
+entity_type: tool
+entity_id: tool_focalboard
+context:
+  category_id: category_project_management
+  segment_id: segment_eu_smb
+review_id: review_2026_06_focalboard
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Focalboard scores 2/5 overall for European SMBs. Best fit: Small teams that want a simple self-hosted
+      Kanban board and can accept an unmaintained codebase they patch themselves. Avoid if: Teams that need an
+      actively maintained tool with a roadmap, security updates, or vendor-backed support.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Focalboard scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Focalboard has limited agent readiness for create tasks and move work between statuses because the
+      reviewed action surface is partial API, partial webhook support, partial permission controls, and automation surfaces:
+      api, webhooks.
+  agent_governance:
+    value: 2
+    reason: >-
+      Focalboard governance is limited: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route move work between statuses and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Focalboard actionability is limited for create tasks, move work between statuses, assign owners; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Focalboard recovery is usable because a basic export path and weak backup/recovery signals sit behind this
+      note: Boards export to a Focalboard archive (.boardarchive) and individual boards can export to CSV; the
+      REST API can read board and card data. Verify backup scope and restore on your own deployment.
+  modern_ui:
+    value: 2
+    reason: >-
+      Focalboard UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS
+      tools. Adoption signal: niche.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Focalboard ease of use is usable for its best-fit buyer: Small teams that want a simple self-hosted
+      Kanban board and can accept an unmaintained codebase they patch themselves. The day-two risk is: Teams
+      that need an actively maintained tool with a roadmap, security updates, or vendor-backed support.
+  complexity:
+    value: 3
+    reason: >-
+      Focalboard complexity is moderate because it combines cloud, on_premise deployment with Project
+      Management configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Focalboard lock-in risk is low. Basic export path helps, but migration still depends on: Boards export
+      as a portable archive and CSV; backup and restore depend entirely on the self-hosted database and file
+      store the operator runs. No vendor-managed backup exists.
+  costs:
+    value: 1
+    reason: >-
+      Focalboard cost burden is very low. MIT licensing reduces subscription pressure, but Focalboard still
+      costs operator time for hosting, patching, backup, and support.

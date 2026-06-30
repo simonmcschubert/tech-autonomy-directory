@@ -1,0 +1,72 @@
+id: scorecard_sogo_eu_smb
+entity_type: tool
+entity_id: tool_sogo
+context:
+  category_id: category_email_calendar_contacts
+  segment_id: segment_eu_smb
+review_id: review_2026_06_sogo
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      SOGo scores 3/5 overall for European SMBs. Best fit: Teams that want EU-controlled, self-hosted mail,
+      calendar, and contacts on open standards and have operational capacity to run a mail stack. Avoid if:
+      Teams that want a polished managed office suite and have no one to own mail-server operations, patching,
+      and restore testing.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      SOGo scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      SOGo has usable agent readiness for prepare mailbox changes and sync contacts because the reviewed
+      action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      SOGo governance is usable: partial permission controls, partial audit logs, unclear OAuth, and unclear sandbox
+      evidence. Route sync contacts and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      SOGo actionability is usable for prepare mailbox changes, sync contacts, flag access or deliverability
+      issues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      SOGo recovery is usable because strong export depth and partial backup/recovery signals sit behind this
+      note: Verify export formats, backup scope, and restore procedure before publishing a recommendation.
+  modern_ui:
+    value: 3
+    reason: >-
+      SOGo UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      SOGo ease of use is usable for its best-fit buyer: Teams that want EU-controlled, self-hosted mail,
+      calendar, and contacts on open standards and have operational capacity to run a mail stack. The day-two
+      risk is: Teams that want a polished managed office suite and have no one to own mail-server operations,
+      patching, and restore testing.
+  complexity:
+    value: 4
+    reason: >-
+      SOGo complexity is high because it combines cloud, on_premise deployment with Email, Calendar, and
+      Contacts configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      SOGo lock-in risk is very low. Strong export depth helps, but migration still depends on:
+      Standards-based access (IMAP, CalDAV, CardDAV, GroupDAV) makes mail, calendars, and contacts highly
+      portable between servers; configuration and backend database backup/restore remain the operator's
+      responsibility.
+  costs:
+    value: 2
+    reason: >-
+      SOGo cost burden is low. GPL-2.0-or-later licensing reduces subscription pressure, but SOGo still costs
+      operator time for hosting, patching, backup, and support.

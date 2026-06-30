@@ -1,0 +1,75 @@
+id: scorecard_docker_eu_smb
+entity_type: tool
+entity_id: tool_docker
+context:
+  category_id: category_infrastructure_hosting
+  segment_id: segment_eu_smb
+review_id: review_2026_06_docker
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Docker scores 4/5 overall for European SMBs. Best fit: Technical European SMBs standardizing how they
+      package, ship, and self-host applications, using the open-source engine on infrastructure they control.
+      Avoid if: Teams with no one accountable for hosting, patching, and backup, or who expect a finished
+      managed platform rather than a build-and-run toolchain.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Docker scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Docker has strong agent readiness for prepare infrastructure changes and run checks because the reviewed
+      action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
+      webhooks, cli.
+  agent_governance:
+    value: 3
+    reason: >-
+      Docker governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and strong sandbox
+      evidence. Route run checks and any deletion, permission, billing, or external-message action to a human
+      approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Docker actionability is strong for prepare infrastructure changes, run checks, flag drift; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Docker recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Containers and images are inherently portable artifacts (OCI images, Dockerfiles, Compose
+      files) that move between any OCI-compatible registry or runtime; Docker Hub repositories and registry
+      content are reachable via the Docker Engine API and Hub API. There is no single "account export" button,
+      so back up your own images, registries, volumes, and Compose/Dockerfile definitions.
+  modern_ui:
+    value: 3
+    reason: >-
+      Docker UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      enterprise_standard.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Docker ease of use is usable for its best-fit buyer: Technical European SMBs standardizing how they
+      package, ship, and self-host applications, using the open-source engine on infrastructure they control.
+      The day-two risk is: Teams with no one accountable for hosting, patching, and backup, or who expect a
+      finished managed platform rather than a build-and-run toolchain.
+  complexity:
+    value: 4
+    reason: >-
+      Docker complexity is high because it combines cloud, on_premise deployment with Infrastructure Hosting
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Docker lock-in risk is low. Strong export depth helps, but migration still depends on: OCI images,
+      Dockerfiles, and Compose files are open, standardized, and portable across registries and runtimes, so
+      engine-level lock-in is low. Persistent state lives in volumes you must back up yourself; restore
+      depends on your own backup discipline, not a Docker-provided recovery guarantee.
+  costs:
+    value: 2
+    reason: >-
+      Docker cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Docker still costs
+      operator time for hosting, patching, backup, and support.

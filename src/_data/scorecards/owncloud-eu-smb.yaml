@@ -1,0 +1,74 @@
+id: scorecard_owncloud_eu_smb
+entity_type: tool
+entity_id: tool_owncloud
+context:
+  category_id: category_file_storage
+  segment_id: segment_eu_smb
+review_id: review_2026_06_owncloud
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      ownCloud scores 3/5 overall for European SMBs. Best fit: European SMBs that want self-hostable file sync
+      and share they control, and have someone to own servers, backups, and restore tests. Avoid if: Teams
+      that want a fully managed workspace suite, or that need the vendor itself to be EU-owned rather than
+      just EU-hostable.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      ownCloud scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and unclear subprocessor status still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      ownCloud has usable agent readiness for file documents and audit shares because the reviewed action
+      surface is strong API, no webhook support, strong permission controls, and automation surfaces: api, webdav.
+  agent_governance:
+    value: 3
+    reason: >-
+      ownCloud governance is usable: strong permission controls, partial audit logs, strong OAuth support, and unclear sandbox
+      evidence. Route audit shares and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      ownCloud actionability is usable for file documents, audit shares, flag stale external links; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      ownCloud recovery is strong because standard export depth and partial backup/recovery signals sit behind
+      this note: ownCloud stores files as files; you keep them by syncing folders out via the desktop/WebDAV
+      client or copying from the storage backend. Infinite Scale exposes WebDAV, OCS, and gRPC APIs for
+      programmatic access. There is no single tidy account-export button, and shares/metadata/versions live in
+      the server state, so test a full restore (files plus config) not just a file copy.
+  modern_ui:
+    value: 3
+    reason: >-
+      ownCloud UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      ownCloud ease of use is usable for its best-fit buyer: European SMBs that want self-hostable file sync
+      and share they control, and have someone to own servers, backups, and restore tests. The day-two risk
+      is: Teams that want a fully managed workspace suite, or that need the vendor itself to be EU-owned
+      rather than just EU-hostable.
+  complexity:
+    value: 4
+    reason: >-
+      ownCloud complexity is high because it combines cloud, on_premise deployment with File Storage
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      ownCloud lock-in risk is low. Standard export depth helps, but migration still depends on: Files are
+      plain files on disk, so file-level portability is good and migration to forks like OpenCloud is a
+      documented path. Shares, versions, and configuration are server state that a naive file copy will not
+      capture; back up the storage backend and config together and test a restore.
+  costs:
+    value: 3
+    reason: >-
+      ownCloud cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but ownCloud still
+      costs operator time for hosting, patching, backup, and support.

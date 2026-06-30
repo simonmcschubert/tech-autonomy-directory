@@ -1,0 +1,74 @@
+id: scorecard_openldap_eu_smb
+entity_type: tool
+entity_id: tool_openldap
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_openldap
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      OpenLDAP scores 2/5 overall for European SMBs. Best fit: Technical European teams that want a
+      self-hosted directory for Linux authentication, application accounts, and group membership, and can own
+      slapd operations or contract an EU support vendor. Avoid if: Teams that want a friendly admin console,
+      SaaS user lifecycle, or modern SSO/SCIM out of the box without running infrastructure.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      OpenLDAP scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      OpenLDAP has limited agent readiness for prepare access changes and review groups because the reviewed
+      action surface is partial API, no webhook support, strong permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      OpenLDAP governance is usable: strong permission controls, partial audit logs, no OAuth evidence, and partial sandbox
+      evidence. Route review groups and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      OpenLDAP actionability is limited for prepare access changes, review groups, flag risky accounts; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      OpenLDAP recovery is usable because strong export depth and strong backup/recovery signals sit behind
+      this note: The entire directory exports to portable LDIF text via slapcat (works while slapd runs);
+      slapadd restores it, and mdb_copy produces a binary LMDB snapshot. There is no CSV export and no
+      REST/HTTP API; access is via the LDAP protocol (LDAPv3) and command-line tools. Test a full
+      slapcat/slapadd round-trip plus config (cn=config) export before relying on it.
+  modern_ui:
+    value: 1
+    reason: >-
+      OpenLDAP UI fit is weak for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 1
+    reason: >-
+      OpenLDAP ease of use is weak for its best-fit buyer: Technical European teams that want a self-hosted
+      directory for Linux authentication, application accounts, and group membership, and can own slapd
+      operations or contract an EU support vendor. The day-two risk is: Teams that want a friendly admin
+      console, SaaS user lifecycle, or modern SSO/SCIM out of the box without running infrastructure.
+  complexity:
+    value: 5
+    reason: >-
+      OpenLDAP complexity is very high because it combines on_premise deployment with Identity and Access
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      OpenLDAP lock-in risk is very low. Strong export depth helps, but migration still depends on: LDIF is a
+      stable, vendor-neutral text format consumable by other LDAP servers (e.g. 389 Directory Server, Active
+      Directory tooling). Schema, overlays, ACLs and custom scripts are the migration friction, not the data
+      itself.
+  costs:
+    value: 1
+    reason: >-
+      OpenLDAP cost burden is very low. OLDAP-2.8 licensing reduces subscription pressure, but OpenLDAP still
+      costs operator time for hosting, patching, backup, and support.

@@ -1,0 +1,76 @@
+id: scorecard_freeipa_eu_smb
+entity_type: tool
+entity_id: tool_freeipa
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_freeipa
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      FreeIPA scores 3/5 overall for European SMBs. Best fit: Teams running Linux-heavy infrastructure that
+      want self-hosted central identity, single sign-on, and host-level access control with no vendor in the
+      data path. Avoid if: Teams that mainly need SaaS app SSO, social login, or a managed identity provider
+      without running their own servers.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      FreeIPA scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      FreeIPA has usable agent readiness for prepare access changes and review groups because the reviewed
+      action surface is strong API, no webhook support, strong permission controls, and automation surfaces: api, cli,
+      ansible.
+  agent_governance:
+    value: 4
+    reason: >-
+      FreeIPA governance is strong: strong permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route review groups and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      FreeIPA actionability is usable for prepare access changes, review groups, flag risky accounts; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      FreeIPA recovery is usable because strong export depth and strong backup/recovery signals sit behind
+      this note: No vendor SaaS export; you own the data. ipa-backup produces full (config, certs, LDAP) or
+      data-only (LDIF) backups under /var/lib/ipa/backup; LDAP data is exportable as LDIF for offline
+      migration. The JSON-RPC API and ipa CLI can dump users, groups, hosts, and policies programmatically. No
+      native CSV export, and restore requires a host with the same FQDN.
+  modern_ui:
+    value: 2
+    reason: >-
+      FreeIPA UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: enterprise_standard.
+  ease_of_use:
+    value: 2
+    reason: >-
+      FreeIPA ease of use is limited for its best-fit buyer: Teams running Linux-heavy infrastructure that
+      want self-hosted central identity, single sign-on, and host-level access control with no vendor in the
+      data path. The day-two risk is: Teams that mainly need SaaS app SSO, social login, or a managed identity
+      provider without running their own servers.
+  complexity:
+    value: 5
+    reason: >-
+      FreeIPA complexity is very high because it combines on_premise deployment with Identity and Access
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      FreeIPA lock-in risk is very low. Strong export depth helps, but migration still depends on: Identity
+      data lives in a 389 Directory Server LDAP store and is portable via LDIF export and ipa-to-ipa migration
+      (online over LDAP or offline via LDIF). Backups via ipa-backup/ipa-restore are well documented. Caveat:
+      restore must target the same FQDN, and migrating away to a non-IPA system means re-mapping Kerberos,
+      HBAC, sudo, and certificate data, which is non-trivial.
+  costs:
+    value: 2
+    reason: >-
+      FreeIPA cost burden is low. GPL-3.0-or-later licensing reduces subscription pressure, but FreeIPA still
+      costs operator time for hosting, patching, backup, and support.

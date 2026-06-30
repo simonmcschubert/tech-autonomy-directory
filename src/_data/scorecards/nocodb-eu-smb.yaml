@@ -1,0 +1,74 @@
+id: scorecard_nocodb_eu_smb
+entity_type: tool
+entity_id: tool_nocodb
+context:
+  category_id: category_internal_tools
+  segment_id: segment_eu_smb
+review_id: review_2026_06_nocodb
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      NocoDB scores 4/5 overall for European SMBs. Best fit: Small European teams that want a
+      spreadsheet-style interface over their own SQL database, run on infrastructure they control, with a REST
+      API and webhooks for automation. Avoid if: Teams that need mature enterprise data governance now, or
+      that assumed NocoDB is still AGPL open source after its January 2026 relicense.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      NocoDB scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and no public subprocessor list found still matter for any
+      managed service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      NocoDB has strong agent readiness for update internal records and trigger admin workflows because the
+      reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
+      api, webhooks, mcp.
+  agent_governance:
+    value: 3
+    reason: >-
+      NocoDB governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and unclear sandbox
+      evidence. Route trigger admin workflows and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      NocoDB actionability is strong for update internal records, trigger admin workflows, prepare approval
+      queues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      NocoDB recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: tables export to CSV, Excel (XLSX), and JSON via the UI and the Data Exporter extension; full
+      REST API and SDK cover programmatic reads/writes. Schema, automations, and dashboards are not all
+      covered by a single one-click portable bundle, so test a full base migration before relying on it.
+  modern_ui:
+    value: 4
+    reason: >-
+      NocoDB UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      NocoDB ease of use is strong for its best-fit buyer: Small European teams that want a spreadsheet-style
+      interface over their own SQL database, run on infrastructure they control, with a REST API and webhooks
+      for automation. The day-two risk is: Teams that need mature enterprise data governance now, or that
+      assumed NocoDB is still AGPL open source after its January 2026 relicense.
+  complexity:
+    value: 3
+    reason: >-
+      NocoDB complexity is moderate because it combines cloud, on_premise deployment with Internal Tools
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      NocoDB lock-in risk is low. Strong export depth helps, but migration still depends on: CSV/Excel/JSON
+      exports plus a full REST API make table data portable; self-hosting puts backup and restore in your
+      hands (the metadata store and any external DB connections), while NocoDB Cloud recovery guarantees are
+      not publicly documented.
+  costs:
+    value: 2
+    reason: >-
+      NocoDB cost burden is low. NocoDB is proprietary SaaS, so the cost score reflects seats, tiers, add-ons,
+      and the admin time needed to keep usage under control.

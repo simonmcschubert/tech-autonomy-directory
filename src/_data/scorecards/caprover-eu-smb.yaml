@@ -1,0 +1,75 @@
+id: scorecard_caprover_eu_smb
+entity_type: tool
+entity_id: tool_caprover
+context:
+  category_id: category_infrastructure_hosting
+  segment_id: segment_eu_smb
+review_id: review_2026_06_caprover
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      CapRover scores 3/5 overall for European SMBs. Best fit: Technical European SMBs with one or two
+      operators who want one-click app deployment, automatic SSL, and a simple dashboard on servers they own
+      and keep in an EU region. Avoid if: Teams that need managed-platform SLAs, multi-user role-based access,
+      audit logs, or a vendor to hold a DPA, rather than owning every layer of operations themselves.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      CapRover scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      CapRover has usable agent readiness for prepare infrastructure changes and run checks because the
+      reviewed action surface is partial API, partial webhook support, no permission controls, and automation surfaces:
+      api, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      CapRover governance is usable: no permission controls, no audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route run checks and any deletion, permission, billing, or external-message action to a human
+      approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      CapRover actionability is usable for prepare infrastructure changes, run checks, flag drift; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      CapRover recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: A backup.tar archives /captain/data/ (app configs, settings, SSL certs, env vars) and restore
+      is automatic, but the backup does NOT include app container images, so you must run a Docker registry or
+      redeploy every app after restore. Configuration is portable; persistent app data and volumes must be
+      migrated manually.
+  modern_ui:
+    value: 3
+    reason: >-
+      CapRover UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      CapRover ease of use is usable for its best-fit buyer: Technical European SMBs with one or two operators
+      who want one-click app deployment, automatic SSL, and a simple dashboard on servers they own and keep in
+      an EU region. The day-two risk is: Teams that need managed-platform SLAs, multi-user role-based access,
+      audit logs, or a vendor to hold a DPA, rather than owning every layer of operations themselves.
+  complexity:
+    value: 3
+    reason: >-
+      CapRover complexity is moderate because it combines on_premise deployment with Infrastructure Hosting
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      CapRover lock-in risk is low. Standard export depth helps, but migration still depends on: No vendor
+      lock-in: CapRover wraps standard Docker and nginx, so apps keep running if you remove it. Config exports
+      via backup.tar; but image and volume data must be handled separately (registry or manual migration), and
+      there is no managed-cloud recovery guarantee because there is no managed cloud.
+  costs:
+    value: 2
+    reason: >-
+      CapRover cost burden is low. CapRover is proprietary SaaS, so the cost score reflects seats, tiers,
+      add-ons, and the admin time needed to keep usage under control.

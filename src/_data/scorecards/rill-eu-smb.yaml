@@ -1,0 +1,72 @@
+id: scorecard_rill_eu_smb
+entity_type: tool
+entity_id: tool_rill
+context:
+  category_id: category_bi_dashboards
+  segment_id: segment_eu_smb
+review_id: review_2026_06_rill
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Rill scores 3/5 overall for European SMBs. Best fit: Small European teams with high-volume event or
+      operational data who want fast, code-defined dashboards and a governed read-only path for AI agents.
+      Avoid if: Teams that need spreadsheet-first reporting, a no-code dashboard builder, or an EU-resident
+      managed service.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Rill scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and subprocessor detail on request still matter for any managed service. This
+      is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Rill has strong agent readiness for refresh dashboards and run saved queries because the reviewed action
+      surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api, mcp, cli.
+  agent_governance:
+    value: 3
+    reason: >-
+      Rill governance is usable: partial permission controls, partial audit logs, strong OAuth support, and partial sandbox
+      evidence. Route run saved queries and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Rill actionability is strong for refresh dashboards, run saved queries, flag metric anomalies; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Rill recovery is usable because strong export depth and partial backup/recovery signals sit behind this
+      note: Dashboards and query results export to CSV, XLSX, and Parquet; data imports support CSV, TSV, and
+      Parquet from S3, GCS, HTTPS, and local files. The whole project (sources, models, metrics, dashboards)
+      is defined as SQL and YAML in a Git repo, so the definitions are fully portable even if the warehouse
+      data is not.
+  modern_ui:
+    value: 4
+    reason: 'Rill UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: growing.'
+  ease_of_use:
+    value: 3
+    reason: >-
+      Rill ease of use is usable for its best-fit buyer: Small European teams with high-volume event or
+      operational data who want fast, code-defined dashboards and a governed read-only path for AI agents. The
+      day-two risk is: Teams that need spreadsheet-first reporting, a no-code dashboard builder, or an
+      EU-resident managed service.
+  complexity:
+    value: 4
+    reason: >-
+      Rill complexity is high because it combines cloud, on_premise deployment with BI and Dashboards
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Rill lock-in risk is low. Strong export depth helps, but migration still depends on: BI-as-code (SQL +
+      YAML in Git) makes the full project definition portable and version-controlled; result/data export is
+      CSV/XLSX/Parquet. Underlying warehouse data and Rill Cloud operational backups remain the buyer's or the
+      vendor's responsibility depending on deployment, so test restore before relying on it.
+  costs:
+    value: 3
+    reason: >-
+      Rill cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Rill still costs
+      operator time for hosting, patching, backup, and support.

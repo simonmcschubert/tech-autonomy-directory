@@ -1,0 +1,74 @@
+id: scorecard_open_web_analytics_eu_smb
+entity_type: tool
+entity_id: tool_open_web_analytics
+context:
+  category_id: category_web_analytics
+  segment_id: segment_eu_smb
+review_id: review_2026_06_open_web_analytics
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Open Web Analytics scores 2/5 overall for European SMBs. Best fit: European SMBs that want to own their
+      web analytics data end to end, can run a PHP/MySQL server, and value data residency control over
+      polished reporting. Avoid if: Teams that need a managed service, vendor support, or modern reporting and
+      prefer not to patch and back up a server themselves.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Open Web Analytics scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Open Web Analytics has limited agent readiness for prepare reports and flag anomalous traffic because
+      the reviewed action surface is partial API, no webhook support, partial permission controls, and automation surfaces:
+      api.
+  agent_governance:
+    value: 2
+    reason: >-
+      Open Web Analytics governance is limited: partial permission controls, partial audit logs, no OAuth evidence, and
+      unclear sandbox evidence. Route flag anomalous traffic and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Open Web Analytics actionability is limited for prepare reports, flag anomalous traffic, annotate
+      dashboards; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Open Web Analytics recovery is usable because standard export depth and partial backup/recovery signals
+      sit behind this note: The REST API returns JSON for reports, visits, actions, and clickstream data;
+      there is no documented native CSV export, so a portable dataset means scripting against the API or
+      querying the underlying MySQL database directly.
+  modern_ui:
+    value: 1
+    reason: >-
+      Open Web Analytics UI fit is weak for small teams: specialist or older-feeling compared with newer SaaS
+      tools. Adoption signal: niche.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Open Web Analytics ease of use is limited for its best-fit buyer: European SMBs that want to own their
+      web analytics data end to end, can run a PHP/MySQL server, and value data residency control over
+      polished reporting. The day-two risk is: Teams that need a managed service, vendor support, or modern
+      reporting and prefer not to patch and back up a server themselves.
+  complexity:
+    value: 4
+    reason: >-
+      Open Web Analytics complexity is high because it combines on_premise deployment with Web Analytics
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Open Web Analytics lock-in risk is very low. Standard export depth helps, but migration still depends
+      on: Data lives in a MySQL database you own, so backup/restore and export are standard database
+      operations plus the JSON REST API; there is no one-click archive, and migrating config, modules, and
+      custom tracking remains your responsibility.
+  costs:
+    value: 1
+    reason: >-
+      Open Web Analytics cost burden is very low. GPL-2.0-only licensing reduces subscription pressure, but
+      Open Web Analytics still costs operator time for hosting, patching, backup, and support.

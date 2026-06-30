@@ -1,0 +1,75 @@
+id: scorecard_redash_eu_smb
+entity_type: tool
+entity_id: tool_redash
+context:
+  category_id: category_bi_dashboards
+  segment_id: segment_eu_smb
+review_id: review_2026_06_redash
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Redash scores 2/5 overall for European SMBs. Best fit: SQL-comfortable European teams that want
+      self-hosted query sharing and dashboards over their own databases, with data residency under their
+      control. Avoid if: Teams that want a low-admin managed BI service, governed self-service for non-SQL
+      users, or a vendor actively investing in the product.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Redash scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Redash has usable agent readiness for refresh dashboards and run saved queries because the reviewed
+      action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 2
+    reason: >-
+      Redash governance is limited: partial permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route run saved queries and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Redash actionability is usable for refresh dashboards, run saved queries, flag metric anomalies; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Redash recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Query results download from the UI as CSV, TSV, or Excel, and the REST API exposes results at
+      /api/queries/{id}/results.csv (and .json); "everything that can be done in the UI is also available
+      through the REST API." Dashboards and visualizations themselves do not export to a portable file;
+      backing up Redash means backing up its PostgreSQL metadata database, which you own when self-hosting.
+  modern_ui:
+    value: 2
+    reason: >-
+      Redash UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Redash ease of use is limited for its best-fit buyer: SQL-comfortable European teams that want
+      self-hosted query sharing and dashboards over their own databases, with data residency under their
+      control. The day-two risk is: Teams that want a low-admin managed BI service, governed self-service for
+      non-SQL users, or a vendor actively investing in the product.
+  complexity:
+    value: 4
+    reason: >-
+      Redash complexity is high because it combines on_premise deployment with BI and Dashboards
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Redash lock-in risk is very low. Standard export depth helps, but migration still depends on: Query
+      results export as CSV/TSV/Excel and via the REST API, and the PostgreSQL metadata store is yours to back
+      up, but there is no first-class workspace export/import; migrating dashboards between instances relies
+      on the API or database-level copies. Recovery quality depends entirely on your own backup discipline.
+  costs:
+    value: 1
+    reason: >-
+      Redash cost burden is very low. BSD-2-Clause licensing reduces subscription pressure, but Redash still
+      costs operator time for hosting, patching, backup, and support.

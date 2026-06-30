@@ -1,0 +1,75 @@
+id: scorecard_forgejo_eu_smb
+entity_type: tool
+entity_id: tool_forgejo
+context:
+  category_id: category_developer_platforms
+  segment_id: segment_eu_smb
+review_id: review_2026_06_forgejo
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Forgejo scores 4/5 overall for European SMBs. Best fit: Small European teams that want to own their Git
+      hosting, issues, and CI on EU infrastructure they control, and have someone to run it. Avoid if: Teams
+      that need a managed cloud, an enterprise DevOps platform, or have no one accountable for upgrades,
+      backups, and access reviews.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Forgejo scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Forgejo has strong agent readiness for create issues or merge requests and run checks because the
+      reviewed action surface is strong API, strong webhook support, strong permission controls, and automation surfaces:
+      api, webhooks, cli.
+  agent_governance:
+    value: 3
+    reason: >-
+      Forgejo governance is usable: strong permission controls, partial audit logs, strong OAuth support, and partial sandbox
+      evidence. Route run checks and any deletion, permission, billing, or external-message action to a human
+      approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Forgejo actionability is strong for create issues or merge requests, run checks, flag risky changes; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Forgejo recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: The forgejo CLI dump command compresses files and database into a single ZIP for backup;
+      dump-repo/restore-repo move individual Git repositories, and migrate-storage relocates attachments, LFS,
+      packages, and Actions artifacts. Plus a full REST API. No native CSV export; issues/PRs travel via the
+      API or repository migration rather than spreadsheets.
+  modern_ui:
+    value: 3
+    reason: >-
+      Forgejo UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Forgejo ease of use is usable for its best-fit buyer: Small European teams that want to own their Git
+      hosting, issues, and CI on EU infrastructure they control, and have someone to run it. The day-two risk
+      is: Teams that need a managed cloud, an enterprise DevOps platform, or have no one accountable for
+      upgrades, backups, and access reviews.
+  complexity:
+    value: 3
+    reason: >-
+      Forgejo complexity is moderate because it combines on_premise deployment with Developer Platforms
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Forgejo lock-in risk is very low. Strong export depth helps, but migration still depends on: forgejo
+      dump produces a single ZIP of files plus database for backup and migration; REST API and Git itself make
+      code and metadata portable. Restore depends on your own discipline and is not a vendor guarantee since
+      there is no project-run cloud.
+  costs:
+    value: 2
+    reason: >-
+      Forgejo cost burden is low. GPL-3.0-or-later licensing reduces subscription pressure, but Forgejo still
+      costs operator time for hosting, patching, backup, and support.

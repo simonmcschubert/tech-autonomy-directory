@@ -1,0 +1,76 @@
+id: scorecard_apache_superset_eu_smb
+entity_type: tool
+entity_id: tool_apache_superset
+context:
+  category_id: category_bi_dashboards
+  segment_id: segment_eu_smb
+review_id: review_2026_06_apache_superset
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Apache Superset scores 3/5 overall for European SMBs. Best fit: Data-capable European teams that already
+      run their own databases and want self-hostable dashboards, SQL exploration, and code-portable chart
+      definitions without per-seat BI licensing. Avoid if: Non-technical teams that want turnkey reporting
+      with no warehouse, no SQL, and no one to own upgrades, backups, and access reviews.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Apache Superset scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and public subprocessor list still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Apache Superset has strong agent readiness for refresh dashboards and run saved queries because the
+      reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
+      api, webhooks, mcp.
+  agent_governance:
+    value: 3
+    reason: >-
+      Apache Superset governance is usable: strong permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route run saved queries and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Apache Superset actionability is strong for refresh dashboards, run saved queries, flag metric
+      anomalies; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Apache Superset recovery is usable because strong export depth and partial backup/recovery signals sit
+      behind this note: Charts export query results to CSV/Excel; dashboards, charts, datasets, databases, and
+      saved queries export as a ZIP of YAML files through both the UI and the REST API. Note that RBAC role
+      assignments are stored in the database and are NOT included in YAML exports, so roles must be re-created
+      manually after an import or migration.
+  modern_ui:
+    value: 3
+    reason: >-
+      Apache Superset UI fit is usable for small teams: workable, but not the deciding advantage. Adoption
+      signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Apache Superset ease of use is limited for its best-fit buyer: Data-capable European teams that already
+      run their own databases and want self-hostable dashboards, SQL exploration, and code-portable chart
+      definitions without per-seat BI licensing. The day-two risk is: Non-technical teams that want turnkey
+      reporting with no warehouse, no SQL, and no one to own upgrades, backups, and access reviews.
+  complexity:
+    value: 5
+    reason: >-
+      Apache Superset complexity is very high because it combines cloud, on_premise deployment with BI and
+      Dashboards configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Apache Superset lock-in risk is low. Strong export depth helps, but migration still depends on: Full
+      ZIP/YAML export of dashboards, charts, datasets, and database connections via UI and REST API makes
+      definitions portable; underlying data lives in your connected databases, not Superset. Self-hosting puts
+      backup and restore on you; Preset Cloud runs on AWS with SOC 2 Type 2 attestation but does not publish
+      customer-facing restore RPO/RTO guarantees.
+  costs:
+    value: 2
+    reason: >-
+      Apache Superset cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Apache
+      Superset still costs operator time for hosting, patching, backup, and support.

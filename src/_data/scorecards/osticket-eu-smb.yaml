@@ -1,0 +1,74 @@
+id: scorecard_osticket_eu_smb
+entity_type: tool
+entity_id: tool_osticket
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_osticket
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      osTicket scores 3/5 overall for European SMBs. Best fit: Small European teams that want a free,
+      self-hosted support inbox with full control over where ticket data lives, and have someone to own the
+      server, backups, and updates. Avoid if: Teams that want modern AI-assisted support, deep API automation,
+      or a managed EU-hosted helpdesk without running their own infrastructure.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      osTicket scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      osTicket has usable agent readiness for triage tickets and draft replies because the reviewed action
+      surface is partial API, no webhook support, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      osTicket governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route draft replies and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      osTicket actionability is usable for triage tickets, draft replies, update support records; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      osTicket recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: The admin/agent UI exports tickets, users, and organizations to CSV, including filtered queue
+      and saved-search exports of ticket header metadata. The self-hosted MySQL database is the real
+      backup/migration unit (dump and restore). The official REST API does not export data; it only creates
+      tickets.
+  modern_ui:
+    value: 2
+    reason: >-
+      osTicket UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      osTicket ease of use is usable for its best-fit buyer: Small European teams that want a free,
+      self-hosted support inbox with full control over where ticket data lives, and have someone to own the
+      server, backups, and updates. The day-two risk is: Teams that want modern AI-assisted support, deep API
+      automation, or a managed EU-hosted helpdesk without running their own infrastructure.
+  complexity:
+    value: 3
+    reason: >-
+      osTicket complexity is moderate because it combines cloud, on_premise deployment with Customer Support
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      osTicket lock-in risk is very low. Standard export depth helps, but migration still depends on: Data is
+      portable via CSV exports and full MySQL dumps; restore is a standard database restore. Migration
+      friction comes from custom fields, plugins, attachments stored on disk, and configuration that does not
+      travel in a CSV. Test a real dump-and-restore before relying on it.
+  costs:
+    value: 1
+    reason: >-
+      osTicket cost burden is very low. GPL-2.0-only licensing reduces subscription pressure, but osTicket
+      still costs operator time for hosting, patching, backup, and support.

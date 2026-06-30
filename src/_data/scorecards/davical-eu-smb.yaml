@@ -1,0 +1,70 @@
+id: scorecard_davical_eu_smb
+entity_type: tool
+entity_id: tool_davical
+context:
+  category_id: category_email_calendar_contacts
+  segment_id: segment_eu_smb
+review_id: review_2026_06_davical
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      DAViCal scores 2/5 overall for European SMBs. Best fit: Technical teams that want a dedicated
+      self-hosted CalDAV/CardDAV server for calendars and contacts on infrastructure they control. Avoid if:
+      Teams that want email, modern groupware UX, a managed cloud, or actively developed software.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      DAViCal scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 1
+    reason: >-
+      DAViCal has weak agent readiness for prepare mailbox changes and sync contacts because the reviewed
+      action surface is weak API evidence, no webhook support, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 2
+    reason: >-
+      DAViCal governance is limited: partial permission controls, weak audit logs, no OAuth evidence, and none sandbox
+      evidence. Route sync contacts and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 1
+    reason: >-
+      DAViCal actionability is weak for prepare mailbox changes, sync contacts, flag access or deliverability
+      issues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      DAViCal recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Calendars and contacts are standard iCalendar (.ics) and vCard (.vcf) accessed over
+      CalDAV/CardDAV; data is portable to any compliant server. Underlying PostgreSQL store can also be
+      dumped. No CSV export, which is not the relevant format for calendar/contacts data.
+  modern_ui:
+    value: 1
+    reason: >-
+      DAViCal UI fit is weak for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: niche.
+  ease_of_use:
+    value: 2
+    reason: >-
+      DAViCal ease of use is limited for its best-fit buyer: Technical teams that want a dedicated self-hosted
+      CalDAV/CardDAV server for calendars and contacts on infrastructure they control. The day-two risk is:
+      Teams that want email, modern groupware UX, a managed cloud, or actively developed software.
+  complexity:
+    value: 4
+    reason: >-
+      DAViCal complexity is high because it combines on_premise deployment with Email, Calendar, and Contacts
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      DAViCal lock-in risk is very low. Standard export depth helps, but migration still depends on: Calendar
+      and contact data uses open .ics/.vcf standards over CalDAV/CardDAV, so lock-in is minimal; backup and
+      restore rely on standard PostgreSQL dumps the operator runs and tests.
+  costs:
+    value: 1
+    reason: >-
+      DAViCal cost burden is very low. GPL-2.0-or-later licensing reduces subscription pressure, but DAViCal
+      still costs operator time for hosting, patching, backup, and support.

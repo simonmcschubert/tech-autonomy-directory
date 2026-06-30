@@ -1,0 +1,74 @@
+id: scorecard_authentik_eu_smb
+entity_type: tool
+entity_id: tool_authentik
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_authentik
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Authentik scores 4/5 overall for European SMBs. Best fit: Technical European SMBs that want to self-host
+      single sign-on and access workflows and keep identity data in EU infrastructure they control. Avoid if:
+      Teams that want a no-admin identity SaaS and have no one to own upgrades, backups, and access reviews.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Authentik scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Authentik has strong agent readiness for prepare access changes and review groups because the reviewed
+      action surface is strong API, strong webhook support, strong permission controls, and automation surfaces: api,
+      webhooks, terraform.
+  agent_governance:
+    value: 4
+    reason: >-
+      Authentik governance is strong: strong permission controls, strong audit logs, strong OAuth support, and unclear sandbox
+      evidence. Route review groups and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Authentik actionability is strong for prepare access changes, review groups, flag risky accounts; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Authentik recovery is usable because strong export depth and strong backup/recovery signals sit behind
+      this note: Configuration exports declaratively to YAML blueprints via `ak export_blueprint`; persistent
+      state lives in PostgreSQL and is backed up/restored with native pg_dump and pg_restore. Media,
+      certificates, and custom assets sit in separate directories that must be backed up alongside the
+      database. Full REST API covers most objects.
+  modern_ui:
+    value: 4
+    reason: >-
+      Authentik UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      growing.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Authentik ease of use is usable for its best-fit buyer: Technical European SMBs that want to self-host
+      single sign-on and access workflows and keep identity data in EU infrastructure they control. The
+      day-two risk is: Teams that want a no-admin identity SaaS and have no one to own upgrades, backups, and
+      access reviews.
+  complexity:
+    value: 4
+    reason: >-
+      Authentik complexity is high because it combines cloud, on_premise deployment with Identity and Access
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Authentik lock-in risk is low. Strong export depth helps, but migration still depends on: YAML
+      blueprints give a diff-able, declarative export of flows, policies, and providers; PostgreSQL holds the
+      durable state and restores with standard pg_restore. Migration is well-supported in principle, but a
+      clean restore must be rehearsed because media files and certificates live outside the database dump.
+  costs:
+    value: 3
+    reason: >-
+      Authentik cost burden is moderate. MIT licensing reduces subscription pressure, but Authentik still
+      costs operator time for hosting, patching, backup, and support.

@@ -1,0 +1,72 @@
+id: scorecard_mediawiki_eu_smb
+entity_type: tool
+entity_id: tool_mediawiki
+context:
+  category_id: category_knowledge_base
+  segment_id: segment_eu_smb
+review_id: review_2026_06_mediawiki
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      MediaWiki scores 3/5 overall for European SMBs. Best fit: Teams running a large or public knowledge base
+      that can own self-hosting, upgrades, backups, and access reviews. Avoid if: Small teams that want a
+      polished internal docs SaaS with low admin overhead.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      MediaWiki scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      MediaWiki has strong agent readiness for draft pages and update knowledge records because the reviewed
+      action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      MediaWiki governance is strong: partial permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route update knowledge records and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      MediaWiki actionability is strong for draft pages, update knowledge records, flag stale content; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      MediaWiki recovery is strong because strong export depth and strong backup/recovery signals sit behind
+      this note: Content exports via XML dump (Special:Export, dumpBackup.php) and wikitext; full backups via
+      database dump (mysqldump/pg_dump) plus the images directory and LocalSettings.php. Portable between
+      MediaWiki instances; wikitext is its own markup format.
+  modern_ui:
+    value: 2
+    reason: >-
+      MediaWiki UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: mainstream.
+  ease_of_use:
+    value: 2
+    reason: >-
+      MediaWiki ease of use is limited for its best-fit buyer: Teams running a large or public knowledge base
+      that can own self-hosting, upgrades, backups, and access reviews. The day-two risk is: Small teams that
+      want a polished internal docs SaaS with low admin overhead.
+  complexity:
+    value: 5
+    reason: >-
+      MediaWiki complexity is very high because it combines cloud, on_premise deployment with Knowledge Base
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      MediaWiki lock-in risk is very low. Strong export depth helps, but migration still depends on: Content
+      exports as XML dumps and wikitext and imports into another MediaWiki instance; full restore requires the
+      database dump, images directory, and LocalSettings.php. Wikitext is MediaWiki-specific markup, so
+      cross-platform migration still needs conversion.
+  costs:
+    value: 2
+    reason: >-
+      MediaWiki cost burden is low. GPL-2.0-or-later licensing reduces subscription pressure, but MediaWiki
+      still costs operator time for hosting, patching, backup, and support.

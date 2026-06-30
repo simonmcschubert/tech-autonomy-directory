@@ -1,0 +1,75 @@
+id: scorecard_localai_eu_smb
+entity_type: tool
+entity_id: tool_localai
+context:
+  category_id: category_ai_agents
+  segment_id: segment_eu_smb
+review_id: review_2026_06_localai
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      LocalAI scores 3/5 overall for European SMBs. Best fit: Technical European teams that want
+      OpenAI-compatible model APIs running on infrastructure they control, with prompts and data never leaving
+      the machine. Avoid if: Teams that need a turnkey AI product, a managed cloud, or a vendor with a support
+      SLA and signed DPA rather than an open-source engine they operate themselves.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      LocalAI scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      LocalAI has strong agent readiness for prepare model or agent workflows and summarize runs because the
+      reviewed action surface is strong API, no webhook support, partial permission controls, and automation surfaces: api,
+      mcp.
+  agent_governance:
+    value: 2
+    reason: >-
+      LocalAI governance is limited: partial permission controls, partial audit logs, no OAuth evidence, and partial sandbox
+      evidence. Route summarize runs and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      LocalAI actionability is strong for prepare model or agent workflows, summarize runs, flag unsafe
+      outputs; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      LocalAI recovery is usable because strong export depth and partial backup/recovery signals sit behind
+      this note: configuration lives in portable YAML model definition files in your models directory, and
+      models are stored as local files; there is no proprietary database to export because LocalAI is
+      stateless inference and you own the filesystem. Conversation history depends on the client you put in
+      front of it.
+  modern_ui:
+    value: 2
+    reason: >-
+      LocalAI UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      LocalAI ease of use is limited for its best-fit buyer: Technical European teams that want
+      OpenAI-compatible model APIs running on infrastructure they control, with prompts and data never leaving
+      the machine. The day-two risk is: Teams that need a turnkey AI product, a managed cloud, or a vendor
+      with a support SLA and signed DPA rather than an open-source engine they operate themselves.
+  complexity:
+    value: 5
+    reason: >-
+      LocalAI complexity is very high because it combines on_premise deployment with AI, LLM Ops, and Agents
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      LocalAI lock-in risk is very low. Strong export depth helps, but migration still depends on: model files
+      and YAML config are plain files on disk you can copy, version, and move between hosts; the
+      OpenAI-compatible API means client code can repoint to OpenAI, Anthropic, or another compatible server
+      with minimal change, which limits lock-in.
+  costs:
+    value: 2
+    reason: >-
+      LocalAI cost burden is low. MIT licensing reduces subscription pressure, but LocalAI still costs
+      operator time for hosting, patching, backup, and support.

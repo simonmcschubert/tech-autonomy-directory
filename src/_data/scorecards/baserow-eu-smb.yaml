@@ -1,0 +1,73 @@
+id: scorecard_baserow_eu_smb
+entity_type: tool
+entity_id: tool_baserow
+context:
+  category_id: category_internal_tools
+  segment_id: segment_eu_smb
+review_id: review_2026_06_baserow
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Baserow scores 4/5 overall for European SMBs. Best fit: Small European teams that want an Airtable-style
+      no-code database they can keep in the EU or self-host, with a real API and automation surface for
+      internal tools. Avoid if: Teams that need a full relational application platform with mature reporting,
+      or a pure open-source stack that still includes role permissions, SSO, and audit logs.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Baserow scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and no public subprocessor list found still matter for any
+      managed service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Baserow has strong agent readiness for update internal records and trigger admin workflows because the
+      reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
+      api, webhooks, mcp.
+  agent_governance:
+    value: 3
+    reason: >-
+      Baserow governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route trigger admin workflows and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Baserow actionability is strong for update internal records, trigger admin workflows, prepare approval
+      queues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Baserow recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Tables export to CSV; the full REST API (token auth, auto-generated per-database docs)
+      supports programmatic export of rows and structure. Self-hosting gives direct Postgres access.
+      Premium/Enterprise feature configuration is open-core and partly proprietary, so test a real workspace
+      migration including views and field types before committing.
+  modern_ui:
+    value: 4
+    reason: 'Baserow UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: growing.'
+  ease_of_use:
+    value: 4
+    reason: >-
+      Baserow ease of use is strong for its best-fit buyer: Small European teams that want an Airtable-style
+      no-code database they can keep in the EU or self-host, with a real API and automation surface for
+      internal tools. The day-two risk is: Teams that need a full relational application platform with mature
+      reporting, or a pure open-source stack that still includes role permissions, SSO, and audit logs.
+  complexity:
+    value: 3
+    reason: >-
+      Baserow complexity is moderate because it combines cloud, on_premise deployment with Internal Tools
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Baserow lock-in risk is low. Strong export depth helps, but migration still depends on: CSV export plus
+      a full REST API and (when self-hosted) direct Postgres access make data portable; Baserow Cloud states
+      regular backups with point-in-time recovery and encryption at rest, but does not publish customer-facing
+      restore RPO/RTO guarantees, so confirm on plan or own backups when self-hosting.
+  costs:
+    value: 3
+    reason: >-
+      Baserow cost burden is moderate. MIT licensing reduces subscription pressure, but Baserow still costs
+      operator time for hosting, patching, backup, and support.

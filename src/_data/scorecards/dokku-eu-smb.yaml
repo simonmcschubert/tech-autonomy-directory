@@ -1,0 +1,77 @@
+id: scorecard_dokku_eu_smb
+entity_type: tool
+entity_id: tool_dokku
+context:
+  category_id: category_infrastructure_hosting
+  segment_id: segment_eu_smb
+review_id: review_2026_06_dokku
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Dokku scores 3/5 overall for European SMBs. Best fit: Technical European SMBs and solo developers who
+      want Heroku-style Git-push deploys on their own EU server and have the Linux/Docker skills to run it.
+      Avoid if: Teams without server administration capacity, or anyone who needs multi-node scaling, a
+      managed control plane, or a vendor on the hook for uptime.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Dokku scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Dokku has usable agent readiness for prepare infrastructure changes and run checks because the reviewed
+      action surface is partial API, no webhook support, partial permission controls, and automation surfaces: cli, ssh,
+      rest_api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Dokku governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and none sandbox
+      evidence. Route run checks and any deletion, permission, billing, or external-message action to a human
+      approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Dokku actionability is usable for prepare infrastructure changes, run checks, flag drift; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Dokku recovery is usable because strong export depth and partial backup/recovery signals sit behind this
+      note: No application data is held by Dokku itself beyond config and linked datastores. Backups are a tar
+      of /home/dokku and /var/lib/dokku (config, data, services, plugins); datastore plugins expose
+      export/import (e.g. dokku postgres:export / postgres:import). The open-source build has no CSV export or
+      HTTP data API (control is via CLI/SSH); the paid Dokku Pro add-on exposes a JSON REST API and web UI.
+      Portability is at the filesystem and Docker-image level.
+  modern_ui:
+    value: 2
+    reason: >-
+      Dokku UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Dokku ease of use is limited for its best-fit buyer: Technical European SMBs and solo developers who
+      want Heroku-style Git-push deploys on their own EU server and have the Linux/Docker skills to run it.
+      The day-two risk is: Teams without server administration capacity, or anyone who needs multi-node
+      scaling, a managed control plane, or a vendor on the hook for uptime.
+  complexity:
+    value: 4
+    reason: >-
+      Dokku complexity is high because it combines on_premise deployment with Infrastructure Hosting
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Dokku lock-in risk is very low. Strong export depth helps, but migration still depends on: Apps are
+      standard Git repos plus Docker images/Dockerfiles, and config/datastores are exportable via tar and
+      per-plugin export/import, so workloads are portable. But restore is manual (rebuild apps, re-run plugin
+      hooks, restart datastores), point-in-time service backups may be partially written, and tar/image-based
+      apps may need redeployment from source.
+  costs:
+    value: 1
+    reason: >-
+      Dokku cost burden is very low. MIT licensing reduces subscription pressure, but Dokku still costs
+      operator time for hosting, patching, backup, and support.

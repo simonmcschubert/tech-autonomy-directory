@@ -1,0 +1,75 @@
+id: scorecard_budibase_eu_smb
+entity_type: tool
+entity_id: tool_budibase
+context:
+  category_id: category_internal_tools
+  segment_id: segment_eu_smb
+review_id: review_2026_06_budibase
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Budibase scores 4/5 overall for European SMBs. Best fit: Small European teams that want to build
+      governed internal tools and admin panels on their own infrastructure and existing databases, with the
+      option to self-host for data control. Avoid if: Teams that need a quick managed form builder, or that
+      have no one accountable for hosting, upgrades, backups, and access reviews.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Budibase scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and unclear subprocessor status still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Budibase has strong agent readiness for update internal records and trigger admin workflows because the
+      reviewed action surface is partial API, strong webhook support, partial permission controls, and automation surfaces:
+      api, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Budibase governance is usable: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route trigger admin workflows and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Budibase actionability is strong for update internal records, trigger admin workflows, prepare approval
+      queues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Budibase recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Apps export as a JSON blob that acts as a template (not a full data backup); table data can
+      be exported to CSV/JSON. Full self-host backup/restore is via the Budibase CLI, but backups are a locked
+      (paid) feature on the cloud free tier. Test a real export-and-reimport across two installs before
+      relying on it.
+  modern_ui:
+    value: 4
+    reason: >-
+      Budibase UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Budibase ease of use is usable for its best-fit buyer: Small European teams that want to build governed
+      internal tools and admin panels on their own infrastructure and existing databases, with the option to
+      self-host for data control. The day-two risk is: Teams that need a quick managed form builder, or that
+      have no one accountable for hosting, upgrades, backups, and access reviews.
+  complexity:
+    value: 3
+    reason: >-
+      Budibase complexity is moderate because it combines cloud, on_premise deployment with Internal Tools
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Budibase lock-in risk is low. Standard export depth helps, but migration still depends on: App
+      definitions export as JSON templates and table data as CSV/JSON; the CLI performs full backup/restore of
+      a self-hosted install. Portability depends on data sources, custom plugins, and scripts, so migration is
+      rarely a clean lift. Cloud backups require a paid plan.
+  costs:
+    value: 3
+    reason: >-
+      Budibase cost burden is moderate. GPL-3.0-only licensing reduces subscription pressure, but Budibase
+      still costs operator time for hosting, patching, backup, and support.

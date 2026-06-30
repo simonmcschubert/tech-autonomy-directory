@@ -1,0 +1,71 @@
+id: scorecard_dokuwiki_eu_smb
+entity_type: tool
+entity_id: tool_dokuwiki
+context:
+  category_id: category_knowledge_base
+  segment_id: segment_eu_smb
+review_id: review_2026_06_dokuwiki
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      DokuWiki scores 3/5 overall for European SMBs. Best fit: Small teams that want a low-maintenance,
+      self-hosted documentation wiki with no database to run. Avoid if: Teams that want a modern, real-time
+      collaborative workspace with a polished editing experience.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      DokuWiki scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      DokuWiki has limited agent readiness for draft pages and update knowledge records because the reviewed
+      action surface is partial API, no webhook support, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 2
+    reason: >-
+      DokuWiki governance is limited: partial permission controls, partial audit logs, no OAuth evidence, and none sandbox
+      evidence. Route update knowledge records and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      DokuWiki actionability is limited for draft pages, update knowledge records, flag stale content; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      DokuWiki recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Content is stored as plain text files on disk, so a full copy is a file/folder copy; the
+      JSON-RPC (formerly XML-RPC) remote API can read and write pages. Backup scope and restore procedure are
+      buyer-owned.
+  modern_ui:
+    value: 2
+    reason: >-
+      DokuWiki UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      DokuWiki ease of use is usable for its best-fit buyer: Small teams that want a low-maintenance,
+      self-hosted documentation wiki with no database to run. The day-two risk is: Teams that want a modern,
+      real-time collaborative workspace with a polished editing experience.
+  complexity:
+    value: 2
+    reason: >-
+      DokuWiki complexity is low because it combines on_premise deployment with Knowledge Base configuration,
+      upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      DokuWiki lock-in risk is very low. Strong export depth helps, but migration still depends on: Pages are
+      stored as plain UTF-8 text files in a flat-file structure with no database, so content and configuration
+      move with a simple file copy; built-in per-page revision history aids rollback, but off-host backup and
+      restore testing are buyer-owned.
+  costs:
+    value: 1
+    reason: >-
+      DokuWiki cost burden is very low. GPL-2.0-only licensing reduces subscription pressure, but DokuWiki
+      still costs operator time for hosting, patching, backup, and support.

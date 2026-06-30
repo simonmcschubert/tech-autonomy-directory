@@ -1,0 +1,81 @@
+id: scorecard_intercom_eu_smb
+entity_type: tool
+entity_id: tool_intercom
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_intercom
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Intercom scores 3/5 overall for European SMBs. Best fit: Product-led and SaaS teams that want in-app
+      messaging plus AI-assisted support, can host in the EU region, and can manage a usage-based,
+      per-resolution cost path. Avoid if: You want a simple, predictable-cost helpdesk, a European-owned
+      vendor, or you need the official MCP/agent tooling without the US-only constraints.
+  gdpr_conformity:
+    value: 2
+    reason: >-
+      Intercom scores 2/5 for GDPR diligence. Vendor jurisdiction: United States (Intercom, Inc., San
+      Francisco; EU contracting and data-hosting entity is Intercom R&D Unlimited Company, Dublin, Ireland).
+      Salesforce signed a definitive agreement to acquire the company in June 2026, expected to close in
+      Salesforce fiscal Q4 2027.. Data-region signal: Regional Data Hosting can pin a workspace to the EU
+      region (AWS Dublin, eu-west-1) under the European Data Hosting Addendum; US workspaces run in AWS
+      us-east-1. Region is fixed at workspace creation, so confirm EU hosting before onboarding. Evidence:
+      public DPA and public subprocessor list. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Intercom has strong agent readiness for triage tickets and draft replies because the reviewed action
+      surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks,
+      mcp.
+  agent_governance:
+    value: 3
+    reason: >-
+      Intercom governance is usable: partial permission controls, strong audit logs, strong OAuth support, and partial sandbox
+      evidence. Route draft replies and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Intercom actionability is strong for triage tickets, draft replies, update support records; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 2
+    reason: >-
+      Intercom recovery is limited because standard export depth and partial backup/recovery signals sit
+      behind this note: Dataset CSV export covers conversation/ticket/contact metadata (IDs, timestamps, tags,
+      assignees, custom attributes) but not message bodies, transcripts, or attachments, and browser exports
+      cap at 10,000 rows (larger exports are emailed). The Data Export API (JSON/JSONL to Amazon S3) also
+      omits transcripts, so full message content requires the Conversations REST API. Test a real account
+      export before depending on it for migration.
+  modern_ui:
+    value: 5
+    reason: >-
+      Intercom UI fit is excellent for small teams: polished enough for broad adoption. Adoption signal:
+      mainstream.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Intercom ease of use is strong for its best-fit buyer: Product-led and SaaS teams that want in-app
+      messaging plus AI-assisted support, can host in the EU region, and can manage a usage-based,
+      per-resolution cost path. The day-two risk is: You want a simple, predictable-cost helpdesk, a
+      European-owned vendor, or you need the official MCP/agent tooling without the US-only constraints.
+  complexity:
+    value: 3
+    reason: >-
+      Intercom complexity is moderate because it combines cloud deployment with Customer Support
+      configuration, roles, automations, data structure, and plan choices.
+  lock_in_risk:
+    value: 5
+    reason: >-
+      Intercom lock-in risk is very high. Standard export depth helps, but migration still depends on: The
+      Conversations REST API makes full contact and conversation data portable, but native CSV export and the
+      S3 Data Export both omit message bodies/transcripts/attachments, and there is no self-host or
+      single-file account download; managed-cloud backup/restore guarantees are not publicly detailed, so rely
+      on your own scheduled API exports.
+  costs:
+    value: 5
+    reason: >-
+      Intercom cost burden is very high. Intercom is proprietary SaaS, so the cost score reflects seats,
+      tiers, add-ons, and the admin time needed to keep usage under control.

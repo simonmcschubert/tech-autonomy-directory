@@ -1,0 +1,75 @@
+id: scorecard_seafile_eu_smb
+entity_type: tool
+entity_id: tool_seafile
+context:
+  category_id: category_file_storage
+  segment_id: segment_eu_smb
+review_id: review_2026_06_seafile
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Seafile scores 3/5 overall for European SMBs. Best fit: Teams that want a fast, self-hosted file sync
+      and sharing server they fully control, and have someone to own hosting, backups, and restore tests.
+      Avoid if: Teams that want real-time document co-editing and a broad collaboration suite more than raw
+      file sync and storage control.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Seafile scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Seafile has usable agent readiness for file documents and audit shares because the reviewed action
+      surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api, webdav.
+  agent_governance:
+    value: 3
+    reason: >-
+      Seafile governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and unclear
+      sandbox evidence. Route audit shares and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Seafile actionability is usable for file documents, audit shares, flag stale external links; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Seafile recovery is strong because standard export depth and partial backup/recovery signals sit behind
+      this note: Files are stored in Seafile's own block/object format, not as plain files on disk, so export
+      means pulling content out via the desktop sync client, WebDAV (SeafDAV), or the Web API v2.1 rather than
+      copying a directory. There is no single-click full-account archive; plan migration via sync, WebDAV, or
+      API and test it on real libraries.
+  modern_ui:
+    value: 3
+    reason: >-
+      Seafile UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Seafile ease of use is usable for its best-fit buyer: Teams that want a fast, self-hosted file sync and
+      sharing server they fully control, and have someone to own hosting, backups, and restore tests. The
+      day-two risk is: Teams that want real-time document co-editing and a broad collaboration suite more than
+      raw file sync and storage control.
+  complexity:
+    value: 3
+    reason: >-
+      Seafile complexity is moderate because it combines cloud, on_premise deployment with File Storage
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Seafile lock-in risk is low. Standard export depth helps, but migration still depends on: WebDAV,
+      desktop sync, and Web API give workable export paths, and file version history plus library snapshots
+      aid recovery. Because data lives in Seafile's block storage and SQL database rather than as plain files,
+      backup/restore requires following the documented procedure (back up the database first, then the data
+      directory) and testing it; there is no plain-filesystem fallback.
+  costs:
+    value: 3
+    reason: >-
+      Seafile cost burden is moderate. AGPL-3.0-only licensing reduces subscription pressure, but Seafile
+      still costs operator time for hosting, patching, backup, and support.

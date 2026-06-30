@@ -1,0 +1,72 @@
+id: scorecard_keila_eu_smb
+entity_type: tool
+entity_id: tool_keila
+context:
+  category_id: category_email_marketing
+  segment_id: segment_eu_smb
+review_id: review_2026_06_keila
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Keila scores 4/5 overall for European SMBs. Best fit: Privacy-conscious European SMBs and nonprofits
+      that want a simple, EU-hosted or self-hostable newsletter tool with subscriber ownership and a usable
+      API. Avoid if: Teams that need a full marketing-automation suite with multi-step journeys, CRM, and a
+      large integration ecosystem.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Keila scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Keila has usable agent readiness for prepare campaigns and segment contacts because the reviewed action
+      surface is strong API, no webhook support, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Keila governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route segment contacts and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Keila actionability is usable for prepare campaigns, segment contacts, flag consent issues; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Keila recovery is usable because strong export depth and partial backup/recovery signals sit behind this
+      note: Contacts import and export as CSV; the JSON:API also returns contacts, campaigns, segments, forms,
+      senders, and templates programmatically. Self-hosting via the official Docker image (Postgres-backed)
+      means full database-level export is possible. Still test a full restore on real subscriber and consent
+      data.
+  modern_ui:
+    value: 4
+    reason: 'Keila UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: niche.'
+  ease_of_use:
+    value: 4
+    reason: >-
+      Keila ease of use is strong for its best-fit buyer: Privacy-conscious European SMBs and nonprofits that
+      want a simple, EU-hosted or self-hostable newsletter tool with subscriber ownership and a usable API.
+      The day-two risk is: Teams that need a full marketing-automation suite with multi-step journeys, CRM,
+      and a large integration ecosystem.
+  complexity:
+    value: 3
+    reason: >-
+      Keila complexity is moderate because it combines cloud, on_premise deployment with Email Marketing
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Keila lock-in risk is low. Strong export depth helps, but migration still depends on: CSV contact export
+      plus full JSON:API access make subscriber and campaign data portable; self-hosting gives Postgres-level
+      backup control. Managed-cloud backup/restore guarantees are not publicly documented, so confirm RPO/RTO
+      if you rely on the hosted service.
+  costs:
+    value: 2
+    reason: >-
+      Keila cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but Keila still costs
+      operator time for hosting, patching, backup, and support.

@@ -1,0 +1,75 @@
+id: scorecard_zulip_eu_smb
+entity_type: tool
+entity_id: tool_zulip
+context:
+  category_id: category_communications
+  segment_id: segment_eu_smb
+review_id: review_2026_06_zulip
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Zulip scores 4/5 overall for European SMBs. Best fit: Technical and async-heavy European teams that want
+      organized, topic-threaded chat they can self-host on EU infrastructure they control. Avoid if:
+      Non-technical teams that want an all-in-one office suite with built-in calls and a low-maintenance
+      hosted experience.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Zulip scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Zulip has strong agent readiness for route messages and summarize conversations because the reviewed
+      action surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api,
+      webhooks, bots.
+  agent_governance:
+    value: 4
+    reason: >-
+      Zulip governance is strong: partial permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route summarize conversations and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Zulip actionability is strong for route messages, summarize conversations, flag moderation or access
+      issues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Zulip recovery is strong because strong export depth and partial backup/recovery signals sit behind this
+      note: Organization export produces a .tar.gz archive of database data as JSON plus uploaded files,
+      importable into Zulip Cloud or a self-hosted server on the same version; export is also available via
+      the REST API. Migration is disruptive (logs all users out, resets passwords, renumbers IDs, invalidates
+      bot API keys). No native CSV export.
+  modern_ui:
+    value: 3
+    reason: >-
+      Zulip UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Zulip ease of use is strong for its best-fit buyer: Technical and async-heavy European teams that want
+      organized, topic-threaded chat they can self-host on EU infrastructure they control. The day-two risk
+      is: Non-technical teams that want an all-in-one office suite with built-in calls and a low-maintenance
+      hosted experience.
+  complexity:
+    value: 3
+    reason: >-
+      Zulip complexity is moderate because it combines cloud, on_premise deployment with Communication and
+      Meetings configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Zulip lock-in risk is low. Strong export depth helps, but migration still depends on: Full logical
+      export to JSON + files (.tar.gz) and self-hosted PostgreSQL backups give a real portability path, but
+      cross-version import constraints and the disruptive cutover (password resets, ID renumbering, bot key
+      invalidation) make migration a tested project, not a one-click move.
+  costs:
+    value: 2
+    reason: >-
+      Zulip cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Zulip still costs
+      operator time for hosting, patching, backup, and support.

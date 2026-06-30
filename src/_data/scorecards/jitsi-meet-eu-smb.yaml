@@ -1,0 +1,75 @@
+id: scorecard_jitsi_meet_eu_smb
+entity_type: tool
+entity_id: tool_jitsi_meet
+context:
+  category_id: category_communications
+  segment_id: segment_eu_smb
+review_id: review_2026_06_jitsi_meet
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Jitsi Meet scores 3/5 overall for European SMBs. Best fit: European teams that want to run or embed
+      video meetings on infrastructure they control, with no per-seat licence and no account required for
+      participants. Avoid if: Teams that need polished webinars, attendee registration, persistent rooms, and
+      deep admin reporting without standing up and operating their own infrastructure.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Jitsi Meet scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Jitsi Meet has usable agent readiness for route messages and summarize conversations because the
+      reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
+      api, webhooks, iframe_api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Jitsi Meet governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and partial
+      sandbox evidence. Route summarize conversations and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Jitsi Meet actionability is usable for route messages, summarize conversations, flag moderation or
+      access issues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Jitsi Meet recovery is usable because a basic export path and partial backup/recovery signals sit behind
+      this note: Meetings are ephemeral by design, so there is little persistent "data" to export; recordings
+      save as .mp4 and transcripts are delivered via webhook/pre-authenticated download (JaaS). On self-hosted
+      Jitsi, recordings, config, and logs live on infrastructure you control. There is no native account/room
+      database export because rooms are destroyed when the last participant leaves.
+  modern_ui:
+    value: 3
+    reason: >-
+      Jitsi Meet UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Jitsi Meet ease of use is usable for its best-fit buyer: European teams that want to run or embed video
+      meetings on infrastructure they control, with no per-seat licence and no account required for
+      participants. The day-two risk is: Teams that need polished webinars, attendee registration, persistent
+      rooms, and deep admin reporting without standing up and operating their own infrastructure.
+  complexity:
+    value: 4
+    reason: >-
+      Jitsi Meet complexity is high because it combines cloud, on_premise deployment with Communication and
+      Meetings configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Jitsi Meet lock-in risk is very low. Basic export path helps, but migration still depends on: Rooms are
+      ephemeral, so the portability question is mostly about recordings, transcripts, and deployment config
+      rather than a content database. Self-hosting makes backup and restore your responsibility; JaaS exposes
+      recordings/transcripts via webhook download but no bulk historical export.
+  costs:
+    value: 2
+    reason: >-
+      Jitsi Meet cost burden is low. Apache-2.0 licensing reduces subscription pressure, but Jitsi Meet still
+      costs operator time for hosting, patching, backup, and support.

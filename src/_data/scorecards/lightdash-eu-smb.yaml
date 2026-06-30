@@ -1,0 +1,75 @@
+id: scorecard_lightdash_eu_smb
+entity_type: tool
+entity_id: tool_lightdash
+context:
+  category_id: category_bi_dashboards
+  segment_id: segment_eu_smb
+review_id: review_2026_06_lightdash
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Lightdash scores 3/5 overall for European SMBs. Best fit: dbt-using teams that want governed,
+      version-controlled metrics and self-serve dashboards over their own data warehouse, without per-seat BI
+      pricing. Avoid if: Teams without dbt or data-engineering ownership that want point-and-click BI on
+      spreadsheets or raw databases out of the box.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Lightdash scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. DPA available on request and subprocessor detail on request still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Lightdash has strong agent readiness for refresh dashboards and run saved queries because the reviewed
+      action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api, cli,
+      mcp, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Lightdash governance is usable: strong permission controls, partial audit logs, strong OAuth support, and unclear
+      sandbox evidence. Route run saved queries and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Lightdash actionability is strong for refresh dashboards, run saved queries, flag metric anomalies; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Lightdash recovery is usable because strong export depth and partial backup/recovery signals sit behind
+      this note: Charts and results export to CSV and Excel, and dashboards/charts schedule to Slack, email,
+      and Google Sheets; a full REST API plus the lightdash CLI manage content as code. The metric layer
+      itself lives in your dbt project (version-controlled YAML), so the definitions are portable independent
+      of Lightdash.
+  modern_ui:
+    value: 4
+    reason: >-
+      Lightdash UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      growing.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Lightdash ease of use is usable for its best-fit buyer: dbt-using teams that want governed,
+      version-controlled metrics and self-serve dashboards over their own data warehouse, without per-seat BI
+      pricing. The day-two risk is: Teams without dbt or data-engineering ownership that want point-and-click
+      BI on spreadsheets or raw databases out of the box.
+  complexity:
+    value: 4
+    reason: >-
+      Lightdash complexity is high because it combines cloud, on_premise deployment with BI and Dashboards
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Lightdash lock-in risk is low. Strong export depth helps, but migration still depends on: Because
+      metrics and dimensions are defined in dbt YAML in your own git repo, the semantic layer is fully
+      portable; dashboards/charts are managed via API/CLI as code. Self-hosting controls backups;
+      managed-cloud restore guarantees are not publicly documented.
+  costs:
+    value: 3
+    reason: >-
+      Lightdash cost burden is moderate. MIT licensing reduces subscription pressure, but Lightdash still
+      costs operator time for hosting, patching, backup, and support.

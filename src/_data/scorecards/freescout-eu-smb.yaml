@@ -1,0 +1,74 @@
+id: scorecard_freescout_eu_smb
+entity_type: tool
+entity_id: tool_freescout
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_freescout
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      FreeScout scores 3/5 overall for European SMBs. Best fit: Small European service teams that want a
+      self-hosted shared inbox and lightweight ticketing they host and control, without per-agent SaaS fees.
+      Avoid if: Teams that need built-in live chat, mature AI support operations, deep analytics, or a vendor
+      that runs the infrastructure and signs a DPA for them.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      FreeScout scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      FreeScout has usable agent readiness for triage tickets and draft replies because the reviewed action
+      surface is partial API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      FreeScout governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route draft replies and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      FreeScout actionability is usable for triage tickets, draft replies, update support records; the limit
+      is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      FreeScout recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: The REST API exposes conversations, threads, customers, users, mailboxes, tags, and
+      custom fields, and Help Scout import is supported; there is no documented one-click full-workspace
+      export, so back up the underlying MySQL/MariaDB database and attachment storage and test a restore
+      before migration.
+  modern_ui:
+    value: 3
+    reason: >-
+      FreeScout UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      FreeScout ease of use is strong for its best-fit buyer: Small European service teams that want a
+      self-hosted shared inbox and lightweight ticketing they host and control, without per-agent SaaS fees.
+      The day-two risk is: Teams that need built-in live chat, mature AI support operations, deep analytics,
+      or a vendor that runs the infrastructure and signs a DPA for them.
+  complexity:
+    value: 2
+    reason: >-
+      FreeScout complexity is low because it combines cloud, on_premise deployment with Customer Support
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      FreeScout lock-in risk is very low. Standard export depth helps, but migration still depends on: Data
+      lives in a self-hosted MySQL/MariaDB (or PostgreSQL) database with file attachments on disk; the API and
+      Help Scout import aid portability, but recovery depends on your own database backups and any module
+      data, which should be tested with real ticket history.
+  costs:
+    value: 1
+    reason: >-
+      FreeScout cost burden is very low. AGPL-3.0-only licensing reduces subscription pressure, but FreeScout
+      still costs operator time for hosting, patching, backup, and support.

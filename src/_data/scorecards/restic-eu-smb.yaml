@@ -1,0 +1,73 @@
+id: scorecard_restic_eu_smb
+entity_type: tool
+entity_id: tool_restic
+context:
+  category_id: category_backup_resilience
+  segment_id: segment_eu_smb
+review_id: review_2026_06_restic
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Restic scores 4/5 overall for European SMBs. Best fit: Technical European teams that want
+      client-side-encrypted, scriptable backups they fully control, pointed at storage they choose. Avoid if:
+      Teams that want a managed backup console with support SLAs and a point-and-click restore for
+      non-technical staff.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Restic scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Restic has limited agent readiness for check backup status and prepare restore reports because the
+      reviewed action surface is no API evidence, no webhook support, partial permission controls, and automation surfaces: cli.
+  agent_governance:
+    value: 3
+    reason: >-
+      Restic governance is usable: partial permission controls, partial audit logs, no OAuth evidence, and partial sandbox
+      evidence. Route prepare restore reports and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Restic actionability is limited for check backup status, prepare restore reports, flag failed jobs; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 5
+    reason: >-
+      Restic recovery is excellent because strong export depth and strong backup/recovery signals sit behind
+      this note: There is no proprietary lock-in to export from; the restic repository is the data. Snapshots
+      restore back to a filesystem with restic restore, and the snapshots/stats commands emit machine-readable
+      --json output. The repository format is open and documented, so any restic build can read it.
+  modern_ui:
+    value: 2
+    reason: >-
+      Restic UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Restic ease of use is limited for its best-fit buyer: Technical European teams that want
+      client-side-encrypted, scriptable backups they fully control, pointed at storage they choose. The
+      day-two risk is: Teams that want a managed backup console with support SLAs and a point-and-click
+      restore for non-technical staff.
+  complexity:
+    value: 3
+    reason: >-
+      Restic complexity is moderate because it combines on_premise deployment with Backup and Resilience
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Restic lock-in risk is very low. Strong export depth helps, but migration still depends on: The
+      repository format is open and documented; any restic binary on any OS can read a repository. restic
+      check verifies repository integrity and restic restore reconstructs files, so recovery is testable. The
+      only hard dependency for recovery is the repository password.
+  costs:
+    value: 1
+    reason: >-
+      Restic cost burden is very low. BSD-2-Clause licensing reduces subscription pressure, but Restic still
+      costs operator time for hosting, patching, backup, and support.

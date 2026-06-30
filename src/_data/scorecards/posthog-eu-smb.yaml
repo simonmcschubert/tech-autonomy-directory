@@ -1,0 +1,74 @@
+id: scorecard_posthog_eu_smb
+entity_type: tool
+entity_id: tool_posthog
+context:
+  category_id: category_web_analytics
+  segment_id: segment_eu_smb
+review_id: review_2026_06_posthog
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      PostHog scores 4/5 overall for European SMBs. Best fit: Product-led European SMBs that want event and
+      web analytics, session replay, and feature flags in one platform, billed by usage, with data kept in the
+      EU cloud region. Avoid if: Teams that only need simple, privacy-light pageview counts, or that want a
+      fully supported self-hosted analytics stack on their own infrastructure.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      PostHog scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 5
+    reason: >-
+      PostHog has excellent agent readiness for prepare reports and flag anomalous traffic because the
+      reviewed action surface is strong API, strong webhook support, partial permission controls, and automation surfaces:
+      api, webhooks, mcp.
+  agent_governance:
+    value: 4
+    reason: >-
+      PostHog governance is strong: partial permission controls, strong audit logs, strong OAuth support, and partial sandbox
+      evidence. Route flag anomalous traffic and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 5
+    reason: >-
+      PostHog actionability is excellent for prepare reports, flag anomalous traffic, annotate dashboards; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      PostHog recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Insights and query results export to CSV; the REST query API and scheduled batch exports push
+      events, persons, and sessions to S3, Postgres, BigQuery, Snowflake, and webhook destinations. Test a
+      full restore path, not just a one-off export.
+  modern_ui:
+    value: 4
+    reason: >-
+      PostHog UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      PostHog ease of use is usable for its best-fit buyer: Product-led European SMBs that want event and web
+      analytics, session replay, and feature flags in one platform, billed by usage, with data kept in the EU
+      cloud region. The day-two risk is: Teams that only need simple, privacy-light pageview counts, or that
+      want a fully supported self-hosted analytics stack on their own infrastructure.
+  complexity:
+    value: 4
+    reason: >-
+      PostHog complexity is high because it combines cloud, on_premise deployment with Web Analytics
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      PostHog lock-in risk is moderate. Strong export depth helps, but migration still depends on: Batch
+      exports (S3, Postgres, BigQuery, Snowflake), the query API, and CSV insight exports make event and
+      person data portable; dashboards and config are less cleanly portable. Self-hosting controls backups,
+      but managed-cloud restore guarantees are not separately published.
+  costs:
+    value: 3
+    reason: >-
+      PostHog cost burden is moderate. MIT licensing reduces subscription pressure, but PostHog still costs
+      operator time for hosting, patching, backup, and support.

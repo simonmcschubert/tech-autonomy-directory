@@ -1,0 +1,78 @@
+id: scorecard_element_matrix_eu_smb
+entity_type: tool
+entity_id: tool_element_matrix
+context:
+  category_id: category_communications
+  segment_id: segment_eu_smb
+review_id: review_2026_06_element_matrix
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Element / Matrix scores 4/5 overall for European SMBs. Best fit: European teams that want federated,
+      self-hostable chat with end-to-end encryption and genuine control over where messages live, and have the
+      operations capacity to run or contract a Matrix server. Avoid if: Teams that want the simplest
+      mainstream workplace chat with a deep app ecosystem, and have no one to own server upgrades, backups,
+      and access reviews.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Element / Matrix scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Element / Matrix has strong agent readiness for route messages and summarize conversations because the
+      reviewed action surface is strong API, partial webhook support, partial permission controls, and automation surfaces:
+      api, webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Element / Matrix governance is strong: partial permission controls, partial audit logs, partial OAuth evidence, and
+      unclear sandbox evidence. Route summarize conversations and any deletion, permission, billing, or
+      external-message action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Element / Matrix actionability is strong for route messages, summarize conversations, flag moderation or
+      access issues; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Element / Matrix recovery is usable because standard export depth and partial backup/recovery signals
+      sit behind this note: The Matrix Client-Server REST API exposes rooms, messages, and account data;
+      admins can export room history and back up the Synapse database and media store directly. There is no
+      one-click workspace ZIP export, so portability depends on database-level backups and the API rather than
+      a packaged export button. Test message-history and media export on real rooms before committing.
+  modern_ui:
+    value: 3
+    reason: >-
+      Element / Matrix UI fit is usable for small teams: workable, but not the deciding advantage. Adoption
+      signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Element / Matrix ease of use is usable for its best-fit buyer: European teams that want federated,
+      self-hostable chat with end-to-end encryption and genuine control over where messages live, and have the
+      operations capacity to run or contract a Matrix server. The day-two risk is: Teams that want the
+      simplest mainstream workplace chat with a deep app ecosystem, and have no one to own server upgrades,
+      backups, and access reviews.
+  complexity:
+    value: 4
+    reason: >-
+      Element / Matrix complexity is high because it combines cloud, on_premise deployment with Communication
+      and Meetings configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Element / Matrix lock-in risk is low. Standard export depth helps, but migration still depends on:
+      Matrix is an open federated protocol, so the homeserver database (PostgreSQL), media store, and
+      configuration are portable between Synapse deployments and hosts; the Client-Server API allows
+      programmatic data access. Recovery on self-hosted deployments is your responsibility and depends on
+      tested database and media backups.
+  costs:
+    value: 3
+    reason: >-
+      Element / Matrix cost burden is moderate. AGPL-3.0-only licensing reduces subscription pressure, but
+      Element / Matrix still costs operator time for hosting, patching, backup, and support.

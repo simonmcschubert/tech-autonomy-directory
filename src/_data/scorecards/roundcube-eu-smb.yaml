@@ -1,0 +1,72 @@
+id: scorecard_roundcube_eu_smb
+entity_type: tool
+entity_id: tool_roundcube
+context:
+  category_id: category_email_calendar_contacts
+  segment_id: segment_eu_smb
+review_id: review_2026_06_roundcube
+scores:
+  directory_rating:
+    value: 2
+    reason: >-
+      Roundcube scores 2/5 overall for European SMBs. Best fit: Teams that already run or buy an IMAP mail
+      server and want a self-hosted browser webmail UI they control. Avoid if: Teams expecting Roundcube to be
+      a full mail server, groupware suite, or vendor-managed compliance package.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Roundcube scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Roundcube has limited agent readiness for prepare mailbox changes and sync contacts because the reviewed
+      action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 2
+    reason: >-
+      Roundcube governance is limited: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route sync contacts and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Roundcube actionability is limited for prepare mailbox changes, sync contacts, flag access or
+      deliverability issues; the limit is whether the team can use documented interfaces instead of manual UI
+      work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Roundcube recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: Verify export formats, backup scope, and restore procedure before publishing a
+      recommendation.
+  modern_ui:
+    value: 2
+    reason: >-
+      Roundcube UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: mainstream.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Roundcube ease of use is usable for its best-fit buyer: Teams that already run or buy an IMAP mail
+      server and want a self-hosted browser webmail UI they control. The day-two risk is: Teams expecting
+      Roundcube to be a full mail server, groupware suite, or vendor-managed compliance package.
+  complexity:
+    value: 3
+    reason: >-
+      Roundcube complexity is moderate because it combines cloud, on_premise deployment with Email, Calendar,
+      and Contacts configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Roundcube lock-in risk is very low. Standard export depth helps, but migration still depends on: Mail
+      lives on the backing IMAP server and is portable over standard IMAP; Roundcube itself stores user
+      settings, contacts, and identities in its own database. Verify backup of both the mailstore and the
+      Roundcube database, plus restore procedure, before production use.
+  costs:
+    value: 2
+    reason: >-
+      Roundcube cost burden is low. GPL-3.0-or-later licensing reduces subscription pressure, but Roundcube
+      still costs operator time for hosting, patching, backup, and support.

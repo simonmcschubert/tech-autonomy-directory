@@ -1,0 +1,74 @@
+id: scorecard_syncthing_eu_smb
+entity_type: tool
+entity_id: tool_syncthing
+context:
+  category_id: category_backup_resilience
+  segment_id: segment_eu_smb
+review_id: review_2026_06_syncthing
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Syncthing scores 4/5 overall for European SMBs. Best fit: Small European teams that want continuous,
+      encrypted file sync between their own devices and servers without handing data to a cloud vendor. Avoid
+      if: Teams that need versioned, restorable backups, central administration, or a hands-off managed
+      service.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Syncthing scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Syncthing has limited agent readiness for check backup status and prepare restore reports because the
+      reviewed action surface is strong API, no webhook support, no permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 2
+    reason: >-
+      Syncthing governance is limited: no permission controls, partial audit logs, no OAuth evidence, and unclear sandbox
+      evidence. Route prepare restore reports and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Syncthing actionability is limited for check backup status, prepare restore reports, flag failed jobs;
+      the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 5
+    reason: >-
+      Syncthing recovery is excellent because strong export depth and partial backup/recovery signals sit
+      behind this note: Syncthing syncs the original files in place on each device, so there is no proprietary
+      container to export from; the full REST/config API exposes device, folder, and configuration data as
+      JSON. There is no built-in versioned backup format, so test file versioning and external backup
+      separately.
+  modern_ui:
+    value: 3
+    reason: >-
+      Syncthing UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Syncthing ease of use is strong for its best-fit buyer: Small European teams that want continuous,
+      encrypted file sync between their own devices and servers without handing data to a cloud vendor. The
+      day-two risk is: Teams that need versioned, restorable backups, central administration, or a hands-off
+      managed service.
+  complexity:
+    value: 2
+    reason: >-
+      Syncthing complexity is low because it combines on_premise deployment with Backup and Resilience
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Syncthing lock-in risk is very low. Strong export depth helps, but migration still depends on: Files
+      remain in native form on disk on every node, so there is no lock-in or migration step; configuration is
+      plain XML/JSON via the API. But Syncthing is sync, not backup, so deletions and corruption propagate
+      unless file versioning and a separate backup are configured and tested.
+  costs:
+    value: 1
+    reason: >-
+      Syncthing cost burden is very low. MPL-2.0 licensing reduces subscription pressure, but Syncthing still
+      costs operator time for hosting, patching, backup, and support.

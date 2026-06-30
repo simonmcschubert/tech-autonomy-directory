@@ -1,0 +1,77 @@
+id: scorecard_flowise_eu_smb
+entity_type: tool
+entity_id: tool_flowise
+context:
+  category_id: category_ai_agents
+  segment_id: segment_eu_smb
+review_id: review_2026_06_flowise
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Flowise scores 3/5 overall for European SMBs. Best fit: Small European teams that want to prototype and
+      run retrieval and agent workflows visually on infrastructure they self-host and control. Avoid if: Teams
+      that need EU-hosted managed cloud, built-in SSO/RBAC/audit without a paid tier, or strict production
+      change controls today.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Flowise scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and unclear subprocessor status still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Flowise has strong agent readiness for prepare model or agent workflows and summarize runs because the
+      reviewed action surface is strong API, partial webhook support, partial permission controls, and automation surfaces:
+      api, webhooks, mcp.
+  agent_governance:
+    value: 3
+    reason: >-
+      Flowise governance is usable: partial permission controls, partial audit logs, partial OAuth evidence, and partial
+      sandbox evidence. Route summarize runs and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Flowise actionability is strong for prepare model or agent workflows, summarize runs, flag unsafe
+      outputs; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 2
+    reason: >-
+      Flowise recovery is limited because standard export depth and partial backup/recovery signals sit behind
+      this note: Chatflows and agent flows export and import as JSON, so configurations are portable between
+      instances; conversation/prediction data lives in the configured database (SQLite by default, or
+      Postgres/MySQL/MariaDB when self-hosted) and is backed up by backing up that database. There is no
+      first-class one-click full-workspace archive on the cloud plans, so test migration with real flows and
+      history.
+  modern_ui:
+    value: 4
+    reason: >-
+      Flowise UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Flowise ease of use is usable for its best-fit buyer: Small European teams that want to prototype and
+      run retrieval and agent workflows visually on infrastructure they self-host and control. The day-two
+      risk is: Teams that need EU-hosted managed cloud, built-in SSO/RBAC/audit without a paid tier, or strict
+      production change controls today.
+  complexity:
+    value: 4
+    reason: >-
+      Flowise complexity is high because it combines cloud, on_premise deployment with AI, LLM Ops, and Agents
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Flowise lock-in risk is low. Standard export depth helps, but migration still depends on: Flow
+      definitions export/import as JSON and the underlying database (Postgres/MySQL when self-hosted) can be
+      backed up and restored conventionally; however, secrets/credentials are encrypted and tied to an
+      encryption key, and custom-tool code plus external vector stores must be migrated separately, so
+      portability is good for logic but partial for a full working environment.
+  costs:
+    value: 3
+    reason: >-
+      Flowise cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Flowise still
+      costs operator time for hosting, patching, backup, and support.

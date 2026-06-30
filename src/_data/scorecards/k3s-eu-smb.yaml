@@ -1,0 +1,76 @@
+id: scorecard_k3s_eu_smb
+entity_type: tool
+entity_id: tool_k3s
+context:
+  category_id: category_infrastructure_hosting
+  segment_id: segment_eu_smb
+review_id: review_2026_06_k3s
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      k3s scores 4/5 overall for European SMBs. Best fit: Technically capable European SMBs that want a real,
+      certified Kubernetes on small or edge hardware they control, with someone accountable for upgrades,
+      backups, and restore tests. Avoid if: Teams without cluster-operations capacity, or anyone who wants a
+      managed platform without owning patching, monitoring, and recovery.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      k3s scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled infrastructure.
+      no public DPA found and no public subprocessor list found still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      k3s has strong agent readiness for prepare infrastructure changes and run checks because the reviewed
+      action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      k3s governance is usable: strong permission controls, partial audit logs, partial OAuth evidence, and partial sandbox
+      evidence. Route run checks and any deletion, permission, billing, or external-message action to a human
+      approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      k3s actionability is strong for prepare infrastructure changes, run checks, flag drift; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      k3s recovery is usable because strong export depth and strong backup/recovery signals sit behind this
+      note: There is no document-style CSV export; k3s state lives in the Kubernetes API and the cluster
+      datastore. Configuration is portable as YAML manifests, Helm charts, and kubeconfig, and cluster state
+      is captured via the embedded etcd snapshot tool (or a copy of the SQLite db on single-node clusters).
+      Everything is reproducible through kubectl and standard Kubernetes tooling.
+  modern_ui:
+    value: 3
+    reason: >-
+      k3s UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      k3s ease of use is limited for its best-fit buyer: Technically capable European SMBs that want a real,
+      certified Kubernetes on small or edge hardware they control, with someone accountable for upgrades,
+      backups, and restore tests. The day-two risk is: Teams without cluster-operations capacity, or anyone
+      who wants a managed platform without owning patching, monitoring, and recovery.
+  complexity:
+    value: 5
+    reason: >-
+      k3s complexity is very high because it combines on_premise, cloud deployment with Infrastructure Hosting
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      k3s lock-in risk is low. Strong export depth helps, but migration still depends on: Manifests, Helm
+      charts, and kubeconfig are standard and portable across any conformant Kubernetes; k3s is a certified
+      Kubernetes distribution, so workloads move to and from other distributions with little change. etcd
+      snapshots (scheduled by default, optional S3 upload) and a documented cluster-reset restore path give a
+      concrete recovery procedure.
+  costs:
+    value: 2
+    reason: >-
+      k3s cost burden is low. Apache-2.0 licensing reduces subscription pressure, but k3s still costs operator
+      time for hosting, patching, backup, and support.

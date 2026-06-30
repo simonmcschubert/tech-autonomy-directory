@@ -1,0 +1,76 @@
+id: scorecard_google_workspace_eu_smb
+entity_type: tool
+entity_id: tool_google_workspace
+context:
+  category_id: category_workspace_suites
+  segment_id: segment_eu_smb
+review_id: review_2026_06_google_workspace
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Google Workspace scores 4/5 overall for European SMBs. Best fit: Collaboration-first small European
+      teams that want simple, cloud-native email, docs, storage, and video with low admin overhead, and that
+      can accept a US vendor with an EU data-region option on Standard or Plus. Avoid if: You are committed to
+      Microsoft desktop apps and Windows-centric administration, you need self-hosting or strict EU-only
+      jurisdiction, or you want to avoid native-format soft lock-in in Docs, Sheets, and Slides.
+  gdpr_conformity:
+    value: 3
+    reason: >-
+      Google Workspace scores 3/5 for GDPR diligence. Vendor jurisdiction: US. Data-region signal: Data
+      regions can store covered data at rest in Europe for core services (Gmail, Drive, Docs, Calendar, Chat,
+      Meet, and others), but only on Business Standard and Business Plus, not Business Starter; metadata,
+      logs, and cached content are not covered. Confirm the region and plan for your account. Evidence: public
+      DPA and public subprocessor list. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Google Workspace has strong agent readiness for prepare documents and move files because the reviewed
+      action surface is strong API, partial webhook support, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Google Workspace governance is usable: partial permission controls, partial audit logs, strong OAuth support, and
+      unclear sandbox evidence. Route move files and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Google Workspace actionability is strong for prepare documents, move files, coordinate shared workspace
+      changes; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Google Workspace recovery is usable because standard export depth and partial backup/recovery signals
+      sit behind this note: Google Takeout and the admin Data Export tool export Gmail (.mbox), Calendar
+      (.ics), Drive, Contacts, and Chat; native Docs/Sheets/Slides export to DOCX/XLSX/PPTX or ODF. Plan for
+      identity, sharing structure, and Vault-retained data on migration.
+  modern_ui:
+    value: 5
+    reason: >-
+      Google Workspace UI fit is excellent for small teams: polished enough for broad adoption. Adoption
+      signal: enterprise_standard.
+  ease_of_use:
+    value: 5
+    reason: >-
+      Google Workspace ease of use is excellent for its best-fit buyer: Collaboration-first small European
+      teams that want simple, cloud-native email, docs, storage, and video with low admin overhead, and that
+      can accept a US vendor with an EU data-region option on Standard or Plus. The day-two risk is: You are
+      committed to Microsoft desktop apps and Windows-centric administration, you need self-hosting or strict
+      EU-only jurisdiction, or you want to avoid native-format soft lock-in in Docs, Sheets, and Slides.
+  complexity:
+    value: 2
+    reason: >-
+      Google Workspace complexity is low because it combines cloud deployment with Workspace Suites
+      configuration, roles, automations, data structure, and plan choices.
+  lock_in_risk:
+    value: 4
+    reason: >-
+      Google Workspace lock-in risk is high. Standard export depth helps, but migration still depends on:
+      Files and mail export in open formats and admin/data APIs support structured access, but identity,
+      sharing permissions, and Workspace-specific configuration must be rebuilt on migration.
+  costs:
+    value: 4
+    reason: >-
+      Google Workspace cost burden is high. Google Workspace is proprietary SaaS, so the cost score reflects
+      seats, tiers, add-ons, and the admin time needed to keep usage under control.

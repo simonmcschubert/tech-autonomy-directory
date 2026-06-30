@@ -1,0 +1,76 @@
+id: scorecard_authelia_eu_smb
+entity_type: tool
+entity_id: tool_authelia
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_authelia
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Authelia scores 3/5 overall for European SMBs. Best fit: Technical European SMBs already running a
+      reverse proxy who want self-hosted SSO and MFA in front of internal apps without sending identity data
+      to a SaaS provider. Avoid if: Teams that need a full identity provider with user lifecycle management,
+      self-service flows, and a vendor support contract rather than a proxy-fronted access gateway.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Authelia scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Authelia has limited agent readiness for prepare access changes and review groups because the reviewed
+      action surface is partial API, no webhook support, strong permission controls, and automation surfaces: api, cli,
+      config_as_code.
+  agent_governance:
+    value: 3
+    reason: >-
+      Authelia governance is usable: strong permission controls, partial audit logs, strong OAuth support, and unclear sandbox
+      evidence. Route review groups and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Authelia actionability is limited for prepare access changes, review groups, flag risky accounts; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Authelia recovery is usable because strong export depth and partial backup/recovery signals sit behind
+      this note: Configuration is plain YAML (portable by design) and state lives in your own SQLite,
+      MySQL/MariaDB, or PostgreSQL database, which you back up and restore with standard database tooling;
+      there is no built-in CSV/export feature because the durable data is your config files and DB.
+  modern_ui:
+    value: 2
+    reason: >-
+      Authelia UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Authelia ease of use is limited for its best-fit buyer: Technical European SMBs already running a
+      reverse proxy who want self-hosted SSO and MFA in front of internal apps without sending identity data
+      to a SaaS provider. The day-two risk is: Teams that need a full identity provider with user lifecycle
+      management, self-service flows, and a vendor support contract rather than a proxy-fronted access
+      gateway.
+  complexity:
+    value: 4
+    reason: >-
+      Authelia complexity is high because it combines on_premise, cloud deployment with Identity and Access
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Authelia lock-in risk is very low. Strong export depth helps, but migration still depends on:
+      Configuration is declarative YAML and authentication state is in a standard SQL database
+      (SQLite/MySQL/PostgreSQL) with sensitive fields encrypted via AES-GCM-256; portability is excellent
+      because everything is yours, but backup/restore is entirely operator-owned and must be tested, including
+      the encryption key and any LDAP/AD directory it depends on.
+  costs:
+    value: 1
+    reason: >-
+      Authelia cost burden is very low. Apache-2.0 licensing reduces subscription pressure, but Authelia still
+      costs operator time for hosting, patching, backup, and support.

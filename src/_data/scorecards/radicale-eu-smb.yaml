@@ -1,0 +1,75 @@
+id: scorecard_radicale_eu_smb
+entity_type: tool
+entity_id: tool_radicale
+context:
+  category_id: category_email_calendar_contacts
+  segment_id: segment_eu_smb
+review_id: review_2026_06_radicale
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Radicale scores 3/5 overall for European SMBs. Best fit: Small European teams that want a simple,
+      low-resource self-hosted shared calendar and contacts server they fully control. Avoid if: Teams
+      expecting email, a full office suite, or a managed cloud with someone else owning auth, backups, and
+      uptime.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Radicale scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 2
+    reason: >-
+      Radicale has limited agent readiness for prepare mailbox changes and sync contacts because the reviewed
+      action surface is partial API, partial webhook support, partial permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 2
+    reason: >-
+      Radicale governance is limited: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route sync contacts and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Radicale actionability is limited for prepare mailbox changes, sync contacts, flag access or
+      deliverability issues; the limit is whether the team can use documented interfaces instead of manual UI
+      work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Radicale recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Radicale stores all data on the filesystem as standard iCalendar (.ics) and vCard (.vcf)
+      files, and serves them over CalDAV/CardDAV; data is highly portable to any standards-compliant client or
+      server. No CSV export. Backup and restore are filesystem-level and owned by the operator.
+  modern_ui:
+    value: 2
+    reason: >-
+      Radicale UI fit is limited for small teams: specialist or older-feeling compared with newer SaaS tools.
+      Adoption signal: niche.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Radicale ease of use is usable for its best-fit buyer: Small European teams that want a simple,
+      low-resource self-hosted shared calendar and contacts server they fully control. The day-two risk is:
+      Teams expecting email, a full office suite, or a managed cloud with someone else owning auth, backups,
+      and uptime.
+  complexity:
+    value: 3
+    reason: >-
+      Radicale complexity is moderate because it combines on_premise deployment with Email, Calendar, and
+      Contacts configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Radicale lock-in risk is very low. Strong export depth helps, but migration still depends on: Calendars
+      and contacts are stored as plain .ics and .vcf files in a folder structure, so they move cleanly to any
+      CalDAV/CardDAV-compatible system; configuration is a single text file. Backup and restore are
+      operator-owned filesystem tasks with no built-in scheduling.
+  costs:
+    value: 1
+    reason: >-
+      Radicale cost burden is very low. GPL-3.0-or-later licensing reduces subscription pressure, but Radicale
+      still costs operator time for hosting, patching, backup, and support.

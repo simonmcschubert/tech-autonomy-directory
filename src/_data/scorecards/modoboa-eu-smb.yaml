@@ -1,0 +1,71 @@
+id: scorecard_modoboa_eu_smb
+entity_type: tool
+entity_id: tool_modoboa
+context:
+  category_id: category_email_calendar_contacts
+  segment_id: segment_eu_smb
+review_id: review_2026_06_modoboa
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Modoboa scores 3/5 overall for European SMBs. Best fit: Technical SMBs that want to run their own mail
+      domains with a usable admin UI and EU-controlled data. Avoid if: Teams that want low-risk hosted email
+      and no responsibility for deliverability or patching.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Modoboa scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Modoboa has usable agent readiness for prepare mailbox changes and sync contacts because the reviewed
+      action surface is partial API, unclear webhooks, partial permission controls, and automation surfaces: api.
+  agent_governance:
+    value: 3
+    reason: >-
+      Modoboa governance is usable: partial permission controls, partial audit logs, unclear OAuth, and unclear
+      sandbox evidence. Route sync contacts and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Modoboa actionability is usable for prepare mailbox changes, sync contacts, flag access or
+      deliverability issues; the limit is whether the team can use documented interfaces instead of manual UI
+      work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Modoboa recovery is strong because strong export depth and partial backup/recovery signals sit behind
+      this note: Mail data sits in standard IMAP/Maildir on infrastructure the buyer controls; the REST API
+      and import/export tooling cover accounts, domains, and aliases. Portability is high, but backups and
+      restore tests are the buyer's responsibility.
+  modern_ui:
+    value: 3
+    reason: >-
+      Modoboa UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      growing.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Modoboa ease of use is usable for its best-fit buyer: Technical SMBs that want to run their own mail
+      domains with a usable admin UI and EU-controlled data. The day-two risk is: Teams that want low-risk
+      hosted email and no responsibility for deliverability or patching.
+  complexity:
+    value: 4
+    reason: >-
+      Modoboa complexity is high because it combines cloud, on_premise deployment with Email, Calendar, and
+      Contacts configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 1
+    reason: >-
+      Modoboa lock-in risk is very low. Strong export depth helps, but migration still depends on: Mail lives
+      in standard IMAP/Maildir formats and the REST API plus migration tools cover accounts and domains, so
+      portability is high; backup location and restore procedure are entirely buyer-owned.
+  costs:
+    value: 2
+    reason: >-
+      Modoboa cost burden is low. ISC licensing reduces subscription pressure, but Modoboa still costs
+      operator time for hosting, patching, backup, and support.

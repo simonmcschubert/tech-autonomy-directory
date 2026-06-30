@@ -1,0 +1,72 @@
+id: scorecard_zitadel_eu_smb
+entity_type: tool
+entity_id: tool_zitadel
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_zitadel
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Zitadel scores 4/5 overall for European SMBs. Best fit: European SMBs that want a
+      developer-controllable, self-hostable IAM with strong audit and a non-US vendor, and have the
+      engineering capacity to run it or use its EU-region cloud. Avoid if: Teams that want point-and-click SSO
+      administration without engineering involvement, or that only need login for a single app.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Zitadel scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Zitadel has strong agent readiness for prepare access changes and review groups because the reviewed
+      action surface is strong API, strong webhook support, strong permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 5
+    reason: >-
+      Zitadel governance is excellent: strong permission controls, strong audit logs, strong OAuth support, and partial
+      sandbox evidence. Route review groups and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Zitadel actionability is strong for prepare access changes, review groups, flag risky accounts; the
+      limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Zitadel recovery is strong because standard export depth and partial backup/recovery signals sit behind
+      this note: API-first (gRPC, connectRPC, HTTP/JSON) gives full programmatic access to users, projects and
+      config; the event store keeps complete history and can be streamed out, but there is no one-click
+      CSV/full-tenant export, so plan migration via the API or database backup.
+  modern_ui:
+    value: 4
+    reason: 'Zitadel UI fit is strong for small teams: polished enough for broad adoption. Adoption signal: growing.'
+  ease_of_use:
+    value: 4
+    reason: >-
+      Zitadel ease of use is strong for its best-fit buyer: European SMBs that want a developer-controllable,
+      self-hostable IAM with strong audit and a non-US vendor, and have the engineering capacity to run it or
+      use its EU-region cloud. The day-two risk is: Teams that want point-and-click SSO administration without
+      engineering involvement, or that only need login for a single app.
+  complexity:
+    value: 3
+    reason: >-
+      Zitadel complexity is moderate because it combines cloud, on_premise deployment with Identity and Access
+      configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      Zitadel lock-in risk is moderate. Standard export depth helps, but migration still depends on: API-first
+      access plus an append-only event store make state inspectable and scriptable; self-hosting on
+      CockroachDB/Postgres means backups and restore are your responsibility, and there is no packaged
+      full-tenant export, so test a real restore before relying on it.
+  costs:
+    value: 3
+    reason: >-
+      Zitadel cost burden is moderate. Apache-2.0 licensing reduces subscription pressure, but Zitadel still
+      costs operator time for hosting, patching, backup, and support.

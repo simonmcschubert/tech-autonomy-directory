@@ -1,0 +1,78 @@
+id: scorecard_microsoft_365_eu_smb
+entity_type: tool
+entity_id: tool_microsoft_365
+context:
+  category_id: category_workspace_suites
+  segment_id: segment_eu_smb
+review_id: review_2026_06_microsoft_365
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Microsoft 365 scores 4/5 overall for European SMBs. Best fit: Organisations already built on Office,
+      Windows, and Entra identity that want one administered suite for documents, email, meetings, and device
+      management, and that can confirm an EU Data Boundary tenant. Avoid if: You want browser-first
+      collaboration with minimal administration, a simple licensing story, or you want to keep your data
+      outside US vendor jurisdiction even when it is hosted in the EU.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Microsoft 365 scores 4/5 for GDPR diligence. Vendor jurisdiction: US. Data-region signal: Microsoft 365
+      tenants with an EU or EFTA sign-up location are in scope for the EU Data Boundary, which commits to
+      storing and processing Customer Data and pseudonymized personal data inside the EU/EFTA; Multi-Geo
+      tenants are out of scope and limited transfers outside the boundary still occur, so confirm tenant
+      region and Multi-Geo status for your account. Evidence: public DPA and public subprocessor list. This is
+      not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Microsoft 365 has strong agent readiness for prepare documents and move files because the reviewed
+      action surface is strong API, partial webhook support, strong permission controls, and automation surfaces: api,
+      webhooks.
+  agent_governance:
+    value: 4
+    reason: >-
+      Microsoft 365 governance is strong: strong permission controls, strong audit logs, strong OAuth support, and partial
+      sandbox evidence. Route move files and any deletion, permission, billing, or external-message action to
+      a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Microsoft 365 actionability is strong for prepare documents, move files, coordinate shared workspace
+      changes; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Microsoft 365 recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: Microsoft 365 admin and Graph APIs support export; identity and compliance structure
+      need migration planning.
+  modern_ui:
+    value: 4
+    reason: >-
+      Microsoft 365 UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      enterprise_standard.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Microsoft 365 ease of use is usable for its best-fit buyer: Organisations already built on Office,
+      Windows, and Entra identity that want one administered suite for documents, email, meetings, and device
+      management, and that can confirm an EU Data Boundary tenant. The day-two risk is: You want browser-first
+      collaboration with minimal administration, a simple licensing story, or you want to keep your data
+      outside US vendor jurisdiction even when it is hosted in the EU.
+  complexity:
+    value: 4
+    reason: >-
+      Microsoft 365 complexity is high because it combines cloud deployment with Workspace Suites
+      configuration, roles, automations, data structure, and plan choices.
+  lock_in_risk:
+    value: 5
+    reason: >-
+      Microsoft 365 lock-in risk is very high. Standard export depth helps, but migration still depends on:
+      Mail, files, calendars, and directory data are reachable via the Microsoft Graph API and admin export
+      tools, but identity, security policy, and compliance configuration are Microsoft-specific and must be
+      rebuilt on migration.
+  costs:
+    value: 4
+    reason: >-
+      Microsoft 365 cost burden is high. Microsoft 365 is proprietary SaaS, so the cost score reflects seats,
+      tiers, add-ons, and the admin time needed to keep usage under control.

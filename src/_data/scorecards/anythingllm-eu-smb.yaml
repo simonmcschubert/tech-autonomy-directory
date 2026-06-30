@@ -1,0 +1,75 @@
+id: scorecard_anythingllm_eu_smb
+entity_type: tool
+entity_id: tool_anythingllm
+context:
+  category_id: category_ai_agents
+  segment_id: segment_eu_smb
+review_id: review_2026_06_anythingllm
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      AnythingLLM scores 3/5 overall for European SMBs. Best fit: Small European teams that want to pilot
+      retrieval and AI agents over their own documents on infrastructure they control, using a local-first
+      desktop app or self-hosted Docker. Avoid if: Teams that need a managed, low-admin AI platform with
+      formal knowledge governance, EU data-residency guarantees, and a long support track record today.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      AnythingLLM scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and unclear subprocessor status still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      AnythingLLM has usable agent readiness for prepare model or agent workflows and summarize runs because
+      the reviewed action surface is strong API, partial webhook support, partial permission controls, and automation
+      surfaces: api, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      AnythingLLM governance is usable: partial permission controls, partial audit logs, unclear OAuth, and partial
+      sandbox evidence. Route summarize runs and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      AnythingLLM actionability is usable for prepare model or agent workflows, summarize runs, flag unsafe
+      outputs; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      AnythingLLM recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: A documented developer API (Swagger at /api/docs) manages workspaces, documents,
+      embeddings, and chat, so data is reachable programmatically; there is no one-click full-account export,
+      and vector stores plus model configuration must be exported via the API or by copying the underlying
+      database/storage. Test a real backup-and-restore on your deployment.
+  modern_ui:
+    value: 3
+    reason: >-
+      AnythingLLM UI fit is usable for small teams: workable, but not the deciding advantage. Adoption signal:
+      growing.
+  ease_of_use:
+    value: 3
+    reason: >-
+      AnythingLLM ease of use is usable for its best-fit buyer: Small European teams that want to pilot
+      retrieval and AI agents over their own documents on infrastructure they control, using a local-first
+      desktop app or self-hosted Docker. The day-two risk is: Teams that need a managed, low-admin AI platform
+      with formal knowledge governance, EU data-residency guarantees, and a long support track record today.
+  complexity:
+    value: 3
+    reason: >-
+      AnythingLLM complexity is moderate because it combines cloud, on_premise deployment with AI, LLM Ops,
+      and Agents configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      AnythingLLM lock-in risk is low. Standard export depth helps, but migration still depends on:
+      Workspaces, documents, and vectors are reachable through the developer API, and self-hosted data sits in
+      a local database and storage volume you can back up directly. No native one-click full-account export;
+      migration depends on the API, the vector DB choice, and any custom agent skills or MCP wiring.
+  costs:
+    value: 2
+    reason: >-
+      AnythingLLM cost burden is low. MIT licensing reduces subscription pressure, but AnythingLLM still costs
+      operator time for hosting, patching, backup, and support.

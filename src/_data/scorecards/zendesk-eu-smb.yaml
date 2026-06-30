@@ -1,0 +1,76 @@
+id: scorecard_zendesk_eu_smb
+entity_type: tool
+entity_id: tool_zendesk
+context:
+  category_id: category_customer_support
+  segment_id: segment_eu_smb
+review_id: review_2026_06_zendesk
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Zendesk scores 3/5 overall for European SMBs. Best fit: Growing support teams that need a mature,
+      structured, multi-channel ticketing system with a deep integration and automation ecosystem and
+      contractual EU data residency. Avoid if: You are a very small team wanting something light and cheap,
+      you need EU residency on an entry plan, or you prefer a European vendor.
+  gdpr_conformity:
+    value: 3
+    reason: >-
+      Zendesk scores 3/5 for GDPR diligence. Vendor jurisdiction: United States (Zendesk, Inc.; San Francisco;
+      privately held since the November 2022 Hellman & Friedman and Permira acquisition; the DPA contracts
+      with Zendesk, Inc. and uses the EU Standard Contractual Clauses). Data-region signal: EU residency (EEA
+      Ireland, EEA Frankfurt) is available but only guaranteed with the paid Data Center Location add-on,
+      which requires Suite Professional or higher; without it Zendesk may move data between regions, and some
+      acquired AI/QA features may run on GCP in the US/EU. Evidence: public DPA and public subprocessor list.
+      This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Zendesk has strong agent readiness for triage tickets and draft replies because the reviewed action
+      surface is strong API, strong webhook support, partial permission controls, and automation surfaces: api, webhooks.
+  agent_governance:
+    value: 3
+    reason: >-
+      Zendesk governance is usable: partial permission controls, partial audit logs, strong OAuth support, and partial sandbox
+      evidence. Route draft replies and any deletion, permission, billing, or external-message action to a
+      human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Zendesk actionability is strong for triage tickets, draft replies, update support records; the limit is
+      whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Zendesk recovery is usable because standard export depth and partial backup/recovery signals sit behind
+      this note: Tickets, users, and organizations export via CSV/XML reports and the REST API; account-level
+      API rate limits (200 req/min on Team rising to 2,500 on Enterprise Plus with the High Volume add-on)
+      make large bulk exports and migrations a planning exercise.
+  modern_ui:
+    value: 5
+    reason: >-
+      Zendesk UI fit is excellent for small teams: polished enough for broad adoption. Adoption signal:
+      enterprise_standard.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Zendesk ease of use is usable for its best-fit buyer: Growing support teams that need a mature,
+      structured, multi-channel ticketing system with a deep integration and automation ecosystem and
+      contractual EU data residency. The day-two risk is: You are a very small team wanting something light
+      and cheap, you need EU residency on an entry plan, or you prefer a European vendor.
+  complexity:
+    value: 4
+    reason: >-
+      Zendesk complexity is high because it combines cloud deployment with Customer Support configuration,
+      roles, automations, data structure, and plan choices.
+  lock_in_risk:
+    value: 4
+    reason: >-
+      Zendesk lock-in risk is high. Standard export depth helps, but migration still depends on: Data exports
+      via report (CSV/XML) and the REST API; there is no full one-click account snapshot, and there is no
+      self-host fallback, so a leaving plan should be migrated through the API or a migration tool.
+  costs:
+    value: 5
+    reason: >-
+      Zendesk cost burden is very high. Zendesk is proprietary SaaS, so the cost score reflects seats, tiers,
+      add-ons, and the admin time needed to keep usage under control.

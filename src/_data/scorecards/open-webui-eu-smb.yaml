@@ -1,0 +1,76 @@
+id: scorecard_open_webui_eu_smb
+entity_type: tool
+entity_id: tool_open_webui
+context:
+  category_id: category_ai_agents
+  segment_id: segment_eu_smb
+review_id: review_2026_06_open_webui
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Open WebUI scores 4/5 overall for European SMBs. Best fit: European SMBs that want a self-hosted
+      internal chat and RAG workspace over their own choice of local or API models, keeping conversation data
+      on infrastructure they control. Avoid if: Teams that need a fully managed AI workspace with a vendor DPA
+      and no servers to run, or that need to white-label the interface without an enterprise licence.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Open WebUI scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. No public DPA found and no public subprocessor list found still matter for any managed
+      service. This is not legal certification.
+  agent_readiness:
+    value: 4
+    reason: >-
+      Open WebUI has strong agent readiness for prepare model or agent workflows and summarize runs because
+      the reviewed action surface is strong API, partial webhook support, strong permission controls, and automation
+      surfaces: api, webhooks, mcp.
+  agent_governance:
+    value: 3
+    reason: >-
+      Open WebUI governance is usable: strong permission controls, partial audit logs, strong OAuth support, and unclear
+      sandbox evidence. Route summarize runs and any deletion, permission, billing, or external-message action
+      to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Open WebUI actionability is strong for prepare model or agent workflows, summarize runs, flag unsafe
+      outputs; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Open WebUI recovery is usable because standard export depth and partial backup/recovery signals sit
+      behind this note: Chats export as JSON from the UI; the admin panel can export all data, chats, and the
+      database, but database export only works on the internal SQLite store (webui.db), not external
+      PostgreSQL. There is no CSV export; PostgreSQL backups are a do-it-yourself pg_dump job.
+  modern_ui:
+    value: 4
+    reason: >-
+      Open WebUI UI fit is strong for small teams: polished enough for broad adoption. Adoption signal:
+      mainstream.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Open WebUI ease of use is strong for its best-fit buyer: European SMBs that want a self-hosted internal
+      chat and RAG workspace over their own choice of local or API models, keeping conversation data on
+      infrastructure they control. The day-two risk is: Teams that need a fully managed AI workspace with a
+      vendor DPA and no servers to run, or that need to white-label the interface without an enterprise
+      licence.
+  complexity:
+    value: 3
+    reason: >-
+      Open WebUI complexity is moderate because it combines cloud, on_premise deployment with AI, LLM Ops, and
+      Agents configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Open WebUI lock-in risk is low. Standard export depth helps, but migration still depends on: Native JSON
+      chat export plus admin data/db export (SQLite only) and ChatGPT-export import give reasonable
+      portability for conversations and settings; full recovery on a PostgreSQL backend depends on your own
+      database backups, and model/RAG configuration lives in env vars and volumes you must back up separately.
+  costs:
+    value: 2
+    reason: >-
+      Open WebUI cost burden is low. Open WebUI License (BSD-3-Clause + branding clause) licensing reduces
+      subscription pressure, but Open WebUI still costs operator time for hosting, patching, backup, and
+      support.

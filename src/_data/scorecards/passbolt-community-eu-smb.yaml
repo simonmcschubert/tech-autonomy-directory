@@ -1,0 +1,74 @@
+id: scorecard_passbolt_community_eu_smb
+entity_type: tool
+entity_id: tool_passbolt_community
+context:
+  category_id: category_identity_access
+  segment_id: segment_eu_smb
+review_id: review_2026_06_passbolt_community
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Passbolt Community scores 4/5 overall for European SMBs. Best fit: European teams that want a
+      self-hosted, end-to-end-encrypted shared credential vault with role-based folder sharing and an Open
+      API, and have someone to own keys, backups, and updates. Avoid if: Teams that want a consumer-simple,
+      hands-off password app, or that cannot staff OpenPGP key management and self-host operations.
+  gdpr_conformity:
+    value: 5
+    reason: >-
+      Passbolt Community scores 5/5 for GDPR diligence because self-hosting can keep data on buyer-controlled
+      infrastructure. Public DPA and public subprocessor list still matter for any managed service. This is
+      not legal certification.
+  agent_readiness:
+    value: 3
+    reason: >-
+      Passbolt Community has usable agent readiness for prepare access changes and review groups because the
+      reviewed action surface is strong API, partial webhook support, strong permission controls, and automation surfaces:
+      api, cli.
+  agent_governance:
+    value: 5
+    reason: >-
+      Passbolt Community governance is excellent: strong permission controls, partial audit logs, partial OAuth evidence, and
+      unclear sandbox evidence. Route review groups and any deletion, permission, billing, or external-message
+      action to a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Passbolt Community actionability is usable for prepare access changes, review groups, flag risky
+      accounts; the limit is whether the team can use documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Passbolt Community recovery is strong because standard export depth and partial backup/recovery signals
+      sit behind this note: Community edition supports import/export in KDBX and CSV and ships an Open API
+      plus a CLI; self-hosting controls the encrypted database backup, but always test a full restore
+      (including the server private key and user secret keys) before relying on it.
+  modern_ui:
+    value: 4
+    reason: >-
+      Passbolt Community UI fit is strong for small teams: polished enough for broad adoption. Adoption
+      signal: established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Passbolt Community ease of use is strong for its best-fit buyer: European teams that want a self-hosted,
+      end-to-end-encrypted shared credential vault with role-based folder sharing and an Open API, and have
+      someone to own keys, backups, and updates. The day-two risk is: Teams that want a consumer-simple,
+      hands-off password app, or that cannot staff OpenPGP key management and self-host operations.
+  complexity:
+    value: 3
+    reason: >-
+      Passbolt Community complexity is moderate because it combines cloud, on_premise deployment with Identity
+      and Access configuration, upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Passbolt Community lock-in risk is low. Standard export depth helps, but migration still depends on:
+      KDBX/CSV export and an Open API make credential data portable, but recovery hinges on the OpenPGP key
+      material; losing the server key or users' private keys can make backups unrecoverable, so key escrow and
+      restore drills matter more than format choice.
+  costs:
+    value: 2
+    reason: >-
+      Passbolt Community cost burden is low. AGPL-3.0-only licensing reduces subscription pressure, but
+      Passbolt Community still costs operator time for hosting, patching, backup, and support.
