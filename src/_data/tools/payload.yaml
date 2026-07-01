@@ -1,0 +1,70 @@
+id: tool_payload
+vendor_id: vendor_payload
+name: Payload
+slug: payload
+status: active
+published: true
+primary_category_id: category_cms_publishing
+secondary_category_ids: []
+homepage_url: https://payloadcms.com
+pricing_url: https://payloadcms.com
+license: MIT
+launch_year: 2021
+non_profit_discount:
+  available: unknown
+  details: null
+  source_id: null
+adoption:
+  signal: growing
+  claimed_customer_count: null
+  source_id: source_payload_overview_2026_07
+  notes: The payloadcms/payload GitHub repo has roughly 43k stars. Payload was founded in 2018, launched its first public beta in 2021, went through Y Combinator (S22), raised a $4.7M seed, and was acquired by Figma in mid-2025. A well-known, fast-growing code-first headless CMS rather than an enterprise default.
+hosting_model:
+  - on_premise
+hosting_regions:
+  - self_hosted
+  - global
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: true
+  webhooks: true
+  zapier: false
+  make: false
+  n8n: false
+data_export:
+  csv: false
+  api: true
+  notes: Payload stores content in your own database (Postgres, MongoDB, or SQLite via a database adapter), so you own the data at the DB level and can export with standard database tooling (pg_dump, mongodump). Content is also reachable through the REST, GraphQL, and Local Node APIs. There is no vendor-controlled export gate because the database is yours; migration effort is normal SQL/document export plus any media/file storage.
+sovereignty:
+  data_residency_notes: "Self-hosting puts residency entirely in your hands: you choose the database, object storage, and hosting region. The Payload software is open source and runs anywhere Node.js runs. Following the Figma acquisition Payload emphasises self-hosting and states new Payload Cloud deployments are paused, so plan on running it in your own EU infrastructure; if any managed arrangement is offered, confirm the region and entity in writing."
+  dpa_status: unknown
+  subprocessor_status: unknown
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Because content lives in a standard database you control (Postgres/MongoDB/SQLite), backup and restore use ordinary database dumps and point-in-time recovery from your infrastructure. Schema is defined in TypeScript config in your own repo, so the whole application definition is version-controlled and portable. Migrations are code you own. Media/file storage is configured separately (local disk or S3-compatible), so include it in backup planning.
+  sovereignty_notes: The software is MIT-licensed and self-hostable, so a European SMB can keep the workload in EU infrastructure it controls and be its own data controller. The vendor entity is US-based (Payload, acquired by Figma, a US company), so the license and self-hostability, not the vendor jurisdiction, are what support control, data residency, export, and portability. Self-hosting is not a compliance verdict.
+agent_operability:
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
+  granular_permissions: strong
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: true
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: unknown
+  mcp_support: true
+  automation_surfaces:
+    - api
+    - rest_api
+    - webhooks
+    - config_as_code
+    - git
+    - database
+    - mcp
+    - plugins

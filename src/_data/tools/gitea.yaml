@@ -1,0 +1,71 @@
+id: tool_gitea
+vendor_id: vendor_gitea
+name: Gitea
+slug: gitea
+status: active
+published: true
+primary_category_id: category_developer_platforms
+secondary_category_ids: []
+homepage_url: https://about.gitea.com
+pricing_url: https://about.gitea.com/pricing/
+license: MIT
+launch_year: 2016
+non_profit_discount:
+  available: unknown
+  details: The Enterprise pricing page states discounts are available for nonprofits and small companies, but no specific rate or eligibility rule is published; confirm terms with CommitGo sales.
+  source_id: source_gitea_overview_2026_07
+adoption:
+  signal: established
+  claimed_customer_count: null
+  source_id: source_gitea_overview_2026_07
+  notes: The go-gitea/gitea GitHub repository has roughly 46k stars and is a widely deployed self-hosted Git forge. Gitea is a long-standing project (community launch 2016) with a large self-hosting base rather than a niche newcomer; no vendor-published customer count was found.
+hosting_model:
+  - cloud
+  - on_premise
+hosting_regions:
+  - eu_optional
+  - self_hosted
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 500
+integrations:
+  api: true
+  webhooks: true
+  zapier: false
+  make: false
+  n8n: partial
+data_export:
+  csv: false
+  api: true
+  notes: Repositories are standard Git, so clone/push is a first-class export path. The `gitea dump` command produces a ZIP of repositories, database, and config for whole-instance backup, and migration can pull repos plus issues and pull requests from GitHub and other forges. There is no built-in restore command; recovery is a documented manual process (unpack the dump, move files, restore the database dump), so test it.
+sovereignty:
+  data_residency_notes: Self-hosting puts residency entirely in your hands on infrastructure you control. Gitea Cloud is single-tenant and region-based; the vendor lists a Frankfurt region for storing data in the EU, but the operator (CommitGo, Inc.) is a US Delaware entity. Confirm the specific region and controlling entity in writing on your plan.
+  dpa_status: on_request
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: "Git repositories are portable by design (clone/mirror to any forge), and `gitea dump` captures the full instance. Issues, pull requests, and metadata migrate between Gitea-family forges and can be imported from GitHub. The weak point is restore: there is no one-command recovery, so backup/restore must follow the documented manual procedure and be tested before you rely on it."
+  sovereignty_notes: Self-hosting can keep the workload in EU infrastructure you control, but the buyer then owns hosting, upgrades, backups, restore tests, and access reviews. The commercial entity behind Gitea Cloud and Enterprise is CommitGo, Inc. (Delaware, US), a subsidiary tied to Gitea Ltd.; the MIT license alone is not a sovereignty verdict. Note also the community Forgejo fork (stewarded by the nonprofit Codeberg e.V.) exists as a governance-different sibling.
+agent_operability:
+  api_quality: strong
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: unknown
+  mcp_support: true
+  automation_surfaces:
+    - rest_api
+    - webhooks
+    - git
+    - actions
+    - mcp
+    - cli
+    - config_as_code
+    - ssh

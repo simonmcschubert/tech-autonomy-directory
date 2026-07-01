@@ -1,0 +1,96 @@
+id: scorecard_jenkins_eu_smb
+entity_type: tool
+entity_id: tool_jenkins
+context:
+  category_id: category_developer_platforms
+  segment_id: segment_eu_smb
+review_id: review_2026_07_jenkins
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Jenkins scores 3/5 overall for European SMBs. Best fit: teams that need a self-hosted, MIT-licensed
+      CI/CD automation server they fully control and can extend to almost any toolchain via plugins, with
+      someone to own the controller, agents, and plugin patching. Avoid if: you want low-maintenance,
+      opinionated CI without running and securing a plugin-heavy Java server yourself.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Jenkins scores 4/5 for GDPR diligence because it is self-hosted only, with no vendor cloud and no
+      vendor-side data handling, so residency and access are on infrastructure you control. There is no DPA
+      or subprocessor question against a vendor; the LF/CDF governance is US-based but processes no build
+      data. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_jenkins_overview_2026_07
+        claim: "Jenkins is self-hosted only with no vendor cloud; the project is governed under the Continuous Delivery Foundation with assets held by the US-based Linux Foundation."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 3
+    reason: >-
+      Jenkins has usable agent readiness because the reviewed action surface is a REST remote-access API
+      (XML/JSON/Python), a CLI over SSH, webhooks, and Configuration as Code (JCasC), with automation
+      surfaces: api, rest_api, cli, ssh, webhooks, config_as_code, plugins. Depth varies by plugin.
+    confidence: medium
+    evidence:
+      - source_id: source_jenkins_overview_2026_07
+        claim: "Jenkins exposes a REST remote-access API in XML/JSON/Python, a CLI accessible via SSH, and JCasC YAML configuration."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Jenkins governance is usable but plugin-dependent: matrix-based permissions and credentials exist,
+      audit is partial and often plugin-provided, and sandbox evidence is unclear. Route job deletion,
+      credential changes, plugin installs, and production deploys through a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Jenkins actionability is strong for developer-platform work: an agent can trigger builds, read build
+      and job data, and manage jobs through the REST API and CLI; the limit is that many actions run through
+      plugins whose interfaces and quality vary.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Jenkins recovery is usable because configuration and build history are files under JENKINS_HOME and
+      JCasC captures controller config as YAML, giving strong export depth. Backup/recovery is partial: there
+      is no single archive-export button, so restore means copying JENKINS_HOME with a matching plugin set
+      and testing it.
+  modern_ui:
+    value: 2
+    reason: >-
+      Jenkins UI fit is weak for small teams: the classic web UI is dated and plugin-driven, and it is not
+      the deciding advantage. Adoption signal: mainstream but long-established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Jenkins ease of use is limited for its best-fit buyer: standing up and maintaining a plugin-heavy Java
+      controller and agents needs an operator. The day-two risk is teams that want low-maintenance,
+      opinionated CI without running and securing the server themselves.
+  complexity:
+    value: 4
+    reason: >-
+      Jenkins complexity is high because it is a self-hosted Java automation server whose power comes from a
+      large plugin ecosystem you must select, configure, version-pin, and keep patched, plus controller and
+      agent operation.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Jenkins lock-in risk is low. MIT licensing, file-based config under JENKINS_HOME, JCasC YAML, and a
+      REST API give strong portability. The residual friction is plugin drift and version pinning, so
+      migration works but requires reproducing the exact plugin set and testing a restore.
+    confidence: high
+    evidence:
+      - source_id: source_jenkins_overview_2026_07
+        claim: "Jenkins is MIT-licensed; configuration and build history live as files (largely XML) under JENKINS_HOME, and JCasC expresses controller config as YAML."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Jenkins cost burden is moderate. The software is free MIT open source with no subscription, but the
+      real spend is operator time for hosting, agents, and above all keeping plugins patched, since Jenkins
+      security advisories are dominated by third-party plugin vulnerabilities with no guaranteed timely fix.
+    confidence: high
+    evidence:
+      - source_id: source_jenkins_overview_2026_07
+        claim: "Jenkins core is MIT-licensed and free; the project states the number and diversity of plugins make it impossible to guarantee timely fixes for all security vulnerabilities."
+        checked_at: 2026-07-01

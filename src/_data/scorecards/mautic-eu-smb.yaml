@@ -1,0 +1,93 @@
+id: scorecard_mautic_eu_smb
+entity_type: tool
+entity_id: tool_mautic
+context:
+  category_id: category_email_marketing
+  segment_id: segment_eu_smb
+review_id: review_2026_07_mautic
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Mautic scores 3/5 overall for European SMBs. Best fit: Teams that want full-featured, self-hosted
+      marketing automation on infrastructure they control, and have someone to own hosting, upgrades, backups,
+      and deliverability. Avoid if: You want a managed, low-maintenance email tool and have nobody to run a
+      PHP/Symfony application and its email sending.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Mautic scores 4/5 for GDPR diligence because self-hosting keeps personal data on buyer-controlled EU
+      infrastructure and there is no default vendor holding your data. You become the data controller and carry
+      full responsibility; no first-party DPA applies because the project runs no default SaaS. This is not
+      legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_mautic_overview_2026_07
+        claim: "Mautic is self-hosted open-source software with no default hosted service; the self-hosting buyer is the data controller and no first-party project DPA was found."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Mautic has solid agent readiness because the reviewed action surface is a documented REST API with OAuth2,
+      webhooks, and automation surfaces including rest_api, webhooks, zapier, make, n8n, and MCP via those
+      platforms.
+    confidence: medium
+    evidence:
+      - source_id: source_mautic_overview_2026_07
+        claim: "Mautic offers a REST API with OAuth2 authentication and webhooks, and integrates with n8n, Make, and Zapier."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Mautic governance is usable: partial permission controls and partial audit-log evidence. Route any
+      send-to-segment, contact deletion, permission change, or campaign publish action to a human approval step,
+      because a bad automated send reaches real recipients.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Mautic actionability is strong for contact and campaign work through the REST API and webhooks; the limit
+      is whether the team uses the documented interfaces and OAuth2 tokens instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Mautic recovery is strong because data lives in a standard MySQL/MariaDB database plus a file store, so a
+      database dump and file backup give a full, restorable copy. Contacts also export to CSV/Excel and via the
+      REST API. Recovery depends on the buyer scheduling backups and testing a real restore.
+  modern_ui:
+    value: 3
+    reason: >-
+      Mautic UI fit is usable for small teams: functional campaign, email, and segment builders, though the
+      admin experience is heavier and more dated than polished managed SaaS. Adoption signal: established.
+  ease_of_use:
+    value: 2
+    reason: >-
+      Mautic ease of use is limited for its best-fit buyer because it is a self-hosted PHP/Symfony application
+      that requires a database, cron jobs, and configured email sending. The day-two risk is running the app and
+      keeping email deliverability healthy without a dedicated owner.
+  complexity:
+    value: 4
+    reason: >-
+      Mautic complexity is high because self-hosting combines application hosting, database, cron/queue setup,
+      upgrades, and email deliverability tuning that a managed tool would handle for you.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Mautic lock-in risk is low. Data sits in a standard MySQL/MariaDB database plus a file store, contacts
+      export to CSV/Excel, and the REST API exposes core objects, so migration uses ordinary tooling. You still
+      own backup scheduling and restore testing.
+    confidence: high
+    evidence:
+      - source_id: source_mautic_overview_2026_07
+        claim: "Mautic stores data in a MySQL/MariaDB database you own and supports contact export to CSV/Excel and via the REST API."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Mautic cost burden is moderate. GPL-3.0-only licensing removes subscription pressure, but Mautic costs
+      operator time for hosting, upgrades, backups, and email deliverability, plus sending infrastructure or an
+      SMTP/relay provider.
+    confidence: high
+    evidence:
+      - source_id: source_mautic_overview_2026_07
+        claim: "Mautic Community is free GPL-3.0-only software to self-host, with no subscription; the cost is operating the application and email sending."
+        checked_at: 2026-07-01

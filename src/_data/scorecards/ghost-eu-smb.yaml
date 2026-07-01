@@ -1,0 +1,95 @@
+id: scorecard_ghost_eu_smb
+entity_type: tool
+entity_id: tool_ghost
+context:
+  category_id: category_cms_publishing
+  segment_id: segment_eu_smb
+review_id: review_2026_07_ghost
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Ghost scores 4/5 overall for European SMBs. Best fit: teams whose core need is professional
+      publishing with built-in newsletters and paid memberships, and who want either an MIT-licensed
+      self-hosted install they control or a low-friction managed service with a public DPA and EU data
+      storage. Avoid if: you need a general-purpose CMS with a large plugin marketplace and complex
+      structured content types rather than a focused publishing and subscription platform.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Ghost scores 4/5 for GDPR diligence: Ghost(Pro) publishes a DPA and states all data is stored in the
+      EU (with some out-of-EU processing for support), and self-hosting can keep data on buyer-controlled
+      infrastructure. No public subprocessor list was found. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_ghost_overview_2026_07
+        claim: "Ghost publishes a public DPA at ghost.org/dpa and states all Ghost(Pro) data is stored in the EU; no public subprocessor list was found."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Ghost has strong agent readiness for publishing tasks because it exposes documented Admin and Content
+      REST APIs, native webhooks, an official Zapier integration, and community MCP servers, with clean
+      JSON-structured content.
+    confidence: high
+    evidence:
+      - source_id: source_ghost_overview_2026_07
+        claim: "Ghost provides RESTful Admin and Content APIs, native webhooks, and an official Zapier integration; community MCP servers exist for LLM-driven post management."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Ghost governance is usable: staff roles give partial permission granularity and there is partial
+      audit visibility, but there is no end-user OAuth and sandbox evidence is unclear. Route publish,
+      delete, member-data, and billing actions through a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Ghost actionability is strong for publishing work: an agent can draft posts, manage tags and members,
+      and trigger downstream automations through the Admin API and webhooks; the limit is whether the team
+      scopes API keys and staging carefully instead of pointing automation at production.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Ghost recovery is usable: strong export depth (JSON posts/pages/settings, CSV members, theme zip, and
+      APIs) supports rollback of content, and self-hosters can back up the SQL database and content directory.
+      Media assets export separately from the JSON, so a tested full round-trip is required rather than
+      assumed.
+  modern_ui:
+    value: 4
+    reason: >-
+      Ghost UI fit is strong for its buyer: a clean, focused editor and admin widely regarded as one of the
+      better modern publishing experiences. Adoption signal: mainstream.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Ghost ease of use is strong on Ghost(Pro), where setup is managed; self-hosting adds Node.js, database,
+      and upgrade ownership. Best-fit buyer: teams focused on publishing, newsletters, and memberships rather
+      than a general-purpose CMS.
+  complexity:
+    value: 3
+    reason: >-
+      Ghost complexity is moderate. Ghost(Pro) is low-effort, but self-hosting means owning a Node.js runtime,
+      MySQL database, mail configuration, upgrades, and backups.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Ghost lock-in risk is low. The MIT licence, self-hostability, JSON/CSV exports, and documented Admin and
+      Content APIs make content portable, and self-hosters can move the SQL database directly. Media assets
+      export separately, so verify a real export/import round-trip.
+    confidence: high
+    evidence:
+      - source_id: source_ghost_overview_2026_07
+        claim: "Ghost offers JSON export of posts/pages/settings, CSV member export, a theme zip, and Admin/Content APIs; the core is MIT-licensed and self-hostable."
+        checked_at: 2026-07-01
+  costs:
+    value: 4
+    reason: >-
+      Ghost cost burden is low to moderate. The MIT-licensed core is free to self-host; Ghost(Pro) managed
+      plans start around $18/month billed yearly (Starter). Self-hosting shifts spend to hosting and admin
+      time; managed pricing is disclosed and predictable.
+    confidence: high
+    evidence:
+      - source_id: source_ghost_overview_2026_07
+        claim: "Ghost core is free and MIT-licensed to self-host; Ghost(Pro) plans start at roughly $18/month (Starter) billed yearly, with Publisher, Business, and Custom tiers above it."
+        checked_at: 2026-07-01

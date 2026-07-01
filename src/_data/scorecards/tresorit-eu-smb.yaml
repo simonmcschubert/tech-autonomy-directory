@@ -1,0 +1,93 @@
+id: scorecard_tresorit_eu_smb
+entity_type: tool
+entity_id: tool_tresorit
+context:
+  category_id: category_file_storage
+  segment_id: segment_eu_smb
+review_id: review_2026_07_tresorit
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Tresorit scores 3/5 overall for European SMBs. Best fit: Teams in regulated or privacy-sensitive
+      sectors that want end-to-end encrypted, zero-knowledge file storage as a managed SaaS with EU or Swiss
+      data residency and a self-service DPA. Avoid if: You need broad real-time document collaboration, deep
+      third-party automation, or an open-source, self-hostable stack you fully control.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Tresorit scores 4/5 for GDPR diligence because it publishes a self-service DPA, offers EU and Swiss
+      Azure data-residency choices, and is Swiss-headquartered under Swiss Post ownership. Microsoft Azure
+      sits underneath as a US-parented infrastructure provider and the full subprocessor list is not clearly
+      published. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_tresorit_overview_2026_07
+        claim: "Tresorit offers a self-service DPA signed via the Admin Center for eligible plans, data-residency choices including Ireland, Germany, and Switzerland on Microsoft Azure, and is majority-owned by Swiss Post."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 2
+    reason: >-
+      Tresorit has weak-to-usable agent readiness because end-to-end encryption limits server-side automation
+      and the API surface (referenced as S3-compatible/REST in third-party sources) is not fully confirmed on
+      first-party docs. The main automation surface is api, with webhook, bulk-action, and MCP support unverified.
+    confidence: low
+    evidence:
+      - source_id: source_tresorit_overview_2026_07
+        claim: "Tresorit's automation is centered on an API surface; webhook, bulk-action, sandbox, and MCP support were not confirmed on first-party documentation."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Tresorit governance is usable: the Admin Center provides role-based control, folder-level permissions,
+      policy settings, SSO, and access logs, but audit-log depth and API-side controls are only partial.
+      Route any deletion, external-share, permission, or billing action to a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Tresorit actionability is limited for agents because zero-knowledge encryption and an unconfirmed
+      automation surface constrain what an agent can safely do without client-side keys and human oversight.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Tresorit recovery is usable because file versioning and a recycle bin provide a rollback path, but there
+      is no verified single-click full-account archive and export depends on syncing decrypted content out
+      through the clients, so restore should be tested before you depend on it.
+  modern_ui:
+    value: 4
+    reason: >-
+      Tresorit UI fit is good for small teams: a polished, business-oriented client across desktop, web, and
+      mobile. Adoption signal: established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Tresorit ease of use is good for its best-fit buyer: a managed, no-server-to-run SaaS with an Admin
+      Center for users, policies, and residency. The day-two risk is expecting broad collaboration or
+      automation it does not aim to provide.
+  complexity:
+    value: 2
+    reason: >-
+      Tresorit complexity is low because it is a cloud-only managed SaaS with no server to host, patch, or
+      back up; setup is mainly account, policy, and residency configuration.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      Tresorit lock-in risk is moderate. It is a proprietary, cloud-only SaaS with no self-hosting, and export
+      depends on syncing decrypted content out through the clients rather than a plain-file archive, so plan
+      and test migration before committing sensitive volumes.
+    confidence: medium
+    evidence:
+      - source_id: source_tresorit_overview_2026_07
+        claim: "Tresorit is proprietary and cloud-only with no self-hosting; content is end-to-end encrypted so export depends on client-side sync rather than a server-side plain-file archive."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Tresorit cost burden is moderate. It is a per-user subscription (Professional, Business from 3 users,
+      Business Pro from 5 users, and custom Enterprise) with no infrastructure to run, but exact per-user
+      prices were not confirmed on the first-party pricing page; confirm the current quote.
+    confidence: medium
+    evidence:
+      - source_id: source_tresorit_overview_2026_07
+        claim: "Tresorit sells per-user Professional, Business (min 3 users), Business Pro (min 5 users), and custom Enterprise plans; exact prices were not shown on the first-party pricing page at access time."
+        checked_at: 2026-07-01

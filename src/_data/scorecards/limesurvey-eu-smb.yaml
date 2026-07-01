@@ -1,0 +1,93 @@
+id: scorecard_limesurvey_eu_smb
+entity_type: tool
+entity_id: tool_limesurvey
+context:
+  category_id: category_forms
+  segment_id: segment_eu_smb
+review_id: review_2026_07_limesurvey
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      LimeSurvey scores 3/5 overall for European SMBs. Best fit: Teams that want a serious, open-source
+      survey and forms tool they can either self-host or run on EU (German) cloud infrastructure from a
+      German vendor, with deep export. Avoid if: You want a polished, zero-admin drag-and-drop form builder
+      and do not value self-hosting or research-grade question logic.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      LimeSurvey scores 4/5 for GDPR diligence because the vendor is a German GmbH, the cloud runs on
+      Hetzner in Germany, and a DPA is available. Self-hosting can keep data on buyer-controlled EU
+      infrastructure. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_limesurvey_overview_2026_07
+        claim: "LimeSurvey GmbH is headquartered in Hamburg, Germany; the cloud stores survey data in Germany via Hetzner Online GmbH under an Art. 28 DPA; a self-service GDPR data processing agreement is available in the account profile."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      LimeSurvey has good agent readiness because it exposes the RemoteControl 2 JSON-RPC/XML-RPC API for
+      surveys, participants, and response export, structured response data is strong, and automation surfaces
+      include api, rest_api, and plugins.
+    confidence: medium
+    evidence:
+      - source_id: source_limesurvey_overview_2026_07
+        claim: "LimeSurvey exposes the RemoteControl 2 API (JSON-RPC/XML-RPC) for managing surveys, participants, and exporting responses; export formats include CSV, Excel, PDF, SPSS, R, and STATA."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      LimeSurvey governance is usable: partial permission controls, partial audit logging, and unclear OAuth
+      and sandbox evidence. Route survey activation, participant emailing, deletion, and any external send
+      to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      LimeSurvey actionability is good for survey and form documents: an agent can create and configure
+      surveys, manage participant tokens, and export responses through the RemoteControl 2 API; the limit is
+      using documented interfaces instead of manual UI work.
+  agent_recovery:
+    value: 4
+    reason: >-
+      LimeSurvey recovery is strong because export depth is strong (CSV, Excel, PDF, SPSS, R, STATA, plus
+      .lss survey export and API pulls). Self-hosting gives full database and file access, but there is no
+      plain-file store, so back up the SQL database and uploads and test a real restore.
+  modern_ui:
+    value: 3
+    reason: >-
+      LimeSurvey UI fit is usable: capable and configurable but more research/admin-oriented than a modern
+      consumer form builder. Adoption signal: established.
+  ease_of_use:
+    value: 3
+    reason: >-
+      LimeSurvey ease of use is moderate for its best-fit buyer: powerful question types and logic come with
+      a learning curve, and self-hosting adds server ownership. Teams wanting a zero-admin drag-and-drop
+      builder will find it heavier.
+  complexity:
+    value: 3
+    reason: >-
+      LimeSurvey complexity is moderate because it combines cloud, on_premise deployment with rich survey
+      configuration and, when self-hosted, PHP/SQL upgrade and backup ownership.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      LimeSurvey lock-in risk is low. Export depth is strong across CSV, Excel, PDF, SPSS, R, and STATA, plus
+      .lss survey-structure export and the RemoteControl 2 API, and self-hosting adds full database access;
+      the residual work is backing up the SQL database and uploads and testing a restore.
+    confidence: high
+    evidence:
+      - source_id: source_limesurvey_overview_2026_07
+        claim: "LimeSurvey exports responses to CSV, Excel, PDF, SPSS, R, and STATA and exports survey structures as .lss XML, and the GPL-2.0-or-later software is fully self-hostable with database access."
+        checked_at: 2026-07-01
+  costs:
+    value: 4
+    reason: >-
+      LimeSurvey cost burden is low to moderate. GPL-2.0-or-later Community edition is free to self-host;
+      LimeSurvey Cloud starts around EUR 29-34/month with a free tier. Self-hosting shifts spend to operator
+      time for hosting, patching, and backups.
+    confidence: high
+    evidence:
+      - source_id: source_limesurvey_overview_2026_07
+        claim: "The Community edition is free and open source under GPL-2.0-or-later; LimeSurvey Cloud plans start around EUR 29-34/month (incl. 19% VAT) with a free tier, Expert, Business, and custom Corporate plans."
+        checked_at: 2026-07-01

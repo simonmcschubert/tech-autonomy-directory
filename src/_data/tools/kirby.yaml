@@ -1,0 +1,66 @@
+id: tool_kirby
+vendor_id: vendor_kirby
+name: Kirby
+slug: kirby
+status: active
+published: true
+primary_category_id: category_cms_publishing
+secondary_category_ids: []
+homepage_url: https://getkirby.com
+pricing_url: https://getkirby.com/buy
+license: proprietary
+launch_year: 2012
+non_profit_discount:
+  available: true
+  details: Free Kirby licenses are available on request for students, educators, and nonprofit organizations after verification. Basic (€99 per site, €79 with current promotion) targets individuals and small teams under €1M annual revenue/funding; Enterprise (€349 per site, €279 promo) has no revenue limit. Confirm eligibility with the vendor.
+  source_id: source_kirby_overview_2026_07
+adoption:
+  signal: established
+  claimed_customer_count: null
+  source_id: source_kirby_overview_2026_07
+  notes: A long-running German flat-file CMS first released in 2012, popular with agencies, designers, and developers. The getkirby/kirby core repo has a substantial GitHub following and an active plugin ecosystem (plugins.getkirby.com); the company is self-funded by its team. A stable, niche-to-established developer-oriented CMS rather than a mass-market SaaS.
+hosting_model:
+  - on_premise
+hosting_regions:
+  - self_hosted
+open_source: false
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: true
+  webhooks: partial
+  zapier: false
+  make: false
+  n8n: false
+data_export:
+  csv: false
+  api: true
+  notes: Content is stored as plain UTF-8 text files (.txt/.md) in a folder-per-page structure on disk, so the primary export is copying the content directory (and any assets) directly. The REST API and PHP objects also expose pages, files, and users programmatically. There is no proprietary database to unload; media and structured content travel with the filesystem.
+sovereignty:
+  data_residency_notes: Kirby is self-hosted PHP software with no vendor-operated database or cloud; data residency is entirely determined by where you host it. If you host in EU infrastructure, content stays in the EU. The vendor is a German company (Content Folder GmbH & Co. KG) but does not host your instance.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  portability_notes: "Because content lives as plain text files in a predictable folder-per-page layout, portability is unusually strong: you can copy, diff, version-control (git), grep, or migrate the content directory with ordinary filesystem tools, no export routine or vendor lock format required. Templates and logic are PHP, so a full site migration still means rebuilding the front end, but the content itself is trivially portable."
+  backup_recovery_signal: strong
+  sovereignty_notes: Self-hosting a flat-file CMS gives you strong control over data residency, export, and lock-in because content is plain files on infrastructure you choose; the vendor jurisdiction is Germany (EU). But Kirby is proprietary, paid per-site software, and you own hosting, updates, backups, and security. The license and German vendor do not by themselves make a deployment sovereign or GDPR-compliant.
+agent_operability:
+  api_quality: partial
+  webhook_support: partial
+  oauth_support: false
+  granular_permissions: partial
+  audit_logs: false
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: false
+  mcp_support: partial
+  automation_surfaces:
+    - rest_api
+    - cli
+    - plugins
+    - git
+    - mcp

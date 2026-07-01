@@ -1,0 +1,91 @@
+id: scorecard_proton_drive_eu_smb
+entity_type: tool
+entity_id: tool_proton_drive
+context:
+  category_id: category_file_storage
+  segment_id: segment_eu_smb
+review_id: review_2026_07_proton_drive
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Proton Drive scores 3/5 overall for European SMBs. Best fit: privacy-first teams that want
+      end-to-end encrypted cloud storage under Swiss jurisdiction with a public DPA and named
+      subprocessors, and do not need self-hosting or deep automation. Avoid if: you need a rich API,
+      Zapier/Make/n8n integrations, or full EU-only residency guarantees.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Proton Drive scores 4/5 for GDPR diligence: a public DPA, a named subprocessor list in the privacy
+      policy, and Proton-owned servers in Switzerland, Germany, and Norway with end-to-end encryption.
+      Switzerland is outside the EU but under a GDPR adequacy decision, and this is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_proton_drive_overview_2026_07
+        claim: "Proton publishes a DPA at proton.me/legal/dpa and names its subprocessors (Zendesk, Stripe, PayPal, Chargebee, Atlassian) in its privacy policy; account data is stored on Proton-owned servers in Switzerland, Germany, and Norway."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 2
+    reason: >-
+      Proton Drive has limited agent readiness because its automation surface is thin: a JavaScript/C# SDK
+      in public preview that Proton states is not ready for third-party production use, CLI tooling still
+      maturing, and no webhooks, Zapier, Make, or n8n. End-to-end encryption further constrains server-side automation.
+    confidence: medium
+    evidence:
+      - source_id: source_proton_drive_overview_2026_07
+        claim: "The Proton Drive SDK is in public preview and Proton states it is not yet ready for third-party production use; there are no native webhooks or Zapier/Make/n8n integrations."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 2
+    reason: >-
+      Proton Drive governance for agents is weak: sharing and version history exist, but audit logging is
+      partial and there is no documented sandbox or granular API scoping for automation. Route any deletion,
+      sharing, or billing action through a human approval step.
+  agent_actionability:
+    value: 2
+    reason: >-
+      Proton Drive actionability is limited: the preview SDK supports upload, download, move, rename, and
+      trash, but it is not production-ready for third parties, so reliable delegated actions are constrained today.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Proton Drive recovery is moderate: version history and a trash/restore path let you roll back file
+      changes and undelete, but there are no audit logs to reconstruct what an automated run touched, and the
+      preview-only API means recovery is mostly a manual, UI-driven task rather than a scripted one.
+  modern_ui:
+    value: 4
+    reason: >-
+      Proton Drive UI fit is good for small teams: a clean, modern web, desktop, and mobile experience is a
+      genuine strength. Adoption signal: growing.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Proton Drive is easy to use for its best-fit buyer: privacy-first teams that want end-to-end encrypted
+      cloud storage without running any infrastructure. The day-two risk is thin automation and export tooling.
+  complexity:
+    value: 2
+    reason: >-
+      Proton Drive complexity is low because it is a managed cloud SaaS with no self-hosting, upgrades, or
+      backup ownership; setup is account creation and client install.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      Proton Drive lock-in risk is moderate. Version history helps recovery, but export depends on
+      client-side download because files are end-to-end encrypted; there is no open production API or one-click
+      full-account archive yet, so migration needs planning and testing.
+    confidence: high
+    evidence:
+      - source_id: source_proton_drive_overview_2026_07
+        claim: "Files are end-to-end encrypted so export runs through the clients; the SDK is preview-only and CLI export tooling is still maturing, with no documented one-click full-account archive."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Proton Drive cost burden is moderate and predictable: Drive Professional is about $7.99 per user per
+      month (annual), Workspace Standard about $12.99, and Workspace Premium about $19.99, with no
+      infrastructure to run but per-seat subscription pressure.
+    confidence: high
+    evidence:
+      - source_id: source_proton_drive_overview_2026_07
+        claim: "Proton Drive Professional is priced around $7.99/user/month annually, Workspace Standard around $12.99, and Workspace Premium around $19.99."
+        checked_at: 2026-07-01

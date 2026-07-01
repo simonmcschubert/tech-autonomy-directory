@@ -1,0 +1,70 @@
+id: tool_jotform
+vendor_id: vendor_jotform
+name: Jotform
+slug: jotform
+status: active
+published: true
+primary_category_id: category_forms
+secondary_category_ids: []
+homepage_url: https://www.jotform.com
+pricing_url: https://www.jotform.com/pricing/
+license: proprietary
+launch_year: 2006
+non_profit_discount:
+  available: true
+  details: Jotform advertises a nonprofit discount (commonly cited at 50% off paid plans) for registered nonprofits; confirm current eligibility, required documentation, and the exact percentage with Jotform before relying on it.
+  source_id: source_jotform_overview_2026_07
+adoption:
+  signal: mainstream
+  claimed_customer_count: null
+  source_id: source_jotform_overview_2026_07
+  notes: Jotform states it surpassed 35 million users in 2025 (up from 10 million in 2021 and 15 million in 2022) and cites roughly 500,000 business customers. Founded in 2006 by Aytekin Tank, it is a large, long-established mainstream US form builder, not a niche or fast-moving newcomer.
+hosting_model:
+  - cloud
+hosting_regions:
+  - us_optional
+  - eu_optional
+open_source: false
+self_hostable: false
+target_customer_size:
+  min_employees: 1
+  max_employees: 500
+integrations:
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
+data_export:
+  csv: true
+  api: true
+  notes: Submissions can be downloaded from Jotform Tables as CSV, Excel, or PDF, and pulled programmatically via the REST API. This covers submission data well; forms themselves (fields, logic, layouts) are proprietary Jotform objects, so a full account move to another builder means re-creating forms, not just importing a file.
+sovereignty:
+  data_residency_notes: "Jotform is US-headquartered SaaS. It offers an EU data-residency option: EU-region accounts can store data on European servers in Frankfurt, Germany (operated by Google) via a Data tab setting, and Enterprise plans can choose a local data-residency center. Confirm which region applies to your account in writing, and note the vendor entity remains US."
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: strong
+  backup_recovery_signal: unknown
+  portability_notes: Submission data exports cleanly to CSV, Excel, and PDF and via the API, so getting the collected data out is straightforward. The forms themselves are proprietary Jotform objects and do not export to a portable, importable format for other builders, so switching tools means rebuilding forms. No self-hosted fallback exists.
+  sovereignty_notes: The controlling entity is Jotform Inc. (US, San Francisco), so US jurisdiction and lawful-access exposure apply even when the EU data-residency option keeps stored data in Frankfurt. The EU-hosting option addresses data residency but not the vendor's jurisdiction; there is no self-hosting path to move control in-house. This is not a sovereignty verdict.
+agent_operability:
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: true
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: partial
+  mcp_support: true
+  automation_surfaces:
+    - api
+    - rest_api
+    - webhooks
+    - mcp
+    - zapier
+    - make
+    - n8n
+    - native_workflows

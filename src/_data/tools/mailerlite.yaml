@@ -1,0 +1,68 @@
+id: tool_mailerlite
+vendor_id: vendor_mailerlite
+name: MailerLite
+slug: mailerlite
+status: active
+published: true
+primary_category_id: category_email_marketing
+secondary_category_ids: []
+homepage_url: https://www.mailerlite.com
+pricing_url: https://www.mailerlite.com/pricing
+license: proprietary
+launch_year: 2010
+non_profit_discount:
+  available: unknown
+  details: No standing non-profit or charity discount was found on the pricing page; MailerLite advertises a 14-day trial and a free plan rather than a sector discount. Ask sales whether non-profit pricing exists.
+  source_id: source_mailerlite_overview_2026_07
+adoption:
+  signal: mainstream
+  claimed_customer_count: null
+  source_id: source_mailerlite_overview_2026_07
+  notes: MailerLite is a widely used email marketing SaaS founded in 2010 in Vilnius, acquired by Polish communications group Vercom in 2022 for about $90M. It is one of the better-known freemium email marketing platforms, positioned for creators, small businesses, and marketers rather than a niche newcomer.
+hosting_model:
+  - cloud
+hosting_regions:
+  - eu_only
+open_source: false
+self_hostable: false
+target_customer_size:
+  min_employees: 1
+  max_employees: 500
+integrations:
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
+data_export:
+  csv: true
+  api: true
+  notes: Subscribers can be exported to CSV (including an Excel-formatted CSV) from the dashboard, and the REST API plus a batch endpoint allow programmatic export of subscribers, groups, segments, and fields. Campaign HTML and analytics are reachable via API. There is no single-click full-account archive covering every object, so plan a scripted export if you need everything.
+sovereignty:
+  data_residency_notes: MailerLite's DPA states customer data for the current platform is hosted in a European data center in the Netherlands (legacy system in Germany), using Google Ireland Limited infrastructure in the EU. Confirm the region for your specific account and plan in writing.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: unknown
+  portability_notes: CSV export and a documented REST API with a batch endpoint give workable export of subscribers, groups, segments, and custom fields. Campaigns and automations are proprietary MailerLite objects, so a full move to another platform means recreating templates, flows, and forms rather than importing them wholesale.
+  sovereignty_notes: Data residency for the current platform is EU (Netherlands via Google Ireland per the DPA), but the named processor entity in the DPA is MailerLite, Inc. (San Francisco, US) and the group parent is Vercom S.A. (Poland). EU data hosting does not by itself remove US-entity or transfer questions; verify controller, transfer basis, and region for your contract. Buyer does not control the infrastructure.
+agent_operability:
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: partial
+  audit_logs: unknown
+  sandbox_environment: unknown
+  bulk_actions: true
+  reversible_actions: partial
+  structured_data_quality: true
+  natural_language_interface: partial
+  mcp_support: true
+  automation_surfaces:
+    - api
+    - rest_api
+    - webhooks
+    - mcp
+    - zapier
+    - make
+    - n8n

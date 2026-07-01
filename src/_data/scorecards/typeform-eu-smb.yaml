@@ -1,0 +1,95 @@
+id: scorecard_typeform_eu_smb
+entity_type: tool
+entity_id: tool_typeform
+context:
+  category_id: category_forms
+  segment_id: segment_eu_smb
+review_id: review_2026_07_typeform
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Typeform scores 3/5 overall for European SMBs. Best fit: Teams that want polished, conversational
+      one-question-at-a-time forms and surveys with strong branding and easy sharing, and can accept US
+      hosting. Avoid if: You need EU-only data residency for personal data, or high response volumes make
+      the response-based pricing expensive.
+  gdpr_conformity:
+    value: 3
+    reason: >-
+      Typeform scores 3/5 for GDPR diligence. The vendor entity is EU-based (Typeform, S.L., Barcelona) and
+      a public DPA and public subprocessor list exist, which helps, but the service is hosted in the US on
+      AWS with US subprocessors and no EU-only residency option was found, so transfers rely on SCCs. This
+      is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_typeform_overview_2026_07
+        claim: "Typeform publishes a public DPA and subprocessor list; hosting is AWS with main servers in Virginia, USA, and named subprocessors include AWS, Cloudflare, Google, and OpenAI."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Typeform has strong agent readiness for form documents and response data because the action surface
+      is a REST API (Create and Responses APIs), webhooks, OAuth 2.0, structured JSON responses, and
+      automation surfaces: api, rest_api, webhooks, zapier, make.
+    confidence: medium
+    evidence:
+      - source_id: source_typeform_overview_2026_07
+        claim: "Typeform offers a Create API, a Responses API returning JSON, a Webhooks API, OAuth 2.0 authorization, and Zapier integration to 500+ services."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 2
+    reason: >-
+      Typeform governance is limited: OAuth is supported and permissions are partial, but audit logging and
+      sandbox evidence were not verified. Route any form deletion, response deletion, or changes to public
+      form settings through a human approval step.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Typeform actionability is usable for form documents and response data: agents can create and update
+      forms and pull responses through the API; the limit is that bulk and reversible actions are only
+      partial, so scope automation tightly.
+  agent_recovery:
+    value: 2
+    reason: >-
+      Typeform recovery is limited because no documented full-workspace backup/restore procedure was
+      verified. Responses export to CSV/XLSX and via the Responses API give a copy of collected data, but
+      recovering deleted forms or responses depends on undocumented behaviour; keep external exports.
+  modern_ui:
+    value: 5
+    reason: >-
+      Typeform's modern UI is a deciding advantage: its conversational, one-question-at-a-time design is
+      the product's signature strength and drives higher completion on well-built forms. Adoption signal:
+      mainstream.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Typeform ease of use is strong for its best-fit buyer: teams that want polished, conversational forms
+      and surveys with strong branding and easy sharing. The day-two risk is response-based pricing tiers
+      and US hosting rather than the building experience.
+  complexity:
+    value: 2
+    reason: >-
+      Typeform complexity is low because it is a cloud-only SaaS with no hosting, upgrade, or backup
+      ownership; form building is largely no-code.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      Typeform lock-in risk is moderate. Responses export to CSV/XLSX and via the Responses API, but form
+      definitions and the conversational logic are Typeform-specific and do not port cleanly to other
+      tools, and no full-workspace archive was verified.
+    confidence: medium
+    evidence:
+      - source_id: source_typeform_overview_2026_07
+        claim: "Responses export as CSV/XLSX and via the Responses API (JSON); no single-click full-workspace archive was found."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Typeform cost burden is moderate and scales with response volume. Paid plans start around $25/month
+      (Basic, billed yearly) with 100 responses/month, rising to Plus (1,000/month) and Business
+      (10,000/month); high-volume surveys can get expensive as response limits drive the tier.
+    confidence: high
+    evidence:
+      - source_id: source_typeform_overview_2026_07
+        claim: "Pricing is response-based: Free (100/mo), Basic (100/mo, ~$25/mo yearly), Plus (1,000/mo), Business (10,000/mo)."
+        checked_at: 2026-07-01

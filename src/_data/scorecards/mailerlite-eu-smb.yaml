@@ -1,0 +1,94 @@
+id: scorecard_mailerlite_eu_smb
+entity_type: tool
+entity_id: tool_mailerlite
+context:
+  category_id: category_email_marketing
+  segment_id: segment_eu_smb
+review_id: review_2026_07_mailerlite
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      MailerLite scores 3/5 overall for European SMBs. Best fit: Small teams, creators, and marketers who
+      want a polished, low-maintenance email and newsletter tool with EU data hosting, a free tier, and a
+      genuine agent/MCP surface. Avoid if: You require self-hosting, an EU-only processor entity, or want to
+      escape a proprietary automation/template model.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      MailerLite scores 4/5 for GDPR diligence: a public DPA and a public subprocessor list (Annex 4),
+      plus EU data hosting (Netherlands via Google Ireland per the DPA). The counterweight is that the
+      named processor entity is MailerLite, Inc. in the US, so verify transfer basis and controller terms.
+      This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_mailerlite_overview_2026_07
+        claim: "MailerLite publishes a DPA with a subprocessor list in Annex 4 (Google Ireland Limited, Vercom S.A.); the DPA states customer data is hosted in EU data centers (Netherlands for the current platform, Germany legacy), while the named processor entity is MailerLite, Inc. in San Francisco, US."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      MailerLite has strong agent readiness: a documented REST API with official SDKs, webhooks, a batch
+      endpoint for bulk operations, and an official MCP server (beta) using OAuth. Automation surfaces:
+      api, rest_api, webhooks, mcp, zapier, make, n8n.
+    confidence: high
+    evidence:
+      - source_id: source_mailerlite_overview_2026_07
+        claim: "MailerLite offers a RESTful API with SDKs, webhooks, a batch endpoint, and an official MCP server at https://mcp.mailerlite.com/mcp using OAuth; native Zapier, Make, and n8n integrations exist."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      MailerLite governance is usable but not fully evidenced: multiple user seats and API tokens support
+      some separation, MCP grants scoped OAuth access, but audit logs and a sandbox environment were not
+      confirmed. Route any send-to-list, subscriber deletion, or billing action through a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      MailerLite actionability is strong for email work: agents can add, update, and segment subscribers,
+      draft campaigns, and read activity through the API or MCP. The limit is that hitting send to a real
+      audience should stay a gated action.
+  agent_recovery:
+    value: 3
+    reason: >-
+      MailerLite recovery is usable: CSV and API export let you rebuild subscriber state, but backup/restore
+      of campaigns and automations is a proprietary-object concern and no documented account-level backup or
+      point-in-time restore was confirmed. Keep external CSV backups of your subscriber lists.
+  modern_ui:
+    value: 4
+    reason: >-
+      MailerLite UI fit is a genuine strength: a clean, modern drag-and-drop editor and dashboard aimed at
+      non-technical marketers and creators. Adoption signal: mainstream.
+  ease_of_use:
+    value: 4
+    reason: >-
+      MailerLite ease of use is strong for its best-fit buyer: small teams, creators, and marketers who want
+      a polished newsletter and automation tool without running infrastructure. The day-two risk is proprietary
+      lock-in of templates and automations if you later migrate.
+  complexity:
+    value: 2
+    reason: >-
+      MailerLite complexity is low: it is a fully hosted SaaS with no servers, upgrades, or backups to run,
+      and a guided onboarding. Complexity rises only if you build heavy API/automation integrations.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      MailerLite lock-in risk is moderate. Subscribers export cleanly via CSV and API, but campaigns,
+      templates, automations, forms, and landing pages are proprietary objects that must be rebuilt on
+      another platform, so migration is a project rather than a file copy.
+    confidence: high
+    evidence:
+      - source_id: source_mailerlite_overview_2026_07
+        claim: "Subscribers can be exported via CSV (including Excel CSV) and the REST API with a batch endpoint, but campaigns, templates, and automations are proprietary MailerLite objects with no wholesale export to another platform."
+        checked_at: 2026-07-01
+  costs:
+    value: 4
+    reason: >-
+      MailerLite cost burden is low to moderate. A free plan (up to 250 subscribers, 2,500 monthly emails)
+      and per-subscriber paid tiers (Comfort from about $12/month, Power from about $25/month) make entry
+      cheap; cost scales with subscriber count and sending volume.
+    confidence: high
+    evidence:
+      - source_id: source_mailerlite_overview_2026_07
+        claim: "MailerLite has a free plan (250 subscribers, 2,500 monthly emails), a Comfort plan from about $12/month, a Power plan from about $25/month, and an Enterprise tier; pricing is based on subscriber count and sending volume."
+        checked_at: 2026-07-01

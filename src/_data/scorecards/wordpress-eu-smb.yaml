@@ -1,0 +1,93 @@
+id: scorecard_wordpress_eu_smb
+entity_type: tool
+entity_id: tool_wordpress
+context:
+  category_id: category_cms_publishing
+  segment_id: segment_eu_smb
+review_id: review_2026_07_wordpress
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      WordPress scores 4/5 overall for European SMBs. Best fit: Teams that want a self-hosted, fully portable
+      publishing platform with a huge plugin and theme ecosystem, and have someone to own updates, backups,
+      and security patching. Avoid if: You want a low-maintenance managed publishing tool and are unwilling to
+      own the ongoing plugin and security burden that comes with self-hosting.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      WordPress scores 4/5 for GDPR diligence because self-hosting the WordPress.org software makes you the
+      data controller and lets you choose an EU host and region. There is no vendor backend processing your
+      site data; any DPA and subprocessor list come from your hosting provider, not from the WordPress project.
+      This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_wordpress_overview_2026_07
+        claim: "Self-hosted WordPress.org software has no vendor-run backend; the buyer is the data controller and the hosting provider is the processor, so DPA and subprocessor terms come from the host."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      WordPress has solid agent readiness because core ships a first-class REST API returning JSON for posts,
+      pages, taxonomies, and users, with Application Passwords for auth since 5.6, plus WP-CLI and a plugin
+      ecosystem for webhooks and workflow automation.
+    confidence: medium
+    evidence:
+      - source_id: source_wordpress_overview_2026_07
+        claim: "WordPress core provides a built-in REST API and Application Passwords authentication (since 5.6); OAuth and native webhooks are added via plugins."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      WordPress governance is usable: role-based permissions exist in core, but audit logs, OAuth, and
+      fine-grained scoping depend on plugins you must add and maintain. Route publishing, deletion, user-role,
+      and plugin/theme changes to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      WordPress actionability is good for content operations: an agent can create and update drafts, manage
+      taxonomies, and reconcile metadata through the REST API or WP-CLI; the limit is whether the team keeps
+      automation to documented interfaces rather than the admin UI.
+  agent_recovery:
+    value: 4
+    reason: >-
+      WordPress recovery is strong because content is highly portable through the built-in WXR export plus
+      direct database and filesystem access, and post revisions provide a rollback path. Full disaster recovery
+      still depends on you configuring and testing database and wp-content backups.
+  modern_ui:
+    value: 4
+    reason: >-
+      WordPress UI fit is good: the block editor is a modern, widely understood authoring surface, though the
+      broader admin can feel cluttered once many plugins are installed. Adoption signal: enterprise_standard.
+  ease_of_use:
+    value: 3
+    reason: >-
+      WordPress is easy to author in but not trivial to operate: initial content work is approachable, while
+      the day-two burden of updates, plugin management, and security patching falls on whoever owns the server.
+  complexity:
+    value: 3
+    reason: >-
+      WordPress complexity is moderate because self-hosting adds server, database, upgrade, backup, and
+      security ownership, and the plugin ecosystem can multiply configuration and maintenance surface.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      WordPress lock-in risk is low. Built-in WXR export plus full database and filesystem access make core
+      content very portable. The residual risk is plugin- and theme-specific data and behaviour, which may not
+      migrate cleanly, rather than the WordPress data itself.
+    confidence: high
+    evidence:
+      - source_id: source_wordpress_overview_2026_07
+        claim: "WordPress ships a built-in Tools > Export producing a WXR XML file, and self-hosting gives full MySQL/MariaDB and wp-content access for migration."
+        checked_at: 2026-07-01
+  costs:
+    value: 4
+    reason: >-
+      WordPress cost burden is low to moderate. The GPL-2.0-or-later software is free to self-host with no
+      per-seat licence, so spend is hosting, premium plugins/themes if chosen, and admin time for updates,
+      backups, and security patching.
+    confidence: high
+    evidence:
+      - source_id: source_wordpress_overview_2026_07
+        claim: "The WordPress.org software is free and open source under GPL-2.0-or-later; costs are hosting, optional paid plugins/themes, and maintenance rather than a licence fee."
+        checked_at: 2026-07-01

@@ -1,0 +1,94 @@
+id: scorecard_tally_eu_smb
+entity_type: tool
+entity_id: tool_tally
+context:
+  category_id: category_forms
+  segment_id: segment_eu_smb
+review_id: review_2026_07_tally
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Tally scores 3/5 overall for European SMBs. Best fit: teams that want a genuinely free, GDPR-friendly
+      form builder from an EU vendor with a public DPA and workable data export. Avoid if: you need a
+      self-hostable forms tool or a broad survey suite with advanced logic-panel analytics and dedicated
+      support guarantees.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Tally scores 4/5 for GDPR diligence because the vendor is EU-based (Tally BV, Ghent, Belgium), the DPA
+      is public, and the privacy policy states data is stored on servers within the European Union. It loses a
+      point because the DPA names only subprocessor categories, not specific providers, and permits limited
+      non-EEA transfers. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_tally_overview_2026_07
+        claim: "Tally BV is a Belgian entity; a public DPA is available and the privacy policy states data is stored on servers within the European Union, but the DPA names only subprocessor categories and permits limited non-EEA transfers."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Tally has good agent readiness because the reviewed action surface includes a token-authenticated REST
+      API, webhooks (FORM_RESPONSE), structured JSON submission data, and automation surfaces api, rest_api,
+      webhooks, zapier, make. The gap is that authentication is a bearer API key rather than OAuth.
+    confidence: medium
+    evidence:
+      - source_id: source_tally_overview_2026_07
+        claim: "Tally offers a free token-authenticated REST API and webhooks (FORM_RESPONSE event) plus Zapier and Make integrations; authentication is a bearer API key, not OAuth."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Tally governance is usable but modest: permissions are partial and public audit-log evidence was not
+      found. Route form deletion, changes to published forms, and any external-share or notification changes to
+      a human approval step, and scope API tokens narrowly.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Tally actionability is usable for forms work: an agent can read and route submissions, sync responses,
+      and manage webhooks via the API; the limit is the lack of OAuth and granular audit controls for direct
+      production changes.
+  modern_ui:
+    value: 4
+    reason: >-
+      Tally UI fit is strong for small teams: a clean, notion-like editor is one of its main selling points.
+      Adoption signal: growing.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Tally ease of use is strong for its best-fit buyer: teams that want a genuinely free, GDPR-friendly form
+      builder they can start using in minutes. The day-two risk is: teams that later need self-hosting or a
+      heavyweight survey suite will outgrow it.
+  complexity:
+    value: 1
+    reason: >-
+      Tally complexity is very low because it is a fully hosted cloud SaaS with no infrastructure to run;
+      setup is create-an-account and build a form.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Tally lock-in risk is low. Standard export depth helps: CSV bulk export, live Google Sheets sync, and
+      API/webhook access let you keep response data. The residual risk is that form definitions live only in
+      Tally's hosted builder with no self-hostable format, so the forms themselves cannot be migrated as-is.
+    confidence: high
+    evidence:
+      - source_id: source_tally_overview_2026_07
+        claim: "Submissions export via CSV, Google Sheets, API, and webhooks, but form definitions live only in Tally's hosted builder with no self-hosting or export format."
+        checked_at: 2026-07-01
+  agent_recovery:
+    value: 3
+    reason: >-
+      Tally recovery is moderate: response data is recoverable via CSV, Google Sheets, and API exports, and
+      Pro adds 30-day (Business 90-day) version history for forms, but no public backup/restore signal was
+      found for the account as a whole.
+  costs:
+    value: 5
+    reason: >-
+      Tally cost burden is very low. The free plan includes unlimited forms and submissions within fair-usage
+      limits, so many SMBs pay nothing; Tally Pro is €20/month and Business €65/month for teams that need
+      branding removal, custom domains, and data-retention controls.
+    confidence: high
+    evidence:
+      - source_id: source_tally_overview_2026_07
+        claim: "The free plan gives unlimited forms and submissions within fair-usage limits; Tally Pro is €20/month and Business is €65/month."
+        checked_at: 2026-07-01

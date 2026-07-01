@@ -1,0 +1,67 @@
+id: tool_woodpecker_ci
+vendor_id: vendor_woodpecker_ci
+name: Woodpecker CI
+slug: woodpecker-ci
+status: active
+published: true
+primary_category_id: category_developer_platforms
+secondary_category_ids: []
+homepage_url: https://woodpecker-ci.org
+pricing_url: null
+license: Apache-2.0
+launch_year: 2019
+non_profit_discount:
+  available: unknown
+  details: Woodpecker is free and open source (Apache-2.0) with no paid tiers, so a non-profit discount does not apply; the project is community-funded via Open Collective and GitHub Sponsors.
+  source_id: source_woodpecker_ci_overview_2026_07
+adoption:
+  signal: growing
+  claimed_customer_count: null
+  source_id: source_woodpecker_ci_overview_2026_07
+  notes: The woodpecker-ci/woodpecker GitHub repo has roughly 7.3k stars. Woodpecker is the CI system used by Codeberg, a European (German-registered) privacy-focused Git host, which is a notable production reference. No vendor-published customer count exists because there is no commercial vendor.
+hosting_model:
+  - on_premise
+hosting_regions:
+  - self_hosted
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: true
+  webhooks: true
+  zapier: false
+  make: false
+  n8n: false
+data_export:
+  csv: false
+  api: true
+  notes: Pipeline configuration lives as YAML in your own Git repository (the .woodpecker/ directory), so the source of truth is portable by design. Server state (build history, secrets, logs) sits in Woodpecker's own database (SQLite, MySQL, or Postgres) and object storage; there is no single-click account archive, so export of run history means database backup or the REST API rather than a bundled export file.
+sovereignty:
+  data_residency_notes: Woodpecker is self-hosted only; there is no vendor SaaS. Data residency is entirely determined by where you deploy the server, agents, and its database, so residency is whatever your own infrastructure provides.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: The pipeline definition is plain YAML in your Git repository, which is inherently portable and forge-agnostic in structure. Because Woodpecker is a Drone-lineage engine, its YAML is similar to but not identical to Drone or other CI systems, so migrating pipelines to a different CI means rewriting some syntax. Build history and secrets live in the server database and would need a database migration or re-entry.
+  sovereignty_notes: There is no commercial vendor and no hosted service, so there is no vendor jurisdiction to assess; you are the operator and controller. This removes third-party-processor questions but shifts all hosting, patching, backup, and recovery responsibility onto your team. Self-hosting in EU infrastructure keeps the workload under your control, but that is an operational outcome you own, not a certification.
+agent_operability:
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: partial
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: partial
+  natural_language_interface: unknown
+  mcp_support: unknown
+  automation_surfaces:
+    - config_as_code
+    - api
+    - rest_api
+    - webhooks
+    - cli
+    - git

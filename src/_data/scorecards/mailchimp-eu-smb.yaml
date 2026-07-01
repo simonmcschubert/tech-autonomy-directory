@@ -1,0 +1,91 @@
+id: scorecard_mailchimp_eu_smb
+entity_type: tool
+entity_id: tool_mailchimp
+context:
+  category_id: category_email_marketing
+  segment_id: segment_eu_smb
+review_id: review_2026_07_mailchimp
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Mailchimp scores 3/5 overall for European SMBs. Best fit: teams that want the mainstream, feature-complete
+      email marketing and automation benchmark and can accept US hosting and contact-based pricing. Avoid if:
+      data residency in the EU is a hard requirement, or a growing list will push you up the steep contact-count
+      pricing tiers.
+  gdpr_conformity:
+    value: 2
+    reason: >-
+      Mailchimp publishes a DPA and a subprocessor list and offers SCCs plus EU-US Data Privacy Framework coverage,
+      which helps. But servers are in the US with no EU data residency option, so data is subject to US law
+      including the CLOUD Act. That is the deciding caveat for residency-sensitive buyers. This is not legal
+      certification.
+    confidence: high
+    evidence:
+      - source_id: source_mailchimp_overview_2026_07
+        claim: "Mailchimp's main office and servers are in the United States with no EU data residency option; a public DPA and public subprocessor list exist, and EU-US transfers rely on the Data Privacy Framework and SCCs."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Mailchimp has strong agent readiness for the email marketing category: a REST Marketing API with OAuth2,
+      webhooks, and batch endpoints, plus structured audience and campaign data. Automation surfaces include
+      api, rest_api, webhooks, mcp, zapier, make, and n8n.
+    confidence: medium
+    evidence:
+      - source_id: source_mailchimp_overview_2026_07
+        claim: "Mailchimp offers a REST Marketing API following REST conventions with OAuth2, webhooks, and batch endpoints for bulk operations."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Governance is usable but not agent-grade: role-based access exists (advanced roles on higher tiers) and
+      audit visibility is partial. Route any campaign send, list deletion, contact import, or billing action to
+      a human approval step, because a bad send reaches real recipients and cannot be recalled.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Actionability is strong for email marketing work: an agent can manage audiences, segments, campaigns, and
+      reporting through documented REST endpoints and batch operations rather than manual UI clicks.
+  agent_recovery:
+    value: 2
+    reason: >-
+      Recovery is weak for the highest-stakes action: a sent campaign reaches recipients and cannot be undone.
+      Contact and content exports exist, but there is no clean rollback of a send or a bulk contact change, so
+      staging and dry-runs matter more than after-the-fact recovery.
+  modern_ui:
+    value: 4
+    reason: >-
+      Mailchimp's UI is polished and mature, a long-standing category benchmark. Adoption signal: mainstream.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Mailchimp is easy to start with for its best-fit buyer: a fully managed SaaS with templates, journeys, and
+      onboarding. The day-two friction is pricing surprises as the contact count grows, not setup difficulty.
+  complexity:
+    value: 2
+    reason: >-
+      Operational complexity is low: it is a hosted SaaS with no servers, upgrades, or backups to run. The
+      buyer's work is configuration and list hygiene, not infrastructure.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      Lock-in is moderate. Contacts and content export cleanly via CSV and the API, so data is portable, but
+      automations, segments, templates, and reporting live in Mailchimp's proprietary model and must be rebuilt
+      when switching, which is the real switching cost.
+    confidence: medium
+    evidence:
+      - source_id: source_mailchimp_overview_2026_07
+        claim: "Audiences export to CSV and via the Marketing API and legacy Export API, but journeys, templates, and reporting are Mailchimp-specific and do not transfer to another platform."
+        checked_at: 2026-07-01
+  costs:
+    value: 2
+    reason: >-
+      Cost burden is high relative to category alternatives and scales steeply. Standard starts near $20/month for
+      500 contacts and Premium near $350/month for 10,000 contacts, and subscribed, unsubscribed, and
+      non-subscribed contacts all count toward the billed contact tier unless removed, which drives the cost cliff.
+    confidence: high
+    evidence:
+      - source_id: source_mailchimp_overview_2026_07
+        claim: "Standard starts around $20/month for 500 contacts and Premium around $350/month for 10,000 contacts; subscribed, unsubscribed, and non-subscribed contacts are all included in the contact count used for billing."
+        checked_at: 2026-07-01

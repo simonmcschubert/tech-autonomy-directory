@@ -1,0 +1,95 @@
+id: scorecard_payload_eu_smb
+entity_type: tool
+entity_id: tool_payload
+context:
+  category_id: category_cms_publishing
+  segment_id: segment_eu_smb
+review_id: review_2026_07_payload
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Payload scores 4/5 overall for European SMBs with in-house development capacity. Best fit: Teams
+      building a custom site or app who want a code-first, MIT-licensed headless CMS on a database they own.
+      Avoid if: A non-technical team wants a ready-to-use editing product without developers to build and run it.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Payload scores 4/5 for GDPR diligence because self-hosting on your own database and infrastructure lets
+      you keep personal data in EU regions you control and be your own controller. The vendor is US-based and
+      no public DPA or subprocessor list was found for any managed use, which still matters if you use Payload
+      Cloud. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_payload_overview_2026_07
+        claim: "Payload is MIT-licensed and self-hostable, storing content in your own Postgres, MongoDB, or SQLite database; the vendor entity is US-based (Payload CMS, Inc., part of Figma)."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Payload has strong agent readiness because every operation is exposed through REST, GraphQL, and a Local
+      Node API, it ships an official first-party MCP plugin, and automation surfaces include api, rest_api,
+      webhooks, config_as_code, git, database, mcp, plugins.
+    confidence: high
+    evidence:
+      - source_id: source_payload_overview_2026_07
+        claim: "Payload exposes all operations via REST, GraphQL, and a Local Node API, and offers an official first-party MCP plugin with per-collection CRUD controls and API-key access."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 4
+    reason: >-
+      Payload governance is strong on access control: field- and collection-level permissions and API keys
+      are built in, and the MCP plugin scopes which collections and operations a model can touch. Audit logging
+      is partial and reversibility depends on your own database backups, so route deletes, publishing, and
+      access changes to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Payload actionability is strong for content documents: an agent can create, search, and update collection
+      documents through the REST, GraphQL, or Local API and the MCP plugin, with bulk operations supported; the
+      limit is defining tightly scoped API keys and collections rather than broad access.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Payload recovery is strong because content lives in your own database (Postgres/MongoDB/SQLite), so
+      restore uses ordinary database backups and point-in-time recovery, and the schema is version-controlled
+      TypeScript config in your repo. Include separately configured media/file storage in backup planning.
+  modern_ui:
+    value: 4
+    reason: >-
+      Payload ships a modern React-based admin panel with live preview and a clean editing experience, and is
+      customisable. Adoption signal: growing.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Payload ease of use is developer-dependent: the editor UI is polished, but the product is code-first and
+      configured in TypeScript, so a team without development capacity will struggle to build and run it. Best
+      fit is a team with developers; the day-two risk is expecting a turnkey, no-code editing product.
+  complexity:
+    value: 3
+    reason: >-
+      Payload complexity is moderate because it is a code-first framework: you define schema in TypeScript,
+      choose and run a database, and own deployment, upgrades, and backups. Manageable for developers, heavy
+      for non-technical teams.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Payload lock-in risk is low. It is MIT-licensed, self-hostable, and stores content in a standard database
+      you own with the schema defined in version-controlled TypeScript config, so export uses ordinary database
+      tooling rather than a vendor gate.
+    confidence: high
+    evidence:
+      - source_id: source_payload_overview_2026_07
+        claim: "Content is stored in the buyer's own Postgres, MongoDB, or SQLite database and the schema is defined in TypeScript config in the buyer's repository, so migration uses standard database export tooling."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Payload cost burden is moderate. MIT licensing means no per-seat or per-project software fee when
+      self-hosted, but the real spend is development time to build and configure it plus hosting, database, and
+      maintenance; post-Figma-acquisition Payload emphasises self-hosting and has paused new Payload Cloud deployments.
+    confidence: high
+    evidence:
+      - source_id: source_payload_overview_2026_07
+        claim: "Payload is MIT-licensed and free to self-host with no per-seat software fee; following the Figma acquisition Payload states it remains a self-hosted solution and has paused new Payload Cloud deployments."
+        checked_at: 2026-07-01

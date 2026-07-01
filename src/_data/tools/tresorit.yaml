@@ -1,0 +1,62 @@
+id: tool_tresorit
+vendor_id: vendor_tresorit
+name: Tresorit
+slug: tresorit
+status: active
+published: true
+primary_category_id: category_file_storage
+secondary_category_ids: []
+homepage_url: https://tresorit.com
+pricing_url: https://tresorit.com/pricing/business
+license: proprietary
+launch_year: 2011
+non_profit_discount:
+  available: unknown
+  details: No non-profit or education discount was found on the public pricing pages. Ask sales directly whether NGO or charity pricing exists.
+  source_id: source_tresorit_overview_2026_07
+adoption:
+  signal: established
+  claimed_customer_count: null
+  source_id: source_tresorit_overview_2026_07
+  notes: A long-standing (founded 2011) end-to-end encrypted business storage vendor, majority-owned by Swiss Post since 2021 and positioned as part of Swiss Post's digital services. Marketed to businesses, regulated sectors, and public authorities with elevated data-protection needs. No specific customer count verified on first-party pages.
+hosting_model:
+  - cloud
+hosting_regions:
+  - eu_optional
+open_source: false
+self_hostable: false
+target_customer_size:
+  min_employees: 1
+  max_employees: 500
+integrations:
+  api: partial
+  webhooks: unknown
+  zapier: unknown
+  make: unknown
+  n8n: unknown
+data_export:
+  csv: false
+  api: partial
+  notes: Files are end-to-end encrypted and decrypted client-side, so export means syncing content out through the desktop, mobile, or web clients rather than a plain server-side archive. Tresorit documents an API/S3-compatible interface in third-party references, but the exact export tooling and scope were not confirmed on first-party docs; plan and test a full client-side sync before you depend on it.
+sovereignty:
+  data_residency_notes: Tresorit runs on Microsoft Azure and offers data-residency choices across roughly a dozen regions including Ireland (default), Germany, France, the Netherlands, and Switzerland. Business and Enterprise admins can assign users to specific regions via the Admin Center; Swiss customers default to Switzerland. Confirm the exact region and terms for your plan in writing.
+  dpa_status: public
+  subprocessor_status: partial
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Because content is end-to-end encrypted and lives only in Tresorit's Azure-hosted store, portability depends on syncing decrypted content out through the clients. File versioning and a recycle bin aid recovery, but there is no verified single-click full-account archive; treat migration and restore as a tested procedure, not a checkbox.
+  sovereignty_notes: The controlling entity is Swiss (majority-owned by Swiss Post AG since 2021) with a Swiss HQ and EU/Hungarian roots, and residency can be pinned to EU or Swiss Azure regions, which is a genuine jurisdiction and data-residency angle. But this is a managed proprietary SaaS on Microsoft Azure, so a US-headquartered infrastructure provider sits underneath; the vendor jurisdiction alone is not a sovereignty verdict.
+agent_operability:
+  api_quality: partial
+  webhook_support: unknown
+  oauth_support: partial
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: unknown
+  reversible_actions: partial
+  structured_data_quality: unknown
+  natural_language_interface: unknown
+  mcp_support: unknown
+  automation_surfaces:
+    - api

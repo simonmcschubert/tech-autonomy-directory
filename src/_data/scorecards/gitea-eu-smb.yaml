@@ -1,0 +1,94 @@
+id: scorecard_gitea_eu_smb
+entity_type: tool
+entity_id: tool_gitea
+context:
+  category_id: category_developer_platforms
+  segment_id: segment_eu_smb
+review_id: review_2026_07_gitea
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Gitea scores 4/5 overall for European SMBs. Best fit: teams that want a lightweight, fast, self-hosted
+      Git forge with issues, pull requests, packages, and built-in CI, on EU infrastructure they control, and
+      have someone to own hosting, upgrades, and restore tests. Avoid if: teams that need a fully managed
+      platform with no ops owner, or a heavyweight enterprise DevOps suite.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Gitea scores 4/5 for GDPR diligence because self-hosting can keep data on buyer-controlled EU
+      infrastructure, and Gitea Cloud offers a Frankfurt EU region. The commercial operator is a US Delaware
+      entity, the DPA is available only on request to organizations, and no public subprocessor list was found.
+      This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_gitea_overview_2026_07
+        claim: "Self-hosting keeps data on buyer-controlled infrastructure; Gitea Cloud offers a Frankfurt EU region but is operated by CommitGo, Inc. (Delaware, US); DPA is referenced for organizations on request; no public subprocessor list found."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Gitea has strong agent readiness because the reviewed action surface is a well-documented REST v1 API,
+      OAuth2 provider support, first-class webhooks, GitHub-Actions-compatible CI (Gitea Actions), and an
+      official MCP server, with automation surfaces including rest_api, webhooks, git, actions, mcp, and cli.
+    confidence: high
+    evidence:
+      - source_id: source_gitea_overview_2026_07
+        claim: "Gitea offers a REST v1 API (Swagger), OAuth2 provider support, webhooks, Gitea Actions CI, and an official Gitea MCP server that works with Claude Code."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Gitea governance is usable: access tokens support granular permission scopes and there are webhooks, but
+      audit logs are an Enterprise-tier feature and sandboxing is unclear. Route repository or branch deletion,
+      permission changes, and force-push actions through a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Gitea actionability is strong for developer-platform work: an agent can open and label issues, manage pull
+      requests, and mirror or migrate repositories through the API, SDK, or MCP server; the limit is scoping
+      tokens tightly rather than surface availability.
+  modern_ui:
+    value: 4
+    reason: >-
+      Gitea UI fit is good for small teams: a clean, fast web interface for repos, issues, and pull requests
+      that stays responsive on modest hardware. Adoption signal: established.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Gitea ease of use is strong for its best-fit buyer: a single Go binary with SQLite, MySQL, or PostgreSQL
+      makes setup light compared with heavier forges. The day-two risk is that a team without an ops owner still
+      has to patch, back up, and test restores.
+  complexity:
+    value: 2
+    reason: >-
+      Gitea complexity is low relative to peers because it ships as a single binary with simple database
+      options and clear docs, though self-hosting still means owning upgrades and backups.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Gitea lock-in risk is low. Repositories are standard Git (clone or mirror anywhere), `gitea dump` captures
+      the whole instance, and issues plus pull requests migrate between forges. The one caveat is that restore
+      is a manual, documented process with no one-command recovery, so backups must be tested.
+    confidence: high
+    evidence:
+      - source_id: source_gitea_overview_2026_07
+        claim: "Repositories are standard Git; `gitea dump` produces a ZIP of repos, database, and config; migration imports repos, issues, and pull requests; restore is a manual documented process with no recovery command."
+        checked_at: 2026-07-01
+  agent_recovery:
+    value: 3
+    reason: >-
+      Gitea recovery is usable: Git history and the `gitea dump` archive give strong export depth, but the
+      backup/recovery signal is only partial because there is no built-in restore command and recovery is a
+      manual, documented procedure that must be tested on real data.
+  costs:
+    value: 4
+    reason: >-
+      Gitea cost burden is low. The MIT-licensed community edition is free to self-host with unlimited users and
+      repositories, so the main spend is operator time; paid Enterprise (roughly $9.50-$19 per user per month)
+      and Gitea Cloud are optional.
+    confidence: high
+    evidence:
+      - source_id: source_gitea_overview_2026_07
+        claim: "The community edition is free and MIT-licensed with unlimited users and repositories; Gitea Enterprise is roughly $9.50-$19 per user per month, and Gitea Cloud is a separate managed offering."
+        checked_at: 2026-07-01

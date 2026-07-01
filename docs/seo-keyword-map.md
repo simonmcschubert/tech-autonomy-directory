@@ -287,6 +287,20 @@ These category hubs were published 2026-06-30 to give the 82 newly-published FOS
 
 ---
 
+## Thin-Category Hubs Grown To Threshold (2026-07-01)
+
+Five categories that were seeded but too thin to publish (1-2 tools each) were grown to 5 published tool profiles each and their hubs published. Each owns a distinct head term; sovereignty/EU + open-source angle. ai-productivity (#101) was deliberately left unpublished per strategy (avoids AI-tool-directory drift).
+
+| Plan # | Primary keyword | Page (proposed slug) | Status |
+|---:|---|---|---|
+| 124 | best secure cloud storage for business | `/categories/file-storage/` | LIVE — 5 tools (Proton Drive, Tresorit, Filen, Seafile, ownCloud) |
+| 125 | best email marketing software for small business | `/categories/email-marketing/` | LIVE — 5 tools (MailerLite, Mautic, Mailchimp, Keila, Listmonk) |
+| 126 | best self-hosted developer platform | `/categories/developer-platforms/` | LIVE — 5 tools (Gitea, Forgejo, GitLab CE, Woodpecker CI, Jenkins) |
+| 127 | best online form builder for small business | `/categories/forms/` | LIVE — 5 tools (Typeform, Tally, LimeSurvey, Jotform, Formbricks) |
+| 128 | best open source CMS for small business | `/categories/cms-publishing/` | LIVE — 5 tools (WordPress, Ghost, Payload, Kirby, Strapi) |
+
+---
+
 ## Self-Hosting And Open-Source Decision Guides
 
 Cross-cutting decision guides that sit above the FOSS category hubs and tool profiles: they help a buyer decide whether control is worth the operating burden before they shortlist a self-hostable or open-source tool. Each owns a distinct decision query and links into the relevant hubs and diligence checklists.

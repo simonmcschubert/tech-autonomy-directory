@@ -1,0 +1,93 @@
+id: scorecard_kirby_eu_smb
+entity_type: tool
+entity_id: tool_kirby
+context:
+  category_id: category_cms_publishing
+  segment_id: segment_eu_smb
+review_id: review_2026_07_kirby
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Kirby scores 3/5 overall for European SMBs. Best fit: developer-led teams or agencies that want a fast,
+      self-hosted, file-based CMS with near-total data portability and a German (EU) vendor. Avoid if: you want
+      a free open-source CMS, a hosted no-code editor, or a large integration marketplace, because Kirby is
+      proprietary paid software you build and host yourself.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Kirby scores 4/5 for GDPR diligence because it is self-hosted with no vendor database or cloud, so you
+      choose EU infrastructure and you are the data controller. There is no vendor DPA because the vendor does
+      not host your data; any DPA falls on your hosting provider. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_kirby_overview_2026_07
+        claim: "Kirby is self-hosted PHP software with no vendor-operated cloud or database; the German vendor does not host customer instances, so data residency depends on the buyer's chosen host."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 3
+    reason: >-
+      Kirby has usable agent readiness because content is highly structured plain-text files and it exposes a
+      REST API (session or HTTP Basic auth), a CLI, PHP hooks, and git-friendly storage. There is no OAuth and
+      no first-party MCP; a community MCP server exists for development, not production content ops.
+    confidence: medium
+    evidence:
+      - source_id: source_kirby_overview_2026_07
+        claim: "Kirby provides a REST API with session and HTTP Basic authentication, a command-line interface, and a plugin/hook system; a third-party MCP server (bnomei/kirby-mcp) targets development workflows."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 2
+    reason: >-
+      Kirby governance is limited: the Panel has role-based permissions but no OAuth and no built-in audit log,
+      so accountability for automated changes rests on git history and server logs. Route any content deletion,
+      permission change, or publish action through a human approval step and version control.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Kirby actionability is usable: an agent can create and edit pages via the REST API or CLI and commit
+      plain-text content through git; the limit is that most changes require developer-defined blueprints and
+      templates rather than a generic action surface.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Kirby recovery is strong because content is plain text files on disk, so git history and ordinary file
+      backups give clean, diffable rollback. There is no proprietary database to restore; reverting content is
+      a filesystem or version-control operation, though template/logic changes need the same rigor as any code.
+  modern_ui:
+    value: 4
+    reason: >-
+      Kirby's Panel is a clean, modern Vue.js editing interface that clients can use, and the front end is fully
+      custom PHP/HTML you design. Adoption signal: established among agencies and developers.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Kirby ease of use is mixed for its best-fit buyer: the Panel is pleasant for editors, but standing up a
+      site requires PHP/template development, so a developer or agency is effectively required. Day-two risk:
+      teams without in-house or contracted development capacity.
+  complexity:
+    value: 3
+    reason: >-
+      Kirby complexity is moderate because you self-host PHP, build templates and blueprints, and own updates,
+      backups, and security, but the flat-file model removes database administration.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Kirby lock-in risk is low on content and higher on presentation. Content is plain text files you can copy,
+      grep, or version-control freely, giving strong data portability. The lock-in that remains is the PHP
+      template/plugin layer and the proprietary per-site license, so migrating the site (not the content) is a rebuild.
+    confidence: high
+    evidence:
+      - source_id: source_kirby_overview_2026_07
+        claim: "Kirby stores content as plain UTF-8 text files in a folder-per-page structure with no database, so content is portable via ordinary filesystem or git tools; templates and logic are proprietary-licensed PHP."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Kirby cost is a one-time per-site license (Basic €99, Enterprise €349; roughly €79/€279 with current
+      promotion) with a three-year included-updates period and no subscription, plus self-hosting and developer
+      time. Modest license cost, but proprietary and not free for production, unlike open-source CMS options.
+    confidence: high
+    evidence:
+      - source_id: source_kirby_overview_2026_07
+        claim: "Kirby is a one-time per-site paid license (Basic €99, Enterprise €349) with a three-year included-updates period and no recurring subscription; production use requires a paid license, free licenses for students/educators/nonprofits on request."
+        checked_at: 2026-07-01

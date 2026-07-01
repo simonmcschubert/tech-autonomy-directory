@@ -1,0 +1,93 @@
+id: scorecard_jotform_eu_smb
+entity_type: tool
+entity_id: tool_jotform
+context:
+  category_id: category_forms
+  segment_id: segment_eu_smb
+review_id: review_2026_07_jotform
+scores:
+  directory_rating:
+    value: 4
+    reason: >-
+      Jotform scores 4/5 overall for European SMBs. Best fit: Teams that want a mainstream, template-rich
+      form and survey builder with deep integrations and a strong API, and can accept a US vendor as long as
+      data is stored in the EU. Avoid if: Sovereignty means the controlling entity, not just storage region,
+      or you need a self-hostable or EU-headquartered tool.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Jotform scores 4/5 for GDPR diligence because the DPA is public and self-serve, the subprocessor list is
+      public, and an EU data-residency option stores data in Frankfurt. The controlling entity remains US
+      (Jotform Inc.), so US jurisdiction and lawful-access exposure persist. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_jotform_overview_2026_07
+        claim: "Jotform publishes a self-serve DPA (jotform.com/dpa) and a public subprocessor list (jotform.com/subprocessors); EU-region accounts can store data on European servers in Frankfurt operated by Google."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Jotform has strong agent readiness because it exposes a documented REST API, webhooks, Zapier/Make/n8n
+      connectors, and an official MCP server (mcp.jotform.com) covering form list/create/edit and submission
+      read/write. Structured submission data quality is strong.
+    confidence: high
+    evidence:
+      - source_id: source_jotform_overview_2026_07
+        claim: "Jotform provides a REST API, webhooks, Zapier/Make/n8n integrations, and an official Jotform-maintained MCP server at mcp.jotform.com with form and submission tools."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Jotform governance is usable but not fully hardened: permission controls and audit logs are partial and
+      OAuth evidence is partial, with sandbox evidence unclear. Route form deletion, submission deletion, and
+      any external-notification or billing action to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Jotform actionability is strong for form and submission workflows: an agent can list and read submissions,
+      create and edit forms, and trigger downstream automations through the API, webhooks, and MCP server rather
+      than manual UI work.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Jotform recovery is moderate: deleted forms and submissions sit in a trash/recycle area for a limited
+      window and submissions export via CSV/Excel/PDF and the API, so most bad runs can be reversed, but there
+      is no first-party point-in-time backup or restore guarantee, so keep your own exported copies.
+  modern_ui:
+    value: 4
+    reason: >-
+      Jotform UI fit is strong for small teams: a polished drag-and-drop builder with thousands of templates and
+      a Tables/reports view. Adoption signal: mainstream.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Jotform ease of use is strong for its best-fit buyer: teams that want a template-rich form and survey
+      builder with deep integrations. The day-two risk is treating EU data storage as if it removed US
+      jurisdiction, which it does not.
+  complexity:
+    value: 2
+    reason: >-
+      Jotform complexity is low because it is fully hosted SaaS with no servers to run, and forms are built in a
+      point-and-click editor. The main setup steps are enabling EU data residency and signing the DPA.
+  lock_in_risk:
+    value: 3
+    reason: >-
+      Jotform lock-in risk is moderate. Submission data exports cleanly to CSV, Excel, PDF, and via the API, but
+      the forms themselves are proprietary Jotform objects with no portable, importable format, so switching
+      builders means rebuilding forms rather than importing them.
+    confidence: high
+    evidence:
+      - source_id: source_jotform_overview_2026_07
+        claim: "Submissions download from Jotform Tables as CSV, Excel, or PDF and via the REST API; forms are proprietary and have no portable export/import format for other builders."
+        checked_at: 2026-07-01
+  costs:
+    value: 3
+    reason: >-
+      Jotform cost burden is moderate and predictable per-seat SaaS. A free Starter plan allows 5 forms and 100
+      monthly submissions; paid single-user plans run Bronze $39, Silver $49, and Gold $129 per month
+      (cheaper billed yearly), gated by monthly submission thresholds, with Enterprise custom-priced.
+    confidence: high
+    evidence:
+      - source_id: source_jotform_overview_2026_07
+        claim: "Free Starter plan: 5 forms, 100 monthly submissions; Bronze $39/mo (1,000 submissions), Silver $49/mo (2,500), Gold $129/mo (10,000); Enterprise custom pricing."
+        checked_at: 2026-07-01

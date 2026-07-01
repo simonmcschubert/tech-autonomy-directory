@@ -1,0 +1,67 @@
+id: tool_ghost
+vendor_id: vendor_ghost
+name: Ghost
+slug: ghost
+status: active
+published: true
+primary_category_id: category_cms_publishing
+secondary_category_ids: []
+homepage_url: https://ghost.org
+pricing_url: https://ghost.org/pricing/
+license: MIT
+launch_year: 2013
+non_profit_discount:
+  available: unknown
+  details: No public non-profit or charity discount for Ghost(Pro) managed hosting was found. The self-hosted core is free and MIT-licensed for everyone, which is the main cost lever for budget-constrained organisations; confirm any bespoke pricing with Ghost sales.
+  source_id: source_ghost_overview_2026_07
+adoption:
+  signal: mainstream
+  claimed_customer_count: null
+  source_id: source_ghost_overview_2026_07
+  notes: The TryGhost/Ghost server repo has roughly 54k GitHub stars. Ghost names Apple, Sky News, DuckDuckGo, Mozilla, OpenAI, Square, and Cloudflare among production users and says it powers tens of thousands of sites. A widely adopted, actively maintained publishing platform.
+hosting_model:
+  - cloud
+  - on_premise
+hosting_regions:
+  - eu_optional
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: true
+  webhooks: true
+  zapier: true
+  make: partial
+  n8n: partial
+data_export:
+  csv: true
+  api: true
+  notes: Ghost gives a JSON export of posts, pages, tags, settings, and staff users from Settings > Advanced > Import/Export, a CSV export of members, and a downloadable theme .zip. The Admin and Content APIs cover the same content programmatically. Media files referenced in the JSON must be pulled separately. Portability is genuinely usable, but test a full export/import before you depend on it.
+sovereignty:
+  data_residency_notes: For Ghost(Pro) the vendor states all data is stored in the EU, though EU-origin personal data may be processed outside the EU for support and maintenance. Self-hosting puts residency entirely in your hands. Confirm the current region statement in writing for your plan.
+  dpa_status: public
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: JSON export (posts, pages, tags, settings, staff), CSV member export, downloadable theme zip, plus Admin and Content REST APIs give strong, well-documented portability. Because content is stored in a standard SQL database (MySQL for self-hosting), self-hosters can also back up the database and content directory directly. Media assets export separately from the JSON, so verify a real round-trip.
+  sovereignty_notes: The MIT licence and self-hostability let a buyer run Ghost in EU infrastructure they control and remain their own data controller. The stewarding entity, the Ghost Foundation, is a non-profit headquartered in Singapore, and Ghost(Pro) is a non-EU-headquartered managed service, so the licence alone is not a sovereignty verdict.
+agent_operability:
+  api_quality: strong
+  webhook_support: true
+  oauth_support: false
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: unknown
+  mcp_support: partial
+  automation_surfaces:
+    - api
+    - rest_api
+    - webhooks
+    - zapier
+    - mcp

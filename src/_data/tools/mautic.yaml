@@ -1,0 +1,69 @@
+id: tool_mautic
+vendor_id: vendor_mautic
+name: Mautic
+slug: mautic
+status: active
+published: true
+primary_category_id: category_email_marketing
+secondary_category_ids: []
+homepage_url: https://www.mautic.org
+pricing_url: https://www.mautic.org
+license: GPL-3.0-only
+launch_year: 2014
+non_profit_discount:
+  available: unknown
+  details: Mautic Community is free open-source software to self-host, so there is no subscription to discount. Any non-profit pricing would come from a third-party managed host, not the project itself.
+  source_id: source_mautic_overview_2026_07
+adoption:
+  signal: established
+  claimed_customer_count: null
+  source_id: source_mautic_overview_2026_07
+  notes: The project describes itself as the world's largest open-source marketing automation project and its own materials cite figures in the low-to-mid hundreds of thousands of installations (commonly quoted as 200,000+). It is a long-standing, widely deployed self-hosted platform rather than a newcomer; exact independently audited counts were not found.
+hosting_model:
+  - cloud
+  - on_premise
+hosting_regions:
+  - self_hosted
+  - eu_optional
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 500
+integrations:
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
+data_export:
+  csv: true
+  api: true
+  notes: Contacts can be exported to CSV and Excel (processed in the background with a download link emailed to the user), and the REST API exposes contacts, segments, campaigns, emails, and more. Because you self-host, the underlying MySQL/MariaDB database is yours, so a full data dump is also possible directly from the database.
+sovereignty:
+  data_residency_notes: Self-hosting puts residency entirely in your hands; data lives in the database and file storage on infrastructure you choose, so you can keep it in EU regions you control. The project runs no default SaaS holding customer data, so there is no vendor region to confirm unless you buy managed hosting from a third party.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: strong
+  portability_notes: Data sits in a standard MySQL/MariaDB database plus a file store, and contacts export cleanly to CSV/Excel and via the REST API, so migration and backup use ordinary, well-understood tooling (database dump plus file backup). Lock-in is low relative to closed SaaS, but you own backup scheduling and restore testing.
+  sovereignty_notes: Mautic is community-owned open-source software with no default hosted service, so self-hosting keeps data on infrastructure you control (data residency and export in your hands). When you self-host you are the data controller and carry full responsibility; the license and self-hosting are not a GDPR verdict on their own.
+agent_operability:
+  api_quality: true
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: partial
+  natural_language_interface: unknown
+  mcp_support: partial
+  automation_surfaces:
+    - rest_api
+    - webhooks
+    - zapier
+    - make
+    - n8n
+    - mcp

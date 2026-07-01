@@ -1,0 +1,90 @@
+id: scorecard_filen_eu_smb
+entity_type: tool
+entity_id: tool_filen
+context:
+  category_id: category_file_storage
+  segment_id: segment_eu_smb
+review_id: review_2026_07_filen
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Filen scores 3/5 overall for European SMBs. Best fit: individuals and small teams that want cheap,
+      German-hosted, zero-knowledge encrypted storage and sync and are comfortable managing their own
+      encryption password and export copies. Avoid if: you need shared team administration, granular
+      access controls, audit logs, or a signed customer DPA out of the box.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Filen scores 4/5 for GDPR diligence: a German controller (Filen Cloud Dienste UG), servers stated to
+      be in Germany, and client-side zero-knowledge encryption limit exposure. It is held back because no
+      standalone customer DPA/AVV is published and some payment/error/bot-protection processors are US-based
+      under SCCs. This is not legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_filen_overview_2026_07
+        claim: "Controller is a German UG in Recklinghausen; privacy policy states all data is on servers in Germany and the service is end-to-end encrypted, with US-based payment/error/bot-protection processors under EU SCCs; no standalone customer DPA is published."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 2
+    reason: >-
+      Filen agent readiness is limited. There is no documented public REST API or webhook surface for third
+      parties; automation runs through the CLI, the TypeScript/Rust/Go SDKs, a self-run WebDAV or S3 mirror
+      server, a network-drive mount, or rclone, which suits scripted file operations more than rich API agents.
+  agent_governance:
+    value: 2
+    reason: >-
+      Filen governance is weak for delegated automation: it is built around a single account and password with
+      no evidence of granular per-role permissions or admin audit logs. Route any deletion or share action to a
+      human, and keep credentials tightly scoped, because zero-knowledge encryption means a lost password is
+      unrecoverable.
+  agent_actionability:
+    value: 3
+    reason: >-
+      Filen actionability is usable for file tasks: upload, download, organise, sync, and mirror through the CLI,
+      SDKs, WebDAV or S3 server, or rclone. The limit is that these are file-level surfaces, not a structured
+      business API, so agents act on files rather than records.
+  agent_recovery:
+    value: 3
+    reason: >-
+      Filen recovery is moderate. Data is portable as normal files once decrypted client-side and rclone/WebDAV
+      make second copies easy, but there is no server-side backup/restore product and no one-click account
+      archive, so recovery depends on your own tested copy and on retaining the encryption password.
+  modern_ui:
+    value: 4
+    reason: >-
+      Filen's clients (web, desktop, mobile) are modern and consumer-polished, with drive, sync, notes, and chat.
+      Adoption signal: growing.
+  ease_of_use:
+    value: 4
+    reason: >-
+      Filen is easy to use for its best-fit buyer: individuals and small teams wanting cheap, German-hosted,
+      zero-knowledge storage and sync. The day-two risk is that there is no self-service team admin, so it is
+      simplest for personal or very small-team use.
+  complexity:
+    value: 2
+    reason: >-
+      Filen complexity is low for basic use: it is a managed cloud service with polished clients and no server to
+      run. Complexity rises only if you self-host a WebDAV/S3 mirror or wire up the SDKs for automation.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Filen lock-in risk is low-to-moderate. Multiple client-side export paths (CLI, SDKs, WebDAV, S3, network
+      drive, rclone) and standard files-on-the-way-out portability help, but there is no one-click account
+      archive and the zero-knowledge model means losing the encryption password loses the data.
+    confidence: high
+    evidence:
+      - source_id: source_filen_overview_2026_07
+        claim: "Filen provides a CLI, TypeScript/Rust/Go SDKs, WebDAV and S3 mirror servers, a network-drive mount, and is a supported rclone backend; data exports as normal files client-side, but there is no one-click account archive and the password is unrecoverable."
+        checked_at: 2026-07-01
+  costs:
+    value: 4
+    reason: >-
+      Filen cost burden is low. Subscription pricing is among the cheapest zero-knowledge options (Pro I 200 GiB
+      at EUR 1.99/month up to Pro X 10 TiB at EUR 39.99/month), with a 10 GiB free tier and periodic lifetime
+      plans; there is no server to operate.
+    confidence: high
+    evidence:
+      - source_id: source_filen_overview_2026_07
+        claim: "Pricing page lists a 10 GiB free tier and Pro I 200 GiB EUR 1.99/mo, Pro II 500 GiB EUR 3.99/mo, Pro III 2 TiB EUR 8.99/mo, Pro X 10 TiB EUR 39.99/mo, with annual and periodic lifetime options and plan stacking."
+        checked_at: 2026-07-01

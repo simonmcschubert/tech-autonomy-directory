@@ -1,0 +1,66 @@
+id: tool_tally
+vendor_id: vendor_tally
+name: Tally
+slug: tally
+status: active
+published: true
+primary_category_id: category_forms
+secondary_category_ids: []
+homepage_url: https://tally.so
+pricing_url: https://tally.so/pricing
+license: proprietary
+launch_year: 2020
+non_profit_discount:
+  available: unknown
+  details: No public non-profit or education discount was found. The free plan already includes unlimited forms and submissions within fair-usage limits, so most small organisations can use Tally at no cost without a discount; confirm any charity terms with the vendor.
+  source_id: source_tally_overview_2026_07
+adoption:
+  signal: growing
+  claimed_customer_count: null
+  source_id: source_tally_overview_2026_07
+  notes: Tally is a bootstrapped Ghent-based startup founded in 2020 that has grown quickly on a free-first, no-signup-to-view model and is widely cited as a Typeform alternative. Third-party trackers report low-single-digit-million ARR; no first-party customer count is published.
+hosting_model:
+  - cloud
+hosting_regions:
+  - eu_only
+open_source: false
+self_hostable: false
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: partial
+data_export:
+  csv: true
+  api: true
+  notes: Submissions can be downloaded in bulk as CSV from the submissions table, exported per-submission, and streamed live to Google Sheets (including existing submissions). The API and webhooks (FORM_RESPONSE event) provide programmatic access to responses. Export covers response data; forms themselves are Tally-hosted, so there is no self-hostable format to migrate the builder.
+sovereignty:
+  data_residency_notes: Tally's site footer states "Made and hosted in the EU" and the company is a Belgian entity, but the published DPA does not name a specific hosting region and permits transfers outside the EEA under limited exceptions. Get the concrete hosting region and any transfer basis confirmed in writing.
+  dpa_status: public
+  subprocessor_status: partial
+  export_depth: standard
+  backup_recovery_signal: unknown
+  portability_notes: CSV bulk export, per-submission export, live Google Sheets sync, plus API and webhook access give workable paths to get response data out. Form definitions live only in Tally's hosted builder, so there is no on-disk or self-hosted copy of the forms; treat the CSV/Sheets/API responses as your durable record.
+  sovereignty_notes: The vendor entity is EU-based (Tally BV, Ghent, Belgium) and the DPA is public, which is a stronger jurisdiction and control baseline than most US SaaS forms tools. It remains a proprietary, vendor-hosted service with no self-hosting, and the DPA still allows conditional non-EEA transfers, so the EU-hosting claim should be verified for your data.
+agent_operability:
+  api_quality: true
+  webhook_support: true
+  oauth_support: false
+  granular_permissions: partial
+  audit_logs: unknown
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: true
+  natural_language_interface: unknown
+  mcp_support: unknown
+  automation_surfaces:
+    - api
+    - rest_api
+    - webhooks
+    - zapier
+    - make

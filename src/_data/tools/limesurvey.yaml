@@ -1,0 +1,66 @@
+id: tool_limesurvey
+vendor_id: vendor_limesurvey
+name: LimeSurvey
+slug: limesurvey
+status: active
+published: true
+primary_category_id: category_forms
+secondary_category_ids: []
+homepage_url: https://www.limesurvey.org
+pricing_url: https://www.limesurvey.org/pricing
+license: GPL-2.0-or-later
+launch_year: 2003
+non_profit_discount:
+  available: unknown
+  details: No public non-profit or education discount was found on the pricing or terms pages; ask sales whether NGO, education, or public-sector pricing exists.
+  source_id: source_limesurvey_overview_2026_07
+adoption:
+  signal: established
+  claimed_customer_count: null
+  source_id: source_limesurvey_overview_2026_07
+  notes: LimeSurvey (formerly PHPSurveyor, first released 2003) is a long-established open-source survey platform used widely in universities and research. The LimeSurvey/LimeSurvey GitHub repository has a large following and it is a common self-hosted alternative to SurveyMonkey, Typeform, and Qualtrics.
+hosting_model:
+  - cloud
+  - on_premise
+hosting_regions:
+  - eu_optional
+  - self_hosted
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: true
+  webhooks: partial
+  zapier: partial
+  make: partial
+  n8n: partial
+data_export:
+  csv: true
+  api: true
+  notes: Strong export. Responses export to CSV, Microsoft Excel, PDF, SPSS, R (data and syntax), and STATA from the admin UI; the RemoteControl 2 API (export_responses) can pull responses programmatically. Survey structures export as .lss XML. Plan and test a full export before depending on the platform.
+sovereignty:
+  data_residency_notes: Self-hosting puts residency entirely in your hands. For LimeSurvey Cloud (LimeSurvey Professional) the vendor offers multiple hosting regions and states that when you choose Germany or Finland data is stored exclusively on a server in that country; the cloud DPA states processing takes place exclusively in Germany via Hetzner. Confirm region and entity in writing on your plan.
+  dpa_status: on_request
+  subprocessor_status: partial
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: "Export is a genuine strength: CSV, Excel, PDF, SPSS, R, and STATA response exports plus .lss survey-structure export and the RemoteControl 2 API give multiple portable paths. Self-hosting adds full database and file access for backup and migration. There is no plain-file store; back up the SQL database and uploads and test a restore."
+  sovereignty_notes: LimeSurvey GmbH is a German entity headquartered in Hamburg, and the cloud runs on Hetzner in Germany, which is a strong EU jurisdiction and residency story. Self-hosting makes the buyer the data controller. This is control and residency context, not a compliance verdict; note the cloud privacy notice names Zoho (with India backend under SCCs) for CRM/marketing on the vendor's own site, distinct from survey-data hosting.
+agent_operability:
+  api_quality: true
+  webhook_support: partial
+  oauth_support: unknown
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: unknown
+  mcp_support: unknown
+  automation_surfaces:
+    - api
+    - rest_api
+    - plugins

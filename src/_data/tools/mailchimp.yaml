@@ -1,0 +1,68 @@
+id: tool_mailchimp
+vendor_id: vendor_mailchimp
+name: Mailchimp
+slug: mailchimp
+status: active
+published: true
+primary_category_id: category_email_marketing
+secondary_category_ids: []
+homepage_url: https://mailchimp.com
+pricing_url: https://mailchimp.com/pricing/marketing/
+license: proprietary
+launch_year: 2001
+non_profit_discount:
+  available: unknown
+  details: No standing published non-profit or charity discount was found on the pricing page; Mailchimp historically ran promotional discounts rather than a permanent non-profit rate. Confirm current eligibility with sales before assuming a discount exists.
+  source_id: source_mailchimp_overview_2026_07
+adoption:
+  signal: mainstream
+  claimed_customer_count: null
+  source_id: source_mailchimp_overview_2026_07
+  notes: Mailchimp is the mainstream US benchmark for SMB email marketing, founded in Atlanta in 2001 and acquired by Intuit in 2021. It is widely used as the default comparison point in the category rather than a niche or sovereignty pick. No first-party current customer count was verified.
+hosting_model:
+  - cloud
+hosting_regions:
+  - us_only
+open_source: false
+self_hostable: false
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: true
+  webhooks: true
+  zapier: true
+  make: true
+  n8n: true
+data_export:
+  csv: true
+  api: true
+  notes: Audiences and contacts can be exported to CSV from the app, and a legacy Export API v1.0 plus the REST Marketing API (with batch endpoints) cover programmatic pulls. Campaign content, automations, and reporting are exportable but land in Mailchimp-specific structures, so a full migration to another ESP means rebuilding journeys and templates, not a clean import.
+sovereignty:
+  data_residency_notes: Mailchimp's main office and servers are in the United States; the vendor states processed data may be transmitted to, stored, and processed in the US. No EU data residency or EU region option was found. EU-to-US transfers rely on the EU-US Data Privacy Framework and Standard Contractual Clauses.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: "CSV export and the Marketing API give workable ways to pull contacts and content out, so contact data is portable. The lock-in is operational, not data-format: automations, segments, templates, and reporting are built inside Mailchimp's proprietary model and do not transfer to another platform, so switching means rebuilding the marketing program."
+  sovereignty_notes: Mailchimp is a US-jurisdiction service operated by The Rocket Science Group LLC (a subsidiary of Intuit, US), so data is subject to US law including the CLOUD Act regardless of the DPF/SCC transfer paperwork. This is the mainstream US benchmark, not a data-residency or sovereignty pick; European SMBs with strict residency requirements should treat US hosting as the deciding caveat.
+agent_operability:
+  api_quality: strong
+  webhook_support: true
+  oauth_support: true
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: true
+  reversible_actions: partial
+  structured_data_quality: strong
+  natural_language_interface: partial
+  mcp_support: partial
+  automation_surfaces:
+    - api
+    - rest_api
+    - webhooks
+    - mcp
+    - zapier
+    - make
+    - n8n

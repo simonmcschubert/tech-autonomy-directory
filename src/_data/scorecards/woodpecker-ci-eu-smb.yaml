@@ -1,0 +1,94 @@
+id: scorecard_woodpecker_ci_eu_smb
+entity_type: tool
+entity_id: tool_woodpecker_ci
+context:
+  category_id: category_developer_platforms
+  segment_id: segment_eu_smb
+review_id: review_2026_07_woodpecker_ci
+scores:
+  directory_rating:
+    value: 3
+    reason: >-
+      Woodpecker CI scores 3/5 overall for European SMBs. Best fit: teams already self-hosting a Git forge
+      (Gitea, Forgejo, GitLab CE) who want a lightweight, free, Apache-2.0 CI engine with pipelines defined
+      as YAML in their own repositories. Avoid if: you want managed, zero-ops CI or a large marketplace of
+      ready-made integrations rather than Docker-step pipelines you assemble and host yourself.
+  gdpr_conformity:
+    value: 4
+    reason: >-
+      Woodpecker scores 4/5 for GDPR diligence because it is self-hosted only, so data residency is whatever
+      your own infrastructure provides and there is no third-party processor to assess. There is no vendor,
+      DPA, or subprocessor list to review, but that also means all controller duties fall on you. This is not
+      legal certification.
+    confidence: high
+    evidence:
+      - source_id: source_woodpecker_ci_overview_2026_07
+        claim: "Woodpecker is self-hosted only with no vendor SaaS; the deploying organization is its own controller and there is no vendor DPA or subprocessor list."
+        checked_at: 2026-07-01
+  agent_readiness:
+    value: 4
+    reason: >-
+      Woodpecker has good agent readiness for CI tasks because the action surface is a documented REST API,
+      a CLI, forge webhooks, OAuth2 forge authentication, and config-as-code YAML pipelines that agents can
+      read and generate deterministically.
+    confidence: medium
+    evidence:
+      - source_id: source_woodpecker_ci_overview_2026_07
+        claim: "Woodpecker exposes a REST API (woodpecker-go), a CLI (woodpecker-cli), forge webhooks, OAuth2 forge auth, and YAML pipeline files in a .woodpecker/ directory."
+        checked_at: 2026-07-01
+  agent_governance:
+    value: 3
+    reason: >-
+      Woodpecker governance is usable: OAuth2 through the forge, partial permission granularity tied to
+      repository access, and partial audit trails via build logs. Route secret changes, pipeline edits that
+      touch production deploys, and admin actions to a human approval step.
+  agent_actionability:
+    value: 4
+    reason: >-
+      Woodpecker actionability is good for CI work: an agent can trigger, restart, and inspect pipeline runs
+      via the API or CLI and propose YAML pipeline changes as pull requests; the limit is whether the team
+      gates deploy-affecting changes behind review.
+  agent_recovery:
+    value: 4
+    reason: >-
+      Woodpecker recovery is strong for pipeline definitions because they are versioned YAML in Git, so any
+      bad change is revertable through the forge. Server-side build history and secrets live in the database,
+      so full recovery still depends on your database backup and restore procedure.
+  modern_ui:
+    value: 3
+    reason: >-
+      Woodpecker UI fit is usable for developer teams: a functional web dashboard for pipelines and logs,
+      workable but not the deciding advantage. Adoption signal: growing.
+  ease_of_use:
+    value: 3
+    reason: >-
+      Woodpecker ease of use is usable for its best-fit buyer: teams comfortable running a server, agents, and
+      a database alongside a Git forge. The day-two risk is teams that expected managed, zero-ops CI and did
+      not budget for hosting and upgrade ownership.
+  complexity:
+    value: 3
+    reason: >-
+      Woodpecker complexity is moderate because it requires deploying a server plus one or more agents and a
+      database, wiring OAuth and webhooks to a Git forge, and owning upgrades and backups.
+  lock_in_risk:
+    value: 2
+    reason: >-
+      Woodpecker lock-in risk is low. Pipelines are plain YAML in your own Git repository (strong export
+      depth), so the source of truth is portable. The caveat is Drone-lineage YAML syntax that is not
+      identical to other CI systems, so switching engines means rewriting some pipeline syntax and migrating
+      build history from the database.
+    confidence: high
+    evidence:
+      - source_id: source_woodpecker_ci_overview_2026_07
+        claim: "Pipeline configuration is YAML stored in the repository's .woodpecker/ directory; build history and secrets live in Woodpecker's own database (SQLite, MySQL, or Postgres)."
+        checked_at: 2026-07-01
+  costs:
+    value: 4
+    reason: >-
+      Woodpecker cost burden is low on licensing: it is free and Apache-2.0 with no paid tiers. The real spend
+      is operator time and infrastructure for the server, agents, and database rather than subscription fees.
+    confidence: high
+    evidence:
+      - source_id: source_woodpecker_ci_overview_2026_07
+        claim: "Woodpecker is free and open source under Apache-2.0 with no paid tiers; it is community-funded via Open Collective and GitHub Sponsors."
+        checked_at: 2026-07-01

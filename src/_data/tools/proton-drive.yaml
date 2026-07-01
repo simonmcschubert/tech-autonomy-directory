@@ -1,0 +1,63 @@
+id: tool_proton_drive
+vendor_id: vendor_proton_drive
+name: Proton Drive
+slug: proton-drive
+status: active
+published: true
+primary_category_id: category_file_storage
+secondary_category_ids: []
+homepage_url: https://proton.me/drive
+pricing_url: https://proton.me/business/drive/pricing
+license: proprietary
+launch_year: 2022
+non_profit_discount:
+  available: unknown
+  details: No standard non-profit or education discount for Proton for Business was found on the pricing pages; Proton runs separate community and impact programs, so confirm any charity or non-profit rate directly with sales.
+  source_id: source_proton_drive_overview_2026_07
+adoption:
+  signal: growing
+  claimed_customer_count: null
+  source_id: source_proton_drive_overview_2026_07
+  notes: Proton reports over 100 million total accounts across its product suite (Mail, VPN, Drive, Pass); Proton Drive itself launched to general availability in September 2022 and is expanding through the Proton for Business/Workspace bundles. Drive-specific customer counts are not published.
+hosting_model:
+  - cloud
+hosting_regions:
+  - eu_optional
+open_source: false
+self_hostable: false
+target_customer_size:
+  min_employees: 1
+  max_employees: 500
+integrations:
+  api: partial
+  webhooks: false
+  zapier: false
+  make: false
+  n8n: false
+data_export:
+  csv: false
+  api: partial
+  notes: Files are end-to-end encrypted, so bulk export means downloading through the web app or desktop/mobile clients that hold the keys. A Proton Drive SDK (JavaScript and C#) is in public preview and CLI tools were on the roadmap for 2026, but Proton states the SDK is not yet ready for third-party production use and lacks standalone authentication. There is no documented one-click full-account archive; test a real bulk download before depending on it.
+sovereignty:
+  data_residency_notes: Proton AG states account data is processed exclusively by Proton on servers it wholly owns and operates in Switzerland, Germany, and Norway. Files are end-to-end encrypted so Proton cannot read content. This is EU-adjacent (Germany, Norway) plus Swiss (adequacy-decision) infrastructure rather than an EU-only guarantee; confirm the specifics for your plan in writing.
+  dpa_status: public
+  subprocessor_status: public
+  export_depth: basic
+  backup_recovery_signal: partial
+  portability_notes: File version history is available (365 days on Drive Professional, up to 10 years on Workspace plans) and files are recoverable through the clients. Because content is end-to-end encrypted, export depends on client-side download rather than a server-side archive or open API; the SDK and CLI tooling are still maturing, so plan and test migration.
+  sovereignty_notes: The controlling entity is Proton AG in Geneva, Switzerland (Swiss law, Geneva jurisdiction), with servers in Switzerland, Germany, and Norway. Switzerland sits outside the EU but under a GDPR adequacy decision. End-to-end encryption limits what Proton can access, but this is a proprietary managed SaaS you cannot self-host, so control ends at the account level, not the infrastructure.
+agent_operability:
+  api_quality: weak
+  webhook_support: false
+  oauth_support: unknown
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: weak
+  reversible_actions: partial
+  structured_data_quality: weak
+  natural_language_interface: false
+  mcp_support: false
+  automation_surfaces:
+    - api
+    - cli

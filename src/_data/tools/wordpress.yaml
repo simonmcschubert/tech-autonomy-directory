@@ -1,0 +1,67 @@
+id: tool_wordpress
+vendor_id: vendor_wordpress
+name: WordPress
+slug: wordpress
+status: active
+published: true
+primary_category_id: category_cms_publishing
+secondary_category_ids: []
+homepage_url: https://wordpress.org
+pricing_url: https://wordpress.org/download/
+license: GPL-2.0-or-later
+launch_year: 2003
+non_profit_discount:
+  available: unknown
+  details: The self-hosted WordPress.org software is free and open source under the GPL, so there is no per-seat licence to discount. Any cost sits in hosting, themes, plugins, and maintenance, which are bought from third parties rather than a single vendor.
+  source_id: source_wordpress_overview_2026_07
+adoption:
+  signal: enterprise_standard
+  claimed_customer_count: null
+  source_id: source_wordpress_overview_2026_07
+  notes: WordPress.org states it is the platform of choice for over 43% of all sites across the web. It is a long-established, mainstream CMS with a very large plugin and theme ecosystem, used from personal blogs up to enterprise publishing.
+hosting_model:
+  - on_premise
+hosting_regions:
+  - self_hosted
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 5000
+integrations:
+  api: true
+  webhooks: partial
+  zapier: partial
+  make: partial
+  n8n: partial
+data_export:
+  csv: false
+  api: true
+  notes: WordPress ships a built-in export under Tools > Export that produces a WXR (WordPress eXtended RSS) XML file containing posts, pages, custom post types, comments, custom fields, categories, tags, taxonomies, and users. Because you self-host, you also have full access to the underlying MySQL/MariaDB database and the uploads directory, so a complete migration can combine WXR export, a database dump, and copying the wp-content files.
+sovereignty:
+  data_residency_notes: WordPress.org is self-hosted software, so data residency is whatever your chosen host and server location provide. There is no vendor-run backend for the open-source software; residency is defined by your hosting contract, not by WordPress itself.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: The built-in WXR export plus direct database and filesystem access make content and media highly portable between WordPress installs and hosts. The main lock-in is not the core data format but the plugins and theme a site depends on, whose custom data and behaviour may not travel cleanly. Backups are your responsibility (database plus wp-content); plan and test restores, ideally with a backup plugin or host snapshot.
+  sovereignty_notes: Because WordPress.org is self-hosted, the buyer is the data controller and owns jurisdiction, residency, patching, and access decisions through their choice of host. The WordPress Foundation (a US 501(c)3) stewards the trademarks and mission but does not process your site data. Any DPA and subprocessor list come from your hosting provider, not from the WordPress project.
+agent_operability:
+  api_quality: true
+  webhook_support: partial
+  oauth_support: partial
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: partial
+  natural_language_interface: unknown
+  mcp_support: unknown
+  automation_surfaces:
+    - rest_api
+    - api
+    - webhooks
+    - plugins
+    - database
+    - cli

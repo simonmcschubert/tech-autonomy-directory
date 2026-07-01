@@ -1,0 +1,68 @@
+id: tool_jenkins
+vendor_id: vendor_jenkins
+name: Jenkins
+slug: jenkins
+status: active
+published: true
+primary_category_id: category_developer_platforms
+secondary_category_ids: []
+homepage_url: https://www.jenkins.io
+pricing_url: null
+license: MIT
+launch_year: 2011
+non_profit_discount:
+  available: unknown
+  details: Jenkins core is free, MIT-licensed open source with no subscription, so there is no vendor discount scheme to speak of; the only spend is your own hosting and admin time. Third-party managed distributions (for example CloudBees) set their own commercial terms.
+  source_id: source_jenkins_overview_2026_07
+adoption:
+  signal: mainstream
+  claimed_customer_count: null
+  source_id: source_jenkins_overview_2026_07
+  notes: Jenkins is one of the longest-established open-source CI/CD automation servers, forked from Hudson in 2011, with hundreds of plugins in its Update Center and a large community. It is a graduated project of the Continuous Delivery Foundation and remains a de facto reference point for self-hosted CI, though many newer teams now start on hosted CI instead.
+hosting_model:
+  - on_premise
+hosting_regions:
+  - self_hosted
+open_source: true
+self_hostable: true
+target_customer_size:
+  min_employees: 1
+  max_employees: 5000
+integrations:
+  api: true
+  webhooks: true
+  zapier: false
+  make: false
+  n8n: partial
+data_export:
+  csv: false
+  api: true
+  notes: Jenkins stores jobs, build history, and configuration as files under its JENKINS_HOME directory (mostly XML), so export and migration mean copying that directory and the plugin set, plus using the REST remote-access API (XML/JSON/Python) to read job and build data. Configuration as Code (JCasC) lets you capture controller configuration as YAML. There is no single archive-export button; treat backup as copying JENKINS_HOME and testing a restore.
+sovereignty:
+  data_residency_notes: Jenkins is self-hosted only, so data residency is entirely whatever infrastructure you run the controller and agents on. There is no vendor cloud and no vendor-side data handling; you are the operator and controller.
+  dpa_status: not_found
+  subprocessor_status: not_found
+  export_depth: strong
+  backup_recovery_signal: partial
+  portability_notes: Configuration and build history live as files (largely XML) under JENKINS_HOME, and JCasC can express controller config as YAML in version control, so a Jenkins instance is portable to any host that can run the Java program with the same plugin set. The catch is plugin drift and version pinning; migration works but requires reproducing the exact plugin versions and testing a real restore.
+  sovereignty_notes: Because Jenkins is self-hosted with no vendor cloud, control, jurisdiction, and data residency are yours by construction; there is no DPA or subprocessor question against a vendor. The trade-off is that you own patching, and Jenkins security advisories are dominated by third-party plugin vulnerabilities the project cannot guarantee timely fixes for. There is no sovereignty verdict without an owner who keeps the controller and its plugins patched.
+agent_operability:
+  api_quality: true
+  webhook_support: true
+  oauth_support: partial
+  granular_permissions: partial
+  audit_logs: partial
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: partial
+  natural_language_interface: unknown
+  mcp_support: unknown
+  automation_surfaces:
+    - api
+    - rest_api
+    - cli
+    - ssh
+    - webhooks
+    - config_as_code
+    - plugins

@@ -1,0 +1,63 @@
+id: tool_filen
+vendor_id: vendor_filen
+name: Filen
+slug: filen
+status: active
+published: true
+primary_category_id: category_file_storage
+secondary_category_ids: []
+homepage_url: https://filen.io
+pricing_url: https://filen.io/pricing
+license: proprietary
+launch_year: 2020
+non_profit_discount:
+  available: unknown
+  details: No non-profit or education discount is advertised on the pricing page. Filen does run periodic lifetime deals (for example a 100 GB lifetime plan around €29.99), but that is a general promotion, not a non-profit programme. Ask sales.
+  source_id: source_filen_overview_2026_07
+adoption:
+  signal: growing
+  claimed_customer_count: null
+  source_id: source_filen_overview_2026_07
+  notes: A small German team (Filen Cloud Dienste UG) founded around 2020, positioned as a low-cost zero-knowledge storage provider. Its open-source clients and SDKs have active GitHub repositories and Filen is now an official rclone backend, but no verified customer count is published; treat as a growing niche provider rather than an incumbent.
+hosting_model:
+  - cloud
+hosting_regions:
+  - eu_only
+open_source: false
+self_hostable: false
+target_customer_size:
+  min_employees: 1
+  max_employees: 250
+integrations:
+  api: partial
+  webhooks: false
+  zapier: false
+  make: false
+  n8n: false
+data_export:
+  csv: false
+  api: partial
+  notes: Files can be pulled back out through the desktop client, the sync engine, a WebDAV or S3 mirror server run via the CLI, a mounted network drive, the official SDKs (TypeScript, Rust, Go), or rclone (Filen is now a supported rclone backend). There is no one-click full-account archive button; export means using one of those client-side surfaces, and because everything is end-to-end encrypted you must hold the password/keys to decrypt on the way out.
+sovereignty:
+  data_residency_notes: Filen states its company and all storage servers are located in Germany and that file content is end-to-end encrypted client-side (AES-256, zero-knowledge), so the operator does not hold plaintext. The privacy policy notes some third-party processors (payment, error tracking, bot protection) process data in the USA under EU Standard Contractual Clauses. Confirm the current arrangement in writing for a business account.
+  dpa_status: not_found
+  subprocessor_status: public
+  export_depth: standard
+  backup_recovery_signal: partial
+  portability_notes: Multiple client-side export paths exist (desktop/sync client, CLI-hosted WebDAV or S3 server, network drive mount, TypeScript/Rust/Go SDKs, and rclone). Data is portable as normal files once decrypted client-side, but there is no single-click account archive and no server-side backup/restore product; you are responsible for keeping your own second copy and for not losing the encryption password, which cannot be recovered.
+  sovereignty_notes: The controlling entity is a German company (Filen Cloud Dienste UG) with servers stated to be in Germany, and client-side zero-knowledge encryption limits what the operator can read. That is a strong data-residency and control story on paper, but it is a single small vendor with no self-hosting of the service itself, so buyer diligence still turns on jurisdiction, the DPA, and export/portability rather than any certification.
+agent_operability:
+  api_quality: partial
+  webhook_support: false
+  oauth_support: unknown
+  granular_permissions: weak
+  audit_logs: unknown
+  sandbox_environment: unknown
+  bulk_actions: partial
+  reversible_actions: partial
+  structured_data_quality: partial
+  natural_language_interface: none
+  mcp_support: unknown
+  automation_surfaces:
+    - cli
+    - webdav
