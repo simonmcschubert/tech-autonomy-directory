@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: Software Guides And Checklists for European SMBs
+description: Decision guides and diligence checklists for European SMBs choosing software with enough sovereignty, privacy posture, portability, resilience, and governed automation.
+---
+
+<section class="section">
+  <div class="section-inner">
+    <p class="eyebrow">Decisions and diligence</p>
+    <h1>Guides</h1>
+    <p class="lead">Practical guides and checklists for small European teams deciding what to choose, what to avoid, and how to keep control of their data, exports, and automations after rollout.</p>
+    <p>The guides explain a decision: when to self-host, how to read data residency against vendor jurisdiction, what makes a tool agent-ready, or how we score sovereignty fit. The checklists are the diligence you run before you commit — export and backup, admin controls, vendor and open-source review, automation governance, and migration.</p>
+    <p>Every page leads with a direct answer, names the trade-off, and stays evidence-backed rather than absolute. None of them certify GDPR compliance, security, or sovereignty; they tell you what to verify and where legal or security review still applies.</p>
+
+    <h2>Guides</h2>
+    {% set guideItems = collections.guideContent | reverse %}
+    {% set guideCount = 0 %}
+    <div class="grid">
+      {% for guide in guideItems %}
+        {% if "Checklist" not in guide.data.eyebrow %}
+          {% set guideCount = guideCount + 1 %}
+          <a class="card" href="{{ guide.url }}">
+            {% if guide.data.eyebrow %}<p class="eyebrow">{{ guide.data.eyebrow }}</p>{% endif %}
+            <h3>{{ guide.data.title }}</h3>
+            <p>{{ guide.data.summary }}</p>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if guideCount == 0 %}<p class="empty-state">No guides have been added yet.</p>{% endif %}
+
+    <h2>Checklists</h2>
+    {% set checklistCount = 0 %}
+    <div class="grid">
+      {% for guide in guideItems %}
+        {% if "Checklist" in guide.data.eyebrow %}
+          {% set checklistCount = checklistCount + 1 %}
+          <a class="card" href="{{ guide.url }}">
+            {% if guide.data.eyebrow %}<p class="eyebrow">{{ guide.data.eyebrow }}</p>{% endif %}
+            <h3>{{ guide.data.title }}</h3>
+            <p>{{ guide.data.summary }}</p>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if checklistCount == 0 %}<p class="empty-state">No checklists have been added yet.</p>{% endif %}
+  </div>
+</section>

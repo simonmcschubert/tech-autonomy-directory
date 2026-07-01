@@ -17,6 +17,7 @@ module.exports = {
     { label: "Alternatives", url: "/alternatives/" },
     { label: "Governed Agents", url: "/agent-workflows/" },
     { label: "Stacks", url: "/stacks/" },
+    { label: "Guides", url: "/guides/" },
     { label: "Methodology", url: "/methodology/" }
   ]
 };
