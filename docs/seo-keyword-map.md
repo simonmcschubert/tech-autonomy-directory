@@ -195,6 +195,7 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 72 | knowledge base AI cleanup | `/agent-workflows/knowledge-base-ai-cleanup/` | PLANNED |
 | 73 | internal knowledge AI assistant | `/agent-workflows/internal-knowledge-ai-assistant/` | PLANNED |
 | 74 | agent readable knowledge base | `/guides/agent-readable-knowledge-base/` | LIVE — published 2026-06-30 |
+| 118 | knowledge base export checklist | `/guides/knowledge-base-export-backup-checklist/` | LIVE — published 2026-07-01 |
 
 ---
 
@@ -261,6 +262,8 @@ No keyword conflict blocks the first content sprint. Scope update: the automatio
 | 103 | AI tool policy small business | `/guides/ai-tool-policy-small-business/` | LIVE — published 2026-06-30 |
 | 104 | best HR software small business Europe | `/categories/hr-software/` | PLANNED — cluster hub (entity route) |
 | 105 | best accounting software small business Europe | `/categories/accounting-software/` | PLANNED — cluster hub (entity route) |
+| 119 | workspace admin controls checklist | `/guides/workspace-admin-controls-checklist/` | LIVE — published 2026-07-01 |
+| 120 | email and document export checklist | `/guides/email-document-export-checklist/` | LIVE — published 2026-07-01 |
 
 > **#97 vs #98 watch:** the backlog's stated intent for item 97 was "Google Workspace vs Microsoft 365 SMB," which collides with item 98. Resolved here by giving the **category guide (97)** the head term "best workspace suite for small business" and the **comparison (98)** the head-to-head term. Keep them distinct or merge into one.
 
@@ -281,6 +284,18 @@ These category hubs were published 2026-06-30 to give the 82 newly-published FOS
 | 115 | best self-hosted AI tools for business | `/categories/ai-agents/` | LIVE — links 8 AI tools (Ollama, LocalAI, Open WebUI, LibreChat, AnythingLLM, Langfuse, Dify, Flowise) |
 | 116 | best privacy-friendly web analytics | `/categories/web-analytics/` | LIVE — links 6 analytics tools (Matomo, Plausible CE, Umami, PostHog, Countly, Open Web Analytics) |
 | 117 | best open source internal tools builder | `/categories/internal-tools/` | LIVE — links 6 builders (Appsmith, Budibase, ToolJet, Baserow, NocoDB, Directus) |
+
+---
+
+## Self-Hosting And Open-Source Decision Guides
+
+Cross-cutting decision guides that sit above the FOSS category hubs and tool profiles: they help a buyer decide whether control is worth the operating burden before they shortlist a self-hostable or open-source tool. Each owns a distinct decision query and links into the relevant hubs and diligence checklists.
+
+| Plan # | Primary keyword | Page (proposed slug) | Status |
+|---:|---|---|---|
+| 121 | when to self-host software | `/guides/when-should-smb-self-host-software/` | LIVE — published 2026-07-01 |
+| 122 | open source business software checklist | `/guides/open-source-business-software-checklist/` | LIVE — published 2026-07-01 |
+| 123 | managed cloud vs self-hosted software | `/guides/managed-cloud-vs-self-hosted-software/` | LIVE — published 2026-07-01 |
 
 ---
 
