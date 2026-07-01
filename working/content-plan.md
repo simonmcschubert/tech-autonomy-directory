@@ -48,18 +48,18 @@ The main content job is no longer breadth. The job is to make sovereignty, priva
 
 ## Active Production Sprint
 
-_Reconciled 2026-07-01: the previous 8-item sprint (sovereignty score, data residency, vendor diligence, CRM export checklist, open-source automation guide, automation hub, n8n vs Activepieces, n8n vs Make) is fully published. This is the next slice, built from the genuine gaps found during reconciliation — not new scope invented ad hoc._
+_Reconciled 2026-07-01: the previous 8-item sprint (sovereignty score, data residency, vendor diligence, CRM export checklist, open-source automation guide, automation hub, n8n vs Activepieces, n8n vs Make) is fully published. The follow-on 6-guide sprint below — the last missing pieces in otherwise-published clusters — was **published 2026-07-01** (commit `a1a15dc`, keyword-map rows 118–123). All six pass validate-data, validate-aeo, the Eleventy build, and validate-links._
 
-These are the content tasks moved out of completed implementation plans. Do not reopen the archived sprint, backlog, or MVP plan files for page creation.
-
-| Order | Page | Route | Primary Keyword | Job | Links To |
+| Order | State | Page | Route | Primary Keyword | Job |
 |---:|---|---|---|---|---|
-| 1 | Knowledge Base Export And Backup Checklist | `/guides/knowledge-base-export-backup-checklist/` | Add to keyword map before publishing | Add resilience support for internal documentation and agent context. | Knowledge base hub, agent-readable knowledge base guide |
-| 2 | Workspace Admin Controls Checklist For Small Teams | `/guides/workspace-admin-controls-checklist/` | Add to keyword map before publishing | Practical admin baseline for founders and IT generalists. | Workspace suites hub, Microsoft 365/Google Workspace comparison |
-| 3 | Email And Document Export Checklist | `/guides/email-document-export-checklist/` | Add to keyword map before publishing | Make portability concrete for the stack foundation. | Workspace suites hub, resilient stack checklist |
-| 4 | When Should A European SMB Self-Host Software? | `/guides/when-should-smb-self-host-software/` | Add to keyword map before publishing | Explain when control is worth maintenance, patching, backup, and security ownership. | Sovereignty checklist, FOSS candidate backlog tool profiles |
-| 5 | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | Add to keyword map before publishing | Convert open-source interest into procurement-grade diligence. | Self-host guide, sovereignty checklist |
-| 6 | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | Add to keyword map before publishing | Support automation, knowledge, workspace, and CRM tool profiles. | Self-host guide, automation hub, workspace suites hub |
+| 1 | Live | Knowledge Base Export And Backup Checklist | `/guides/knowledge-base-export-backup-checklist/` | `knowledge base export checklist` | Resilience support for internal documentation and agent context. |
+| 2 | Live | Workspace Admin Controls Checklist For Small Teams | `/guides/workspace-admin-controls-checklist/` | `workspace admin controls checklist` | Practical admin baseline for founders and IT generalists. |
+| 3 | Live | Email And Document Export Checklist | `/guides/email-document-export-checklist/` | `email and document export checklist` | Make portability concrete for the stack foundation. |
+| 4 | Live | When Should A European SMB Self-Host Software? | `/guides/when-should-smb-self-host-software/` | `when to self-host software` | When control is worth maintenance, patching, backup, and security ownership. |
+| 5 | Live | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | `open source business software checklist` | Convert open-source interest into procurement-grade diligence. |
+| 6 | Live | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | `managed cloud vs self-hosted software` | Support automation, knowledge, workspace, and CRM tool profiles. |
+
+The next sprint slice is unclaimed — candidate directions in priority order: (a) grow the 6 thin categories toward publish threshold (file-storage, email-marketing, developer-platforms, ai-productivity, forms, cms-publishing); (b) the remaining `PLANNED` agent-workflow pages (rows 54–56, 72–73, 86, 96 in the keyword map); (c) affiliate/independence disclosure (#7), still blocked on owner input.
 
 Source-ID reconciliation also found `n8n`, `activepieces`, `nuclino`, and `google-workspace` tool profiles live without `source_ids` (sibling profiles had them) — fixed same-day; see `working/source-ids-content-task.md`.
 
@@ -156,7 +156,7 @@ Knowledge tools become sovereignty-relevant when they are the source for employe
 | P1 | Live | Notion vs Slite | `/comparisons/notion-vs-slite/` | `Notion vs Slite` | Compare broad workspace lock-in with focused knowledge operations. |
 | P1 | Live | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | `Slite vs Nuclino` | Compare lightweight European knowledge options and portability limits. |
 | P1 | Live | Agent-Readable Knowledge Base Structure | `/guides/agent-readable-knowledge-base/` | `agent readable knowledge base` | Make it about cited retrieval, source governance, permissions, and stale-content control. |
-| P1 | Planned | Knowledge Base Export And Backup Checklist | `/guides/knowledge-base-export-backup-checklist/` | Add to keyword map before publishing | Add resilience support for internal documentation and agent context. Now the top item in the active production sprint. |
+| P1 | Live | Knowledge Base Export And Backup Checklist | `/guides/knowledge-base-export-backup-checklist/` | `knowledge base export checklist` | Add resilience support for internal documentation and agent context. Published 2026-07-01. |
 
 ## P2: Workspace, Identity, And Core Files
 
@@ -168,8 +168,8 @@ Email, docs, identity, sharing, and access controls are foundational to sovereig
 | P2 | Live | Microsoft 365 profile | `/tools/microsoft-365/` | `Microsoft 365 review` | Cover admin controls, data residency signals, tenant governance, and lock-in. |
 | P2 | Live | Google Workspace profile | `/tools/google-workspace/` | `Google Workspace review` | Cover ease, ecosystem reliance, export, admin controls, and jurisdiction trade-offs. |
 | P2 | Live | Google Workspace vs Microsoft 365 For European SMBs | `/comparisons/google-workspace-vs-microsoft-365/` | `Google Workspace vs Microsoft 365` | Compare governance, admin burden, portability, identity controls, and ecosystem concentration. |
-| P2 | Planned | Workspace Admin Controls Checklist For Small Teams | `/guides/workspace-admin-controls-checklist/` | Add to keyword map before publishing | Practical admin baseline for founders and IT generalists. Now in the active production sprint. |
-| P2 | Planned | Email And Document Export Checklist | `/guides/email-document-export-checklist/` | Add to keyword map before publishing | Make portability concrete for the stack foundation. Now in the active production sprint. |
+| P2 | Live | Workspace Admin Controls Checklist For Small Teams | `/guides/workspace-admin-controls-checklist/` | `workspace admin controls checklist` | Practical admin baseline for founders and IT generalists. Published 2026-07-01. |
+| P2 | Live | Email And Document Export Checklist | `/guides/email-document-export-checklist/` | `email and document export checklist` | Make portability concrete for the stack foundation. Published 2026-07-01. |
 
 ## P2: Open Source And Self-Hosting Without Ideology
 
@@ -177,9 +177,9 @@ These pages should be careful. The point is maintenance capacity and operational
 
 | Priority | State | Page | Route | Primary Keyword | Sovereignty Job |
 |---|---|---|---|---|---|
-| P2 | Planned | When Should A European SMB Self-Host Software? | `/guides/when-should-smb-self-host-software/` | Add to keyword map before publishing | Explain when control is worth maintenance, patching, backup, and security ownership. Now in the active production sprint. |
-| P2 | Planned | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | Add to keyword map before publishing | Convert open-source interest into procurement-grade diligence. Now in the active production sprint. |
-| P2 | Planned | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | Add to keyword map before publishing | Support automation, knowledge, workspace, and CRM tool profiles. Now in the active production sprint. |
+| P2 | Live | When Should A European SMB Self-Host Software? | `/guides/when-should-smb-self-host-software/` | `when to self-host software` | Explain when control is worth maintenance, patching, backup, and security ownership. Published 2026-07-01. |
+| P2 | Live | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | `open source business software checklist` | Convert open-source interest into procurement-grade diligence. Published 2026-07-01. |
+| P2 | Live | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | `managed cloud vs self-hosted software` | Support automation, knowledge, workspace, and CRM tool profiles. Published 2026-07-01. |
 
 ## FOSS Tool Candidate Backlog
 
