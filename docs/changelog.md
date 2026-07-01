@@ -8,6 +8,10 @@ Do not update it for routine content additions, content-only rewrites, new tool 
 
 ## Unreleased
 
+### Information Architecture
+
+- Added a `/guides/` index hub (`src/guides/index.njk`) and a "Guides" main-nav entry. `/guides/` was previously the only content section without an index page, so published guides were reachable only by direct URL and had no hub linking to them. The hub lists every `guideContent`-tagged page in two groups (Guides and Checklists, split by eyebrow), giving the guides internal-link and crawl equity like the other section indexes.
+
 ### Build And Validation
 
 - Added `scripts/validate-links.js`, a dependency-free broken-internal-link checker that scans the built `_site` and fails on any `/...` link that does not resolve to a generated page. Wired into the `validate:links` script and the `check` chain, so CI and the deploy gate now catch broken internal links.
