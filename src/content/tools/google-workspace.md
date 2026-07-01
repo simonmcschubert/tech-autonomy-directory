@@ -3,6 +3,8 @@ status: online
 tags:
   - toolContent
 entity_id: tool_google_workspace
+source_ids:
+  - source_google_workspace_overview_2026_06
 title: Google Workspace
 summary: A cloud-native productivity and collaboration suite covering email, docs, storage, video, and identity, strongest for collaboration-first teams that want simplicity over deep enterprise controls. It is a US vendor, so US jurisdiction and the CLOUD Act apply even when covered data is stored in the Europe data region, which is available on Business Standard and Plus.
 best_for: Collaboration-first small European teams that want simple, cloud-native email, docs, storage, and video with low admin overhead, and that can accept a US vendor with an EU data-region option on Standard or Plus.

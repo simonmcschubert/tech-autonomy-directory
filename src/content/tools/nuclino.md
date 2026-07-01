@@ -3,6 +3,8 @@ status: online
 tags:
   - toolContent
 entity_id: tool_nuclino
+source_ids:
+  - source_nuclino_overview_2026_06
 title: Nuclino
 summary: A lightweight, fast team wiki and docs tool built around linked documents from a German vendor, suited to small European teams that want minimal structure, quick capture, and low admin overhead rather than databases, granular permissions, or deep integrations.
 best_for: Small European teams that want a fast, calm, low-admin wiki and docs space for linked notes and lightweight knowledge, and that value a German vendor with EU hosting.

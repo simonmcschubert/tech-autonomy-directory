@@ -3,6 +3,8 @@ status: online
 tags:
   - toolContent
 entity_id: tool_n8n
+source_ids:
+  - source_n8n_overview_2026_06
 title: n8n
 summary: A source-available, self-hostable workflow-automation tool from a German vendor, strong for technical and event-driven automation. Self-hosting keeps the licence bill low, but the real cost is operating it.
 best_for: Technical European teams with someone who can run and maintain a deployment, wanting event-driven, API-and-webhook automation they control, with workflow data they can keep in an EU region of their choosing and AI/agent steps available natively.

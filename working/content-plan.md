@@ -42,26 +42,26 @@ As of 2026-06-30, the repo already has the first sovereignty foundation live or 
 - Automation source records, review records, scorecards, sovereignty notes, and use-case data for n8n, Make, Zapier, and Activepieces.
 - **82 FOSS and open-core tool profiles** researched and published on 2026-06-30, covering support desk, analytics, BI, identity, backup/recovery, deployment foundations, AI workbench, communication, and internal tools clusters. Each has real-world scorecard data (pricing, jurisdiction, GDPR evidence, agent operability), a full 6-section editorial body, and at least one source file. Buckets 5–11, 13, and 15 in the FOSS candidate backlog are now fully published; see the backlog table below.
 - **15 category hubs live** (2026-06-30): crm, project-management, customer-support, knowledge-base, automation, workspace-suites, infrastructure-hosting, identity-access, email-calendar-contacts, communication-meetings, bi-dashboards, backup-resilience, ai-agents, web-analytics, internal-tools. Each is an answer-first, sovereignty-lens guide that links the live tools in its cluster, giving the published profiles a crawlable home. Keyword owners registered in `docs/seo-keyword-map.md` (#109–117 for the new FOSS hubs). The remaining ~11 categories (file-storage, email-marketing, developer-platforms, ai-productivity, forms, cms-publishing, search, monitoring-logs, databases, commerce, accounting-invoicing) stay `published: false` until each has ≥~5 live tool profiles — too thin to publish credibly. Next content step for these clusters: spoke comparisons and alternatives between the now-published tools.
-- The automation cluster still needs more true FOSS/open-source tools before the category hub should publish as sovereignty-aware. n8n is source-available rather than cleanly FOSS; Make and Zapier are proprietary hosted benchmarks. Add popular open-source options such as Huginn, Node-RED, Activepieces, Windmill, Automatisch, and Kestra before treating the hub as credible for open-source/control intent.
+- **Automation cluster FOSS gap closed** (verified 2026-07-01): Activepieces, Node-RED, Huginn, Windmill, Automatisch, and Kestra are all published alongside n8n, Make, and Zapier, so the hub now covers a real open-source/control shortlist, not just proprietary hosted tools.
 
 The main content job is no longer breadth. The job is to make sovereignty, privacy, resilience, portability, and governed automation the first decision lens across the highest-value clusters.
 
 ## Active Production Sprint
 
-This sprint is the next content-production slice. It assumes product positioning is committed and automation data has been source-refreshed for n8n, Make, Zapier, and Activepieces. Before publishing the automation hub, add source records and tool records for the most relevant FOSS/open-source automation options.
+_Reconciled 2026-07-01: the previous 8-item sprint (sovereignty score, data residency, vendor diligence, CRM export checklist, open-source automation guide, automation hub, n8n vs Activepieces, n8n vs Make) is fully published. This is the next slice, built from the genuine gaps found during reconciliation — not new scope invented ad hoc._
 
 These are the content tasks moved out of completed implementation plans. Do not reopen the archived sprint, backlog, or MVP plan files for page creation.
 
 | Order | Page | Route | Primary Keyword | Job | Links To |
 |---:|---|---|---|---|---|
-| 1 | How We Score Software Sovereignty Fit | `/guides/software-sovereignty-score/` | `software sovereignty score` | Define the public scoring lens for sovereignty fit. | `/methodology/`, sovereignty checklist, CRM hub, automation hub when live |
-| 2 | Data Residency vs Vendor Jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | `data residency vs jurisdiction` | Explain a recurring buyer confusion used across privacy and sovereignty pages. | GDPR CRM guide, sovereignty checklist, vendor diligence checklist |
-| 3 | Vendor Diligence Checklist For European SMB Software | `/guides/vendor-diligence-checklist-european-smb/` | `software vendor diligence checklist Europe` | Give buyers a reusable procurement checklist for privacy, portability, and resilience. | Software sovereignty checklist, source-review methodology, data residency explainer |
-| 4 | CRM Data Export And Migration Checklist | `/guides/crm-data-export-migration-checklist/` | `CRM data export checklist` | Support the CRM hub with portability, migration, and recovery content. | CRM hub, GDPR CRM guide, resilient stack checklist |
-| 5 | Open Source Automation Tools For European SMBs | `/guides/open-source-automation-tools-smb/` | `open source automation tools` | Create the FOSS/source-available bridge before the broader automation hub. Distinguish true FOSS, source-available, and proprietary hosted tools. | Software sovereignty checklist, managed cloud vs self-hosted guide when created, automation hub |
-| 6 | Best Automation Tools For Privacy-Conscious European SMBs | `/categories/automation/` | `best automation tools for small business` | Publish the automation category through the sovereignty lens only after adding the open-source shortlist. | Sovereignty checklist, automation governance checklist, n8n vs Activepieces |
-| 7 | n8n vs Activepieces For European SMBs | `/comparisons/n8n-vs-activepieces/` | `n8n vs Activepieces` | Compare dominant source-available automation with a more open-source automation platform. | Automation hub, open-source automation guide, software sovereignty checklist |
-| 8 | n8n vs Make For European SMBs | `/comparisons/n8n-vs-make/` | `n8n vs Make` | Keep as a hosted-usability benchmark, but publish after the FOSS/open-source angle is covered. | Automation hub, software sovereignty checklist, managed cloud vs self-hosted guide when created |
+| 1 | Knowledge Base Export And Backup Checklist | `/guides/knowledge-base-export-backup-checklist/` | Add to keyword map before publishing | Add resilience support for internal documentation and agent context. | Knowledge base hub, agent-readable knowledge base guide |
+| 2 | Workspace Admin Controls Checklist For Small Teams | `/guides/workspace-admin-controls-checklist/` | Add to keyword map before publishing | Practical admin baseline for founders and IT generalists. | Workspace suites hub, Microsoft 365/Google Workspace comparison |
+| 3 | Email And Document Export Checklist | `/guides/email-document-export-checklist/` | Add to keyword map before publishing | Make portability concrete for the stack foundation. | Workspace suites hub, resilient stack checklist |
+| 4 | When Should A European SMB Self-Host Software? | `/guides/when-should-smb-self-host-software/` | Add to keyword map before publishing | Explain when control is worth maintenance, patching, backup, and security ownership. | Sovereignty checklist, FOSS candidate backlog tool profiles |
+| 5 | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | Add to keyword map before publishing | Convert open-source interest into procurement-grade diligence. | Self-host guide, sovereignty checklist |
+| 6 | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | Add to keyword map before publishing | Support automation, knowledge, workspace, and CRM tool profiles. | Self-host guide, automation hub, workspace suites hub |
+
+Source-ID reconciliation also found `n8n`, `activepieces`, `nuclino`, and `google-workspace` tool profiles live without `source_ids` (sibling profiles had them) — fixed same-day; see `working/source-ids-content-task.md`.
 
 ### Sprint Gate
 
@@ -96,9 +96,9 @@ These pages define the product category and support every later recommendation.
 | P0 | Live | Digital Sovereignty Software Stack For European SMBs | `/guides/digital-sovereignty-software-stack-smb/` | `digital sovereignty software stack SMB` | Keep as the central pillar. Improve with stack layers, defaults, acceptable compromises, and avoid-if guidance as data matures. |
 | P0 | Live | Software Sovereignty Checklist For European SMBs | `/guides/software-sovereignty-checklist-smb/` | `software sovereignty checklist SMB` | Use as the standard diligence link from tool profiles, comparisons, alternatives, and category guides. |
 | P0 | Live | Resilient SMB Software Stack Checklist | `/guides/resilient-software-stack-smb/` | `resilient software stack SMB` | Keep expanding with concrete export, backup, migration, recovery, and vendor concentration examples. |
-| P0 | Planned | How We Score Software Sovereignty Fit | `/guides/software-sovereignty-score/` | `software sovereignty score` | Publish as the public explanation of the new evaluation lens. |
-| P0 | Planned | Data Residency vs Vendor Jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | `data residency vs jurisdiction` | Clarify hosting location, legal jurisdiction, subprocessors, and buyer diligence. |
-| P0 | Planned | Vendor Diligence Checklist For European SMB Software | `/guides/vendor-diligence-checklist-european-smb/` | `software vendor diligence checklist Europe` | Turn trust positioning into procurement steps. |
+| P0 | Live | How We Score Software Sovereignty Fit | `/guides/software-sovereignty-score/` | `software sovereignty score` | Publish as the public explanation of the new evaluation lens. |
+| P0 | Live | Data Residency vs Vendor Jurisdiction | `/guides/data-residency-vs-vendor-jurisdiction/` | `data residency vs jurisdiction` | Clarify hosting location, legal jurisdiction, subprocessors, and buyer diligence. |
+| P0 | Live | Vendor Diligence Checklist For European SMB Software | `/guides/vendor-diligence-checklist-european-smb/` | `software vendor diligence checklist Europe` | Turn trust positioning into procurement steps. |
 | P0 | Existing methodology | GDPR conformity | `/methodology/gdpr-conformity/` or methodology index section | `none` | Keep as methodology support; do not compete with GDPR CRM guide. |
 | P0 | Existing methodology | Lock-in risk | `/methodology/lock-in-risk/` or methodology index section | `none` | Make lock-in a first-class sovereignty dimension. |
 
@@ -114,33 +114,33 @@ CRM remains the first category because it holds customer data and has the strong
 | P0 | Live | Pipedrive vs Zoho CRM | `/comparisons/pipedrive-vs-zoho-crm/` | `Pipedrive vs Zoho CRM` | Emphasize focused European footprint versus broader suite and data-sprawl governance. |
 | P0 | Live, refresh next | HubSpot Alternatives For European SMBs | `/alternatives/hubspot-alternative/` | `HubSpot alternative` | Rework around cost, lock-in, privacy posture, data export, and simpler governance. |
 | P0 | Live, refresh next | Pipedrive Alternatives For European SMBs | `/alternatives/pipedrive-alternative/` | `Pipedrive alternative` | Rework around teams needing stronger EU/data-control signals or broader operating stack needs. |
-| P0 | Planned | CRM Data Export And Migration Checklist | `/guides/crm-data-export-migration-checklist/` | `CRM data export checklist` | Add portability and resilience support for the CRM hub. |
+| P0 | Live | CRM Data Export And Migration Checklist | `/guides/crm-data-export-migration-checklist/` | `CRM data export checklist` | Add portability and resilience support for the CRM hub. |
 | P1 | Planned | CRM Data Minimisation Checklist | `/guides/crm-data-minimisation-checklist/` | Add to keyword map before publishing | Practical privacy guidance for CRM operators; only publish if distinct from GDPR CRM and export checklist. |
 
 ## P1: Automation Governance And Control
 
-Automation is the strongest next cluster because it moves data between systems and amplifies bad permissions, bad data, and bad recovery paths.
+Automation was the strongest next cluster because it moves data between systems and amplifies bad permissions, bad data, and bad recovery paths. This cluster is now fully published — verified live 2026-07-01.
 
 | Priority | State | Page | Route | Primary Keyword | Sovereignty Job |
 |---|---|---|---|---|---|
-| P1 | Data ready | Best Automation Tools For Privacy-Conscious European SMBs | `/categories/automation/` | `best automation tools for small business` | Publish as a sovereignty-aware shortlist: self-hostable control, hosted convenience, logs, approvals, data flows, and rollback. |
-| P1 | Draft/data ready | n8n profile | `/tools/n8n/` | `n8n review` | Prioritize because self-hosting and workflow ownership are central to the pivot. |
-| P1 | Draft/data ready | Activepieces profile | `/tools/activepieces/` | `Activepieces review` | Cover open-source/self-hostable automation with license, hosting, and maintenance caveats. |
-| P1 | New data needed | Node-RED profile | `/tools/node-red/` | `Node-RED review` | Popular Apache-2.0 low-code/event-driven automation option; useful FOSS benchmark for teams that can handle more technical setup. |
-| P1 | New data needed | Huginn profile | `/tools/huginn/` | `Huginn review` | Popular MIT-licensed agent/workflow automation project; useful for self-hosted monitoring and event automation caveats. |
-| P1 | New data needed | Windmill profile | `/tools/windmill/` | `Windmill review` | Popular developer-oriented open-source workflow/internal-tool platform; useful when scripts, workflows, and approval UIs matter. |
-| P1 | New data needed | Automatisch profile | `/tools/automatisch/` | `Automatisch review` | Open-source Zapier alternative; useful SMB-friendly FOSS comparison point if license/cloud boundary checks out. |
-| P1 | New data needed | Kestra profile | `/tools/kestra/` | `Kestra review` | Popular Apache-2.0 orchestration platform; include as a more technical workflow/orchestration option, not a simple Zapier replacement. |
-| P1 | Draft/data ready | Make profile | `/tools/make/` | `Make review` | Use as a pragmatic EU-cloud benchmark, not a sovereignty-perfect option. |
-| P1 | Draft/data ready | Zapier profile | `/tools/zapier/` | `Zapier review` | Cover ecosystem reach, US-cloud reliance, governance burden, and export/workflow portability limits. |
-| P1 | Planned | Open Source Automation Tools For European SMBs | `/guides/open-source-automation-tools-smb/` | `open source automation tools` | Explain true FOSS vs source-available vs proprietary hosted automation, and shortlist n8n, Activepieces, Node-RED, Huginn, Windmill, Automatisch, and Kestra with caveats. |
-| P1 | Planned | n8n vs Activepieces For European SMBs | `/comparisons/n8n-vs-activepieces/` | `n8n vs Activepieces` | Compare source-available dominance with a more open-source automation platform and practical maintenance trade-offs. |
-| P1 | Planned | Activepieces vs Node-RED | `/comparisons/activepieces-vs-node-red/` | `Activepieces vs Node-RED` | Compare SMB-friendly workflow automation with technical event-driven automation. |
-| P1 | Planned | n8n vs Make For European SMBs | `/comparisons/n8n-vs-make/` | `n8n vs Make` | Compare control and maintenance burden against hosted usability. |
-| P1 | Planned | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | `n8n vs Zapier` | Compare self-hostable control against the largest hosted ecosystem. |
-| P1 | Planned | Zapier Alternatives For Privacy-Conscious Teams | `/alternatives/zapier-alternative/` | `Zapier alternative` | Reframe around cost, US-cloud reliance, data-flow governance, and self-hostable alternatives. |
-| P1 | Planned | Automation Governance Checklist For European SMBs | `/guides/automation-governance-checklist/` | `automation governance checklist` | Define approvals, logs, rollback, ownership, and change review. |
-| P1 | Planned | Agent-Assisted Lead Enrichment With Human Approval | `/agent-workflows/lead-enrichment-automation-crm/` | `lead enrichment automation CRM` | Center approval, audit, recovery, and narrow blast radius. |
+| P1 | Live | Best Automation Tools For Privacy-Conscious European SMBs | `/categories/automation/` | `best automation tools for small business` | Publish as a sovereignty-aware shortlist: self-hostable control, hosted convenience, logs, approvals, data flows, and rollback. |
+| P1 | Live | n8n profile | `/tools/n8n/` | `n8n review` | Prioritize because self-hosting and workflow ownership are central to the pivot. |
+| P1 | Live | Activepieces profile | `/tools/activepieces/` | `Activepieces review` | Cover open-source/self-hostable automation with license, hosting, and maintenance caveats. |
+| P1 | Live | Node-RED profile | `/tools/node-red/` | `Node-RED review` | Popular Apache-2.0 low-code/event-driven automation option; useful FOSS benchmark for teams that can handle more technical setup. |
+| P1 | Live | Huginn profile | `/tools/huginn/` | `Huginn review` | Popular MIT-licensed agent/workflow automation project; useful for self-hosted monitoring and event automation caveats. |
+| P1 | Live | Windmill profile | `/tools/windmill/` | `Windmill review` | Popular developer-oriented open-source workflow/internal-tool platform; useful when scripts, workflows, and approval UIs matter. |
+| P1 | Live | Automatisch profile | `/tools/automatisch/` | `Automatisch review` | Open-source Zapier alternative; useful SMB-friendly FOSS comparison point if license/cloud boundary checks out. |
+| P1 | Live | Kestra profile | `/tools/kestra/` | `Kestra review` | Popular Apache-2.0 orchestration platform; include as a more technical workflow/orchestration option, not a simple Zapier replacement. |
+| P1 | Live | Make profile | `/tools/make/` | `Make review` | Use as a pragmatic EU-cloud benchmark, not a sovereignty-perfect option. |
+| P1 | Live | Zapier profile | `/tools/zapier/` | `Zapier review` | Cover ecosystem reach, US-cloud reliance, governance burden, and export/workflow portability limits. |
+| P1 | Live | Open Source Automation Tools For European SMBs | `/guides/open-source-automation-tools-smb/` | `open source automation tools` | Explain true FOSS vs source-available vs proprietary hosted automation, and shortlist n8n, Activepieces, Node-RED, Huginn, Windmill, Automatisch, and Kestra with caveats. |
+| P1 | Live | n8n vs Activepieces For European SMBs | `/comparisons/n8n-vs-activepieces/` | `n8n vs Activepieces` | Compare source-available dominance with a more open-source automation platform and practical maintenance trade-offs. |
+| P1 | Live | Activepieces vs Node-RED | `/comparisons/activepieces-vs-node-red/` | `Activepieces vs Node-RED` | Compare SMB-friendly workflow automation with technical event-driven automation. |
+| P1 | Live | n8n vs Make For European SMBs | `/comparisons/n8n-vs-make/` | `n8n vs Make` | Compare control and maintenance burden against hosted usability. |
+| P1 | Live | n8n vs Zapier | `/comparisons/n8n-vs-zapier/` | `n8n vs Zapier` | Compare self-hostable control against the largest hosted ecosystem. |
+| P1 | Live | Zapier Alternatives For Privacy-Conscious Teams | `/alternatives/zapier-alternative/` | `Zapier alternative` | Reframe around cost, US-cloud reliance, data-flow governance, and self-hostable alternatives. |
+| P1 | Live | Automation Governance Checklist For European SMBs | `/guides/automation-governance-checklist/` | `automation governance checklist` | Define approvals, logs, rollback, ownership, and change review. |
+| P1 | Live | Agent-Assisted Lead Enrichment With Human Approval | `/agent-workflows/crm-lead-enrichment/` | `lead enrichment automation CRM` | Center approval, audit, recovery, and narrow blast radius. Route corrected 2026-07-01: served from `src/_data/agent-workflows/crm-lead-enrichment.yaml`, not the originally planned slug. |
 
 ## P1: Knowledge, Documentation, And Retrieval Resilience
 
@@ -148,15 +148,15 @@ Knowledge tools become sovereignty-relevant when they are the source for employe
 
 | Priority | State | Page | Route | Primary Keyword | Sovereignty Job |
 |---|---|---|---|---|---|
-| P1 | Data seeded | Best Knowledge Base Software For Privacy-Conscious European Teams | `/categories/knowledge-base/` | `best knowledge base software` | Publish through export, permissions, source review, stale-content recovery, and agent retrieval quality. |
-| P1 | Draft | Slite profile | `/tools/slite/` | `Slite review` | Prioritize European-friendly focused knowledge base angle. |
-| P1 | Draft | Nuclino profile | `/tools/nuclino/` | `Nuclino review` | Prioritize lightweight European option and export limits. |
-| P1 | Draft | Confluence profile | `/tools/confluence/` | `Confluence review` | Cover data residency, self-hosting history, admin burden, and enterprise sprawl trade-offs. |
-| P1 | Planned | Notion Alternatives For European SMBs | `/alternatives/notion-alternative/` | `Notion alternative` | Reframe around workspace lock-in, export, permissions, and knowledge ownership. |
-| P1 | Planned | Notion vs Slite | `/comparisons/notion-vs-slite/` | `Notion vs Slite` | Compare broad workspace lock-in with focused knowledge operations. |
-| P1 | Planned | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | `Slite vs Nuclino` | Compare lightweight European knowledge options and portability limits. |
-| P1 | Planned | Agent-Readable Knowledge Base Structure | `/guides/agent-readable-knowledge-base/` | `agent readable knowledge base` | Make it about cited retrieval, source governance, permissions, and stale-content control. |
-| P1 | Planned | Knowledge Base Export And Backup Checklist | `/guides/knowledge-base-export-backup-checklist/` | Add to keyword map before publishing | Add resilience support for internal documentation and agent context. |
+| P1 | Live | Best Knowledge Base Software For Privacy-Conscious European Teams | `/categories/knowledge-base/` | `best knowledge base software` | Publish through export, permissions, source review, stale-content recovery, and agent retrieval quality. |
+| P1 | Live | Slite profile | `/tools/slite/` | `Slite review` | Prioritize European-friendly focused knowledge base angle. |
+| P1 | Live | Nuclino profile | `/tools/nuclino/` | `Nuclino review` | Prioritize lightweight European option and export limits. |
+| P1 | Live | Confluence profile | `/tools/confluence/` | `Confluence review` | Cover data residency, self-hosting history, admin burden, and enterprise sprawl trade-offs. |
+| P1 | Live | Notion Alternatives For European SMBs | `/alternatives/notion-alternative/` | `Notion alternative` | Reframe around workspace lock-in, export, permissions, and knowledge ownership. |
+| P1 | Live | Notion vs Slite | `/comparisons/notion-vs-slite/` | `Notion vs Slite` | Compare broad workspace lock-in with focused knowledge operations. |
+| P1 | Live | Slite vs Nuclino | `/comparisons/slite-vs-nuclino/` | `Slite vs Nuclino` | Compare lightweight European knowledge options and portability limits. |
+| P1 | Live | Agent-Readable Knowledge Base Structure | `/guides/agent-readable-knowledge-base/` | `agent readable knowledge base` | Make it about cited retrieval, source governance, permissions, and stale-content control. |
+| P1 | Planned | Knowledge Base Export And Backup Checklist | `/guides/knowledge-base-export-backup-checklist/` | Add to keyword map before publishing | Add resilience support for internal documentation and agent context. Now the top item in the active production sprint. |
 
 ## P2: Workspace, Identity, And Core Files
 
@@ -164,12 +164,12 @@ Email, docs, identity, sharing, and access controls are foundational to sovereig
 
 | Priority | State | Page | Route | Primary Keyword | Sovereignty Job |
 |---|---|---|---|---|---|
-| P2 | Data seeded | Best Workspace Suites For European SMBs | `/categories/workspace-suites/` | `best workspace suite for small business` | Reframe around identity, admin controls, data residency signals, export, and ecosystem concentration. |
-| P2 | Draft | Microsoft 365 profile | `/tools/microsoft-365/` | `Microsoft 365 review` | Cover admin controls, data residency signals, tenant governance, and lock-in. |
-| P2 | Draft | Google Workspace profile | `/tools/google-workspace/` | `Google Workspace review` | Cover ease, ecosystem reliance, export, admin controls, and jurisdiction trade-offs. |
-| P2 | Planned | Google Workspace vs Microsoft 365 For European SMBs | `/comparisons/google-workspace-vs-microsoft-365/` | `Google Workspace vs Microsoft 365` | Compare governance, admin burden, portability, identity controls, and ecosystem concentration. |
-| P2 | Planned | Workspace Admin Controls Checklist For Small Teams | `/guides/workspace-admin-controls-checklist/` | Add to keyword map before publishing | Practical admin baseline for founders and IT generalists. |
-| P2 | Planned | Email And Document Export Checklist | `/guides/email-document-export-checklist/` | Add to keyword map before publishing | Make portability concrete for the stack foundation. |
+| P2 | Live | Best Workspace Suites For European SMBs | `/categories/workspace-suites/` | `best workspace suite for small business` | Reframe around identity, admin controls, data residency signals, export, and ecosystem concentration. |
+| P2 | Live | Microsoft 365 profile | `/tools/microsoft-365/` | `Microsoft 365 review` | Cover admin controls, data residency signals, tenant governance, and lock-in. |
+| P2 | Live | Google Workspace profile | `/tools/google-workspace/` | `Google Workspace review` | Cover ease, ecosystem reliance, export, admin controls, and jurisdiction trade-offs. |
+| P2 | Live | Google Workspace vs Microsoft 365 For European SMBs | `/comparisons/google-workspace-vs-microsoft-365/` | `Google Workspace vs Microsoft 365` | Compare governance, admin burden, portability, identity controls, and ecosystem concentration. |
+| P2 | Planned | Workspace Admin Controls Checklist For Small Teams | `/guides/workspace-admin-controls-checklist/` | Add to keyword map before publishing | Practical admin baseline for founders and IT generalists. Now in the active production sprint. |
+| P2 | Planned | Email And Document Export Checklist | `/guides/email-document-export-checklist/` | Add to keyword map before publishing | Make portability concrete for the stack foundation. Now in the active production sprint. |
 
 ## P2: Open Source And Self-Hosting Without Ideology
 
@@ -177,19 +177,19 @@ These pages should be careful. The point is maintenance capacity and operational
 
 | Priority | State | Page | Route | Primary Keyword | Sovereignty Job |
 |---|---|---|---|---|---|
-| P2 | Planned | When Should A European SMB Self-Host Software? | `/guides/when-should-smb-self-host-software/` | Add to keyword map before publishing | Explain when control is worth maintenance, patching, backup, and security ownership. |
-| P2 | Planned | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | Add to keyword map before publishing | Convert open-source interest into procurement-grade diligence. |
-| P2 | Planned | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | Add to keyword map before publishing | Support automation, knowledge, workspace, and CRM tool profiles. |
+| P2 | Planned | When Should A European SMB Self-Host Software? | `/guides/when-should-smb-self-host-software/` | Add to keyword map before publishing | Explain when control is worth maintenance, patching, backup, and security ownership. Now in the active production sprint. |
+| P2 | Planned | Open Source Business Software Checklist | `/guides/open-source-business-software-checklist/` | Add to keyword map before publishing | Convert open-source interest into procurement-grade diligence. Now in the active production sprint. |
+| P2 | Planned | Managed Cloud vs Self-Hosted Software | `/guides/managed-cloud-vs-self-hosted-software/` | Add to keyword map before publishing | Support automation, knowledge, workspace, and CRM tool profiles. Now in the active production sprint. |
 
 ## FOSS Tool Candidate Backlog
 
-All tools in this backlog are `Open`. Bucket order is the working priority for data creation, source review, and later profile or category-page decisions. Inclusion here is not a recommendation yet; each tool still needs license verification, source records, vendor/project diligence, export and backup review, maintenance-burden notes, and agent-governance assessment before publishing.
+Bucket order is the working priority for data creation, source review, and later profile or category-page decisions. Inclusion here is not a recommendation yet; each tool still needs license verification, source records, vendor/project diligence, export and backup review, maintenance-burden notes, and agent-governance assessment before publishing. `State` reflects verified publish status, not just intent: `Published` = every listed tool has a live profile; `Partial` = some do; `Open` = none do yet.
 
 | Bucket | Priority | State | Bucket Name | Tools |
 |---:|---|---|---|---|
-| 1 | P0 | Open | Automation And Agent Control Core | n8n, Activepieces, Node-RED, Huginn, Windmill, Kestra, Automatisch, StackStorm |
+| 1 | P0 | Published | Automation And Agent Control Core | n8n, Activepieces, Node-RED, Huginn, Windmill, Kestra, Automatisch, StackStorm |
 | 2 | P0 | Open | CRM And ERP Operating Systems | Odoo Community, ERPNext, Dolibarr, SuiteCRM, EspoCRM, Twenty, YetiForce, Vtiger CRM Community |
-| 3 | P0 | Partial | Files, Workspace, And Docs Control | Nextcloud, ownCloud, Seafile, CryptPad, ONLYOFFICE Docs, Collabora Online, Etherpad, HedgeDoc |
+| 3 | P0 | Published | Files, Workspace, And Docs Control | Nextcloud, ownCloud, Seafile, CryptPad, ONLYOFFICE Docs, Collabora Online, Etherpad, HedgeDoc |
 | 4 | P0 | Open | Knowledge Base And Wiki Ownership | BookStack, Wiki.js, Outline, DokuWiki, XWiki, MediaWiki, Logseq, Joplin Server |
 | 5 | P0 | Published | Support Desk And Customer Conversation Data | Zammad, FreeScout, Chatwoot, Papercups, Helpy, UVdesk Community, osTicket, Mibew Messenger |
 | 6 | P0 | Published | Analytics And Product Telemetry | Matomo, Plausible Community Edition, Umami, PostHog, Countly Community, Open Web Analytics, Keila, Listmonk |
@@ -198,9 +198,9 @@ All tools in this backlog are `Open`. Bucket order is the working priority for d
 | 9 | P1 | Published | Backup, Sync, And Recovery | Restic, BorgBackup, Kopia, Duplicati, UrBackup, Syncthing, Rclone, Velero |
 | 10 | P1 | Published | Self-Hosted Deployment Foundations | Docker, Kubernetes, k3s, Proxmox VE, Ansible, Terraform/OpenTofu, CapRover, Dokku |
 | 11 | P1 | Published | AI Workbench And Agent Runtime | Ollama, LocalAI, Open WebUI, LibreChat, AnythingLLM, Dify, Langfuse, Flowise |
-| 12 | P1 | Open | Project And Delivery Management | OpenProject, Plane, Taiga, Leantime, Kanboard, Redmine, Wekan, Focalboard |
+| 12 | P1 | Published | Project And Delivery Management | OpenProject, Plane, Taiga, Leantime, Kanboard, Redmine, Wekan, Focalboard |
 | 13 | P1 | Published | Communication And Team Chat | Element/Matrix, Synapse, Rocket.Chat, Zulip, Mattermost Team Edition, Jitsi Meet, BigBlueButton, Mumble |
-| 14 | P1 | Open | Email, Calendar, And Contacts | Mailcow, Mailu, Modoboa, iRedMail, Roundcube, SOGo, Radicale, DAViCal |
+| 14 | P1 | Published | Email, Calendar, And Contacts | Mailcow, Mailu, Modoboa, iRedMail, Roundcube, SOGo, Radicale, DAViCal |
 | 15 | P1 | Published | Internal Tools And App Builders | Appsmith, Budibase, ToolJet, NocoDB, Baserow, Directus, Strapi, Formbricks |
 | 16 | P1 | Partial | Developer Platforms And CI | GitLab Community Edition, Forgejo, Gitea, Gerrit, Jenkins, Woodpecker CI, Drone Community, Buildbot |
 | 17 | P1 | Open | Databases, Search, And Durable Storage | PostgreSQL, MariaDB, MySQL Community, SQLite, Redis/Valkey, MinIO, OpenSearch, Meilisearch |

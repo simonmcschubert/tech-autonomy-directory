@@ -23,9 +23,9 @@ Add `source_ids` whenever a page makes changeable factual claims about:
 
 Do not add `source_ids` for purely editorial judgment if the page clearly labels the judgment and does not imply a factual vendor claim.
 
-## Existing Content Backfill
+## Existing Content Backfill — ✅ Complete (verified 2026-07-01)
 
-Backfill `source_ids` for live editorial pages in this order:
+All items below now carry `source_ids` in frontmatter. Kept as a record of what the contract was applied to; no further action needed here.
 
 | Priority | Route | Reason |
 |---|---|---|
@@ -45,9 +45,9 @@ Backfill `source_ids` for live editorial pages in this order:
 
 Tool pages already render sources through review records and scorecards. Add article `source_ids` to tool profile markdown only if the editorial body makes extra factual claims not covered by the review source records.
 
-## First Sprint Source Prep
+## First Sprint Source Prep — ✅ Complete (verified 2026-07-01)
 
-Before drafting each active sprint page in `working/content-plan.md`, create or identify source records first:
+All six sprint pages below are live and carry `source_ids` (the automation-cluster pages picked up multi-tool source sets, e.g. `/comparisons/n8n-vs-make/` cites n8n, Make, EU GDPR, and EDPB SME sources).
 
 | Route | Source IDs Needed Before Drafting |
 |---|---|
@@ -57,6 +57,10 @@ Before drafting each active sprint page in `working/content-plan.md`, create or 
 | `/guides/crm-data-export-migration-checklist/` | CRM vendor export/help sources for live CRM tools plus general backup/migration guidance where used. |
 | `/categories/automation/` | n8n, Make, Zapier, and Activepieces source records covering hosting, self-hosting, license, export/API, logs, approvals, pricing, and recovery limitations. |
 | `/comparisons/n8n-vs-make/` | n8n and Make source records for cloud/self-hosting, license, hosting/data residency, pricing, workflow portability, API/webhook surfaces, logs, and maintenance burden. |
+
+## Remaining Gap — Tool Profiles Missing `source_ids` — ✅ Fixed 2026-07-01
+
+The automation and knowledge-base clusters shipped comparisons and category hubs with full `source_ids`, but 4 tool profiles in those same clusters went live without them even though sibling profiles (e.g. `node-red`, `slite`, `microsoft-365`) have them. Source records already existed for all four (`src/_data/sources/provider-sites/{n8n,activepieces,nuclino,google-workspace}-overview-2026-06.yaml`) — this was a frontmatter wiring gap, not missing research. Added `source_ids` to `/tools/n8n/`, `/tools/activepieces/`, `/tools/nuclino/`, `/tools/google-workspace/`.
 
 ## Future Content Contract
 

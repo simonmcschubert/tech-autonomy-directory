@@ -3,6 +3,8 @@ status: online
 tags:
   - toolContent
 entity_id: tool_activepieces
+source_ids:
+  - source_activepieces_overview_2026_06
 title: Activepieces
 summary: An open-source, MIT-licensed automation tool you can self-host for buyer-controlled data residency, with AI and MCP steps built in. Licence cost is low; the real cost is hosting and operations.
 best_for: Technical European teams that can own a deployment and want a self-hostable Zapier or Make alternative with EU data residency under their control and a low licence bill, accepting that the real cost is hosting and maintenance time.
