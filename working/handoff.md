@@ -1,12 +1,12 @@
 # Handoff
 
-_Last updated: 2026-07-01 Europe/Berlin._
+_Last updated: 2026-07-02 Europe/Berlin._
 
 ## TL;DR
 Several workstreams are complete and one is blocked on owner input:
 
 1. **Scoring accuracy & trust** — 6 of 7 roadmap items done and committed; the
-   per-score evidence backfill is **complete (151/153 tools, 578 dim-items)**.
+   per-score evidence backfill is **complete (168/170 tools, 645 dim-items)**.
 2. **Content reconciliation & the 6-guide sprint** — planning docs reconciled
    against the real repo, and the last 6 missing guides drafted, QA'd, validated,
    and published on 2026-07-01.
@@ -20,9 +20,9 @@ Several workstreams are complete and one is blocked on owner input:
    `working/affiliate-and-disclosure-task.md`, **BLOCKED on the owner's
    commercial/affiliate policy.**
 
-`main` is **9 commits ahead of `origin/main`** (this session's work) and **not
-yet pushed**. Tree is clean; validate-data, validate-aeo, the Eleventy build,
-and validate-links (288 pages) all pass.
+`main` is aligned with `origin/main` at `713c1c4`. Tree is clean;
+validate-data, validate-aeo, the Eleventy build, and validate-links (288 pages)
+all pass.
 
 ## Scoring accuracy & trust — DONE
 Roadmap in `working/done/scoring-improvements.md` (moved to done):
@@ -34,12 +34,12 @@ Roadmap in `working/done/scoring-improvements.md` (moved to done):
 - **#6 Calibration pass** ✅ — `working/calibration-report.md`; 48 corrections applied via `scripts/apply-calibration.js`, ratings recomputed.
 - **#7 Independence disclosure** → `working/affiliate-and-disclosure-task.md` (blocked).
 
-**Evidence backfill: complete.** 151/153 tools carry adversarially-verified,
-source-linked evidence + confidence (578 dim-items). The two tools without
-evidence (pipedrive/attio-style cases) have reasons that hold no citable
-external fact — genuine non-facts, not gaps. Committed across the pilot,
-batch-1, and batch-2 commits. If a future review adds citable facts, resume with
-the scripts below.
+**Evidence backfill: complete.** 168/170 tools carry adversarially-verified,
+source-linked evidence + confidence (645 dim-items). The two tools without
+evidence are `pipedrive` and `zoho-crm`; their score reasons currently hold no
+citable external fact — genuine non-facts, not gaps. Committed across the pilot,
+batch-1, batch-2, and later category-growth commits. If a future review adds
+citable facts, resume with the scripts below.
 
 ### Scoring scripts
 - `lib/rating.js` — directory_rating formula (weights + computeRating).
@@ -114,7 +114,8 @@ In rough priority order:
 
 ## Gotchas
 - Commit signing may fail in some environments → use `git -c commit.gpgsign=false commit`.
-- `main` is **9 ahead of `origin/main`** and unpushed — push when ready.
+- `main` is aligned with `origin/main` at `713c1c4`; there is nothing pending
+  to push from the handoff work.
 - The changelog (`docs/changelog.md`) is for **system-level** changes only; new
   guides/tool profiles/category pages are routine content and deliberately do
   **not** go there.
