@@ -1,0 +1,330 @@
+{
+  "offering": "odoo--community",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:22:47Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.gb-technology.com/en/blog/erp-and-odoo-news-2/odoo-20-light-users-what-they-are-how-they-are-counted-and-why-the-bill-can-grow-without-anyone-noticing-113",
+          "quote": "Community also reports the counters to Odoo."
+        },
+        {
+          "url": "https://www.gb-technology.com/en/blog/erp-and-odoo-news-2/odoo-20-light-users-what-they-are-how-they-are-counted-and-why-the-bill-can-grow-without-anyone-noticing-113",
+          "quote": "is sent by a weekly scheduled action"
+        },
+        {
+          "url": "https://www.gb-technology.com/en/blog/erp-and-odoo-news-2/odoo-20-light-users-what-they-are-how-they-are-counted-and-why-the-bill-can-grow-without-anyone-noticing-113",
+          "quote": "the scheduled action can be disabled."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/mail/models/update.py",
+          "quote": "Send a message to Odoo's publisher warranty server"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/mail/data/ir_cron_data.xml",
+          "quote": "Publisher: Update Notification"
+        }
+      ],
+      "note": "A weekly job sends user counts by default and can be disabled on Community."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html",
+          "quote": "db dump - Save a Database Dump"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html",
+          "quote": "Supported formats are zip (default), dump (pg_dump format)."
+        }
+      ],
+      "note": "The default ZIP backup includes the database and filestore."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/README.md",
+          "quote": "The main Odoo Apps include an [Open Source CRM]"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/LICENSE",
+          "quote": "Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3"
+        },
+        {
+          "url": "https://opensource.org/license/lgpl-3-0",
+          "quote": "GNU Lesser General Public License Approved: September 5, 2007"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/OCA/server-auth/19.0/auth_oidc/README.rst",
+          "quote": "This module allows users to login through an OpenID Connect provider"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/OCA/server-auth/19.0/auth_oidc/__manifest__.py",
+          "quote": "License: AGPL-3.0 or later"
+        }
+      ],
+      "note": "Odoo 19.0 supports OIDC through the free Odoo Community Association auth_oidc add-on."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html",
+          "quote": "To enforce 2FA for every user in the database"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html",
+          "quote": "Selecting All users applies the setting to portal users in addition to employees."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/auth_totp_mail/models/res_config_settings.py",
+          "quote": "('all_required', 'All users')"
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/odoo-20-release-notes",
+          "quote": "User group changes are now logged in the user's chatter as well as in the console logs."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/res_users.py",
+          "quote": "login_date = fields.Datetime(related='log_ids.create_date', string='Latest Login', readonly=False)"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html",
+          "quote": "Stores who last updated the record"
+        }
+      ],
+      "note": "The built-in logs cover selected changes and the latest login, with no complete action history documented."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html",
+          "quote": "Loads a dump file into an Odoo database"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/administration/on_premise/update.html",
+          "quote": "to download a backup of your database(s)."
+        }
+      ],
+      "note": "Operators can restore their own database backups."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/odoo-20-release-notes",
+          "quote": "Odoo 20 Release Notes September 2026"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/administration/on_premise/update.html",
+          "quote": "They are updated daily and include the latest security fixes."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://odotify.com/blog/odoo-api/",
+          "quote": "Not a REST API with resource URLs."
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html",
+          "quote": "Records can be updated using write()"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html",
+          "quote": "Record data are accessible via the read() method"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/rpc/controllers/json2.py",
+          "quote": "Did you mean POST /json/2/<model>/<method>?"
+        }
+      ],
+      "note": "Community supports reading and writing via RPC and JSON-2, with no native REST or GraphQL interface verified."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/",
+          "quote": "Open Source, 100% free."
+        },
+        {
+          "url": "https://www.softomatesolutions.com/blog/odoo-20-new-features/",
+          "quote": "Odoo 20 Community is free and open source under the LGPLv3 licence"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/backend/security.html",
+          "quote": "Any public method can be executed via a RPC call with the chosen parameters."
+        },
+        {
+          "url": "https://odotify.com/blog/odoo-api/",
+          "quote": "It exposes the ORM methods every Odoo model already has"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html",
+          "quote": "Read the requested fields for the records"
+        }
+      ],
+      "note": "The model API exposes read access subject to the calling user's permissions."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html",
+          "quote": "Administrators can modify the existing groups in Odoo, or create new ones"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html",
+          "quote": "Users can edit the object’s existing values."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/SECURITY.md",
+          "quote": "Please share privately the details of your security vulnerability by contacting our Security Team"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/base_automation/__manifest__.py",
+          "quote": "This module allows to implement automation rules for any object."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/ir_actions.py",
+          "quote": "'Send Webhook Notification': send a POST request to an external system"
+        }
+      ],
+      "note": "The Community automation module can trigger outbound webhook actions."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.pantalytics.com/post/odoo-20-mcp-server",
+          "quote": "The Odoo 20 Community package contains no AI or MCP module."
+        },
+        {
+          "url": "https://www.pantalytics.com/post/odoo-20-mcp-server",
+          "quote": "All 52 AI modules of Odoo 20 sit in the Enterprise code."
+        }
+      ],
+      "note": "Odoo's own MCP server ships with Enterprise."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+          "quote": "access rights, record rules and field accesses of the user."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/rpc/controllers/json2.py",
+          "quote": "methods=['POST'], auth='bearer', bearer_scope='rpc',"
+        }
+      ],
+      "note": "The RPC scope limits where a key works, while model and record permissions come from its user."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+          "quote": "The Access log fields use the bot account."
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html",
+          "quote": "Stores who created the record"
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html",
+          "quote": "Stores who last updated the record"
+        }
+      ],
+      "note": "Record metadata identifies the API user for creation and the latest update, without identifying the individual key."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/forum/help-1/is-there-a-limit-in-creating-a-user-account-in-v17-257881",
+          "quote": "Odoo Community is Free and with unlimited users."
+        },
+        {
+          "url": "https://www.softomatesolutions.com/blog/odoo-20-new-features/",
+          "quote": "Odoo 20 Community is free and open source"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "BE",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588",
+          "quote": "a strong presence in Belgium"
+        },
+        {
+          "url": "https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588",
+          "quote": "all of its strategic operations remain based in Walloon Brabant"
+        },
+        {
+          "url": "https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588",
+          "quote": "including its headquarters"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.generalatlantic.com/media-article/odoo-becomes-europes-latest-decacorn-with-e300m-follow-on-investment-from-general-atlantic-and-summit-partners/",
+          "quote": "Founder and CEO Fabien Pinckaers retains the majority of the share capital."
+        }
+      ],
+      "note": "Founder Fabien Pinckaers retains majority ownership as an individual."
+    },
+    "info.licence": {
+      "value": "LGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/LICENSE",
+          "quote": "Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3"
+        },
+        {
+          "url": "https://spdx.org/licenses/LGPL-3.0-only.html",
+          "quote": "GNU Lesser General Public License v3.0 only Short identifier LGPL-3.0-only"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "offering": "twenty--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:40:05Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/privacy-policy",
+          "quote": "If you use Twenty in a self-hosted environment, we do not collect or have access to the Customer Data in your self-hosted instance; all such data remains under your control on your own servers."
+        },
+        {
+          "url": "https://twenty.com/privacy-policy",
+          "quote": "We may collect limited information from self-hosted deployments, such as workspace or user emails for license verification and optional telemetry ... Telemetry is optional and can be disabled by you at any time"
+        }
+      ],
+      "note": "Vendor's privacy policy states self-hosted customer data is never collected and that telemetry from self-hosted deployments is optional and can be disabled at any time (opt-in)."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data",
+          "quote": "Export your workspace data to CSV for backups, reporting, or migration."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data",
+          "quote": "Custom objects — any object you've created"
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "CSV import & export Yes Yes Yes"
+        }
+      ],
+      "note": "Documented self-service CSV export covers People, Companies, Opportunities and all custom objects on every plan; API export has no record limit."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3) as described below, with two qualifications:"
+        },
+        {
+          "url": "https://github.com/twentyhq/twenty/blob/main/package.json",
+          "quote": "\"license\": \"AGPL-3.0\", \"name\": \"twenty\""
+        }
+      ],
+      "note": "Core product source is published under AGPL-3.0, an OSI-approved licence; only certain enterprise-marked files fall under a commercial licence."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration",
+          "quote": "Organization plan (cloud and self-hosted workspaces)"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/how-tos/permissions-faq",
+          "quote": "No, SSO is a Premium feature available on the Organization plan only."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "SSO No SAML/OIDC SAML/OIDC + SCIM"
+        }
+      ],
+      "note": "SAML/OIDC SSO works in self-hosted workspaces but only on the Organization plan ($39/user/month), not on the cheapest paid plan (Pro, $9) or the free edition."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/settings/capabilities/member-management",
+          "quote": "If the workspace enforces two-factor authentication, they are asked to set up a new authenticator right away."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Two-factor authentication Yes Yes Yes"
+        }
+      ],
+      "note": "Workspace-level 2FA enforcement exists (members without 2FA are forced to set it up) and 2FA is listed on every plan including the cheapest."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "SAML/OIDC SSO and audit logs"
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Audit logs No Yes Yes Log retention 2 hours Custom, up to 3 years Custom, up to 3 years"
+        }
+      ],
+      "note": "Admin audit logs are available on self-hosted only from the Organization plan upward; the cheapest paid plan (Pro) has no audit log (only 2-hour record change logs)."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide",
+          "quote": "Always back up your database before starting the upgrade process by running:"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide",
+          "quote": "To restore from backup:"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data",
+          "quote": "Regular backups — keep copies of your data"
+        }
+      ],
+      "note": "Self-hosted operators can back up and restore the whole database themselves (pg_dumpall/psql documented); the product also soft-deletes records into a trash with restore."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/twentyhq/twenty/releases",
+          "quote": "twenty-pr released this 07 Dec 16:28 twenty/v2.70.0"
+        },
+        {
+          "url": "https://github.com/twentyhq/twenty/security/advisories",
+          "quote": "GHSA-qf3h-pmgc-fcw6 published Oct 22, 2026 by charlesBochet"
+        }
+      ],
+      "note": "Latest release v2.70.0 was published 5 days before 2026-12-12 and multiple security advisories were published in Oct 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "Core API — /rest/ and /graphql/ CRUD on records: People, Companies, Opportunities, your custom objects."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "REST & GraphQL API Yes Yes Yes"
+        }
+      ],
+      "note": "Documented REST and GraphQL APIs with read and write access are included on every self-hosted plan, including the cheapest paid one."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Price $9/user/month $39/user/month From$50k/year"
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Enterprise Dedicated scale for large companies. from $50k /year"
+        }
+      ],
+      "note": "The Self-hosting section of the pricing page publishes prices for all three self-hosted licences: Pro $9/user/month, Organization $39/user/month, Enterprise from $50k/year."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "Core API — /rest/ and /graphql/ CRUD on records: People, Companies, Opportunities, your custom objects."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "Each workspace has its own schema — when you add a custom object (say Invoice), it immediately gets REST and GraphQL endpoints identical to built-in objects like Company or Person."
+        }
+      ],
+      "note": "The documented core API covers read access to all core objects (People, Companies, Opportunities) plus every custom object, and the metadata API exposes the full schema."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/overview",
+          "quote": "Self-hosted instances include custom roles on every plan."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "Row-level permissions let you restrict which individual records a role can see or edit, based on dynamic criteria."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "you can go further and configure field-level permissions to control access to specific fields."
+        }
+      ],
+      "note": "Self-hosted workspaces get configurable custom roles with object-, field- and row-level permissions on every plan, not just fixed Admin/Member roles."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/.well-known/security.txt",
+          "quote": "Contact: https://github.com/twentyhq/twenty/issues/new Contact: security@twenty.com Preferred-Languages: en Canonical: https://twenty.com/.well-known/security.txt Policy: https://github.com/twentyhq/twenty/security/policy"
+        },
+        {
+          "url": "https://github.com/twentyhq/twenty/security/advisories",
+          "quote": "View known security vulnerabilities and report new vulnerabilities privately to maintainers."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/webhooks",
+          "quote": "Twenty sends an HTTP POST to your URL whenever a record is created, updated, or deleted."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/webhooks",
+          "quote": "All object types are covered, including custom objects."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Webhooks Yes Yes Yes"
+        }
+      ],
+      "note": "Configurable webhooks for create/update/delete events on all object types, including custom objects, are available on every plan."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/ai/capabilities/mcp",
+          "quote": "Twenty exposes an MCP server so that AI assistants — Claude Desktop, Claude Code, Cursor, ChatGPT, and others — can read and write your CRM data through natural language."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "MCP server Yes Yes Yes"
+        }
+      ],
+      "note": "The vendor ships an official MCP server (workspace /mcp endpoint, OAuth or API key auth) listed on all plans; not marked beta or preview."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/oauth",
+          "quote": "Access workspace data according to the role assigned to the application"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/oauth",
+          "quote": "Request scopes as a space-separated string: scope=api profile"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "An API key can do exactly what its role allows — nothing more."
+        }
+      ],
+      "note": "OAuth supports scopes (api, profile) and API keys are limited to the permissions of an assigned role; self-hosted instances include custom granular roles on every plan."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "An audit log exists on the Organization plan, but I found no vendor documentation stating whether API actions are recorded in it or attributed to the API key, app or integration."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "If you self-host the free edition of Twenty, your use of the software is governed by its open-source licenses, not by these Terms"
+        }
+      ],
+      "note": "A free self-hosted edition exists under the open-source licence with no time limit and no seat cap; only commercial features need a paid license key."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "Twenty.com PBC is a public benefit corporation incorporated in Delaware, United States."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "Twenty.com PBC is a public benefit corporation incorporated in Delaware, United States."
+        }
+      ],
+      "note": "Twenty.com PBC is an independent, venture-backed company (Y Combinator S23; investors such as Accel) and is itself the top contracting entity; no other company controls it."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3) as described below, with two qualifications:"
+        },
+        {
+          "url": "https://github.com/twentyhq/twenty/blob/main/package.json",
+          "quote": "\"license\": \"AGPL-3.0\", \"name\": \"twenty\""
+        }
+      ],
+      "note": "Core product under AGPL v3 (package.json SPDX short form AGPL-3.0); certain enterprise-marked files use the Twenty.com Commercial License and some packages are MIT."
+    }
+  }
+}

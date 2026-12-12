@@ -1,82 +1,32 @@
 ---
 layout: layouts/base.njk
 pagination:
-  data: directory.categories
+  data: v2.categories
   size: 1
   alias: category
-permalink: "/categories/{{ category.slug }}/"
+  addAllPagesToCollections: true
+permalink: "/categories/{{ category.id }}/"
 eleventyComputed:
-  title: "{{ category.name }} Software Guide for European SMBs"
-  description: "{{ category.summary or category.buyer_question }}"
+  title: "{{ category.label }} tools{% if not category.tools.length %} planned for research{% endif %}"
+  description: "{{ category.label }} tools for small European organisations. {% if category.tools.length %}Compare scores and follow the evidence behind each answer.{% else %}See the selection for future research.{% endif %}"
+  noindex: "{% if not category.tools.length %}true{% endif %}"
 ---
-
-{% set tools = directory.tools | where("primary_category_id", category.id) %}
-{% set categoryContent = collections.categoryContent | findContentForEntity(category.id) %}
-{% set categoryEditorial = categoryContent.data if categoryContent else {} %}
-
-<section class="section">
-  <div class="section-inner">
-    {% set breadcrumbs = [
-      { label: "Categories", url: "/categories/" },
-      { label: category.name }
-    ] %}
-    {% include "components/breadcrumbs.njk" %}
-
-    <p class="eyebrow">Category guide</p>
-    <h1>{{ category.buyer_question }}</h1>
-    <p class="lead">{{ categoryEditorial.summary or category.summary }}</p>
-    {% if categoryContent and categoryContent.data.seo and categoryContent.data.seo.direct_answer %}
-      {% set seo = categoryContent.data.seo %}
-      {% set aeo = categoryContent.data.aeo %}
-      {% include "components/review-meta.njk" %}
-      {% include "components/direct-answer.njk" %}
-    {% endif %}
-
-    <section class="agent-band" aria-labelledby="category-sovereignty-fit">
-      <h2 id="category-sovereignty-fit">Sovereignty Fit In This Category</h2>
-      <p>For {{ category.name | lower }}, sovereignty fit depends on more than vendor origin. Check jurisdiction, data residency, DPA and subprocessor evidence, export depth, access controls, automation boundaries, and whether the team can recover from bad imports, bad configuration, or automated updates.</p>
-    </section>
-
-    {% if categoryContent and categoryContent.templateContent %}
-      <div class="article">
-        {{ categoryContent.templateContent | safe }}
-      </div>
-    {% endif %}
-
-    {% set callout_label = "Shortlist guidance" %}
-    {% set callout_title = "Start with the tools that match your operating model." %}
-    {% set callout_body = "Use the published profiles below to compare control, portability, automation readiness, cost shape, and implementation burden before committing to a stack." %}
-    {% include "components/recommendation-callout.njk" %}
-
-    <h2>Tools In This Category</h2>
-    {% if tools.length %}
-      <div class="grid">
-        {% for tool in tools %}
-          {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
-          {% set scorecard = (directory.scorecards | where("entity_id", tool.id))[0] %}
-          {% set vendor = directory.vendors | findById(tool.vendor_id) %}
-          <a class="card" href="/tools/{{ tool.slug }}/">
-            <h3>{{ tool.name }}</h3>
-            <p>{{ toolContent.data.summary if toolContent else "Profile in progress." }}</p>
-            {% if scorecard %}
-              <dl class="mini-score-list">
-                <div><dt>GDPR fit</dt><dd>{{ scorecard.scores.gdpr_conformity | scoreLabel }}</dd></div>
-                <div><dt>Lock-in</dt><dd>{{ scorecard.scores.lock_in_risk | scoreLabel }}</dd></div>
-                <div><dt>Recovery</dt><dd>{{ scorecard.scores.agent_recovery | scoreLabel }}</dd></div>
-              </dl>
-            {% endif %}
-            <p class="card-meta">Jurisdiction: {{ vendor.jurisdiction if vendor else "Unknown" }} · Hosting: {{ tool.hosting_regions | formatValue }}</p>
-          </a>
-        {% endfor %}
-      </div>
-    {% else %}
-      <p class="empty-state">No tools have been added for this category yet.</p>
-    {% endif %}
-
-    {% if categoryEditorial.aeo and categoryEditorial.aeo.follow_up_questions %}
-      {% set aeo = categoryEditorial.aeo %}
-      {% include "components/related-questions.njk" %}
-    {% endif %}
-    {% include "components/structured-data.njk" %}
-  </div>
-</section>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/categories/">Categories</a></nav>
+  <h1>{{ category.label }}</h1>
+  {% if category.tools.length %}
+    <p class="lead"><a href="/tools/?category={{ category.id }}">Rank these by your priorities</a> in the finder.</p>
+    {% for tool in category.tools %}
+      {% for o in tool.offerings %}
+      <section class="result">
+        <h2><a href="/tools/{{ tool.id }}/#{{ o.id }}">{{ o.label }}</a></h2>
+        {% if o.checked %}{% set areas = o.areas %}{% include "partials/area-bars.njk" %}{% else %}<p class="muted">Not checked yet.</p>{% endif %}
+      </section>
+      {% endfor %}
+    {% endfor %}
+  {% else %}
+    <p class="lead">These tools are selected for research. Ratings will appear here after verification.</p>
+    <ul>{% for name in category.selected_tools %}<li>{{ name }}</li>{% endfor %}</ul>
+    <p><a href="/categories/">All categories</a></p>
+  {% endif %}
+</div>

@@ -1,0 +1,52 @@
+# Prompt and rule changes of the fact-checking system (see README.md).
+# regression: result against data/learning/cases.yaml at the time of the change.
+
+- version: checker-4
+  date: 2026-12-12
+  kind: rule
+  reason: >-
+    Three pilot citations exceeded the brief's 300-character limit. A limit of
+    three quotes per fact could hide the citation showing the actual price.
+  change: >-
+    Check every submitted quote and keep the original answers. Only quotes up to
+    300 characters support a fact. Keep all distinct qualifying citations from
+    the agreeing vendors.
+  regression: Both cases reproduced and fixed in consensus tests. Golden set pending.
+
+- version: checker-3
+  date: 2026-12-12
+  kind: rule
+  reason: >-
+    Short qualifiers could disappear from shortened quotes and passages could match
+    in reverse order. Company suffix removal stripped region codes such as SE.
+    The rounding bucket for a price of one also accepted zero.
+  change: >-
+    Require every nonempty segment to meet the length rule and occur in order.
+    Keep company suffix handling separate from region comparison. Require a currency
+    and keep zero prices separate from all paid prices.
+  regression: Reproduced the errors in unit tests before fixing them. Golden set pending.
+
+- version: research-2
+  date: 2026-12-06
+  kind: prompt
+  reason: >-
+    HubSpot smoke test (run 2026-12-06-hubspot-crm--cloud-3ubm). Vendors gave the same
+    facts in different shapes ("None (independent, listed)" vs "none", "EU (Germany)" vs "EU"),
+    and short quotes such as "€7/mo/seat" failed the three-word rule.
+  change: >-
+    Field-specific answer formats for info.ultimate_parent, info.data_regions and info.licence;
+    prices per seat per month billed annually; quotes of at least three consecutive words with
+    neighbouring words for short facts; quote the cited page itself.
+  regression: no cases yet (golden set pending)
+
+- version: checker-2
+  date: 2026-12-06
+  kind: rule
+  reason: >-
+    The quote checker rejected real quotes because inline markup left spaces in the page text
+    ("Starter , Professional", "$20 /month"), and rejected specific single tokens such as a URL.
+  change: >-
+    lib/v2/quotes.js compares quotes and pages without whitespace and accepts quote segments of
+    24 or more characters. lib/v2/consensus.js maps region names to region codes (EU/EEA states
+    to EU) and treats "none ..." text answers as none. Tests added.
+  regression: no cases yet (golden set pending); 21 unit tests pass

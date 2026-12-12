@@ -1,0 +1,168 @@
+{
+  "offering": "espocrm--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-5",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:09:10Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/administration/config-params/", "quote": "notifications about new versions in admin panel" },
+        { "url": "https://docs.espocrm.com/administration/config-params/", "quote": "notifications about new extension versions in admin panel" }
+      ],
+      "note": "No usage telemetry found in the source; the only phone-home is a version check (core and installed extension names) to the vendor's server, on by default and documented as config parameters that can be set to false."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/user-guide/export/", "quote": "The Export feature allows you to extract record data in XLSX (Spreadsheet) and CSV formats." },
+        { "url": "https://docs.espocrm.com/extensions/export-import/overview/", "quote": "The Export Import extension is a tool for transferring data between EspoCRM instances using CLI commands." },
+        { "url": "https://docs.espocrm.com/extensions/export-import/export/", "quote": "Skip exporting data. By default, all data will be exported / imported." }
+      ],
+      "note": "Per-list CSV/XLSX export in the core plus the free Export Import extension (JSON) and full database backups on self-hosted installs."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        { "url": "https://www.espocrm.com/download/", "quote": "EspoCRM is licensed under the GNU Affero General Public License v3 (AGPLv3)." },
+        { "url": "https://www.espocrm.com/extentions/advanced-pack/", "quote": "Advanced Pack is an official add-on for EspoCRM. The extension includes: Reports Business Process Management Workflows" },
+        { "url": "https://www.espocrm.com/extension-license-agreement/", "quote": "change, disable, or circumvent the license key functionality in the Software" }
+      ],
+      "note": "The core is AGPLv3, but important features such as reports, workflows and BPM come in paid extensions under a proprietary, licence-key-protected agreement (open core)."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/administration/oidc/", "quote": "EspoCRM supports authentication over the OIDC protocol." }
+      ],
+      "note": "OIDC is part of the free AGPL core (as of v7.3)."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/administration/security/", "quote": "Require regular users to set up 2FA with the corresponding parameter. Can be enabled at Administration > Authentication." }
+      ],
+      "note": "The setting forces regular users; admin accounts are not covered by the parameter."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json", "quote": "Log of user actions." },
+        { "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json", "quote": "Login history." },
+        { "url": "https://docs.espocrm.com/administration/roles-management/", "quote": "Allows to view the Audit Log. (as of v8.2)" }
+      ],
+      "note": "Core includes Action History (user actions), Auth Log (logins) and a field Audit Log, all in the free self-hosted edition."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/administration/backup-and-restore/", "quote": "This article outlines backup and restore methods for EspoCRM in various environments" },
+        { "url": "https://docs.espocrm.com/administration/backup-and-restore/", "quote": "To make a full backup of your EspoCRM instance you need to copy EspoCRM files and dump the database." }
+      ],
+      "note": "Self-hosted operators run their own backups and restores."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://www.espocrm.com/download/", "quote": "Latest Release EspoCRM 10.1.6 (December 11, 2026)" },
+        { "url": "https://github.com/espocrm/espocrm/security/advisories/GHSA-gmhh-ff8j-mc57", "quote": "Global Stream does not perform access check" }
+      ],
+      "note": "Releases in December 2026 and security advisories with patched versions published in December 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/development/api/", "quote": "All operations you perform using the UI, you can implement via API calls using your programming language." },
+        { "url": "https://docs.espocrm.com/development/api/", "quote": "CRUD operations – an article on create, read, update, delete operations;" }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        { "url": "https://www.espocrm.com/download/", "quote": "EspoCRM is a free, open-source CRM you host on your own server." },
+        { "url": "https://www.espocrm.com/espocrm-commercial-license/", "quote": "Reach out to us for more information regarding our Commercial License." }
+      ],
+      "note": "The AGPL edition is free, but the commercial (non-copyleft) licence requires contacting the vendor; paid extension prices were not visible in the fetched pages."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/development/api/", "quote": "All operations you perform using the UI, you can implement via API calls using your programming language." },
+        { "url": "https://docs.espocrm.com/development/api/", "quote": "The OpenAPI specification for your Espo instance (including custom entity types and fields) covering the main CRUD operations" }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/administration/roles-management/", "quote": "Roles are used to grant or restrict access for users. An administrator can manage Roles under Administration > Roles." }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md", "quote": "If you believe you have discovered a vulnerability in EspoCRM" },
+        { "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md", "quote": "Or create a private vulnerability report on GitHub." }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/administration/webhooks/", "quote": "Webhooks allow other applications to subscribe to specific events happening in EspoCRM and receive data related to those events." }
+      ],
+      "note": "Events per entity type: create, update, delete and field update."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://www.espocrm.com/extensions/mcp/", "quote": "Official MCP server for EspoCRM" },
+        { "url": "https://www.espocrm.com/extensions/mcp/", "quote": "This extension is distributed for free under the AGPLv3 license." }
+      ],
+      "note": "Released as an extension (version 0.4.1, November 2026), not labelled beta."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/development/api/", "quote": "Apply a needed role to the user to grant access to specific scopes." },
+        { "url": "https://docs.espocrm.com/administration/authentication/oauth-server/", "quote": "Scopes cannot broaden user's access" }
+      ],
+      "note": "Dedicated API users get their own roles; OAuth clients (v10.1) can be limited with scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://docs.espocrm.com/administration/config-params/", "quote": "disable auth log records for successful connections of API users" },
+        { "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json", "quote": "Log of user actions." }
+      ],
+      "note": "API calls run as a dedicated API user, and the auth log (with request URL and method) and action history record that user by default."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        { "url": "https://www.espocrm.com/download/", "quote": "EspoCRM is a free, open-source CRM you host on your own server." }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        { "url": "https://www.espocrm.com/privacy-policy/", "quote": "EspoCRM, Inc., a Delaware corporation" },
+        { "url": "https://www.espocrm.com/privacy-policy/", "quote": "EspoCRM is based in the United States" }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        { "url": "https://www.espocrm.com/about-us/", "quote": "The team behind EspoCRM was formed in 2008, during the global financial crisis, by three friends" }
+      ],
+      "note": "Founder-led company; no parent company is named on the vendor's pages, but no register entry was checked."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        { "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Core/Application.php", "quote": "the Free Software Foundation, either version 3 of the License, or" },
+        { "url": "https://www.espocrm.com/download/", "quote": "EspoCRM is licensed under the GNU Affero General Public License v3 (AGPLv3)." }
+      ],
+      "note": "composer.json declares AGPL-3.0-or-later; source headers add a Section 7(b) attribution term."
+    }
+  }
+}

@@ -1,0 +1,1044 @@
+offering: espocrm--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-12-crm-sger
+checked_at: '2026-12-12'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-5
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-5
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/administration/config-params/
+        quote: notifications about new versions in admin panel
+        found_via: plain
+        page_sha256: a05712596e6eba427414009c070b1208d08f9c46ef390e7dcb877dfe3d4177a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164204/https://docs.espocrm.com/administration/config-params/
+      - url: https://docs.espocrm.com/administration/config-params/
+        quote: notifications about new extension versions in admin panel
+        found_via: plain
+        page_sha256: a05712596e6eba427414009c070b1208d08f9c46ef390e7dcb877dfe3d4177a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164204/https://docs.espocrm.com/administration/config-params/
+      - url: https://github.com/espocrm/espocrm/blob/master/client/src/views/admin/index.js
+        quote: this.iframeUrl = this.getConfig().get('adminPanelIframeUrl') || 'https://s.espocrm.com/';
+        found_via: plain
+        page_sha256: 8834a7827d1f00f741fe7a9320e862f934d1771eb2cfbdd20536876b3df45fa1
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212165328/https://github.com/espocrm/espocrm/blob/master/client/src/views/admin/index.js
+      - url: https://github.com/espocrm/espocrm/blob/master/client/src/views/admin/index.js
+        quote: '''version='' + encodeURIComponent(this.getConfig().get(''version'')),'
+        found_via: plain
+        page_sha256: 8834a7827d1f00f741fe7a9320e862f934d1771eb2cfbdd20536876b3df45fa1
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212165328/https://github.com/espocrm/espocrm/blob/master/client/src/views/admin/index.js
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/user-guide/export/
+        quote: The Export feature allows you to extract record data in XLSX (Spreadsheet) and CSV formats.
+        found_via: plain
+        page_sha256: c6fa6933fe8c71e3c20722a13f6e3c4e4b1d40d8ddc30524e5472ded6e35fbd3
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164019/https://docs.espocrm.com/user-guide/export/
+      - url: https://docs.espocrm.com/extensions/export-import/overview/
+        quote: The Export Import extension is a tool for transferring data between EspoCRM instances using CLI commands.
+        found_via: plain
+        page_sha256: b162a5dbca8b6629e9412da1c706a4e7011d49bcf717348ffd8df79528ff713b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165301/https://docs.espocrm.com/extensions/export-import/overview/
+      - url: https://docs.espocrm.com/extensions/export-import/export/
+        quote: Skip exporting data. By default, all data will be exported / imported.
+        found_via: plain
+        page_sha256: 5cdab6ee2a34097d7d5b0bd982c60eed4d104b74bc446746cc91a79469018549
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165317/https://docs.espocrm.com/extensions/export-import/export/
+      - url: https://docs.espocrm.com/administration/backup-and-restore/
+        quote: To make a full backup of your EspoCRM instance you need to copy EspoCRM files and dump the database.
+        found_via: plain
+        page_sha256: 1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212165331/https://docs.espocrm.com/administration/backup-and-restore/
+      - url: https://docs.espocrm.com/extensions/export-import/export/
+        quote: bin/command export-import export --format=json --path="./data/export-import"
+        found_via: plain
+        page_sha256: 5cdab6ee2a34097d7d5b0bd982c60eed4d104b74bc446746cc91a79469018549
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165317/https://docs.espocrm.com/extensions/export-import/export/
+      - url: https://docs.espocrm.com/extensions/export-import/export/
+        quote: By default, all data will be exported / imported.
+        found_via: plain
+        page_sha256: 5cdab6ee2a34097d7d5b0bd982c60eed4d104b74bc446746cc91a79469018549
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165317/https://docs.espocrm.com/extensions/export-import/export/
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.espocrm.com/download/
+        quote: EspoCRM is licensed under the GNU Affero General Public License v3 (AGPLv3).
+        found_via: plain
+        page_sha256: c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164034/https://www.espocrm.com/download/
+      - url: https://www.espocrm.com/extentions/advanced-pack/
+        quote: >-
+          Advanced Pack is an official add-on for EspoCRM. The extension includes: Reports Business Process Management
+          Workflows
+        found_via: plain
+        page_sha256: b665af335387c9bbc0190059ac3c63fdb4e14469312db9d1c36d745a26e6d5b2
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165349/https://www.espocrm.com/extensions/advanced-pack/
+      - url: https://www.espocrm.com/extension-license-agreement/
+        quote: change, disable, or circumvent the license key functionality in the Software
+        found_via: plain
+        page_sha256: e5c444219d696dd50c114202687ca33d73d0372939ade84f82f616ed1acb967f
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261002214656/https://www.espocrm.com/extension-license-agreement/
+      - url: https://github.com/espocrm/espocrm
+        quote: EspoCRM is an open-source project licensed under GNU AGPLv3.
+        found_via: plain
+        page_sha256: 30617eb76096421cf80440f0c8b2160edf9cb7707facc28a993569f755d865ee
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212165416/https://github.com/espocrm/espocrm
+      - url: https://www.espocrm.com/self-hosted-vs-cloud-crm/
+        quote: Advanced Pack and VoIP integration are purchased separately
+        found_via: plain
+        page_sha256: d27834b3d93ec29a45b59fd2e032214bb45d5ae375e85a8fac0a36d52b360792
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164104/https://www.espocrm.com/self-hosted-vs-cloud-crm/
+      - url: https://www.espocrm.com/extensions/advanced-pack/
+        quote: 'The extension includes: Reports Business Process Management Workflows'
+        found_via: plain
+        page_sha256: b665af335387c9bbc0190059ac3c63fdb4e14469312db9d1c36d745a26e6d5b2
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212165349/https://www.espocrm.com/extensions/advanced-pack/
+      - url: https://www.espocrm.com/extension-license-agreement/
+        quote: >-
+          You may use or modify the Software only for your own internal business purposes or for non-commercial or
+          personal use.
+        found_via: plain
+        page_sha256: e5c444219d696dd50c114202687ca33d73d0372939ade84f82f616ed1acb967f
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261002214656/https://www.espocrm.com/extension-license-agreement/
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/administration/oidc/
+        quote: EspoCRM supports authentication over the OIDC protocol.
+        found_via: plain
+        page_sha256: 5b0d35b56f6aa7ed1d3fcfa89b8c901ea826ac1f8b700ab3dcf87c52219b8e81
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164119/https://docs.espocrm.com/administration/oidc/
+      - url: https://docs.espocrm.com/administration/oidc/
+        quote: In EspoCRM at Administration > Authentication, select the OIDC method.
+        found_via: plain
+        page_sha256: 5b0d35b56f6aa7ed1d3fcfa89b8c901ea826ac1f8b700ab3dcf87c52219b8e81
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164119/https://docs.espocrm.com/administration/oidc/
+      - url: https://docs.espocrm.com/administration/oidc/
+        quote: >-
+          EspoCRM supports authentication over the OIDC protocol. A user can log in to multiple systems (that your
+          business uses) with a single account.
+        found_via: plain
+        page_sha256: 5b0d35b56f6aa7ed1d3fcfa89b8c901ea826ac1f8b700ab3dcf87c52219b8e81
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164119/https://docs.espocrm.com/administration/oidc/
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/administration/security/
+        quote: >-
+          Require regular users to set up 2FA with the corresponding parameter. Can be enabled at Administration >
+          Authentication.
+        found_via: plain
+        page_sha256: e4486967856febe2e72d1d75d5a780ecacb3008ffaf7f653d9fb649b5e5f67df
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164142/https://docs.espocrm.com/administration/security/
+      - url: https://docs.espocrm.com/administration/security/
+        quote: >-
+          Enable 2FA for users. Require regular users to set up 2FA with the corresponding parameter. Can be enabled at
+          Administration > Authentication.
+        found_via: plain
+        page_sha256: e4486967856febe2e72d1d75d5a780ecacb3008ffaf7f653d9fb649b5e5f67df
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164142/https://docs.espocrm.com/administration/security/
+      - url: https://github.com/espocrm/espocrm/blob/master/application/Espo/Resources/i18n/en_US/Settings.json
+        quote: '"auth2FAForced": "Force regular users to set up 2FA",'
+        found_via: plain
+        page_sha256: bf9ed1d73d9400a909fc33c2c14728b7cd2d61686faa7e7b0a7d2fd569fdca47
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212165444/https://github.com/espocrm/espocrm/blob/master/application/Espo/Resources/i18n/en_US/Settings.json
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json
+        quote: Log of user actions.
+        found_via: plain
+        page_sha256: 3cb8ac976ee3252fb64a31112abc79bb501569dc4063fe7a9a3adf6e45e9cfaa
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212165543/https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json
+      - url: https://docs.espocrm.com/administration/roles-management/
+        quote: Allows to view the Audit Log. (as of v8.2)
+        found_via: plain
+        page_sha256: f7252e7cbc86a332a1803608a41df44f105bd79df7adceca5a677b3c0da17908
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164947/https://docs.espocrm.com/administration/roles-management/
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Resources/i18n/en_US/Admin.json
+        quote: '"actionHistory": "Log of user actions."'
+        found_via: plain
+        page_sha256: 3cb8ac976ee3252fb64a31112abc79bb501569dc4063fe7a9a3adf6e45e9cfaa
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212165513/https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Resources/i18n/en_US/Admin.json
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Resources/i18n/en_US/Admin.json
+        quote: '"authLog": "Login history."'
+        found_via: plain
+        page_sha256: 3cb8ac976ee3252fb64a31112abc79bb501569dc4063fe7a9a3adf6e45e9cfaa
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212165513/https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Resources/i18n/en_US/Admin.json
+      - url: >-
+          https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Resources/i18n/en_US/ActionHistoryRecord.json
+        quote: '"read": "Read", "update": "Update", "delete": "Delete", "create": "Create"'
+        found_via: plain
+        page_sha256: 2f89bde5445eb74aba683fb26dea271e9c2e4abe43bebbacd53978eee3d3d70c
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212165528/https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Resources/i18n/en_US/ActionHistoryRecord.json
+      - url: https://www.espocrm.com/tips/auth-logs/
+        quote: >-
+          They record user logins (including time and IP address) and provide a chronological history of actions
+          performed on specific records.
+        found_via: plain
+        page_sha256: af32542244c27edeb32073df121e1bb3bb058f7cca96f6ac7d1f4fa9b01f71b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164310/https://www.espocrm.com/tips/auth-logs/
+      - url: https://github.com/espocrm/espocrm/issues/1232
+        quote: Deleted records can be found at Administration > Action History.
+        found_via: plain
+        page_sha256: 0ea9dcb7fd19b99c6fc9d1bd62b4e9d064748bfe12024c45652d5423a6685376
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165549/https://github.com/espocrm/espocrm/issues/1232
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/administration/backup-and-restore/
+        quote: This article outlines backup and restore methods for EspoCRM in various environments
+        found_via: plain
+        page_sha256: 1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165331/https://docs.espocrm.com/administration/backup-and-restore/
+      - url: https://docs.espocrm.com/administration/backup-and-restore/
+        quote: To make a full backup of your EspoCRM instance you need to copy EspoCRM files and dump the database.
+        found_via: plain
+        page_sha256: 1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165331/https://docs.espocrm.com/administration/backup-and-restore/
+      - url: https://docs.espocrm.com/administration/backup-and-restore/
+        quote: You can restore the EspoCRM instance
+        found_via: plain
+        page_sha256: 1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212165331/https://docs.espocrm.com/administration/backup-and-restore/
+      - url: https://docs.espocrm.com/administration/backup-and-restore/
+        quote: 'This article outlines backup and restore methods for EspoCRM in various environments:'
+        found_via: plain
+        page_sha256: 1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165331/https://docs.espocrm.com/administration/backup-and-restore/
+      - url: https://docs.espocrm.com/administration/backup-and-restore/
+        quote: You can use a script to back up all needed data.
+        found_via: plain
+        page_sha256: 1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165331/https://docs.espocrm.com/administration/backup-and-restore/
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.espocrm.com/download/
+        quote: Latest Release EspoCRM 10.1.6 (December 11, 2026)
+        found_via: plain
+        page_sha256: c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164034/https://www.espocrm.com/download/
+      - url: https://github.com/espocrm/espocrm/security/advisories/GHSA-gmhh-ff8j-mc57
+        quote: Global Stream does not perform access check
+        found_via: plain
+        page_sha256: 92c77c229158a030bb6d2c4ef1c2206d4a41c0eff3d9df682b5cdf2c851cdf93
+        vendor: claude
+      - url: https://github.com/espocrm/espocrm/releases/tag/10.0.12
+        quote: 'Security fixes: GHSA-7f5r-rc5h-9958 GHSA-qj87-75fr-jxvq'
+        found_via: plain
+        page_sha256: 2572fd030fc5d3c0ffa2370bff8d891e0e464a1d6c6d6b545a7934afd6a7877c
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212165632/https://github.com/espocrm/espocrm/releases/tag/10.0.12
+      - url: https://github.com/espocrm/espocrm/releases
+        quote: yurikuzn released this 11 Dec 08:24
+        found_via: plain
+        page_sha256: fb58b17620ddea59c028ef28cc2e9c4ff752e2f95a8c3379cd5cde3bd52a9fa6
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165631/https://github.com/espocrm/espocrm/releases
+      - url: https://github.com/espocrm/espocrm/security
+        quote: GHSA-6h8h-v548-rrvq published Nov 24, 2026 by yurikuzn
+        found_via: plain
+        page_sha256: 1bc0f433ecd76a4b34522ffbc756de96c98ae275cc4188a6de24ede0c4d3dd25
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164534/https://github.com/espocrm/espocrm/security
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/development/api/
+        quote: All operations you perform using the UI, you can implement via API calls using your programming language.
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: https://docs.espocrm.com/development/api/
+        quote: CRUD operations – an article on create, read, update, delete operations;
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: https://docs.espocrm.com/development/api/
+        quote: EspoCRM is a single page application so the frontend uses REST API to connect with the backend.
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: https://docs.espocrm.com/development/api/crud/
+        quote: CRUD stands for create, read, update, delete.
+        found_via: plain
+        page_sha256: 58ae32cbe2bf5d3d47008749c9ba56b33281348d977e8ba7704d063fb53fa561
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164932/https://docs.espocrm.com/development/api/crud/
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.espocrm.com/download/
+        quote: EspoCRM is a free, open-source CRM you host on your own server.
+        found_via: plain
+        page_sha256: c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164034/https://www.espocrm.com/download/
+      - url: https://www.espocrm.com/espocrm-commercial-license/
+        quote: Reach out to us for more information regarding our Commercial License.
+        found_via: plain
+        page_sha256: 25a73e317dd5ff23f3661f7a92baae54de13a6d1998483ce6b9490a7849b00cb
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165647/https://www.espocrm.com/espocrm-commercial-license/
+      - url: https://www.espocrm.com/self-hosted-vs-cloud-crm/
+        quote: Open-source CRM that is free to use
+        found_via: plain
+        page_sha256: d27834b3d93ec29a45b59fd2e032214bb45d5ae375e85a8fac0a36d52b360792
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164104/https://www.espocrm.com/self-hosted-vs-cloud-crm/
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/development/api/
+        quote: All operations you perform using the UI, you can implement via API calls using your programming language.
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: https://docs.espocrm.com/development/api/
+        quote: >-
+          The OpenAPI specification for your Espo instance (including custom entity types and fields) covering the main
+          CRUD operations
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: https://docs.espocrm.com/development/api/
+        quote: covering CRUD operations for main entity types
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: https://docs.espocrm.com/development/api/crud/
+        quote: Returns a list of records of a specific entity type.
+        found_via: plain
+        page_sha256: 58ae32cbe2bf5d3d47008749c9ba56b33281348d977e8ba7704d063fb53fa561
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164932/https://docs.espocrm.com/development/api/crud/
+      - url: https://docs.espocrm.com/development/api/
+        quote: API docs – a separate API reference documentation covering CRUD operations for main entity types;
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/administration/roles-management/
+        quote: >-
+          Roles are used to grant or restrict access for users. An administrator can manage Roles under Administration >
+          Roles.
+        found_via: plain
+        page_sha256: f7252e7cbc86a332a1803608a41df44f105bd79df7adceca5a677b3c0da17908
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164947/https://docs.espocrm.com/administration/roles-management/
+      - url: https://docs.espocrm.com/administration/roles-management/
+        quote: >-
+          Roles are used to grant or restrict access for users. An administrator can manage Roles under Administration >
+          Roles. Each Role defines access to specific areas (scopes).
+        found_via: plain
+        page_sha256: f7252e7cbc86a332a1803608a41df44f105bd79df7adceca5a677b3c0da17908
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164947/https://docs.espocrm.com/administration/roles-management/
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md
+        quote: If you believe you have discovered a vulnerability in EspoCRM
+        found_via: plain
+        page_sha256: 1ddd8bf6d0609f6dbb25b6311588a7258fc706d70cd345bb4dc020632dd02874
+        vendor: claude
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md
+        quote: Or create a private vulnerability report on GitHub.
+        found_via: plain
+        page_sha256: 1ddd8bf6d0609f6dbb25b6311588a7258fc706d70cd345bb4dc020632dd02874
+        vendor: claude
+      - url: https://github.com/espocrm/espocrm/security
+        quote: Or create a private vulnerability report on GitHub.
+        found_via: plain
+        page_sha256: 1bc0f433ecd76a4b34522ffbc756de96c98ae275cc4188a6de24ede0c4d3dd25
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164534/https://github.com/espocrm/espocrm/security
+      - url: https://github.com/espocrm/espocrm/security
+        quote: >-
+          If you believe you have discovered a vulnerability in EspoCRM, please contact us via this or this forms. Or
+          create a private vulnerability report on GitHub.
+        found_via: plain
+        page_sha256: 1bc0f433ecd76a4b34522ffbc756de96c98ae275cc4188a6de24ede0c4d3dd25
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164534/https://github.com/espocrm/espocrm/security
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/administration/webhooks/
+        quote: >-
+          Webhooks allow other applications to subscribe to specific events happening in EspoCRM and receive data
+          related to those events.
+        found_via: plain
+        page_sha256: 6823e2ac5c9fd5c3f17c32dad6b8d927b3cdd2e1511ee882a408009207d7e788
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165002/https://docs.espocrm.com/administration/webhooks/
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.espocrm.com/extensions/mcp/
+        quote: Official MCP server for EspoCRM
+        found_via: plain
+        page_sha256: c15e56768253835b48f9a89174d1d0462af98593d0cd8c655abffc4a29a41703
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165017/https://www.espocrm.com/extensions/mcp/
+      - url: https://www.espocrm.com/extensions/mcp/
+        quote: This extension is distributed for free under the AGPLv3 license.
+        found_via: plain
+        page_sha256: c15e56768253835b48f9a89174d1d0462af98593d0cd8c655abffc4a29a41703
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165017/https://www.espocrm.com/extensions/mcp/
+      - url: https://www.espocrm.com/extensions/mcp/
+        quote: >-
+          The MCP extension enables EspoCRM to act as a Model Context Protocol server, allowing AI agents to access CRM
+          data and perform operations.
+        found_via: plain
+        page_sha256: c15e56768253835b48f9a89174d1d0462af98593d0cd8c655abffc4a29a41703
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165017/https://www.espocrm.com/extensions/mcp/
+      - url: https://github.com/espocrm/ext-mcp
+        quote: MCP server for EspoCRM as installable extension
+        found_via: plain
+        page_sha256: f1a5b1d354139690a6e331a3ab96720878214dfe68b9d726ad402e216ca3224b
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212165716/https://github.com/espocrm/ext-mcp
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/development/api/
+        quote: Apply a needed role to the user to grant access to specific scopes.
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: https://docs.espocrm.com/administration/authentication/oauth-server/
+        quote: Scopes cannot broaden user's access
+        found_via: plain
+        page_sha256: 7296af09121443661ac9b69c2d0dbf50b770f9326498f28f5b2da2ce183975bf
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212165732/https://docs.espocrm.com/administration/authentication/oauth-server/
+      - url: https://docs.espocrm.com/administration/authentication/oauth-server/
+        quote: Scopes cannot broaden user's access – they can only narrow down the access the user already has.
+        found_via: plain
+        page_sha256: 7296af09121443661ac9b69c2d0dbf50b770f9326498f28f5b2da2ce183975bf
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212165732/https://docs.espocrm.com/administration/authentication/oauth-server/
+      - url: https://docs.espocrm.com/development/api/
+        quote: >-
+          You need to create an API User (Administration > API Users) with the API Key authentication method. Apply a
+          needed role to the user to grant access to specific scopes.
+        found_via: plain
+        page_sha256: bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164335/https://docs.espocrm.com/development/api/
+      - url: >-
+          https://raw.githubusercontent.com/espocrm/documentation/master/docs/administration/authentication/oauth-server.md
+        quote: OAuth scopes mirror Espo's ACL scopes.
+        found_via: plain
+        page_sha256: 8b971d24f6154e34ee17922c6e179a7a0bff6409666bed0006ab6e2b761ed010
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212165743/https://raw.githubusercontent.com/espocrm/documentation/master/docs/administration/authentication/oauth-server.md
+  ai.api_actions_audited:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.espocrm.com/administration/config-params/
+        quote: disable auth log records for successful connections of API users
+        found_via: plain
+        page_sha256: a05712596e6eba427414009c070b1208d08f9c46ef390e7dcb877dfe3d4177a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164204/https://docs.espocrm.com/administration/config-params/
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json
+        quote: Log of user actions.
+        found_via: plain
+        page_sha256: 3cb8ac976ee3252fb64a31112abc79bb501569dc4063fe7a9a3adf6e45e9cfaa
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212165543/https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json
+      - url: https://docs.espocrm.com/administration/users-management/
+        quote: API users serve for accessing the system via the API.
+        found_via: plain
+        page_sha256: 04869140452267d6ef0b6551ce19f133cdd17ddc5405a6323c7e2571a0d0e9f0
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212165047/https://docs.espocrm.com/administration/users-management/
+      - url: https://docs.espocrm.com/administration/config-params/
+        quote: authApiUserLogDisabled – false – disable auth log records for successful connections of API users
+        found_via: plain
+        page_sha256: a05712596e6eba427414009c070b1208d08f9c46ef390e7dcb877dfe3d4177a7
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212164204/https://docs.espocrm.com/administration/config-params/
+      - url: >-
+          https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Core/Record/ActionHistory/DefaultActionLogger.php
+        quote: >-
+          $historyRecord ->setAction($action) ->setUserId($this->user->getId())
+          ->setAuthTokenId($this->user->get('authTokenId')) ->setAuthLogRecordId($this->user->get('authLogRecordId'))
+        found_via: plain
+        page_sha256: a54588b2d083f7ebe9817f47981cf0a500ac0bbdd9995c907424759733130d7c
+        vendor: openai
+      - url: >-
+          https://github.com/espocrm/espocrm/blob/master/application/Espo/Core/Record/ActionHistory/DefaultActionLogger.php
+        quote: '->setAuthTokenId($this->user->get(''authTokenId''))'
+        found_via: plain
+        page_sha256: 40c6a694cf82bfe88ff44ba392a40ae1e1e0838973e0216442d12e4252bb9ee3
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212165816/https://github.com/espocrm/espocrm/blob/master/application/Espo/Core/Record/ActionHistory/DefaultActionLogger.php
+      - url: https://www.espocrm.com/tips/auth-logs/
+        quote: >-
+          They record user logins (including time and IP address) and provide a chronological history of actions
+          performed on specific records.
+        found_via: plain
+        page_sha256: af32542244c27edeb32073df121e1bb3bb058f7cca96f6ac7d1f4fa9b01f71b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164310/https://www.espocrm.com/tips/auth-logs/
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.espocrm.com/download/
+        quote: EspoCRM is a free, open-source CRM you host on your own server.
+        found_via: plain
+        page_sha256: c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164034/https://www.espocrm.com/download/
+      - url: https://www.espocrm.com/solutions/crm-for-startups/
+        quote: Create an unlimited number of Users & Teams
+        found_via: plain
+        page_sha256: 23e75e3cbb51201d3de94bd825ce5dad0599d31043e58a8842b7eeb6ff1e8da3
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212165831/https://www.espocrm.com/solutions/crm-for-startups/
+      - url: https://www.espocrm.com/download/
+        quote: No per-user fees·No vendor lock-in·Full control over your data
+        found_via: plain
+        page_sha256: c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164034/https://www.espocrm.com/download/
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: US
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: US
+        supported: true
+      openai:
+        value: US
+        supported: true
+      mistral:
+        value: US
+        supported: true
+    evidence:
+      - url: https://www.espocrm.com/privacy-policy/
+        quote: EspoCRM, Inc., a Delaware corporation
+        found_via: plain
+        page_sha256: 51825e8be6e33a92a97cb92de291985f27679bf5fc640e0fadef4761e1885cd4
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164437/https://www.espocrm.com/privacy-policy/
+      - url: https://www.espocrm.com/privacy-policy/
+        quote: EspoCRM is based in the United States
+        found_via: plain
+        page_sha256: 51825e8be6e33a92a97cb92de291985f27679bf5fc640e0fadef4761e1885cd4
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164437/https://www.espocrm.com/privacy-policy/
+      - url: https://www.espocrm.com/contacts/
+        quote: 'EspoCRM, Inc. 2028 E Ben White Blvd #240-6555 Austin, TX 78741 USA'
+        found_via: plain
+        page_sha256: 0e8ab5431120789a58fff20ef16c13616c3e6d3f859eb8e809a3e99ea2f28a2d
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164420/https://www.espocrm.com/contacts/
+      - url: https://www.espocrm.com/privacy-policy/
+        quote: EspoCRM, Inc., a Delaware corporation, and its affiliates
+        found_via: plain
+        page_sha256: 51825e8be6e33a92a97cb92de291985f27679bf5fc640e0fadef4761e1885cd4
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164437/https://www.espocrm.com/privacy-policy/
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://www.espocrm.com/about-us/
+        quote: The team behind EspoCRM was formed in 2008, during the global financial crisis, by three friends
+        found_via: plain
+        page_sha256: efea2fad601b284d0c6091404bdf11bb385a8153df1fdf0adafd0a8f532a0bb4
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212165847/https://www.espocrm.com/about-us/
+      - url: https://www.espocrm.com/privacy-policy/
+        quote: EspoCRM, Inc., a Delaware corporation, and its affiliates ("EspoCRM," "we," "our," or "us")
+        found_via: plain
+        page_sha256: 51825e8be6e33a92a97cb92de291985f27679bf5fc640e0fadef4761e1885cd4
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164437/https://www.espocrm.com/privacy-policy/
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-or-later
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-or-later
+        supported: true
+      openai:
+        value: AGPL-3.0-or-later
+        supported: true
+      mistral:
+        value: AGPL-3.0-or-later
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Core/Application.php
+        quote: the Free Software Foundation, either version 3 of the License, or
+        found_via: rendered
+        page_sha256: 53af3c5378362ef8904f433dd6806fb13606fe10b59965eb35e15666c04a6ada
+        vendor: claude
+      - url: https://www.espocrm.com/download/
+        quote: EspoCRM is licensed under the GNU Affero General Public License v3 (AGPLv3).
+        found_via: plain
+        page_sha256: c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212164034/https://www.espocrm.com/download/
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Core/Application.php
+        quote: either version 3 of the License, or * (at your option) any later version.
+        found_via: rendered
+        page_sha256: 53af3c5378362ef8904f433dd6806fb13606fe10b59965eb35e15666c04a6ada
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212165913/https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/application/Espo/Core/Application.php
+      - url: https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/composer.json
+        quote: '"homepage": "https://github.com/espocrm/espocrm.git", "license": "AGPL-3.0-or-later"'
+        found_via: plain
+        page_sha256: d68e371d045ab65ad4054ca712b112e6ca4e1e48ce418f7c858ee7cbddfb901c
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212165928/https://raw.githubusercontent.com/espocrm/espocrm/10.1.6/composer.json
+      - url: https://github.com/espocrm/espocrm/blob/master/LICENSE.txt
+        quote: the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+        found_via: plain
+        page_sha256: 46e841f2a1511363077b87b9a373083aae3a1e246cc8ed6dd918f3e851454419
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212164830/https://github.com/espocrm/espocrm/blob/master/LICENSE.txt
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

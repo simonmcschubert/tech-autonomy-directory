@@ -1,0 +1,295 @@
+{
+  "offering": "suitecrm--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:33:34Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/privacy-policy/",
+          "quote": "It is SuiteCRM’s policy to respect your privacy regarding any information we may collect while operating our websites."
+        },
+        {
+          "url": "https://suitecrm.com/suitecrm-and-gdpr/",
+          "quote": "SuiteCRM gives you full control over your own data, because you decide where you want to store your data: on your own secure servers, on-premise or in the cloud."
+        }
+      ],
+      "note": "No telemetry or usage reporting to the vendor was found in the self-hosted product, its documentation or its code repository; the vendor's privacy policy scopes its data collection to its own websites and self-hosted data stays on the operator's servers."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "Records can be exported from any module in CSV format, which can then be opened in applications such as Microsoft Excel or LibreOffice Calc."
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "You can choose to export only the selected records, all records on the current page, or all records in the module."
+        }
+      ],
+      "note": "Self-service CSV export of all records is documented for every module; admins additionally control the whole database on their own server."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/salesagility/SuiteCRM/blob/master/LICENSE.txt",
+          "quote": "SuiteCRM/SuiteCRM is licensed under the GNU Affero General Public License v3.0"
+        },
+        {
+          "url": "https://docs.suitecrm.com/admin/licensing/",
+          "quote": "SuiteCRM is released under AGPL version 3."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/admin/administration-panel/sso/azure-saml/",
+          "quote": "SuiteCRM can utilise a third party identity provider such as Microsoft Azure Active Directory and the SAML protocol to achieve single sign-on authentication."
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/admin/configuration/saml/8.7.0-saml-configuration/",
+          "quote": "SAML authentication is based on the nbgrp/onelogin-saml-bundle bundle for Symfony. SuiteCRM provides a base configuration for the bundle."
+        }
+      ],
+      "note": "SAML SSO is part of the core admin configuration in SuiteCRM 7.x and 8.x (8.x also documents LDAP); no paid plan is required for the self-hosted edition. OIDC exists only as an open feature request, but SAML alone satisfies the criterion."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/features/two-factor/two-factor/",
+          "quote": "Two-Factor Authentication must be enabled by your system administrator before it is available to users."
+        },
+        {
+          "url": "https://community.suitecrm.com/t/make-two-factor-authentication-2fa-mandatory-for-users/99570",
+          "quote": "Is there a way in SuiteCRM 8.8.0 to require all users to enable two-factor authentication? ... I’m sure there is a way - but not via the UI."
+        }
+      ],
+      "note": "2FA (TOTP in 8.x, email codes in 7.x) is available in the core product and admins can enable the feature or disable it per user, but there is no documented way for an admin to enforce 2FA for all users."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/views/",
+          "quote": "View Change Log: Displays a log of changes made to any audited fields on the record, allowing you to track what was changed, by whom, and when."
+        },
+        {
+          "url": "https://docs.suitecrm.com/admin/administration-panel/studio/",
+          "quote": "Audit: If this is selected, changes made to the field value can be tracked from the record’s Change Log."
+        }
+      ],
+      "note": "The core product only offers per-record change logs for admin-selected audited fields; a global admin audit log of logins and user/admin actions is not in core and is sold as a paid add-on (Advanced Audit Log / User Audit Log in the SuiteCRM Store)."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/admin/administration-panel/system/",
+          "quote": "The SuiteCRM application files can be backed up using this tool. Please note that you should also perform regular backups of your database - see the vendor’s documentation for details on how to do this."
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "Clicking OK will permanently delete the record and redirect you to the module List View."
+        }
+      ],
+      "note": "Deleted records cannot be restored in the core product (undelete requires the third-party Recycle Bin add-on); self-service backup exists for application files, while restoring data depends on the operator's own database backups."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/SuiteCRM/SuiteCRM-Core/releases",
+          "quote": "SuiteCRM 8.10.2 is now Available to Download ... jack7anderson7 released this 31 Jul 13:38"
+        },
+        {
+          "url": "https://suitecrm.com/suitecrm-8-10-2-7-15-2-security-maintenance-release/",
+          "quote": "SuiteCRM 8.10.2 & 7.15.2 are now available. Both releases fix security vulnerabilities in SuiteCRM alongside stability improvements and bug fixes."
+        }
+      ],
+      "note": "Latest core release 8.10.2 was published on 2026-07-31 (asset timestamps 2026-07-31 on the GitHub releases page), within the last 6 months, and security releases are published (8.10.2/7.15.2 security release of 31 July 2026, plus a critical PHP security release announced 23 October 2026)."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "The V8 API provides a structured set of endpoints to interact with SuiteCRM data and metadata. All requests require a valid OAuth2 Bearer token in the header."
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "These endpoints handle the standard data operations for CRM modules (Accounts, Contacts, Leads, etc.). ... Create Record (POST) ... Update Record (PATCH) ... Delete Record (DELETE)"
+        }
+      ],
+      "note": "The documented REST API v8 (JSON:API-style, with Swagger schema) ships with the core self-hosted product and offers read and write access; no paid plan is involved."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/admin/licensing/",
+          "quote": "SuiteCRM is released under AGPL version 3."
+        },
+        {
+          "url": "https://suitecrm.com/download/",
+          "quote": "Join millions of users. Download the world’s leading open-source CRM"
+        },
+        {
+          "url": "https://suitecrm.com/join-the-project/always-open-source/",
+          "quote": "SuiteCRM will always be open source. Every line of code is free to acquire."
+        }
+      ],
+      "note": "The only licence for the self-hosted offering is the free AGPL-3.0 core, i.e. a published price of zero on the download page; hosted plans, support contracts and store add-ons are separate offerings and excluded per the brief."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "These endpoints handle the standard data operations for CRM modules (Accounts, Contacts, Leads, etc.). ... List Records (GET) GET {{suitecrm.url}}/Api/V8/module/{moduleName}"
+        }
+      ],
+      "note": "The API v8 module endpoints allow reading any record of any core module (GET /Api/V8/module/{moduleName} and /Api/V8/module/{moduleName}/{id}), with filtering and field selection."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/admin/administration-panel/roles-and-security-groups/",
+          "quote": "Roles are used to define access rights to modules and determine what a user can do with a record once they have access to it."
+        },
+        {
+          "url": "https://docs.suitecrm.com/admin/administration-panel/roles-and-security-groups/",
+          "quote": "Use the Delete, Edit, Export, Import, List, Mass Update and View columns to determine available record functions for users"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/salesagility/SuiteCRM/security/policy",
+          "quote": "To report a security issue, please use the GitHub Security Advisory \"Report a Vulnerability\" tab."
+        },
+        {
+          "url": "https://docs.suitecrm.com/community/security-policy/",
+          "quote": "If you are unable to use GitHub, you may email your report to the Security Team at security@suitecrm.com as a last resort."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://store.suitecrm.com/docs/webhook-integration",
+          "quote": "Webhooks allow communication with third-party applications by sending instant web notifications every time an event occurs in your SuiteCRM."
+        },
+        {
+          "url": "https://store.suitecrm.com/addons/webhook-integration/pricing",
+          "quote": "Webhook Integration Plans ... One Time Cost $899 One-time ... Licensed for one production instance and unlimited test and dev instances."
+        }
+      ],
+      "note": "The core self-hosted product has no built-in webhooks or event subscriptions (the 8.x admin configuration documents list none); outbound webhooks require a paid third-party add-on or custom developer logic hooks."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://community.suitecrm.com/t/mcp-integration/99298",
+          "quote": "Hi, many other CRM has added the integration to MCP ... I think it would be a great idea to integrate suitecrm with MCP too ... I need an MCP server for SuiteCRM, so, I’m just going to build one."
+        }
+      ],
+      "note": "MCP integration appears only as an open suggestion in the vendor's community forum; no official MCP server was found in the vendor's documentation, website or GitHub organisations (SalesAgility/SuiteCRM) — only community/third-party servers exist, which do not count."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/api/developer-setup-guide/configure-authentication/",
+          "quote": "The Password Grant allows an application to log in on behalf of a specific user using their CRM username and password."
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/api/developer-setup-guide/configure-authentication/",
+          "quote": "To use the token, include it in the header of all subsequent API calls: Authorization: Bearer <your_access_token>"
+        }
+      ],
+      "note": "API access uses OAuth2 clients and bearer tokens managed under Admin > OAuth2 Clients and Tokens, but no configurable OAuth scopes or per-token permissions are documented; tokens act with the full rights of the associated user or client."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/views/",
+          "quote": "View Change Log: Displays a log of changes made to any audited fields on the record, allowing you to track what was changed, by whom, and when."
+        }
+      ],
+      "note": "The core change log records field changes with user and timestamp, but no documentation was found stating whether actions taken through the API are recorded there or attributed to a token/app; the vendor's paid Advanced Audit Log add-on explicitly logs API updates, which suggests core does not attribute them."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/join-the-project/always-open-source/",
+          "quote": "SuiteCRM will always be open source. Every line of code is free to acquire."
+        },
+        {
+          "url": "https://suitecrm.com/join-the-project/always-open-source/",
+          "quote": "Full control over how you need to use your CRM (no user limit for example)"
+        }
+      ],
+      "note": "The self-hosted edition is free to download with no user limit and no time limit, so a team of 3 or more can use it indefinitely."
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC364788",
+          "quote": "SALESAGILITY LIMITED ... Registered office address C/O The Prg Partnership Solicitors, 12a Bridgewater Place, Erskine, PA8 7AA ... Company type Private limited Company"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064",
+          "quote": "SUITECRM LTD ... Registered office address 73 Stirling Business Centre, Wellgreen Place, Stirling, Scotland, FK8 2DZ"
+        }
+      ],
+      "note": "SalesAgility Ltd (company number SC364788, the SC prefix denoting Scotland) is registered in Erskine, Scotland, UK; since 2025 the business operates as SuiteCRM Ltd (SC824064), registered in Stirling, Scotland. Both are in the United Kingdom (GB)."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC364788/persons-with-significant-control",
+          "quote": "Mr Greg Soper Active ... Nature of control Ownership of shares – More than 50% but less than 75% ... Mrs Eleanor Ann Logan Active ... Ownership of shares – More than 25% but not more than 50%"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "Mr Matthew Lorimer Active ... Nature of control Ownership of shares – More than 50% but less than 75% ... Ownership of voting rights - More than 50% but less than 75%"
+        },
+        {
+          "url": "https://suitecrm.com/new-era-for-suitecrm/",
+          "quote": "the existing team will continue to manage and support the SuiteCRM application as SuiteCRM Ltd"
+        }
+      ],
+      "note": "The persons with significant control of both SalesAgility Ltd and SuiteCRM Ltd are individual people (founders/staff), not companies, so no other company controls the vendor; SalesAgility ceased trading in 2025 and the team continues as SuiteCRM Ltd."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/salesagility/SuiteCRM/blob/master/LICENSE.txt",
+          "quote": "SuiteCRM/SuiteCRM is licensed under the GNU Affero General Public License v3.0 ... GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        },
+        {
+          "url": "https://docs.suitecrm.com/admin/licensing/",
+          "quote": "SuiteCRM is released under AGPL version 3."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "offering": "folk--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:15:09.940Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "If You are established in the European Union or if You process Personal Data of Third Parties established in the European Union or governed by European Union law, You must accept Our data protection addendum."
+        },
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "This is a non-exhaustive overview. For detailed contractual commitments, please refer to our Data Processing Agreement (DPA)."
+        }
+      ],
+      "note": "A DPA exists and EU customers must accept it, but no public DPA document page was found; the full DPA and its subprocessor appendix are provided on request via security@folk.app."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "The recipients of Personal Data are the following: | Processor | Type of data | Reason | Region | Can opt out | AWS | PII, Contact data | Hosting (servers / databases / storage) | EU | No"
+        }
+      ],
+      "note": "Public table in the privacy policy names each subprocessor with type of data, purpose and region (AWS, OpenAI, Stripe, Intercom, etc.)."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "folk's platform servers are located in Ireland, within the European Union, as specified in Article 9 of our Data Processing Agreement."
+        },
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "Personal Data are hosted by Amazon Web Services inside Aurora database that is fully-secured and not accessible outside our servers. Our AWS services are located in Ireland."
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "We, Folk Inc., a Delaware corporation, whose registered office is located at 1209 North Orange Street, Wilmington, Delaware 19801, is the Data Controller, within the meaning of the GDPR, of Your personal data"
+        }
+      ],
+      "note": "The vendor's own legal page designates a US (Delaware) corporation as the contracting/data-controller entity; the terms of use do not name any EU/EEA entity as contracting party (a French FOLK SASU, RCS Paris, exists in the company register as the operating company)."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "Under no circumstances do We (i) sell Your Personal Data and (ii) use Your Personal Data to train AI models."
+        },
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "We never sell your personal data, and we never use customer data to train AI models."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007388-export-data",
+          "quote": "We currently don't allow exporting from the whole workspace, so this will need to be done group by group if you have data to export across multiple groups."
+        },
+        {
+          "url": "https://help.folk.app/en/articles/5007388-export-data",
+          "quote": "The export will include 2 files: contacts & notes. ... What's excluded? Interactions Tasks Contact custom field Strongest connection People in the company view"
+        }
+      ],
+      "note": "Self-service CSV export exists but is per-group only and excludes interactions, tasks and custom fields."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007388-export-data",
+          "quote": "When in a group, you can export all the data from this group and import it into an external tool if needed."
+        },
+        {
+          "url": "https://help.folk.app/en/articles/14624147-export-view-as-csv-for-blocked-accounts",
+          "quote": "In order to export the data from views from a blocked trial account, please expand the group. Then click on the three dots (...) and click on \"Export view as CSV\"."
+        }
+      ],
+      "note": "CSV export is documented without any plan restriction and is even available on blocked trial accounts."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "Your account and the Users' account will be deleted within one week of the deletion request. ... from Our databases within 7 days after the deletion request date; from Our database backups within 730 days after the deletion request date; from Our application logs within a maximum of 930 days after the deletion request date."
+        },
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "Data is systematically deleted after 60 days of inactivity. ... we have a retention period of 30 days, meaning we keep backups for 30 days. After this 60+30 days period, data is permanently deleted and cannot be restored."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "All intellectual property rights related to the Services, including but not limited to the Website, the documentation, trademarks, texts, graphics and images, belong without any limitation to Us."
+        }
+      ],
+      "note": "No open-source repository or OSI licence for the core product was found; the product is proprietary."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "When you sign up on folk, we automatically activate a 2-week free trial on your workspace, so that you can fully test folk for free with all the premium features."
+        }
+      ],
+      "note": "Only the vendor's cloud service is offered; no self-hosted edition or download option exists on folk.app."
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "In order to access and use the Services, You must create an Account using (but not limited to) Gmail, Outlook or iCloud."
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Google or email | Google or email | Google or email (login method row in the Standard / Premium / Enterprise comparison table)"
+        }
+      ],
+      "note": "Login is via Google/Microsoft/iCloud OAuth or email on every plan including Enterprise; no SAML or OIDC SSO was found."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "Each authorized team member authenticates using individual credentials, with multi-factor authentication enforced and password rotation every 90 days."
+        }
+      ],
+      "note": "The only MFA mention found concerns folk's own internal staff; no customer-facing 2FA or admin MFA enforcement for workspace users was documented."
+    },
+    "sec.audit_log": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No admin audit log of user/admin actions was found in the help center, developer docs or pricing pages."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.folk.app/",
+          "quote": "All systems Operational ... Uptime Last 90 days ... Folk main website 99.993% ... Folk web application 99.996%"
+        }
+      ],
+      "note": "Public status page with current status, 90-day uptime history and a status update (incident) history."
+    },
+    "res.restore": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/9527000-data-deletion-policy",
+          "quote": "Once the deletion process is initiated, recovery of the workspace or its data will not be possible."
+        }
+      ],
+      "note": "No self-service restore or trash; server-side backups are kept 30 days (terms of use) but are not customer-accessible."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "In accordance with Article 5 of our DPA, folk will notify the affected customer without undue delay after becoming aware of a personal data breach, by sending an email to the customer's Data Protection Officer (DPO)."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developer.folk.app/api-reference/overview.md",
+          "quote": "folk exposes a REST API that is organized around predictable resource-oriented URLs, accepts and returns JSON-encoded payloads, and uses standard HTTP response codes, authentication, and verbs."
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Premium ... All in Standard, plus: ... API access & 5,000+ integrations"
+        }
+      ],
+      "note": "Documented read/write REST API, but API access is listed only from the Premium plan upward, not on the cheapest paid plan."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Standard $24per user/month ... Premium $48per user/month ... Enterprise $80per user/month Starting price, annual billing only"
+        }
+      ]
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pappers.fr/entreprise/folk-882701774",
+          "quote": "FOLK à PARIS (75010) ... 31 RUE DES VINAIGRIERS, 75010 PARIS ... R.C.S. PARIS"
+        },
+        {
+          "url": "https://www.eu-startups.com/2021/09/paris-based-saas-startup-folk-raises-e2-8-million-to-reinvent-and-replace-crms/",
+          "quote": "Paris-based SaaS startup folk raises €2.8 million in seed funding in a round led by Accel and 35 angel investors."
+        }
+      ],
+      "note": "Vendor is headquartered in Paris, France, and is an independent venture-backed company with no US parent; note its privacy policy names a US-incorporated entity (Folk Inc., Delaware registered office) while operational HQ is Paris."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/11666479-folk-api",
+          "quote": "The API covers the core objects in your CRM, so you can build integrations around: People Companies Deals Custom objects Groups Notes Tasks Interactions Webhooks"
+        }
+      ],
+      "note": "API read access covers all core objects, but API access requires the Premium plan or above."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/10063725-workspace-roles-permissions",
+          "quote": "At the workspace level, you'll be able to set up roles with different permissions for each members of your workspace."
+        }
+      ],
+      "note": "Configurable workspace roles and group-level permissions exist; advanced roles are a Premium feature (on Standard all members are Admin), group-level permissions are Enterprise."
+    },
+    "sec.certification": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "folk has completed its SOC 2 Type 1 audit and is pursuing SOC 2 Type 2. A Letter of Attestation is available to customers upon request, and the full SOC 2 report can be shared under NDA."
+        }
+      ],
+      "note": "Only SOC 2 Type 1 (not Type II) and no ISO 27001 certificate is claimed; Type 2 is still in progress."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "We accept vulnerability reports via security@folk.app. Reports may be submitted anonymously."
+        },
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "This policy applies to the following systems and services: *.folk.app, folk.app."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "We provide the Services without warranty, whether implied or express. You understand that the Services are provided on an \"as is\" and \"as available\" basis."
+        }
+      ],
+      "note": "Terms disclaim any availability warranty and no uptime SLA was found on the site, terms or status page."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developer.folk.app/webhooks/about.md",
+          "quote": "When you create a webhook, you specify a URL and subscribe to events that occur on folk. When an event that your webhook is subscribed to occurs, folk will send an HTTP request with data about the event to the URL that you specified."
+        },
+        {
+          "url": "https://developer.folk.app/webhooks/events-and-payloads.md",
+          "quote": "You can create webhooks that subscribe to the events listed on this page. ... Only receive notifications when a person is added to a specific group. ... when a deal from a specific group is updated."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developer.folk.app/mcp/overview.md",
+          "quote": "folk MCP is our hosted server that gives AI tools secure access to your folk workspace."
+        },
+        {
+          "url": "https://developer.folk.app/mcp/connect.md",
+          "quote": "claude mcp add --transport http folk https://mcp.folk.app/mcp"
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/11666479-folk-api",
+          "quote": "You can generate a key from your workspace under Settings > API. Treat this key as a secret — anyone with it has programmatic access to your workspace data."
+        },
+        {
+          "url": "https://developer.folk.app/api-reference/authentication.md",
+          "quote": "folk's API uses API keys to authenticate requests. ... Authorization: Bearer <your-api-key>"
+        }
+      ],
+      "note": "API keys are bearer tokens with full workspace access; no configurable OAuth scopes or narrower token permissions were documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No audit log documentation was found, so it cannot be determined whether API actions are recorded or attributed to a token."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Every plan starts with a 14-day free trial. No credit card needed."
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "At the end of the 2-week trial, if you don't upgrade, we'll block your account."
+        }
+      ],
+      "note": "Only a time-limited 14-day trial exists; there is no free plan for a small team."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/6600241-folk-special-discounts",
+          "quote": "Learn about our special offers for students, NGOs and startups"
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Standard $24per user/month Billed yearlyBilled monthly ... Enterprise $80per user/month Starting price, annual billing only"
+        }
+      ],
+      "note": "Monthly billing is offered on Standard and Premium, but the Enterprise plan is annual billing only."
+    },
+    "info.hq_country": {
+      "value": "FR",
+      "evidence": [
+        {
+          "url": "https://www.pappers.fr/entreprise/folk-882701774",
+          "quote": "FOLK à PARIS (75010) ... 31 RUE DES VINAIGRIERS, 75010 PARIS ... R.C.S. PARIS"
+        },
+        {
+          "url": "https://www.eu-startups.com/2021/09/paris-based-saas-startup-folk-raises-e2-8-million-to-reinvent-and-replace-crms/",
+          "quote": "Paris-based SaaS startup folk raises €2.8 million to reinvent and replace CRMs"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.eu-startups.com/2021/09/paris-based-saas-startup-folk-raises-e2-8-million-to-reinvent-and-replace-crms/",
+          "quote": "folk, the extended relationships manager (xRM) for centralising, organising and activating contacts, today announced it has raised €2.8 million in seed funding in a round led by Accel and 35 angel investors."
+        }
+      ],
+      "note": "folk is an independent, venture-backed startup (seed led by Accel plus angels); no acquisition or controlling parent company was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "Our platform is hosted on Amazon Web Services (AWS), with platform servers located in Ireland (EU)."
+        }
+      ],
+      "note": "Customer content is stored on AWS in Ireland (EU); some subprocessors process data in the USA, but storage region is EU."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "All intellectual property rights related to the Services, including but not limited to the Website, the documentation, trademarks, texts, graphics and images, belong without any limitation to Us."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 24,
+        "currency": "USD",
+        "plan": "Standard"
+      },
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Standard $24per user/month Billed yearlyBilled monthly"
+        }
+      ],
+      "note": "Cheapest paid plan is Standard at $24 per user/month billed yearly; the pricing page shows USD, not EUR."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "In order to access and use the Services, You must create an Account using (but not limited to) Gmail, Outlook or iCloud."
+        }
+      ],
+      "note": "No SAML/OIDC SSO exists on any plan, so there is no plan price for SSO."
+    }
+  }
+}

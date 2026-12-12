@@ -1,0 +1,285 @@
+{
+  "offering": "twenty--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:37:26Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/twenty-config/config-variables.ts",
+          "quote": "description: 'Enable or disable telemetry logging', ... TELEMETRY_ENABLED = true;"
+        },
+        {
+          "url": "https://twenty.com/privacy-policy",
+          "quote": "Telemetry is optional and can be disabled by you at any time"
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data",
+          "quote": "Export your workspace data to CSV for backups, reporting, or migration."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide",
+          "quote": "Always back up your database before starting the upgrade process by running: docker exec -it {db_container_name_or_id} pg_dumpall -U {postgres_user} > databases_backup.sql"
+        }
+      ],
+      "note": "Operators can dump the full database in SQL, while CSV exports follow the current object view."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "Certain files are licensed under a commercial license."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/how-tos/billing-faq",
+          "quote": "Premium features are only available on the Organization plans (Cloud or Self-Hosted), for example row-level permissions, SSO and audit logs."
+        }
+      ],
+      "note": "Twenty uses an open-core model with commercial Enterprise files."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration",
+          "quote": "Works with most enterprise identity providers OIDC (OpenID Connect)"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration",
+          "quote": "Organization plan (cloud and self-hosted workspaces)"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans",
+          "quote": "Organization (Self-Hosted) For teams who need premium features while self-hosting:"
+        }
+      ],
+      "note": "Organization is the lowest paid self-hosted plan and includes SSO."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-front/src/modules/settings/security/components/TwoFactorAuthenticationSwitch.tsx",
+          "quote": "Enforce two-step verification for every user login."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans",
+          "quote": "Check what each workspace member has been doing"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/event-logs/emit/events/workspace-event/auth-session/auth-session.ts",
+          "quote": "action: z.enum(['user_signed_in', 'user_signed_out', 'session_revoked']),"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/event-logs/emit/events/workspace-event/server-admin/server-admin-access-changed.ts",
+          "quote": "export const SERVER_ADMIN_ACCESS_CHANGED_EVENT =\n  'ServerAdminAccessChanged' as const;"
+        }
+      ],
+      "note": "Organization includes audit logs on the first paid self-hosted tier."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/docker-compose",
+          "quote": "Create a Database Backup"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/docker-compose",
+          "quote": "Restore the database: docker exec -i twenty-db-1 psql -U postgres default < backup_20240115.sql"
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/twentyhq/twenty/releases/tag/twenty/v2.70.0",
+          "quote": "twenty-pr released this 07 Dec 16:28"
+        },
+        {
+          "url": "https://github.com/twentyhq/twenty/security/advisories/GHSA-v93q-4jcx-7p9m",
+          "quote": "Fixed in 2.22.0, which enforces field read permission on the filter path"
+        }
+      ],
+      "note": "Twenty released v2.70.0 on 7 December 2026 and published a security fix in v2.22.0."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "API access is included on every plan, Cloud and self-hosted."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "Reading and writing records (Core API) requires object permissions on the objects you touch."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Self-hosting the open source core is free."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "from $50k /year Everything in Organization, plus"
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Talk to sales"
+        }
+      ],
+      "note": "The self-hosting price table lists only a starting price for Enterprise and directs customers to sales."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api.md",
+          "quote": "CRUD on records: People, Companies, Opportunities, your custom objects. Query, filter, traverse relations."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api.md",
+          "quote": "Both are available as REST and GraphQL."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/overview",
+          "quote": "Self-hosted instances include custom roles on every plan."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/overview",
+          "quote": "Control who can view, edit, or delete records"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/twentyhq/twenty/security/policy",
+          "quote": "Contact the team at security@twenty.com"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/webhooks",
+          "quote": "Twenty sends an HTTP POST to your URL whenever a record is created, updated, or deleted. All object types are covered, including custom objects."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/ai/capabilities/mcp",
+          "quote": "Twenty exposes an MCP server so that AI assistants"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/ai/capabilities/mcp",
+          "quote": "For self-hosted instances, replace {your-workspace-url} with your server URL."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "Only roles with Assignable to API Keys enabled can be selected."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions.md",
+          "quote": "The API key will now inherit all permissions defined by that role."
+        }
+      ],
+      "note": "Admins can configure a dedicated role for an API key."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "Track which actions were performed by which integration or agent"
+        }
+      ],
+      "note": "Twenty describes integration tracking but does not specify whether audit log entries identify the API key or app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans.md",
+          "quote": "Host Twenty on your own infrastructure at no cost:"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans.md",
+          "quote": "All Pro CRM features, plus custom roles"
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Seats limit Unlimited Unlimited Unlimited"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://lei.bloomberg.com/leis/view/254900QVC9ZTNOJWU741",
+          "quote": "Headquarters Address (English) c/o National Registered Agents, Inc. 1209 Orange Street Wilmington, Delaware (US-DE), 19801 UNITED STATES"
+        },
+        {
+          "url": "https://www.ycombinator.com/companies/twenty",
+          "quote": "Location: Paris, France"
+        }
+      ],
+      "note": "Twenty.com PBC lists its registered agent in Delaware as its headquarters, while Y Combinator lists the team in Paris."
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://lei.bloomberg.com/leis/view/254900QVC9ZTNOJWU741",
+          "quote": "Ultimate Parent Parent Information Not Provided"
+        }
+      ],
+      "note": "The company record names no ultimate parent and does not establish independent ownership."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3)"
+        }
+      ],
+      "note": "The core uses AGPLv3 with an additional permission for applications."
+    }
+  }
+}

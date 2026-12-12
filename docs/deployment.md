@@ -1,85 +1,25 @@
 # Deployment
 
-## Cloudflare Workers Static Assets
+Production: https://tech-autonomy.eu on Cloudflare Workers with static assets (`wrangler.jsonc`).
 
-The app is structured for Cloudflare Workers Static Assets.
+- Eleventy builds the site to `_site/`, including `_redirects` (v1 URLs to v2 pages) and `_headers` (CORS for `/api/*`).
+- The Worker `worker/index.mjs` answers `/mcp` (MCP server, `run_worker_first`) and hands every other request to the assets binding `ASSETS`. Missing pages use `/404.html`.
 
-Production domain:
-
-```text
-https://tech-autonomy.eu
-```
-
-Build output:
-
-```text
-_site/
-```
-
-Deployment config:
-
-```text
-wrangler.jsonc
-```
-
-The Worker assets config points Cloudflare at the Eleventy output directory and uses the generated `/404.html` page for missing routes.
-
-## Deployment Script
-
-Deploy from a local checkout with:
+## Deploy
 
 ```sh
-./scripts/deploy-cloudflare.sh
-```
-
-The script follows the same pattern as the personal website deployment script: it loads `.nvmrc` through nvm when available, then delegates to `npm run deploy`.
-
-`npm run deploy` installs dependencies from the committed pnpm lockfile, builds the production site with `SITE_URL=https://tech-autonomy.eu`, and runs `wrangler deploy`.
-
-Wrangler arguments can be passed through:
-
-```sh
+./scripts/deploy-cloudflare.sh            # or: pnpm deploy
 ./scripts/deploy-cloudflare.sh --dry-run
 ```
 
-## Build Command
+`pnpm deploy` installs from the lockfile, runs `pnpm build:worker` (= `pnpm check`: validation, build with `SITE_URL=https://tech-autonomy.eu`, tests, link check) and then `wrangler deploy`. Wrangler needs a Cloudflare API token with Workers edit rights (`CLOUDFLARE_API_TOKEN`); store only a reference to it, never the value.
 
-Use this command in the deployment environment:
+## Environment
 
-```sh
-pnpm build:worker
-```
+- Node.js 22+, pnpm 10.34.4 via Corepack. `.npmrc` disables install scripts; review a dependency before changing that.
+- `SITE_URL` sets canonical URLs, the sitemap and `robots.txt`. No runtime variables.
 
-This runs data validation and then builds the static site. The command does not deploy anything and does not call the Wrangler CLI.
+## After the v2 launch
 
-## Output Directory
-
-Use this output directory:
-
-```text
-_site
-```
-
-## Required Environment
-
-- Node.js 22 or newer
-- pnpm 10.34.4, activated by Corepack or another pinned pnpm install
-- Cloudflare Wrangler, installed from this repo's dev dependencies
-
-Production builds should set:
-
-```sh
-SITE_URL=https://tech-autonomy.eu
-```
-
-`SITE_URL` is used for canonical URLs, Open Graph URLs, `robots.txt`, and `sitemap.xml`. No runtime environment variables are required after the static site is built.
-
-## Dependency Install
-
-Install dependencies with the committed pnpm lockfile:
-
-```sh
-pnpm install --frozen-lockfile
-```
-
-The repository pins pnpm in `package.json` and keeps install lifecycle scripts disabled in `.npmrc` to reduce package-manager supply-chain exposure. If a future dependency truly requires an install script, review it before changing that setting.
+- Turn off Cloudflare's managed `robots.txt`, so the site's own `robots.txt` applies (allows search and AI answer bots, blocks AI training crawlers).
+- Check the redirects for the most visited v1 URLs.

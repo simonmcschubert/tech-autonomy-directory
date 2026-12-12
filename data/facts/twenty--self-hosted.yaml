@@ -1,0 +1,1045 @@
+offering: twenty--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-12-crm-sger
+checked_at: '2026-12-12'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-5
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-5
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: >-
+          https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/twenty-config/config-variables.ts
+        quote: 'description: ''Enable or disable telemetry logging'''
+        found_via: plain
+        page_sha256: 579498900ecf75ffed5de4d81ea170d4a856ca928bd9ad19222afe48f7b022dd
+        vendor: claude
+      - url: >-
+          https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/twenty-config/config-variables.ts
+        quote: TELEMETRY_ENABLED = true;
+        found_via: plain
+        page_sha256: 579498900ecf75ffed5de4d81ea170d4a856ca928bd9ad19222afe48f7b022dd
+        vendor: claude
+      - url: https://docs.twenty.com/developers/self-host/capabilities/setup
+        quote: Each variable is documented with descriptions in your admin panel
+        found_via: plain
+        page_sha256: 5e7d005979f662306f0eb290240e4afa822f3574fb7edc4d9dd698fe500dcb16
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261019201148/https://docs.twenty.com/developers/self-host/capabilities/setup
+      - url: >-
+          https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/twenty-config/config-variables.ts
+        quote: 'description: ''Enable or disable telemetry logging'', ... TELEMETRY_ENABLED = true;'
+        found_via: plain
+        page_sha256: 579498900ecf75ffed5de4d81ea170d4a856ca928bd9ad19222afe48f7b022dd
+        vendor: openai
+      - url: https://twenty.com/privacy-policy
+        quote: Telemetry is optional and can be disabled by you at any time
+        found_via: plain
+        page_sha256: bbb41c6c86b8d5cd2e88405abefe662c141a2ddf5e31dd7e03f359385283b034
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261129045805/https://twenty.com/privacy-policy
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data
+        quote: Export your workspace data to CSV for backups, reporting, or migration.
+        found_via: plain
+        page_sha256: 4dbb6cc8a473660f3e2d49c1929be06081d9e1d7293dfb9001bd4a819a3bff8a
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260810204505/https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data
+      - url: https://docs.twenty.com/user-guide/data-migration/how-tos/export-faq
+        quote: Exported files in the UI are in CSV format, and all API requests can be saved in JSON format.
+        found_via: plain
+        page_sha256: 30c30a9fa17fd443a204e5ea65efa87c9e3daaaac43533a0a74120860becbfe8
+        vendor: claude
+      - url: https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+        quote: Regular backups protect your CRM data from loss.
+        found_via: plain
+        page_sha256: 8f3a8045bc254692dc679bff6f36014397f55956cff2e5c299f823a2aa1c77b3
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261107173158/https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+      - url: https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide
+        quote: >-
+          Always back up your database before starting the upgrade process by running: docker exec -it
+          {db_container_name_or_id} pg_dumpall -U {postgres_user} > databases_backup.sql
+        found_via: plain
+        page_sha256: 3856a43a4aef805864b88d812a4a77b76a820d09aabdb9709f55be1d59bbc759
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261019102317/https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide
+      - url: https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data
+        quote: Custom objects — any object you've created
+        found_via: plain
+        page_sha256: 4dbb6cc8a473660f3e2d49c1929be06081d9e1d7293dfb9001bd4a819a3bff8a
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20260810204505/https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data
+      - url: https://twenty.com/pricing
+        quote: CSV import & export Yes Yes Yes
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+        quote: This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3)
+        found_via: plain
+        page_sha256: bdbd4647d5932a63dbfb2be3f87d91432ac45b57d9f685c381772d5749cb8162
+        vendor: claude
+        archive_url: https://web.archive.org/web/20260820150551/https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+      - url: https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+        quote: Certain files are licensed under a commercial license.
+        found_via: plain
+        page_sha256: bdbd4647d5932a63dbfb2be3f87d91432ac45b57d9f685c381772d5749cb8162
+        vendor: claude
+        archive_url: https://web.archive.org/web/20260820150551/https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+      - url: https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans
+        quote: Premium features are only available on the Organization plans (Cloud or Self-Hosted)
+        found_via: plain
+        page_sha256: 7d11a49ba5e9c9436cf0f6579bddc2b3858672999454e02c813c404f45e5b86e
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260826042632/https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans
+      - url: https://docs.twenty.com/user-guide/billing/how-tos/billing-faq
+        quote: >-
+          Premium features are only available on the Organization plans (Cloud or Self-Hosted), for example row-level
+          permissions, SSO and audit logs.
+        found_via: plain
+        page_sha256: 34d23877be6aa337ee6d1282c293239a4cf20a7a7e42905a27d5528036a90fbf
+        vendor: openai
+        archive_url: https://web.archive.org/web/20260618051716/https://docs.twenty.com/user-guide/billing/how-tos/billing-faq
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration
+        quote: Organization plan (cloud and self-hosted workspaces)
+        found_via: plain
+        page_sha256: 1ff0f699fb295f03871b72f579e7f0307cb8119d5a0bb726992c2a6bcb086d50
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260808131515/https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration
+        quote: Twenty supports SSO with any identity provider that speaks
+        found_via: plain
+        page_sha256: 1ff0f699fb295f03871b72f579e7f0307cb8119d5a0bb726992c2a6bcb086d50
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260808131515/https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration
+      - url: https://docs.twenty.com/user-guide/billing/how-tos/billing-faq
+        quote: >-
+          If you want to self-host and need the Premium features (SSO, row-level permissions and more), you can choose
+          the paid Organization (Self-Hosted) license.
+        found_via: plain
+        page_sha256: 34d23877be6aa337ee6d1282c293239a4cf20a7a7e42905a27d5528036a90fbf
+        vendor: claude
+        archive_url: https://web.archive.org/web/20260618051716/https://docs.twenty.com/user-guide/billing/how-tos/billing-faq
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration
+        quote: Works with most enterprise identity providers OIDC (OpenID Connect)
+        found_via: plain
+        page_sha256: 1ff0f699fb295f03871b72f579e7f0307cb8119d5a0bb726992c2a6bcb086d50
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20260808131515/https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration
+      - url: https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans
+        quote: 'Organization (Self-Hosted) For teams who need premium features while self-hosting:'
+        found_via: plain
+        page_sha256: 7d11a49ba5e9c9436cf0f6579bddc2b3858672999454e02c813c404f45e5b86e
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20260826042632/https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/settings/capabilities/member-management
+        quote: If the workspace enforces two-factor authentication, they are asked to set up a new authenticator right away.
+        found_via: plain
+        page_sha256: 4493b74891aeffad2a770f0c47a557ab32c68c3ff263d9cb250427e7ec5b4bf6
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260913093711/https://docs.twenty.com/user-guide/settings/capabilities/member-management
+      - url: >-
+          https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-front/src/modules/settings/security/components/TwoFactorAuthenticationSwitch.tsx
+        quote: Enforce two-step verification for every user login.
+        found_via: rendered
+        page_sha256: 66eb2e4005b8a56704e9427b2eb2b7f385a7ded35422084950995b09059be878
+        vendor: openai
+      - url: https://twenty.com/pricing
+        quote: Two-factor authentication Yes Yes Yes
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans
+        quote: Check what each workspace member has been doing
+        found_via: plain
+        page_sha256: 7d11a49ba5e9c9436cf0f6579bddc2b3858672999454e02c813c404f45e5b86e
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260826042632/https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans
+      - url: https://docs.twenty.com/user-guide/legal/how-tos/legal-faq
+        quote: Audit logs are available on the Organization plan and above.
+        found_via: plain
+        page_sha256: 8d9fce696a158bd8b76b43ebcff6da7de9106a2b96579168906ea391e50ef805
+        vendor: claude
+        archive_url: https://web.archive.org/web/20260810204234/https://docs.twenty.com/user-guide/legal/how-tos/legal-faq
+      - url: >-
+          https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/event-logs/emit/events/workspace-event/auth-session/auth-session.ts
+        quote: 'action: z.enum([''user_signed_in'', ''user_signed_out'', ''session_revoked'']),'
+        found_via: plain
+        page_sha256: 37099619f8be18bfc6a53475b037794df4e5e1e1e44cf7cf745325b17f3cd6d1
+        vendor: openai
+      - url: >-
+          https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/event-logs/emit/events/workspace-event/server-admin/server-admin-access-changed.ts
+        quote: |-
+          export const SERVER_ADMIN_ACCESS_CHANGED_EVENT =
+            'ServerAdminAccessChanged' as const;
+        found_via: plain
+        page_sha256: 09a11c3c0a56911d71391ac12b17dd49571821651b64dbbfe249be45ddd05fdc
+        vendor: openai
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/layout/how-tos/records-faq
+        quote: Deleted records are kept for 14 days by default before they are permanently removed.
+        found_via: plain
+        page_sha256: dae3b198ccad96df8d00b8cc42e6b647c04394d51de71d658c7b5e69e1f70ee1
+        vendor: claude
+      - url: https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+        quote: Regular backups protect your CRM data from loss.
+        found_via: plain
+        page_sha256: 8f3a8045bc254692dc679bff6f36014397f55956cff2e5c299f823a2aa1c77b3
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261107173158/https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+      - url: https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+        quote: Create a Database Backup
+        found_via: plain
+        page_sha256: 8f3a8045bc254692dc679bff6f36014397f55956cff2e5c299f823a2aa1c77b3
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261107173158/https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+      - url: https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+        quote: 'Restore the database: docker exec -i twenty-db-1 psql -U postgres default < backup_20240115.sql'
+        found_via: plain
+        page_sha256: 8f3a8045bc254692dc679bff6f36014397f55956cff2e5c299f823a2aa1c77b3
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261107173158/https://docs.twenty.com/developers/self-host/capabilities/docker-compose
+      - url: https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide
+        quote: 'Always back up your database before starting the upgrade process by running:'
+        found_via: plain
+        page_sha256: 3856a43a4aef805864b88d812a4a77b76a820d09aabdb9709f55be1d59bbc759
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261019102317/https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide
+      - url: https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide
+        quote: 'To restore from backup:'
+        found_via: plain
+        page_sha256: 3856a43a4aef805864b88d812a4a77b76a820d09aabdb9709f55be1d59bbc759
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261019102317/https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide
+      - url: https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data
+        quote: Regular backups — keep copies of your data
+        found_via: plain
+        page_sha256: 4dbb6cc8a473660f3e2d49c1929be06081d9e1d7293dfb9001bd4a819a3bff8a
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20260810204505/https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/twentyhq/twenty/releases/tag/twenty/v2.70.0
+        quote: twenty-pr released this 07 Dec 16:28
+        found_via: plain
+        page_sha256: 93924ecc454a883c15a2ce062849056e32ce9f0260552ba5ffb2f5fc0ff8ddba
+        vendor: claude
+      - url: https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq
+        quote: published GHSA-m4vm-35cw-44rq Oct 22, 2026
+        found_via: plain
+        page_sha256: 019da94c3d8a6e368a623837078f095657b054f8902386f521eb10ad308ce3af
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261210133722/https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq
+      - url: https://docs.twenty.com/developers/self-host/capabilities/security
+        quote: When a release includes a security fix, upgrade as soon as its advisory says to
+        found_via: plain
+        page_sha256: b2314bbd19ce31a3ed90f44b3e1ea3626f753cd8f5faf9ce48f1b31c3a42bc7a
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261107173212/https://docs.twenty.com/developers/self-host/capabilities/security
+      - url: https://github.com/twentyhq/twenty/security/advisories/GHSA-v93q-4jcx-7p9m
+        quote: Fixed in 2.22.0, which enforces field read permission on the filter path
+        found_via: plain
+        page_sha256: 741f9f0e6bb15e3b0c7fb2aab9b25fe4ba8f33ccb5024ef20d15b5cc23889b60
+        vendor: openai
+      - url: https://github.com/twentyhq/twenty/releases
+        quote: twenty-pr released this 07 Dec 16:28 twenty/v2.70.0
+        found_via: plain
+        page_sha256: 2533cab477f23fcc3a68e501cfcbfbc22bc11c33e1a83f8869808c432fdc0f86
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261122041636/https://github.com/twentyhq/twenty/releases
+      - url: https://github.com/twentyhq/twenty/security/advisories
+        quote: GHSA-qf3h-pmgc-fcw6 published Oct 22, 2026 by charlesBochet
+        found_via: plain
+        page_sha256: 218adec17fa6e5e61761346cd6b2bdf013ea9af37e1a2c433daf17046653a4f3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261007123547/https://github.com/twentyhq/twenty/security/advisories
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: API access is included on every plan, Cloud and self-hosted.
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: 'CRUD on records: People, Companies, Opportunities, your custom objects.'
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: Reading and writing records (Core API) requires object permissions on the objects you touch.
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: 'Core API — /rest/ and /graphql/ CRUD on records: People, Companies, Opportunities, your custom objects.'
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://twenty.com/pricing
+        quote: REST & GraphQL API Yes Yes Yes
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://twenty.com/pricing
+        quote: Self-hosting the open source core is free.
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+      - url: https://twenty.com/pricing
+        quote: Dedicated scale for large companies.
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+      - url: https://twenty.com/pricing
+        quote: Talk to sales
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+      - url: https://twenty.com/pricing
+        quote: from $50k /year Everything in Organization, plus
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: it immediately gets REST and GraphQL endpoints identical to built-in objects
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: 'CRUD on records: People, Companies, Opportunities, your custom objects.'
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://docs.twenty.com/developers/extend/api.md
+        quote: 'CRUD on records: People, Companies, Opportunities, your custom objects. Query, filter, traverse relations.'
+        found_via: plain
+        page_sha256: 0d684440b9056b4fe069d7b21f6f7830127d325e53869957be5f4c57e3340d1d
+        vendor: openai
+        archive_url: https://web.archive.org/web/20260810201619/https://docs.twenty.com/developers/extend/api.md
+      - url: https://docs.twenty.com/developers/extend/api.md
+        quote: Both are available as REST and GraphQL.
+        found_via: plain
+        page_sha256: 0d684440b9056b4fe069d7b21f6f7830127d325e53869957be5f4c57e3340d1d
+        vendor: openai
+        archive_url: https://web.archive.org/web/20260810201619/https://docs.twenty.com/developers/extend/api.md
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: 'Core API — /rest/ and /graphql/ CRUD on records: People, Companies, Opportunities, your custom objects.'
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: >-
+          Each workspace has its own schema — when you add a custom object (say Invoice), it immediately gets REST and
+          GraphQL endpoints identical to built-in objects like Company or Person.
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+        quote: self-hosted instances include them on every plan
+        found_via: plain
+        page_sha256: 8083c39a7285dc57813873153fae0371291b461ab9d15edca45da0d9181d3dd8
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260807034053/https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+        quote: Control who can view, edit, or delete records and individual fields
+        found_via: plain
+        page_sha256: 8083c39a7285dc57813873153fae0371291b461ab9d15edca45da0d9181d3dd8
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260807034053/https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+      - url: https://docs.twenty.com/user-guide/permissions-access/overview
+        quote: Self-hosted instances include custom roles on every plan.
+        found_via: plain
+        page_sha256: c131058a1882d7c867c6c9d372abd64bd4059a624929e11b2fc7cdae0e6cb96d
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261116150458/https://docs.twenty.com/user-guide/permissions-access/overview
+      - url: https://docs.twenty.com/user-guide/permissions-access/overview
+        quote: Control who can view, edit, or delete records
+        found_via: plain
+        page_sha256: c131058a1882d7c867c6c9d372abd64bd4059a624929e11b2fc7cdae0e6cb96d
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261116150458/https://docs.twenty.com/user-guide/permissions-access/overview
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+        quote: >-
+          Row-level permissions let you restrict which individual records a role can see or edit, based on dynamic
+          criteria.
+        found_via: plain
+        page_sha256: 8083c39a7285dc57813873153fae0371291b461ab9d15edca45da0d9181d3dd8
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20260807034053/https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+        quote: you can go further and configure field-level permissions to control access to specific fields.
+        found_via: plain
+        page_sha256: 8083c39a7285dc57813873153fae0371291b461ab9d15edca45da0d9181d3dd8
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20260807034053/https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/twentyhq/twenty/main/.github/SECURITY.md
+        quote: Contact the team at security@twenty.com.
+        found_via: plain
+        page_sha256: 56a95b1fb455d353738c26b08ee8ec2b452b210f9281efe35e91b5adf229fb5a
+        vendor: claude
+      - url: https://twenty.com/.well-known/security.txt
+        quote: 'Policy: https://github.com/twentyhq/twenty/security/policy'
+        found_via: plain
+        page_sha256: c58777d2dc27dc1a1d6c52a40273ba7d122b9ec99025ef165223b7ba815be258
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261207202418/https://twenty.com/.well-known/security.txt
+      - url: https://github.com/twentyhq/twenty/security/policy
+        quote: Contact the team at security@twenty.com
+        found_via: plain
+        page_sha256: 68aca1fc4b4e69d568aa2a9f1aa999f8e13d023ce086ac8880cac47f31679b48
+        vendor: openai
+        archive_url: https://web.archive.org/web/20260805194436/https://github.com/twentyhq/twenty/security/policy
+      - url: https://twenty.com/.well-known/security.txt
+        quote: >-
+          Contact: https://github.com/twentyhq/twenty/issues/new Contact: security@twenty.com Preferred-Languages: en
+          Canonical: https://twenty.com/.well-known/security.txt Policy:
+          https://github.com/twentyhq/twenty/security/policy
+        found_via: plain
+        page_sha256: c58777d2dc27dc1a1d6c52a40273ba7d122b9ec99025ef165223b7ba815be258
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261207202418/https://twenty.com/.well-known/security.txt
+      - url: https://github.com/twentyhq/twenty/security/advisories
+        quote: View known security vulnerabilities and report new vulnerabilities privately to maintainers.
+        found_via: plain
+        page_sha256: 218adec17fa6e5e61761346cd6b2bdf013ea9af37e1a2c433daf17046653a4f3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261007123547/https://github.com/twentyhq/twenty/security/advisories
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/developers/extend/webhooks
+        quote: >-
+          Twenty sends an HTTP POST to your URL whenever a record is created, updated, or deleted. All object types are
+          covered, including custom objects.
+        found_via: plain
+        page_sha256: afd8d076a245973974417fe8f09e0a965aded919ba8d4b807255a1b9026d494f
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261019094636/https://docs.twenty.com/developers/extend/webhooks
+      - url: https://docs.twenty.com/developers/extend/webhooks
+        quote: Twenty sends an HTTP POST to your URL whenever a record is created, updated, or deleted.
+        found_via: plain
+        page_sha256: afd8d076a245973974417fe8f09e0a965aded919ba8d4b807255a1b9026d494f
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261019094636/https://docs.twenty.com/developers/extend/webhooks
+      - url: https://docs.twenty.com/developers/extend/webhooks
+        quote: All object types are covered, including custom objects.
+        found_via: plain
+        page_sha256: afd8d076a245973974417fe8f09e0a965aded919ba8d4b807255a1b9026d494f
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261019094636/https://docs.twenty.com/developers/extend/webhooks
+      - url: https://twenty.com/pricing
+        quote: Webhooks Yes Yes Yes
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/ai/capabilities/mcp
+        quote: can read and write your CRM data through natural language
+        found_via: plain
+        page_sha256: fb249e4cac346fe5b91b9b52b25090efe8195eb766f7275e5e0bd58db9514fd8
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261123122112/https://docs.twenty.com/user-guide/ai/capabilities/mcp
+      - url: https://docs.twenty.com/user-guide/ai/capabilities/mcp
+        quote: For self-hosted instances, replace
+        found_via: plain
+        page_sha256: fb249e4cac346fe5b91b9b52b25090efe8195eb766f7275e5e0bd58db9514fd8
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261123122112/https://docs.twenty.com/user-guide/ai/capabilities/mcp
+      - url: https://docs.twenty.com/user-guide/ai/capabilities/mcp
+        quote: Twenty exposes an MCP server so that AI assistants
+        found_via: plain
+        page_sha256: fb249e4cac346fe5b91b9b52b25090efe8195eb766f7275e5e0bd58db9514fd8
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261123122112/https://docs.twenty.com/user-guide/ai/capabilities/mcp
+      - url: https://docs.twenty.com/user-guide/ai/capabilities/mcp
+        quote: For self-hosted instances, replace {your-workspace-url} with your server URL.
+        found_via: plain
+        page_sha256: fb249e4cac346fe5b91b9b52b25090efe8195eb766f7275e5e0bd58db9514fd8
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261123122112/https://docs.twenty.com/user-guide/ai/capabilities/mcp
+      - url: https://docs.twenty.com/user-guide/ai/capabilities/mcp
+        quote: >-
+          Twenty exposes an MCP server so that AI assistants — Claude Desktop, Claude Code, Cursor, ChatGPT, and others
+          — can read and write your CRM data through natural language.
+        found_via: plain
+        page_sha256: fb249e4cac346fe5b91b9b52b25090efe8195eb766f7275e5e0bd58db9514fd8
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261123122112/https://docs.twenty.com/user-guide/ai/capabilities/mcp
+      - url: https://twenty.com/pricing
+        quote: MCP server Yes Yes Yes
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/developers/extend/api
+        quote: An API key can do exactly what its role allows — nothing more.
+        found_via: plain
+        page_sha256: 8ff504f88f4653d97c593906367566c2c6ad94e0bed761bba18239ed3ef3bc78
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261019090734/https://docs.twenty.com/developers/extend/api
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+        quote: self-hosted instances include them on every plan
+        found_via: plain
+        page_sha256: 8083c39a7285dc57813873153fae0371291b461ab9d15edca45da0d9181d3dd8
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260807034053/https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+        quote: Only roles with Assignable to API Keys enabled can be selected.
+        found_via: plain
+        page_sha256: 8083c39a7285dc57813873153fae0371291b461ab9d15edca45da0d9181d3dd8
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20260807034053/https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions
+      - url: https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions.md
+        quote: The API key will now inherit all permissions defined by that role.
+        found_via: plain
+        page_sha256: fa0ce3c5d2b05f634a7e11b542a7bcbeb0202520532c00786087644731ab8623
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20260514045019/https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions.md
+      - url: https://docs.twenty.com/developers/extend/oauth
+        quote: Access workspace data according to the role assigned to the application
+        found_via: plain
+        page_sha256: 34e88d21e8537aec0f1fe3436279a9d497bea6d742d84b290bf317597a9c9aeb
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261019095723/https://docs.twenty.com/developers/extend/oauth
+      - url: https://docs.twenty.com/developers/extend/oauth
+        quote: 'Request scopes as a space-separated string: scope=api profile'
+        found_via: plain
+        page_sha256: 34e88d21e8537aec0f1fe3436279a9d497bea6d742d84b290bf317597a9c9aeb
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261019095723/https://docs.twenty.com/developers/extend/oauth
+  ai.api_actions_audited:
+    value: unknown
+    status: no_evidence
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: unknown
+        supported: false
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.twenty.com/user-guide/billing/how-tos/billing-faq
+        quote: Yes, you can use Twenty for free while self-hosting.
+        found_via: plain
+        page_sha256: 34d23877be6aa337ee6d1282c293239a4cf20a7a7e42905a27d5528036a90fbf
+        vendor: claude
+        archive_url: https://web.archive.org/web/20260618051716/https://docs.twenty.com/user-guide/billing/how-tos/billing-faq
+      - url: https://twenty.com/pricing
+        quote: Self-hosting the open source core is free.
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+      - url: https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans.md
+        quote: 'Host Twenty on your own infrastructure at no cost:'
+        found_via: plain
+        page_sha256: 42a928025659ca3edbc78f86ee873717810e62b1bf4920b4fad7805c0c190eba
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261102200737/https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans.md
+      - url: https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans.md
+        quote: All Pro CRM features, plus custom roles
+        found_via: plain
+        page_sha256: 42a928025659ca3edbc78f86ee873717810e62b1bf4920b4fad7805c0c190eba
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261102200737/https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans.md
+      - url: https://twenty.com/pricing
+        quote: Seats limit Unlimited Unlimited Unlimited
+        found_via: plain
+        page_sha256: 90c982e20ad800cd4b3cdb90e1fe1b1161f8edba179fc958e985a68b950871be
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261202075625/https://twenty.com/pricing
+      - url: https://twenty.com/terms
+        quote: >-
+          If you self-host the free edition of Twenty, your use of the software is governed by its open-source licenses,
+          not by these Terms
+        found_via: plain
+        page_sha256: 94a5802a63b4072cf23b32c04987eb97b498ae15dc974bc382200fd1c2707194
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261205093502/https://twenty.com/terms
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: FR
+        supported: true
+      openai:
+        value: US
+        supported: true
+      mistral:
+        value: US
+        supported: false
+  info.ultimate_parent:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: none
+        supported: false
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-only
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-only
+        supported: true
+      openai:
+        value: AGPL-3.0-only
+        supported: true
+      mistral:
+        value: AGPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+        quote: This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3)
+        found_via: plain
+        page_sha256: bdbd4647d5932a63dbfb2be3f87d91432ac45b57d9f685c381772d5749cb8162
+        vendor: claude
+        archive_url: https://web.archive.org/web/20260820150551/https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+      - url: https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+        quote: mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3)
+        found_via: plain
+        page_sha256: bdbd4647d5932a63dbfb2be3f87d91432ac45b57d9f685c381772d5749cb8162
+        vendor: openai
+        archive_url: https://web.archive.org/web/20260820150551/https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+      - url: https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+        quote: >-
+          This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3) as described below,
+          with two qualifications:
+        found_via: plain
+        page_sha256: bdbd4647d5932a63dbfb2be3f87d91432ac45b57d9f685c381772d5749cb8162
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20260820150551/https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+      - url: https://github.com/twentyhq/twenty/blob/main/package.json
+        quote: '"license": "AGPL-3.0", "name": "twenty"'
+        found_via: plain
+        page_sha256: 9d5eea71dd6f5b7eb14d71c4ff81d1d40250eb8b89ab153edbf4925a1c187a94
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20260115191031/https://github.com/twentyhq/twenty/blob/main/package.json
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable
