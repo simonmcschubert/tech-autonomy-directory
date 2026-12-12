@@ -1,0 +1,103 @@
+# Tech Autonomy evaluation method.
+#
+# The method turns checkable facts into area scores. Nobody types a score: every
+# score is computed from the criterion answers in data/facts/ by lib/v2/scoring.js.
+# Criteria live in criteria.yaml. Any change to areas, criteria wording, values or
+# weights is a method change: bump `version`, add a changelog entry, and get
+# Simon's approval (see docs/v2/decisions.md, D11).
+
+version: "2.0.0"
+status: approved
+updated: 2026-12-12
+
+# Deployment types an offering can have. A criterion lists the types it applies to;
+# for other types its answer is not_applicable.
+deployments:
+  vendor_cloud:
+    label: Vendor cloud
+    description: The vendor runs the software for the customer (SaaS or the vendor's managed hosting).
+  self_hosted:
+    label: Self-hosted
+    description: The customer, or a hosting partner of its choice, runs the software.
+
+areas:
+  - id: data_protection
+    label: Data protection & jurisdiction
+    question: How much of the data-protection paperwork and jurisdiction risk does the vendor take off a small organisation's hands?
+  - id: exit
+    label: Export & exit
+    question: How easily can an organisation take its data and leave?
+  - id: security
+    label: Security & admin
+    question: Can a small organisation's admin control access and see what happens?
+  - id: resilience
+    label: Resilience
+    question: How well is the organisation protected against outages, data loss and abandoned software?
+  - id: ai_access
+    label: AI & automation access
+    question: Can AI agents and automations work with the tool safely and in a controlled way?
+  - id: cost
+    label: Cost transparency
+    question: Can a small organisation see and plan what the tool will cost?
+
+# Answer values for scored criteria and how they count.
+values:
+  "yes": 1
+  partial: 0.5
+  "no": 0
+  # Not counted. Shown, and lowers coverage.
+  unknown: null
+  # Not counted and does not lower coverage.
+  not_applicable: null
+
+scoring:
+  # Area score = sum(weight * value) / sum(weight) over the applicable criteria
+  # whose value is known (yes, partial, no). Reported as a percentage.
+  # Coverage = known applicable criteria / all applicable criteria.
+  # An area score is shown only when coverage >= min_coverage_to_show.
+  min_coverage_to_show: 0.6
+  # There is no overall grade. The finder's "fit" is the mean of the area scores
+  # weighted by the reader's priorities (default: equal).
+  default_area_weights:
+    data_protection: 1
+    exit: 1
+    security: 1
+    resilience: 1
+    ai_access: 1
+    cost: 1
+
+presets:
+  - id: balanced
+    label: Balanced
+    weights: { data_protection: 1, exit: 1, security: 1, resilience: 1, ai_access: 1, cost: 1 }
+  - id: privacy_first
+    label: Privacy first
+    weights: { data_protection: 3, exit: 2, security: 2, resilience: 1, ai_access: 0.5, cost: 1 }
+  - id: agent_ready
+    label: Agent-ready
+    weights: { data_protection: 1, exit: 1, security: 2, resilience: 1, ai_access: 3, cost: 1 }
+  - id: low_budget
+    label: Low budget
+    weights: { data_protection: 1, exit: 1, security: 1, resilience: 1, ai_access: 0.5, cost: 3 }
+
+# How a fact becomes publishable. Implemented in lib/v2/consensus.js.
+consensus:
+  default_vendors: [claude, openai]
+  optional_vendors: [mistral]
+  rules:
+    two_vendors: Both vendors give the same value, each backed by at least one quote that the quote checker found on the cited page.
+    three_vendors: At least two vendors give the same value, each backed by a found quote. A dissenting third vendor lowers confidence to medium.
+    unknown_answers: A vendor may answer unknown without evidence. Unknown never counts as agreement on a known value.
+    otherwise: The fact is published as unknown with status unresolved and is retried at the next re-check.
+
+changelog:
+  - version: "2.0.0"
+    date: 2026-12-12
+    change: >-
+      20 criteria count towards scores. Thirteen questions join the six existing filters.
+      Research no longer asks about sandbox access. The status page weighs 1 and active
+      maintenance weighs 3. Public pricing also covers self-hosted licences, including
+      explicitly free licences. Hosting and staff costs are excluded.
+  - version: "2.0.0-draft"
+    date: 2026-12-06
+    change: First draft of the v2 method. Replaces the v1 1–5 editorial scorecards.

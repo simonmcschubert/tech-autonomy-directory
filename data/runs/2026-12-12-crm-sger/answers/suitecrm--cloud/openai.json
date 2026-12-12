@@ -1,0 +1,461 @@
+{
+  "offering": "suitecrm--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:28:55Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/wp-content/uploads/2025/03/SuiteCRM_SAAS_Hosting_Agreement_2025.pdf",
+          "quote": "process or use Personal Data (as defined in the Act) on behalf of the Client"
+        },
+        {
+          "url": "https://suitecrm.com/wp-content/uploads/2025/03/SuiteCRM_SAAS_Hosting_Agreement_2025.pdf",
+          "quote": "ensure that they are both meeting with Article 28 obligations as defined in the UK GDPR"
+        }
+      ],
+      "note": "Section 5 incorporates UK GDPR Article 28 processing terms into the standard hosting agreement."
+    },
+    "dp.subprocessors_published": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The shared hosting agreement names DataVita and the hosting page mentions AWS, but neither establishes a complete subprocessor list."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "We offer a choice of regions including the UK, Europe or the USA ... UK UK UK UK, Europe or US"
+        },
+        {
+          "url": "https://suitecrm.com/10-reasons-to-start-using-suitecrm-hosted/",
+          "quote": "Your instance and data is hosted in the EU/UK"
+        }
+      ],
+      "note": "Only Dedicated offers a European region outside the UK, which the vendor also describes as EU hosting."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/wp-content/uploads/2025/03/SuiteCRM_SAAS_Hosting_Agreement_2025.pdf",
+          "quote": "the hosting, support and other services referenced on the Website are provided by, SuiteCRM Ltd."
+        },
+        {
+          "url": "https://suitecrm.com/about/about-us/suitecrm-ltd/",
+          "quote": "Registered in Scotland, company number SC824064"
+        },
+        {
+          "url": "https://suitecrm.com/new-era-for-suitecrm/",
+          "quote": "the clients of SalesAgility, who are now serviced by SuiteCRM Ltd"
+        }
+      ],
+      "note": "SuiteCRM Ltd in Scotland took over service for SalesAgility customers and is the named hosting provider."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The hosting terms limit processing of personal data but give no explicit AI training commitment for all customer content."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "Records can be exported from any module in CSV format"
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "You can choose to export only the selected records, all records on the current page, or all records in the module."
+        }
+      ],
+      "note": "Bulk CSV export works module by module and includes the fields on each export list."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "you get access to the entire platform"
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "Records can be exported from any module in CSV format"
+        }
+      ],
+      "note": "CSV export is a core platform feature, distinct from downloading a server backup."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/wp-content/uploads/2025/03/SuiteCRM_SAAS_Hosting_Agreement_2025.pdf",
+          "quote": "The Supplier shall destroy and dispose of the Client’s Data in its possession as well as from any back-ups at the next scheduled rotation."
+        }
+      ],
+      "note": "Clause 9.3.3 specifies the next rotation without a maximum retention period."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/SuiteCRM/SuiteCRM-Core",
+          "quote": "SuiteCRM is published under the AGPLv3 license."
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "Deploy SuiteCRM on your own servers or cloud provider"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/admin/configuration/saml/8.7.0-saml-configuration/",
+          "quote": "To enable SAML authentication change your .env.local and set"
+        }
+      ],
+      "note": "SAML requires server configuration and the hosted plan comparison does not clarify whether Starter includes that setup."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/getting-started/two-factor-authentication/",
+          "quote": "Two-Factor Authentication must be enabled by your system administrator before it is available to users."
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/getting-started/two-factor-authentication/",
+          "quote": "To disable Two-Factor Authentication on your account"
+        }
+      ],
+      "note": "Administrators enable the feature, while users can disable it from their own profile."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/views/",
+          "quote": "Displays a log of changes made to any audited fields on the record, allowing you to track what was changed, by whom, and when."
+        }
+      ],
+      "note": "The documented record history covers selected fields."
+    },
+    "res.status_page": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No official public incident history or live status page for SuiteCRM Hosted could be verified."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/sales-relationships/document-management/",
+          "quote": "To Download a Document or a Document Revision associated file, click the file name link in the Document Detail View or the Document Revisions subpanel."
+        },
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "Automated backups are available for client download via SFTP upon request"
+        }
+      ],
+      "note": "Users can retrieve earlier document revisions, while backup downloads for eligible hosted plans require a request."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/wp-content/uploads/2025/03/SuiteCRM_SAAS_Hosting_Agreement_2025.pdf",
+          "quote": "The Supplier shall immediately notify the Client in the event that it becomes aware of any breach of this Agreement or the UK GDPR"
+        }
+      ],
+      "note": "Clause 5.6 requires immediate notice upon awareness of a supplier or subcontractor breach."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "Fetch Single Record (GET)"
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "Create Record (POST)"
+        },
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "you get access to the entire platform"
+        }
+      ],
+      "note": "The V8 API provides read and write operations for CRM records."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "£130 Per Month Billed Annually (Excl. VAT)"
+        },
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "Dedicated from £3200 Per Year Excludes VAT & Application Support"
+        }
+      ],
+      "note": "Shared plans publish fixed rates, while Dedicated gives a starting price and requires contacting sales for the full cost."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/about/about-us/suitecrm-ltd/",
+          "quote": "Registered in Scotland, company number SC824064"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "Mr Matthew Lorimer Active"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "Ownership of voting rights - More than 50% but less than 75%"
+        }
+      ],
+      "note": "The Scottish company has a single individual with majority voting control."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "These endpoints handle the standard data operations for CRM modules (Accounts, Contacts, Leads, etc.)."
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "List Records (GET) GET {{suitecrm.url}}/Api/V8/module/{moduleName}"
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "List All Modules (GET)"
+        }
+      ],
+      "note": "The API lists modules and reads their records through a generic module endpoint."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/user/appendix/security-groups/",
+          "quote": "A role is created and assigned access levels (Owner, Group, All, or None) for each module action."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "SuiteCRM Ltd are ISO9001 and ISO27001 accredited and regularly audited by an external third party."
+        }
+      ],
+      "note": "The managed hosting comparison lists the vendor’s ISO 27001 accreditation across the hosting packages."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/community/security-policy/",
+          "quote": "please report it via GitHub Security Advisories"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/wp-content/uploads/2025/03/SuiteCRM_SAAS_Hosting_Agreement_2025.pdf",
+          "quote": "Supplier makes no guarantees or warranties as to uptime or availability of its services"
+        }
+      ],
+      "note": "Clause 3.5 describes 99.9% as an estimate and expressly disclaims an uptime guarantee."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/core-framework/logic-hooks/",
+          "quote": "Logic hooks allow you to hook into various events in SuiteCRM to fire custom code."
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/core-framework/logic-hooks/",
+          "quote": "make a call to an external API"
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/core-framework/logic-hooks/",
+          "quote": "Module Hooks are called on various record actions for a specific module."
+        },
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "Module Loader can be used to upload customised modules or third party plug-ins to the CRM."
+        }
+      ],
+      "note": "Module event subscriptions can call external APIs through custom code installed on the hosted instance."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Only third-party MCP projects were found, with no vendor release or preview confirmed."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/SuiteCRM/SuiteDocs/a5929c63eda153802cb395e91baba91bd9b5796c/content/developer/api/Developer-setup-guide/Configure%20Authentication.adoc",
+          "quote": "Limits the client access to CRM, by associating the client with the security privileges of a user."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/SuiteCRM/SuiteCRM/hotfix/Api/V8/OAuth2/Repository/ScopeRepository.php",
+          "quote": "we just return scopes for now"
+        }
+      ],
+      "note": "OAuth clients can inherit an associated user’s privileges, with no narrower permissions documented for individual tokens."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Field change history is documented, but API action coverage and integration attribution could not be verified."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/suite-checkout/",
+          "quote": "If you do nothing, your trial ends after 30 days."
+        },
+        {
+          "url": "https://suitecrm.com/suite-checkout/",
+          "quote": "If you wish to convert your trial into an ongoing hosting subscription"
+        }
+      ],
+      "note": "The managed service offers a 30-day trial, while the free download requires separate hosting."
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No official nonprofit discount for managed hosting could be verified."
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "£143 Per Month Billed Monthly (Excl. VAT)"
+        },
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "Dedicated from £3200 Per Year"
+        }
+      ],
+      "note": "Starter, Business and Premium offer monthly billing, while Dedicated shows only a yearly rate."
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/about/about-us/suitecrm-ltd/",
+          "quote": "73 Stirling Business Centre, Wellgreen Place, Stirling FK8 2DZ, Scotland (UK)"
+        }
+      ],
+      "note": "SuiteCRM Ltd lists its office in Stirling, Scotland."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "1 active person with significant control"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "Mr Matthew Lorimer Active"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "Ownership of voting rights - More than 50% but less than 75%"
+        }
+      ],
+      "note": "Companies House records an individual as the only active person with significant control and a majority of voting rights."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "UK",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "We offer a choice of regions including the UK, Europe or the USA ... UK UK UK UK, Europe or US"
+        },
+        {
+          "url": "https://suitecrm.com/10-reasons-to-start-using-suitecrm-hosted/",
+          "quote": "Your instance and data is hosted in the EU/UK"
+        }
+      ],
+      "note": "Starter, Business and Premium are UK-only, while Dedicated also offers Europe and the US."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/SuiteCRM/SuiteCRM-Core/hotfix/core/backend/Kernel.php",
+          "quote": "GNU Affero General Public License version 3 as published"
+        },
+        {
+          "url": "https://github.com/SuiteCRM/SuiteCRM-Core",
+          "quote": "SuiteCRM is published under the AGPLv3 license."
+        }
+      ],
+      "note": "The core source header specifies version 3 without an option for later versions."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "We don’t charge per-user fees"
+        },
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "£130 Per Month Billed Annually (Excl. VAT)"
+        },
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "Starter £143 Per Month Billed Monthly (Excl. VAT)"
+        }
+      ],
+      "note": "Starter costs £130 per hosted instance per month billed annually excluding VAT, with no per-seat rate."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "We don’t charge per-user fees"
+        },
+        {
+          "url": "https://suitecrm.com/suitecrmhosted/",
+          "quote": "Keep costs predictable with no per-user licence fees."
+        }
+      ],
+      "note": "Hosting has no per-seat price and the lowest hosted tier with SAML could not be verified."
+    }
+  }
+}

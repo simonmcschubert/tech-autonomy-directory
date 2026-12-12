@@ -1,0 +1,67 @@
+---
+layout: layouts/base.njk
+title: Method
+description: "How Tech Autonomy rates software: six areas, checkable criteria, scores computed from facts, and facts verified by agreement between independent AI vendors."
+---
+<div class="wrap prose-wide">
+  <h1>Method</h1>
+  <p class="lead">Method version {{ v2.method.version }}{% if v2.method.status == "draft" %} (draft){% endif %}, updated {{ v2.method.updated | readableDate }}. The method is open: <a href="{{ site.repo }}/tree/main/data/method">method and criteria files</a>, <a href="{{ site.repo }}/tree/main/lib/v2">scoring and agreement code</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#scores">Scores</a> <a href="#verification">Verification</a> {% for a in v2.method.areas %}<a href="#{{ a.id }}">{{ a.label }}</a> {% endfor %}<a href="#info">Company and price facts</a> <a href="#changelog">Changelog</a>
+  </nav>
+
+  <h2 id="scores">How scores work</h2>
+  <ul>
+    <li>Each tool is rated in six areas. There is no overall grade, because what matters differs per organisation. The <a href="/tools/">finder</a> combines areas with your own weights.</li>
+    <li>{{ v2.criteria.length }} criteria contribute to scores. Another {{ v2.infoFields.length }} facts help narrow the search and have no effect on scores or coverage.</li>
+    <li>Each criterion is answered with <strong>yes</strong> (counts 1), <strong>partial</strong> (0.5), <strong>no</strong> (0), <strong>unknown</strong> or <strong>not applicable</strong>.</li>
+    <li>Area score = the weighted share of criteria met, over the criteria with a known answer. Criteria weigh 1 to 3 inside their area.</li>
+    <li>Coverage = known answers / applicable criteria. An area score is shown only when coverage is at least {{ v2.method.scoring.min_coverage_to_show | pct }}. Unknown never counts as yes.</li>
+    <li>A tool can have several offerings when answers differ, for example the vendor's cloud and a self-hosted edition. Each offering is rated on its own.</li>
+  </ul>
+
+  <h2 id="verification">How facts are verified</h2>
+  <ol>
+    <li>Independent AI vendors ({{ v2.method.consensus.default_vendors | vendor }} by default{% if v2.method.consensus.optional_vendors.length %}, plus {{ v2.method.consensus.optional_vendors | vendor }} when available{% endif %}) each get the same brief. They never see each other's answers. Each known answer needs a verbatim quote from a public page.</li>
+    <li>A script fetches every cited page and looks for the quoted text. Each answer needs a matching quote of at most 300 characters. A match confirms the wording. The AI can still misinterpret it or cite a different plan.</li>
+    <li>{{ v2.method.consensus.rules.two_vendors }} {{ v2.method.consensus.rules.three_vendors }}</li>
+    <li>{{ v2.method.consensus.rules.otherwise }}</li>
+    <li>Source links include an Internet Archive copy when available. When a new snapshot fails, the link may point to an older copy. Check the date on the snapshot. The target is to recheck sources when they change and at least every six months.</li>
+  </ol>
+  <p>The <a href="/accuracy/">accuracy page</a> reports vendor agreement. Measuring accuracy requires a separate set of facts confirmed by a person.</p>
+
+  {% for a in v2.method.areas %}
+  <h2 id="{{ a.id }}">{{ a.label }}</h2>
+  <p class="muted">{{ a.question }}</p>
+  {% if a.id == "ai_access" %}<p>Only the documented read/write API contributes to this score. Agent support, webhooks, permissions and audit logs are separate filters.</p>{% endif %}
+  {% if a.id == "cost" %}<p>This score measures price disclosure. For self-hosted tools it covers licence fees, including explicitly free licences. Hosting, staff and optional services are excluded.</p>{% endif %}
+  <div class="table-wrap">
+  <table class="criteria">
+    <thead><tr><th>Criterion</th><th>Yes / partial / no</th><th>Weight</th><th>Applies to</th></tr></thead>
+    <tbody>
+    {% for c in v2.questions | where("area", a.id) %}
+      <tr id="{{ c.id }}">
+        <td><strong>{{ c.question }}</strong><br><code>{{ c.id }}</code></td>
+        <td><dl class="values">{% for v, def in c.values %}<dt>{{ v }}</dt><dd>{{ def }}</dd>{% endfor %}</dl></td>
+        <td>{% if c.weight %}{{ c.weight }}{% else %}Filter only{% endif %}</td>
+        <td>{% for d in c.applies_to %}{{ v2.method.deployments[d].label }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endfor %}
+
+  <h2 id="info">Company and price facts</h2>
+  <p>Researched and verified the same way, shown on tool pages and usable as filters, but not scored.</p>
+  <ul>
+    {% for f in v2.attributes %}<li id="{{ f.id }}">{{ f.question }} <code>{{ f.id }}</code></li>{% endfor %}
+  </ul>
+
+  <h2 id="changelog">Changelog</h2>
+  <ul>
+    {% for entry in v2.method.changelog %}<li><strong>{{ entry.version }}</strong> ({{ entry.date | readableDate }}): {{ entry.change }}</li>{% endfor %}
+  </ul>
+  <p class="muted">Criteria, values and weights change only with a new method version. Prompts used by the AI vendors are versioned separately and must pass the regression cases before use.</p>
+</div>

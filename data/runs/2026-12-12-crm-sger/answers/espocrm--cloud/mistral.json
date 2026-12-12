@@ -1,0 +1,436 @@
+{
+  "offering": "espocrm--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:10:28Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/dpa/",
+          "quote": "This Data Processing Addendum, including the schedules to it (“DPA”), forms part of the EspoCRM Cloud Subscriber Agreement (the “Agreement”) between Customer and EspoCRM, Inc., a Delaware corporation (“EspoCRM”)."
+        }
+      ],
+      "note": "The DPA is published at espocrm.com/dpa and is incorporated into the Cloud Subscriber Agreement, so it is accepted self-service when signing up."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/subprocessors/",
+          "quote": "| Subprocessors | Purpose | Data Processed | Location | ... | Hetzner Online GmbH Privacy & Security | Infrastructure provider providing hosting services and storage. | Host and store various types of Customer data, including names, email addresses, data logs. | EU, US |"
+        },
+        {
+          "url": "https://www.espocrm.com/dpa/",
+          "quote": "Customer authorizes EspoCRM’s engagement of the Subprocessors listed at https://www.espocrm.com/subprocessors/."
+        }
+      ],
+      "note": "Public list names each subprocessor with purpose, data processed and location; referenced from DPA section 10.1."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "## Server locations ... ### United States ... ### Germany ... EU hosting for GDPR-related data needs"
+        }
+      ],
+      "note": "Germany (EU) is offered as a server location alongside the US on the cloud page; the choice is not restricted to certain plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/dpa/",
+          "quote": "This Data Processing Addendum, including the schedules to it (“DPA”), forms part of the EspoCRM Cloud Subscriber Agreement (the “Agreement”) between Customer and EspoCRM, Inc., a Delaware corporation (“EspoCRM”)."
+        },
+        {
+          "url": "https://www.espocrm.com/dpa/",
+          "quote": "| Name: | EspoCRM, Inc. | | Address: | 2028 E Ben White Blvd #240-6555, Austin, TX 78741, USA |"
+        }
+      ],
+      "note": "EU customers contract with EspoCRM, Inc., a Delaware corporation based in Austin, TX, USA."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/espocrm-cloud-subscriber-agreement/",
+          "quote": "Customer grants to EspoCRM and its authorized third-party subprocessors a royalty-free, fully paid, non-exclusive, non-transferable (except under Section 20.2), worldwide right to process, use, host, store, backup, transmit, and display Customer Data solely to provide and support the Subscription Services."
+        },
+        {
+          "url": "https://docs.espocrm.com/extensions/intelligence/",
+          "quote": "The record name, description and stream history are provided to the AI as context."
+        }
+      ],
+      "note": "No clause in the DPA, Cloud Subscriber Agreement or Privacy Policy commits to not training AI models on customer content; AI features send record data to the customer-configured third-party AI provider, whose terms govern."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/user-guide/export/",
+          "quote": "The Export feature allows you to extract record data in XLSX (Spreadsheet) and CSV formats. ... You can select specific fields to be exported or check to export all available fields."
+        },
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "| Data Export | Export record lists to CSV or XLSX spreadsheet files for external analysis or migration. |"
+        },
+        {
+          "url": "https://www.espocrm.com/espocrm-cloud-subscriber-agreement/",
+          "quote": "EspoCRM will make Customer Data available to Customer for export as long as EspoCRM receives written notice from Customer within thirty (30) days after the effective date of expiration or termination."
+        }
+      ],
+      "note": "Self-service export of record lists to CSV/XLSX with all fields is documented; the REST API additionally covers all entity types."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Basic ... Full feature set ... Enterprise ... Full feature set ... Ultimate ... Full feature set ... | Data Export | Export record lists to CSV or XLSX spreadsheet files for external analysis or migration. |"
+        },
+        {
+          "url": "https://docs.espocrm.com/user-guide/export/",
+          "quote": "Also it's possible to control access to export function via Roles with the *Export Permission* parameter."
+        }
+      ],
+      "note": "All cloud plans advertise the full feature set including Data Export; export is governed by roles, not by plan tier."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/espocrm-cloud-subscriber-agreement/",
+          "quote": "EspoCRM will delete Customer Data from its systems within ninety (90) days after the termination or expiration of this Agreement, unless retention is permitted under this Agreement or required by applicable law."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/espocrm/espocrm/blob/master/LICENSE.txt",
+          "quote": "espocrm/espocrm is licensed under the GNU Affero General Public License v3.0"
+        }
+      ],
+      "note": "AGPL-3.0 is an OSI-approved licence; the core product source is published in the official repository."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "EspoCRM is a free, open-source CRM you host on your own server. ... Run EspoCRM on your own infrastructure and keep customer data under your control."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "| Authentication | Supports LDAP, OpenID Connect, two-factor authentication, and API authentication methods including API key and HMAC. |"
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/oidc/",
+          "quote": "EspoCRM supports authentication over the OIDC protocol. A user can log in to multiple systems (that your business uses) with a single account."
+        }
+      ],
+      "note": "OIDC (and LDAP) authentication is listed in the feature set of every cloud plan, including the cheapest paid plan Basic; no enterprise-only restriction is stated."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/security/",
+          "quote": "Enable 2FA for users. Require regular users to set up 2FA with the corresponding parameter. Can be enabled at Administration > Authentication."
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/2fa/",
+          "quote": "An administrator needs to enable 2FA at Administration > Authentication and select allowed methods. Then users can enable 2FA for their accounts."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/tips/auth-logs/",
+          "quote": "They record user logins (including time and IP address) and provide a chronological history of actions performed on specific records. ... To track the authorized users, their IP Address, and time when they logged in, just go to Administration > Auth Log."
+        },
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Basic ... Full feature set ... Ultimate ... Full feature set"
+        }
+      ],
+      "note": "Auth Log (logins with IP) and action history on records are available in the product; all cloud plans advertise the full feature set."
+    },
+    "res.status_page": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://status.espocrm.com/",
+          "quote": "# What is EspoCRM? ... EspoCRM is a web application that lets you view, manage and analyze all your business relationships."
+        }
+      ],
+      "note": "status.espocrm.com serves the marketing homepage, not a status page; no status page found in the espocrm.com sitemap, homepage footer or site search."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Daily backups are made for the Basic, Enterprise, and Ultimate plans. We retain backups for 7 days. ... You own your database, data files and custom files (generated by administration tools). We can provide you with all copies by your request."
+        }
+      ],
+      "note": "Backups are retained only 7 days and copies are provided on request (through support), i.e. no self-service restore and shorter than 30 days."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/dpa/",
+          "quote": "EspoCRM will notify Customer via email without undue delay or within the time period required under Data Protection Laws after becoming aware of a Personal Data Breach involving Personal Data for which Customer is the Data Controller, and will assist Customer in fulfilling its statutory obligations under applicable Data Protection Laws."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "All operations you perform using the UI, you can implement via API calls using your programming language. ... The root API path is: api/v1/."
+        },
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Basic ... External access API ... Enterprise ... External access API ... Ultimate ... External access API"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Basic\n\n€12.90\n\nper user/month ... Enterprise\n\n€22.00\n\nper user/month ... Ultimate\n\n€59.00\n\nper user/month"
+        }
+      ],
+      "note": "All three cloud plans (Basic, Enterprise, Ultimate) have public prices on the cloud/pricing page."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/contacts/",
+          "quote": "EspoCRM, Inc. 2028 E Ben White Blvd #240-6555 Austin, TX 78741 USA"
+        },
+        {
+          "url": "https://www.espocrm.com/dpa/",
+          "quote": "between Customer and EspoCRM, Inc., a Delaware corporation (“EspoCRM”)"
+        }
+      ],
+      "note": "The vendor is EspoCRM, Inc., a Delaware corporation headquartered in Austin, TX, USA; no non-US ultimate parent was found."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "API docs – a separate API reference documentation covering CRUD operations for main entity types; ... The OpenAPI specification for your Espo instance (including custom entity types and fields) covering the main CRUD operations can be obtained from the /api/v1/OpenApi endpoint."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "| Roles | Define granular access controls at the scope and field level — restrict create, read, edit, and delete permissions per entity type. | ... | Field-Level Security | Restrict read or edit access to individual fields based on the user’s role, beyond entity-level scope controls. |"
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/dpa/",
+          "quote": "EspoCRM hosts its product infrastructure with multi-tenant, outsourced infrastructure providers. The physical and environmental security controls are audited for ISO 27001 compliance, among other certifications."
+        }
+      ],
+      "note": "The ISO 27001 reference covers the outsourced hosting providers' infrastructure, not an EspoCRM-held certificate for the service itself."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/espocrm/espocrm/security",
+          "quote": "If you believe you have discovered a vulnerability in EspoCRM, please contact us via this or this forms. Or create a private vulnerability report on GitHub."
+        }
+      ],
+      "note": "SECURITY.md in the official espocrm/espocrm repository provides a reporting channel and GitHub private vulnerability reports."
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/espocrm-cloud-subscriber-agreement/",
+          "quote": "THE SUBSCRIPTION SERVICES, ESPOCRM MATERIALS, AND PROFESSIONAL SERVICES ARE PROVIDED “AS IS” AND “AS AVAILABLE,” WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND."
+        }
+      ],
+      "note": "No uptime SLA is published on the cloud/pricing page or in the agreement; the agreement expressly disclaims availability warranties (Section 15)."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/webhooks/",
+          "quote": "Webhooks allow other applications to subscribe to specific events happening in EspoCRM and receive data related to those events. ... Every time the event occurs, the system will send POST request with some payload to the specified URL."
+        },
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "| Webhooks | Send HTTP POST notifications to external services when CRM events occur — enabling real-time integrations. |"
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/blog/mcp-server-for-espocrm/",
+          "quote": "We released an official MCP server for EspoCRM! It is installed in EspoCRM as a regular extension, so there is no need to run a separate server. ... It is free and open source."
+        },
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Basic ... MCP for AI agents ... Enterprise ... MCP for AI agents ... Ultimate ... MCP for AI agents"
+        }
+      ],
+      "note": "Official MCP server (espocrm/ext-mcp, announced on the vendor blog) is included on all cloud plans."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "It's recommended to create a separate API User with specific permissions (defined by Roles) and use this user for API calls. ... You need to create an API User (Administration > API Users) with the API Key authentication method. Apply a needed role to the user to grant access to specific scopes."
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/webhooks/",
+          "quote": "An API User has to have *Webhooks* scope enabled in Roles."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "It's recommended to create a separate API User with specific permissions (defined by Roles) and use this user for API calls."
+        },
+        {
+          "url": "https://www.espocrm.com/tips/auth-logs/",
+          "quote": "They record user logins (including time and IP address) and provide a chronological history of actions performed on specific records."
+        }
+      ],
+      "note": "API actions are recorded in the audit/action history under the API user account, but no documentation was found attributing actions to individual tokens or apps."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "EspoCRM is a free, open-source CRM you host on your own server. ... No per-user fees·No vendor lock-in·Full control over your data"
+        }
+      ],
+      "note": "The free self-hosted open-source edition has no per-user fees and no time limit, so a team of any size can use it; the cloud itself only offers a 30-day free trial."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/help/common-questions/",
+          "quote": "Do you offer discounts for multiple licenses? Yes, we do provide discounts for multiple license purchases. The discount rates may vary depending on the number of licenses you plan to buy."
+        }
+      ],
+      "note": "The only published discounts are volume discounts for multiple licences; no nonprofit discount or programme is published on the pricing/cloud pages or elsewhere on espocrm.com."
+    },
+    "cost.monthly_billing": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "The Basic and Enterprise plans are billed for 6 months or 1 year. You will be able to add new users that will be charged per month."
+        }
+      ],
+      "note": "Paid plan subscriptions are billed per 6 months or 1 year; only additional users are charged per month."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/contacts/",
+          "quote": "EspoCRM, Inc. 2028 E Ben White Blvd #240-6555 Austin, TX 78741 USA"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/about-us/",
+          "quote": "The team behind EspoCRM was formed in 2008, during the global financial crisis, by three friends: Oleksii Avramenko, Yurii Kuznietsov, and Taras Machyshyn."
+        }
+      ],
+      "note": "EspoCRM is a founder-led independent company (EspoCRM, Inc., Delaware, USA); no controlling parent company or acquirer was found."
+    },
+    "info.data_regions": {
+      "value": ["EU", "US"],
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "## Server locations ... ### United States ... Low-latency access across the U.S. ... ### Germany ... EU hosting for GDPR-related data needs"
+        }
+      ],
+      "note": "Customer content can be stored on servers in the United States or in Germany (EU)."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/espocrm/espocrm/blob/master/LICENSE.txt",
+          "quote": "espocrm/espocrm is licensed under the GNU Affero General Public License v3.0"
+        },
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "EspoCRM is licensed under the GNU Affero General Public License v3 (AGPLv3)."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {"amount": 12.9, "currency": "EUR", "plan": "Basic"},
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Basic\n\n€12.90\n\nper user/month\n\nminimum 3 users"
+        }
+      ],
+      "note": "Cheapest paid cloud plan is Basic at €12.90 per user/month (minimum 3 users); subscriptions are billed per 6 months or 1 year, excluding VAT."
+    },
+    "info.sso_plan_price": {
+      "value": {"amount": 12.9, "currency": "EUR", "plan": "Basic"},
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/cloud/",
+          "quote": "Basic ... Full feature set ... | Authentication | Supports LDAP, OpenID Connect, two-factor authentication, and API authentication methods including API key and HMAC. |"
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/oidc/",
+          "quote": "EspoCRM supports authentication over the OIDC protocol."
+        }
+      ],
+      "note": "OIDC SSO is included in the full feature set of every plan, so the cheapest plan with SSO is Basic at €12.90 per user/month (billed per 6 months or 1 year, excluding VAT)."
+    }
+  }
+}

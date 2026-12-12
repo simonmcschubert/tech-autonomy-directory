@@ -1,0 +1,1153 @@
+offering: odoo--enterprise
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-12-crm-sger
+checked_at: '2026-12-12'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-5
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-5
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: 'no'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: 'no'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise.html
+        quote: These ports must be kept open even after registering a database, as the update notification runs once a week.
+        found_via: plain
+        page_sha256: 582ccca520456eea88170e5d1c242965fb8afb7e17db8c78e0820c4fdd6fe55a
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173119/https://www.odoo.com/documentation/20.0/administration/on_premise.html
+      - url: https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html
+        quote: >-
+          The Customer agrees to take all necessary measures to guarantee the unmodified execution of the part of the
+          Software that verifies the validity of the Odoo Enterprise Edition usage and collects statistics for that
+          purpose
+        found_via: plain
+        page_sha256: 63e33c124058d07c460b89396173e284e087f62489ec1c7d3e3bea58b3d0953c
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212171843/https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html
+      - url: https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html
+        quote: >-
+          guarantee the unmodified execution of the part of the Software that verifies the validity of the Odoo
+          Enterprise Edition usage and collects statistics
+        found_via: plain
+        page_sha256: 63e33c124058d07c460b89396173e284e087f62489ec1c7d3e3bea58b3d0953c
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212171843/https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html
+        quote: With Odoo, the values can be exported from any field in any record.
+        found_via: plain
+        page_sha256: 4f22664c18c4cbfe2a20554f410982332b5ab56778e6fd490852ab6a2cbb4954
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172042/https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html
+      - url: https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html
+        quote: Plain Text (.csv), where items are separated by a comma.
+        found_via: plain
+        page_sha256: 4f22664c18c4cbfe2a20554f410982332b5ab56778e6fd490852ab6a2cbb4954
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172042/https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise/deploy.html
+        quote: This setting is used on all database management screens (to create, delete, dump or restore databases).
+        found_via: plain
+        page_sha256: 0a34a6a403fd2752ef721c351c6cf333bb4e0abaf81c0d340116116854779d06
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173533/https://www.odoo.com/documentation/20.0/administration/on_premise/deploy.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/cli.html
+        quote: Supported formats are zip (default), dump (pg_dump format).
+        found_via: plain
+        page_sha256: bd32349ccb2859e6d38ce23e9132e1f22dad538c97384019d518073dcfe9357a
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261116003346/https://www.odoo.com/documentation/20.0/developer/reference/cli.html
+      - url: https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html
+        quote: >-
+          Select the Format of the generated file: Excel Workbook (.xlsx) ... or Plain Text (.csv) , where items are
+          separated by a comma.
+        found_via: plain
+        page_sha256: 4f22664c18c4cbfe2a20554f410982332b5ab56778e6fd490852ab6a2cbb4954
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212172042/https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html
+      - url: https://www.odoo.com/documentation/20.0/administration/hosting.html
+        quote: Restore the database from the database manager on your local server using the backup.
+        found_via: plain
+        page_sha256: 73e0726d453f7c9029ba49702083b08b1ae20b5d4c0eb6d4f3d0c5d1136bf57f
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261103072654/https://www.odoo.com/documentation/20.0/administration/hosting.html
+      - url: https://www.odoo.com/gdpr
+        quote: Odoo has a tool to export any record, or list of records, in a CSV or Excel file
+        found_via: plain
+        page_sha256: fe675e8491ba04d0ba0f74704f8e359407923f76e75187cd101239a789328a68
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212171828/https://www.odoo.com/gdpr
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: Odoo 19 Community Edition is licensed under LGPL version 3
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: Odoo 19 Enterprise Edition is licensed under the Odoo Enterprise Edition License v1.0
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: >-
+          It is forbidden to publish, distribute, sublicense, or sell copies of the Software or modified copies of the
+          Software.
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+      - url: https://www.odoo.com/page/editions
+        quote: Odoo Community (open-source) and Odoo Enterprise (licensed).
+        found_via: plain
+        page_sha256: 737b74a12a7de6420207820f809fe05b0c7bf7038b805305475bbad30e9e3f76
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212172129/https://www.odoo.com/page/editions
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise/source.html
+        quote: The main server code is in the Community edition.
+        found_via: plain
+        page_sha256: 5ecdce0e1bc8d19bb6d7fe702388241feea5ab03cd14c30a061a53153b169444
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261110131509/https://www.odoo.com/documentation/20.0/administration/on_premise/source.html
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise/source.html
+        quote: The Enterprise git repository does not contain the full Odoo source code.
+        found_via: plain
+        page_sha256: 5ecdce0e1bc8d19bb6d7fe702388241feea5ab03cd14c30a061a53153b169444
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261110131509/https://www.odoo.com/documentation/20.0/administration/on_premise/source.html
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: Odoo 19 Community Edition is licensed under LGPL version 3 (also known as LGPLv3).
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/azure.html
+        quote: >-
+          The Microsoft Azure OAuth sign-in authentication is a useful function that allows Odoo users to sign in to
+          their database with their Microsoft Azure account.
+        found_via: plain
+        page_sha256: af0fa5a8dd9ae82db7d5c60f29e3cc13d1e21aced6a5bff31a61cab556e651e9
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173419/https://www.odoo.com/documentation/20.0/applications/general/users/azure.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/azure.html
+        quote: 'In the Scope field, paste the following value: openid profile email.'
+        found_via: plain
+        page_sha256: af0fa5a8dd9ae82db7d5c60f29e3cc13d1e21aced6a5bff31a61cab556e651e9
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173419/https://www.odoo.com/documentation/20.0/applications/general/users/azure.html
+      - url: https://www.odoo.com/trust-center
+        quote: Odoo supports OAuth 2.0 and OpenID Connect (OIDC) with external identity providers.
+        found_via: plain
+        page_sha256: 0e59e0622ebdac6ebab524e475800ca6b97fed2c00cfcdede4aafae5adf57114
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212171815/https://www.odoo.com/trust-center
+      - url: https://raw.githubusercontent.com/odoo/odoo/20.0/addons/auth_oauth/__manifest__.py
+        quote: Allow users to login through OAuth2 Provider.
+        found_via: plain
+        page_sha256: 0a5ff7d3770f371b71f917c6292caaba09f7c2e3da4aa43535162652a898c65c
+        vendor: openai
+      - url: https://raw.githubusercontent.com/odoo/odoo/20.0/addons/auth_oauth/data/auth_oauth_data.xml
+        quote: openid profile email
+        found_via: plain
+        page_sha256: f80b2a1b0787be0875de95d8dd6f00e8a4fe6f20b5eb5164f4ee88717629d040
+        vendor: openai
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/google.html
+        quote: >-
+          The Google Sign-In Authentication is a useful function that allows Odoo users to sign in to their database
+          with their Google account.
+        found_via: plain
+        page_sha256: 623ba3dec8599aa49dd51f238376e99ba0b0aa34f0c01fa426cb8ce689f34b94
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173319/https://www.odoo.com/documentation/20.0/applications/general/users/google.html
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+        quote: To enforce 2FA for every user in the database, navigate to the Settings app.
+        found_via: plain
+        page_sha256: bc6efc176d2eab6c6f39ec39f8937e207dd88e5796d5b7057255cc1fe854bb36
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172346/https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+        quote: use the radio buttons to choose whether to apply this setting to Employees only or All users.
+        found_via: plain
+        page_sha256: bc6efc176d2eab6c6f39ec39f8937e207dd88e5796d5b7057255cc1fe854bb36
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172346/https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+        quote: To enforce 2FA for every user in the database
+        found_via: plain
+        page_sha256: bc6efc176d2eab6c6f39ec39f8937e207dd88e5796d5b7057255cc1fe854bb36
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212172346/https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+        quote: Selecting All users applies the setting to portal users in addition to employees.
+        found_via: plain
+        page_sha256: bc6efc176d2eab6c6f39ec39f8937e207dd88e5796d5b7057255cc1fe854bb36
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212172346/https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+        quote: >-
+          To enforce 2FA for every user in the database, navigate to the Settings app. In the Permissions section, tick
+          the checkbox labeled Enforce two-factor authentication.
+        found_via: plain
+        page_sha256: bc6efc176d2eab6c6f39ec39f8937e207dd88e5796d5b7057255cc1fe854bb36
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212172346/https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html
+  sec.audit_log:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/res_users.py
+        quote: Login successful for login:%s from %s
+        found_via: plain
+        page_sha256: 64c2a1b85f00ea53d488cc08e36b0b558aa37628fdd1d09ae6965604604aadd6
+        vendor: openai
+      - url: https://www.odoo.com/documentation/20.0/applications/productivity/discuss/chatter.html
+        quote: A note is logged in the chatter thread when a change is made to the record.
+        found_via: plain
+        page_sha256: e5a4473783c8acba4d94aa6f7924213269e443b6cbf22347c21056994a50cb80
+        vendor: openai
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users.html
+        quote: >-
+          For security purposes, when a user logs into the database, the various login information, such as the IP
+          address, is stored in the user's profile.
+        found_via: plain
+        page_sha256: 28f20bbd0ca1a5d47caa3d362f6f275e3b2928008d1d23ddf4ed875e59a108f3
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261024105553/https://www.odoo.com/documentation/20.0/applications/general/users.html
+      - url: https://www.odoo.com/documentation/20.0/administration/odoo_online.html
+        quote: >-
+          To retrieve the admin activity logs of an Odoo Online database, call the get_audit_logs method of the
+          odoo.database model via the external JSON-2 API.
+        found_via: plain
+        page_sha256: 932234d2de8f3ce833a52d33e18a93016d6288a9a0484445d5821bdb6c5d3b07
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212171943/https://www.odoo.com/documentation/20.0/administration/odoo_online.html
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise/deploy.html
+        quote: Setup daily backups of your databases and filestore data, and copy them to a remote archiving server
+        found_via: plain
+        page_sha256: 0a34a6a403fd2752ef721c351c6cf333bb4e0abaf81c0d340116116854779d06
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173533/https://www.odoo.com/documentation/20.0/administration/on_premise/deploy.html
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise/deploy.html
+        quote: This setting is used on all database management screens (to create, delete, dump or restore databases).
+        found_via: plain
+        page_sha256: 0a34a6a403fd2752ef721c351c6cf333bb4e0abaf81c0d340116116854779d06
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173533/https://www.odoo.com/documentation/20.0/administration/on_premise/deploy.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/cli.html
+        quote: db dump - Save a Database Dump
+        found_via: plain
+        page_sha256: bd32349ccb2859e6d38ce23e9132e1f22dad538c97384019d518073dcfe9357a
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261116003346/https://www.odoo.com/documentation/20.0/developer/reference/cli.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/cli.html
+        quote: Loads a dump file into an Odoo database
+        found_via: plain
+        page_sha256: bd32349ccb2859e6d38ce23e9132e1f22dad538c97384019d518073dcfe9357a
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261116003346/https://www.odoo.com/documentation/20.0/developer/reference/cli.html
+      - url: https://www.odoo.com/documentation/20.0/administration/hosting.html
+        quote: Restore the database from the database manager on your local server using the backup.
+        found_via: plain
+        page_sha256: 73e0726d453f7c9029ba49702083b08b1ae20b5d4c0eb6d4f3d0c5d1136bf57f
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261103072654/https://www.odoo.com/documentation/20.0/administration/hosting.html
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise.html
+        quote: Duplicate a database by accessing the database manager on your server
+        found_via: plain
+        page_sha256: 582ccca520456eea88170e5d1c242965fb8afb7e17db8c78e0820c4fdd6fe55a
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173119/https://www.odoo.com/documentation/20.0/administration/on_premise.html
+      - url: https://www.odoo.com/documentation/20.0/administration/odoo_online.html
+        quote: Download a ZIP file containing a database backup by clicking Download Backup.
+        found_via: plain
+        page_sha256: 932234d2de8f3ce833a52d33e18a93016d6288a9a0484445d5821bdb6c5d3b07
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212171943/https://www.odoo.com/documentation/20.0/administration/odoo_online.html
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://nightly.odoo.com/
+        quote: Odoo 20 was released in September 2026 and is supported until Odoo 23
+        found_via: plain
+        page_sha256: 30b734169ec88b69ec9fdd16a9be8fc24653d4d1a2a66b47fcafffce6b9edc08
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261106104406/https://nightly.odoo.com/
+      - url: https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html
+        quote: >-
+          Odoo SA commits to sending a “Security Advisory” to the Customer for any security Bug that is discovered in
+          the Covered Versions of the Software
+        found_via: plain
+        page_sha256: 63e33c124058d07c460b89396173e284e087f62489ec1c7d3e3bea58b3d0953c
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212171843/https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html
+      - url: https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html
+        quote: Odoo 20.0 ● ● ● September 2026 September 2029 (planned)
+        found_via: plain
+        page_sha256: 19fd549ed194954dab77439756fdf11d20a7362fe2dde1c691b7fdd628eece8e
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261211165546/https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html
+      - url: https://www.odoo.com/documentation/20.0/administration/on_premise/update.html
+        quote: They are updated daily and include the latest security fixes.
+        found_via: plain
+        page_sha256: 0eaf75dbb5190cfc2b382791cc6adfef0160e8e37d97444455cbaeea5dd97be9
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212173133/https://www.odoo.com/documentation/20.0/administration/on_premise/update.html
+      - url: https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html
+        quote: Security updates are only provided during standard support.
+        found_via: plain
+        page_sha256: 19fd549ed194954dab77439756fdf11d20a7362fe2dde1c691b7fdd628eece8e
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261211165546/https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html
+      - url: https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html
+        quote: September 2026 September 2029 (planned)
+        found_via: plain
+        page_sha256: 19fd549ed194954dab77439756fdf11d20a7362fe2dde1c691b7fdd628eece8e
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261211165546/https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html
+      - url: https://github.com/odoo/odoo/commits/20.0
+        quote: Commits on Dec 12, 2026
+        found_via: rendered
+        page_sha256: 5be4a550b040615006242d443288e3492d845fc381ff5c8a576318499ae47fd2
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: Part of the Models API is easily available over HTTP via the /json/2 endpoint.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: Access to data via the external API is only available on Custom Odoo pricing plans.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+      - url: https://www.odoo.com/pricing
+        quote: With the custom plan, you can host on Odoo Online at no extra cost, or one of these two options
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: >-
+          many of its features and all of its data are also available externally for analysis or integration with
+          various other softwares. Part of the Models API is easily available over HTTP via the /json/2 endpoint.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: Post a JSON object at the /json/2/<model>/<method> URL.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+  cost.public_pricing:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/pricing
+        quote: With the custom plan, you can host on Odoo Online at no extra cost, or one of these two options
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/pricing
+        quote: Download Odoo Enterprise and host it yourself
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/pricing
+        quote: Light User at 7.90 €
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/pricing
+        quote: >-
+          With the custom plan, you can host on Odoo Online at no extra cost ... Download Odoo Enterprise and host it
+          yourself
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/pricing
+        quote: 24.90 € 31.10 € * / user / month All apps
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/pricing
+        quote: 44.90 € 56.90 € * / user / month All apps Odoo Online / Odoo.sh ** / On-premise
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/pricing
+        quote: The Standard and Custom plans include all apps for a single fee
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+      - url: https://www.odoo.com/pricing
+        quote: One App Free ... One app, unlimited users
+        found_via: plain
+        page_sha256: d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212172114/https://www.odoo.com/pricing
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: >-
+          many of its features and all of its data are also available externally for analysis or integration with
+          various other softwares.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: >-
+          The actual models, fields and methods available are specific to every database and can be consulted on their
+          /doc page.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+        quote: In Odoo, these permissions can be set for individual users or for groups of users.
+        found_via: plain
+        page_sha256: 18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172629/https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+        quote: Roles provide a predefined set of permissions, while groups define the specific
+        found_via: plain
+        page_sha256: 18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172629/https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+        quote: To link a new access right to a group, click Add a line.
+        found_via: plain
+        page_sha256: 18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212172629/https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+        quote: 'Write: Users can edit the object’s existing values.'
+        found_via: plain
+        page_sha256: 18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212172629/https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+        quote: >-
+          Access rights are permissions that determine the content and applications users can access and edit. In Odoo,
+          these permissions can be set for individual users or for groups of users.
+        found_via: plain
+        page_sha256: 18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212172629/https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+      - url: https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+        quote: >-
+          Roles determine the level of access a user has, while the specific access rights associated with each role are
+          defined by groups.
+        found_via: plain
+        page_sha256: 18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212172629/https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/security-report
+        quote: >-
+          Please share the details of your security vulnerability privately by emailing our Security Team at
+          security@odoo.com.
+        found_via: plain
+        page_sha256: 42ae7e12247e8873ed64a8f17c80aa2cd43445133d72a79b8c375f250f68fe81
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212173604/https://www.odoo.com/security-report
+      - url: https://www.odoo.com/security-report
+        quote: Responsible Disclosure of Odoo Security Vulnerabilities
+        found_via: plain
+        page_sha256: 42ae7e12247e8873ed64a8f17c80aa2cd43445133d72a79b8c375f250f68fe81
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212173604/https://www.odoo.com/security-report
+      - url: https://www.odoo.com/.well-known/security.txt
+        quote: '# Our main contact email Contact: security@odoo.com'
+        found_via: plain
+        page_sha256: 6177a29a7761f131a1fc6373e74ecac933cb5fcf218b35698e61bbff232a3fb7
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261212172711/https://www.odoo.com/.well-known/security.txt
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/applications/studio/automated_actions.html
+        quote: >-
+          This action is used to send a POST API request with the values of the selected Fields to the webhook URL
+          specified in the URL field.
+        found_via: plain
+        page_sha256: 6f69b0af781dee0408046307b86faa762e40f10021c827f3d3875b9120e7da27
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172731/https://www.odoo.com/documentation/20.0/applications/studio/automated_actions.html
+      - url: https://raw.githubusercontent.com/odoo/odoo/20.0/addons/base_automation/__manifest__.py
+        quote: This module allows to implement automation rules for any object.
+        found_via: plain
+        page_sha256: dc7484c7abc918b870aa4034df88862c6f24a3ec226b46d146abbd71697ba196
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212173900/https://raw.githubusercontent.com/odoo/odoo/20.0/addons/base_automation/__manifest__.py
+      - url: https://www.odoo.com/documentation/20.0/applications/studio/automated_actions.html
+        quote: send a POST API request with the values of the selected Fields to the webhook URL specified in the URL field.
+        found_via: plain
+        page_sha256: 6f69b0af781dee0408046307b86faa762e40f10021c827f3d3875b9120e7da27
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212172731/https://www.odoo.com/documentation/20.0/applications/studio/automated_actions.html
+      - url: https://www.odoo.com/documentation/20.0/applications/studio/automated_actions/webhooks.html
+        quote: >-
+          it is also possible to create an automated action that sends data to an external webhook when a change occurs
+          in your Odoo database.
+        found_via: plain
+        page_sha256: 83b61848c758f72c07117558ebc0ff1d6c2586463118ec69cbebec9c0b97199b
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173849/https://www.odoo.com/documentation/20.0/applications/studio/automated_actions/webhooks.html
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+        quote: >-
+          users can connect an external AI agent directly to their Odoo database through an Odoo MCP server in order to
+          read or modify the database
+        found_via: plain
+        page_sha256: 9dc2e8b161562a8b6d8681a632144260b4466edd25c1cb00a13aae523e8e7814
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261212172813/https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+      - url: https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+        quote: In the MCP workflow, an Odoo database acts as a remote MCP server that communicates with the MCP client
+        found_via: plain
+        page_sha256: 9dc2e8b161562a8b6d8681a632144260b4466edd25c1cb00a13aae523e8e7814
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212172813/https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+      - url: https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+        quote: >-
+          users can connect an external AI agent directly to their Odoo database through an Odoo MCP server in order to
+          read or modify the database using their own local AI workflows.
+        found_via: plain
+        page_sha256: 9dc2e8b161562a8b6d8681a632144260b4466edd25c1cb00a13aae523e8e7814
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212172813/https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+      - url: https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+        quote: >-
+          In the MCP workflow, an Odoo database acts as a remote MCP server that communicates with the MCP client (the
+          user's external AI agent) to execute tools such as reading data or editing records in the database.
+        found_via: plain
+        page_sha256: 9dc2e8b161562a8b6d8681a632144260b4466edd25c1cb00a13aae523e8e7814
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212172813/https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/res_users.py
+        quote: whether the generated token be granted read/write or read-only accesses.
+        found_via: plain
+        page_sha256: 64c2a1b85f00ea53d488cc08e36b0b558aa37628fdd1d09ae6965604604aadd6
+        vendor: openai
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: >-
+          The minimum required permissions can be granted to the bot, limiting the impact if the API key gets
+          compromised.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: All operations are validated against the access rights, record rules and field accesses of the user.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: A scope restricts where an API key can be used.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: The Access log fields use the bot account.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html
+        quote: Stores who last updated the record, Many2one to a res.users.
+        found_via: plain
+        page_sha256: 0c82208be523dceb1f378056e3ff76093cdea458f994b0e0506b826845da7251
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212173519/https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html
+      - url: https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+        quote: The Access log fields use the bot account. No user is impersonalized.
+        found_via: plain
+        page_sha256: 7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261212173624/https://www.odoo.com/documentation/20.0/developer/reference/external_api.html
+  cost.free_option:
+    value: 'no'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: 'no'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: >-
+          can only be used (executed, modified, executed after modifications) with a valid Odoo Enterprise Subscription
+          for the correct number of users.
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: with a valid Odoo Enterprise Subscription for the correct number of users.
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: BE
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: BE
+        supported: true
+      openai:
+        value: BE
+        supported: true
+      mistral:
+        value: BE
+        supported: true
+    evidence:
+      - url: https://tech.eu/2026/12/09/belgian-software-scaleup-odoo-valued-at-eur10b-in-secondary-sale/
+        quote: Belgian software scaleup Odoo, known for its open-source software
+        found_via: plain
+        page_sha256: 8387f7a5612b5a30814494d60948b532111bbdcccdf65e5151c80a9dd7cac044
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261210170358/https://tech.eu/2026/12/09/belgian-software-scaleup-odoo-valued-at-eur10b-in-secondary-sale/
+      - url: https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588
+        quote: Odoo has chosen to maintain a strong presence in Belgium.
+        found_via: plain
+        page_sha256: 164cbdb0d780ad9f06009bccfe51c632535a7dd631d1e5ee5cf3e6de507dc908
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261211142617/https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588
+      - url: https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588
+        quote: all of its strategic operations remain based in Walloon Brabant, including its headquarters
+        found_via: plain
+        page_sha256: 164cbdb0d780ad9f06009bccfe51c632535a7dd631d1e5ee5cf3e6de507dc908
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261211142617/https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588
+      - url: https://www.companyweb.be/en/0477472701/odoo
+        quote: The current registered office of Odoo is located at Chaussée de Namur 40, 1367 Ramillies.
+        found_via: plain
+        page_sha256: 2e20812538f7dfef0b0152a494d3e8a4e48ffefc6caa8b1b4c33dc7beb9a9cbd
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20260526144332/https://www.companyweb.be/en/0477472701/odoo
+      - url: https://www.companyweb.be/en/0477472701/odoo
+        quote: Odoo (SA) Ramillies (1367) - BE0477472701
+        found_via: plain
+        page_sha256: 2e20812538f7dfef0b0152a494d3e8a4e48ffefc6caa8b1b4c33dc7beb9a9cbd
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20260526144332/https://www.companyweb.be/en/0477472701/odoo
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://tech.eu/2026/12/09/belgian-software-scaleup-odoo-valued-at-eur10b-in-secondary-sale/
+        quote: Founder and chief executive officer Fabien Pinckaers retains a majority of the share capital in Odoo.
+        found_via: plain
+        page_sha256: 8387f7a5612b5a30814494d60948b532111bbdcccdf65e5151c80a9dd7cac044
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261210170358/https://tech.eu/2026/12/09/belgian-software-scaleup-odoo-valued-at-eur10b-in-secondary-sale/
+      - url: >-
+          https://www.generalatlantic.com/media-article/odoo-becomes-europes-latest-decacorn-with-e300m-follow-on-investment-from-general-atlantic-and-summit-partners/
+        quote: Founder and CEO Fabien Pinckaers retains the majority of the share capital.
+        found_via: plain
+        page_sha256: c7ac2ad19e9f8cc44b20ffa63240b3f4d08ca4eaa2a033dad7249775456ede2b
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261212172543/https://www.generalatlantic.com/media-article/odoo-becomes-europes-latest-decacorn-with-e300m-follow-on-investment-from-general-atlantic-and-summit-partners/
+      - url: https://techfundingnews.com/odoo-10b-valuation-general-atlantic-summit-partners-300m/
+        quote: This is a secondary transaction, and Fabien Pinckaers (founder) will still hold the majority of the shares.
+        found_via: rendered
+        page_sha256: 6e5d19d77707bb4e6794357d4661e38de40ba06dad8110daf84b68a433d2405c
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: proprietary
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: proprietary
+        supported: true
+      openai:
+        value: proprietary
+        supported: true
+      mistral:
+        value: LGPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: Odoo 19 Enterprise Edition is licensed under the Odoo Enterprise Edition License v1.0
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+      - url: https://www.odoo.com/documentation/20.0/legal/licenses.html
+        quote: It is forbidden to publish, distribute, sublicense, or sell copies of the Software
+        found_via: plain
+        page_sha256: b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212172144/https://www.odoo.com/documentation/20.0/legal/licenses.html
+      - url: https://www.odoo.com/page/editions
+        quote: Odoo Enterprise (licensed).
+        found_via: plain
+        page_sha256: 737b74a12a7de6420207820f809fe05b0c7bf7038b805305475bbad30e9e3f76
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261212172129/https://www.odoo.com/page/editions
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

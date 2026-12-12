@@ -1,0 +1,465 @@
+{
+  "offering": "twenty--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:34:08Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "The standard DPA is available on every plan and can be signed in one click from the Data Processing Agreement page"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "A list of all sub-processors is available in our Trust Center"
+        },
+        {
+          "url": "https://api.oneleet.com/api/v1/tenants/twenty/trust",
+          "quote": "AWS hosts all Customer Personal Data stored in the Twenty CRM — including contacts, companies, notes, activities, attachments — together with related backups and logs. Data is hosted in Germany (Frankfurt, eu-central-1)."
+        }
+      ],
+      "note": "The public Trust Center lists services and processing locations, including locations in the descriptions for Mistral and OpenAI."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "Twenty Cloud runs on AWS servers located in Frankfurt, Germany."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/dpa/constants/dpa-template.constant.ts",
+          "quote": "Twenty offers EU-based hosting (Frankfurt, Germany) by default"
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "Twenty.com PBC (“Twenty”, “we”, “us”, “our”) is a public benefit corporation incorporated in Delaware, United States."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/dpa/constants/dpa-template.constant.ts",
+          "quote": "Twenty SAS does not replace Twenty PBC as the Processor or become a party to the Agreement solely by joining this DPA."
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "We do not use your Customer Data to train our own AI models."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "The AI providers used by default on Twenty Cloud (Azure OpenAI, OpenAI, Anthropic and Mistral) do not train on it under their terms."
+        }
+      ],
+      "note": "Optional providers have separate terms."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data",
+          "quote": "Export each object separately — People, Companies, Opportunities, etc."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-faq",
+          "quote": "Exported files in the UI are in CSV format, and all API requests can be saved in JSON format."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-faq",
+          "quote": "dashboards, workflows and permissions must be transferred manually"
+        }
+      ],
+      "note": "Core CRM records export by object, with separate migration needed for settings and workflows."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "CSV import & export Yes Yes Yes"
+        }
+      ],
+      "note": "The comparison lists Pro, Organization and Enterprise in that order."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "When a workspace is deleted, its data is removed from live systems within approximately 90 days of service termination, and usually much sooner. Back-up and archival copies are then overwritten or purged within a further 90 days"
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "Certain files are licensed under a commercial license."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/how-tos/billing-faq",
+          "quote": "If you want to self-host and need the Premium features (SSO, row-level permissions and more), you can choose the paid Organization (Self-Hosted) license."
+        }
+      ],
+      "note": "The core uses AGPLv3, with commercial exceptions for enterprise features."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans",
+          "quote": "Host Twenty on your own infrastructure at no cost"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans",
+          "quote": "All Pro CRM features, plus custom roles"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "SSO No SAML/OIDC SAML/OIDC + SCIM"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans",
+          "quote": "Premium features (custom roles, row-level permissions, SSO and more) are not included in the Pro plan."
+        }
+      ],
+      "note": "SAML and OIDC start on Organization."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-front/src/modules/settings/security/components/TwoFactorAuthenticationSwitch.tsx",
+          "quote": "Enforce two-step verification for every user login."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Two-factor authentication Yes Yes Yes"
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "Audit logs are available on the Organization plan and above."
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty-status.com/",
+          "quote": "View events history"
+        },
+        {
+          "url": "https://twenty-status.com/events",
+          "quote": "Major outage linked to Postgres database"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "When a record is deleted, it is first soft-deleted and can still be restored."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "The retention period for soft-deleted records can be changed in Settings → General → Security."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-front/src/modules/settings/security/components/SettingsSecuritySettings.tsx",
+          "quote": "Permanent deletion. Enter the number of days."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "By default, soft-deleted records are kept for 14 days, after which they are permanently removed from the system."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/ai/capabilities/mcp",
+          "quote": "restore_records brings them back"
+        }
+      ],
+      "note": "The default is 14 days, but the workspace setting accepts 30 or more days."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "If a breach of security affects your Customer Data, we will notify you without undue delay, as required by applicable law."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "REST & GraphQL API Yes Yes Yes"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "CRUD on records: People, Companies, Opportunities, your custom objects."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Cloud Pro is $9/user/month and Organization is $39/user/month, billed yearly."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Enterprise Dedicated scale for large companies. from $50k /year"
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Enterprise procurement support Security reviews and custom contracts Talk to sales"
+        }
+      ],
+      "note": "Enterprise has a starting price and custom contracts."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://twenty.com/privacy-policy",
+          "quote": "Twenty is based in the United States"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "CRUD on records: People, Companies, Opportunities, your custom objects. Query, filter, traverse relations."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "Control who can view, edit, or delete records and individual fields"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "On Twenty Cloud, creating and assigning custom roles to members or API keys requires the Organization plan."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://api.oneleet.com/api/v1/tenants/twenty/trust",
+          "quote": "Twenty.com PBC SOC2 Type 2 Service Auditor Report"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/dpa/constants/dpa-template.constant.ts",
+          "quote": "This includes internal reviews and an independent SOC 2 Type II audit of the services performed by a third-party auditor."
+        }
+      ],
+      "note": "The Trust Center marks SOC 2 Type II compliant and lists the report for access on request."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/.github/SECURITY.md",
+          "quote": "Contact the team at security@twenty.com."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "we offer no uptime commitment unless one is set out in a separate agreement with you, such as an enterprise agreement."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/webhooks",
+          "quote": "Twenty sends an HTTP POST to your URL whenever a record is created, updated, or deleted. All object types are covered, including custom objects."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Every Cloud workspace ships with a native MCP server."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "An API key can do exactly what its role allows — nothing more."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "On Twenty Cloud, creating custom roles for API keys requires the Organization plan"
+        }
+      ],
+      "note": "Custom roles allow narrower object permissions on Organization and above."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The audit log documentation does not establish how API operations or the calling key or app appear in the log."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Sign up for Cloud in under a minute and start your 30-day trial."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/how-tos/billing-faq",
+          "quote": "We do not offer free seats. Pricing is per user and each user needs a license to access Twenty."
+        }
+      ],
+      "note": "The free edition requires self-hosting."
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No nonprofit discount or explicit statement ruling one out was found in the pricing or billing documentation."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "Unless stated otherwise, fees are charged per user, in advance, on a monthly or annual billing period"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/how-tos/billing-faq",
+          "quote": "Where can I switch my subscription to monthly?"
+        }
+      ],
+      "note": "Enterprise orders may have different terms."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://twenty.com/privacy-policy",
+          "quote": "Twenty is based in the United States"
+        },
+        {
+          "url": "https://lei.bloomberg.com/leis/view/254900QVC9ZTNOJWU741",
+          "quote": "Headquarters Address (English) c/o National Registered Agents, Inc. 1209 Orange Street Wilmington, Delaware (US-DE), 19801 UNITED STATES"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://lei.bloomberg.com/leis/view/254900QVC9ZTNOJWU741",
+          "quote": "Ultimate Parent Parent Information Not Provided"
+        }
+      ],
+      "note": "The LEI record reports a non-consolidating exception without establishing whether another company controls Twenty."
+    },
+    "info.data_regions": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "Hosting region selection will be available starting in 2027, initially for new workspaces."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/dpa/constants/dpa-template.constant.ts",
+          "quote": "Twenty offers EU-based hosting (Frankfurt, Germany) by default and, as an option, US-based hosting for customers who select a US deployment."
+        }
+      ],
+      "note": "Frankfurt is confirmed, but the DPA template and current cloud FAQ disagree on whether US hosting can already be chosen."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3)"
+        }
+      ],
+      "note": "Some packages use MIT and designated enterprise files have a commercial licence."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 9,
+        "currency": "USD",
+        "plan": "Pro"
+      },
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Cloud Pro is $9/user/month and Organization is $39/user/month, billed yearly."
+        },
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "Fees do not include taxes"
+        }
+      ]
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 39,
+        "currency": "USD",
+        "plan": "Organization"
+      },
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Cloud Pro is $9/user/month and Organization is $39/user/month, billed yearly. Organization adds 5x more AI usage per member, custom roles with field and row-level permissions, and SSO."
+        },
+        {
+          "url": "https://twenty.com/terms",
+          "quote": "Fees do not include taxes"
+        }
+      ]
+    }
+  }
+}

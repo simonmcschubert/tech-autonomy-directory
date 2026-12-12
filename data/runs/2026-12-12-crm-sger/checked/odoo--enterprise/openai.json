@@ -1,0 +1,525 @@
+{
+  "offering": "odoo--enterprise",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html",
+          "quote": "guarantee the unmodified execution of the part of the Software that verifies the validity of the Odoo Enterprise Edition usage and collects statistics",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "63e33c124058d07c460b89396173e284e087f62489ec1c7d3e3bea58b3d0953c",
+            "final_url": "https://www.odoo.com/documentation/20.0/legal/terms/enterprise.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/administration/on_premise.html",
+          "quote": "These ports must be kept open even after registering a database, as the update notification runs once a week.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "582ccca520456eea88170e5d1c242965fb8afb7e17db8c78e0820c4fdd6fe55a",
+            "final_url": "https://www.odoo.com/documentation/20.0/administration/on_premise.html"
+          }
+        }
+      ],
+      "note": "The subscription requires weekly validation and collection of usage statistics."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html",
+          "quote": "With Odoo, the values can be exported from any field in any record.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4f22664c18c4cbfe2a20554f410982332b5ab56778e6fd490852ab6a2cbb4954",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html",
+          "quote": "Plain Text (.csv), where items are separated by a comma.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4f22664c18c4cbfe2a20554f410982332b5ab56778e6fd490852ab6a2cbb4954",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/essentials/export_import_data.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html",
+          "quote": "Supported formats are zip (default), dump (pg_dump format).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bd32349ccb2859e6d38ce23e9132e1f22dad538c97384019d518073dcfe9357a",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html"
+          }
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/page/editions",
+          "quote": "Odoo Community (open-source) and Odoo Enterprise (licensed).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "737b74a12a7de6420207820f809fe05b0c7bf7038b805305475bbad30e9e3f76",
+            "final_url": "https://www.odoo.com/page/editions"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/administration/on_premise/source.html",
+          "quote": "The main server code is in the Community edition.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5ecdce0e1bc8d19bb6d7fe702388241feea5ab03cd14c30a061a53153b169444",
+            "final_url": "https://www.odoo.com/documentation/20.0/administration/on_premise/source.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/administration/on_premise/source.html",
+          "quote": "The Enterprise git repository does not contain the full Odoo source code.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5ecdce0e1bc8d19bb6d7fe702388241feea5ab03cd14c30a061a53153b169444",
+            "final_url": "https://www.odoo.com/documentation/20.0/administration/on_premise/source.html"
+          }
+        }
+      ],
+      "note": "Enterprise adds restricted modules to the open-source Community core."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/trust-center",
+          "quote": "Odoo supports OAuth 2.0 and OpenID Connect (OIDC) with external identity providers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0e59e0622ebdac6ebab524e475800ca6b97fed2c00cfcdede4aafae5adf57114",
+            "final_url": "https://www.odoo.com/trust-center"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/auth_oauth/__manifest__.py",
+          "quote": "Allow users to login through OAuth2 Provider.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0a5ff7d3770f371b71f917c6292caaba09f7c2e3da4aa43535162652a898c65c",
+            "final_url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/auth_oauth/__manifest__.py"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/auth_oauth/data/auth_oauth_data.xml",
+          "quote": "openid profile email",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f80b2a1b0787be0875de95d8dd6f00e8a4fe6f20b5eb5164f4ee88717629d040",
+            "final_url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/auth_oauth/data/auth_oauth_data.xml"
+          }
+        }
+      ],
+      "note": "Odoo includes the Google sign-in provider in its public authentication module."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html",
+          "quote": "To enforce 2FA for every user in the database",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bc6efc176d2eab6c6f39ec39f8937e207dd88e5796d5b7057255cc1fe854bb36",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html",
+          "quote": "Selecting All users applies the setting to portal users in addition to employees.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bc6efc176d2eab6c6f39ec39f8937e207dd88e5796d5b7057255cc1fe854bb36",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/general/users/2fa.html"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/res_users.py",
+          "quote": "Login successful for login:%s from %s",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "64c2a1b85f00ea53d488cc08e36b0b558aa37628fdd1d09ae6965604604aadd6",
+            "final_url": "https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/res_users.py"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/productivity/discuss/chatter.html",
+          "quote": "A note is logged in the chatter thread when a change is made to the record.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e5a4473783c8acba4d94aa6f7924213269e443b6cbf22347c21056994a50cb80",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/productivity/discuss/chatter.html"
+          }
+        }
+      ],
+      "note": "Server logs record logins and Chatter tracks changes on individual records, with no documented comprehensive on-premise admin trail."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html",
+          "quote": "db dump - Save a Database Dump",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bd32349ccb2859e6d38ce23e9132e1f22dad538c97384019d518073dcfe9357a",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html",
+          "quote": "Loads a dump file into an Odoo database",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bd32349ccb2859e6d38ce23e9132e1f22dad538c97384019d518073dcfe9357a",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/cli.html"
+          }
+        }
+      ],
+      "note": "Operators can back up and restore their own databases with the Odoo CLI."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html",
+          "quote": "Odoo 20.0 ● ● ● September 2026 September 2029 (planned)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "19fd549ed194954dab77439756fdf11d20a7362fe2dde1c691b7fdd628eece8e",
+            "final_url": "https://www.odoo.com/documentation/20.0/administration/standard_extended_support.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/administration/on_premise/update.html",
+          "quote": "They are updated daily and include the latest security fixes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0eaf75dbb5190cfc2b382791cc6adfef0160e8e37d97444455cbaeea5dd97be9",
+            "final_url": "https://www.odoo.com/documentation/20.0/administration/on_premise/update.html"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+          "quote": "Access to data via the external API is only available on Custom Odoo pricing plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html",
+          "quote": "Records can be updated using write().",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bba0ceafba2305c71a0a70c6f868aaf476c1b33825a4ca9c328530c3232fc0a4",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html"
+          }
+        }
+      ],
+      "note": "Odoo documents read and write operations through RPC, with external access restricted to Custom, the plan for self-hosting."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/pricing",
+          "quote": "With the custom plan, you can host on Odoo Online at no extra cost ... Download Odoo Enterprise and host it yourself",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d9eea68ab5c8fcca70baeb6aaa296849088e5d7b2161b2abcd10a79ced0f99bc",
+            "final_url": "https://www.odoo.com/pricing"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/pricing-configurator?plan=custom",
+          "quote": "1 Users, All Apps 73.00 CAD",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"1 users, all apps 73.00 cad\""
+          }
+        }
+      ],
+      "note": "Odoo publishes per-user pricing for Custom, the only self-hosted Enterprise CRM plan."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html",
+          "quote": "all of its data are also available from the outside",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bba0ceafba2305c71a0a70c6f868aaf476c1b33825a4ca9c328530c3232fc0a4",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html",
+          "quote": "only available on Custom Odoo pricing plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bba0ceafba2305c71a0a70c6f868aaf476c1b33825a4ca9c328530c3232fc0a4",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html"
+          }
+        }
+      ],
+      "note": "All core data is available through the API on Custom, which is required for self-hosting."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html",
+          "quote": "To link a new access right to a group, click Add a line.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html",
+          "quote": "Write: Users can edit the object’s existing values.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "18b96093d3e47ce2098f054ea2588e7b67219327298a2e1ac3b50973fb9564e7",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/general/users/access_rights.html"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/security-report",
+          "quote": "Please share the details of your security vulnerability privately by emailing our Security Team at security@odoo.com.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "42ae7e12247e8873ed64a8f17c80aa2cd43445133d72a79b8c375f250f68fe81",
+            "final_url": "https://www.odoo.com/security-report"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/base_automation/__manifest__.py",
+          "quote": "This module allows to implement automation rules for any object.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc7484c7abc918b870aa4034df88862c6f24a3ec226b46d146abbd71697ba196",
+            "final_url": "https://raw.githubusercontent.com/odoo/odoo/20.0/addons/base_automation/__manifest__.py"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/studio/automated_actions.html",
+          "quote": "send a POST API request with the values of the selected Fields to the webhook URL specified in the URL field.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f69b0af781dee0408046307b86faa762e40f10021c827f3d3875b9120e7da27",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/studio/automated_actions.html"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html",
+          "quote": "In the MCP workflow, an Odoo database acts as a remote MCP server that communicates with the MCP client",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9dc2e8b161562a8b6d8681a632144260b4466edd25c1cb00a13aae523e8e7814",
+            "final_url": "https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/res_users.py",
+          "quote": "whether the generated token be granted read/write or read-only accesses.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "64c2a1b85f00ea53d488cc08e36b0b558aa37628fdd1d09ae6965604604aadd6",
+            "final_url": "https://raw.githubusercontent.com/odoo/odoo/20.0/odoo/addons/base/models/res_users.py"
+          }
+        }
+      ],
+      "note": "Odoo 20 lets callers generate a read-only API key."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html",
+          "quote": "The Access log fields use the bot account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7574f979e7a882f47de51002b998b8ece51a5803a30310f495cb795e9cf76770",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/external_api.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html",
+          "quote": "Stores who last updated the record, Many2one to a res.users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0c82208be523dceb1f378056e3ff76093cdea458f994b0e0506b826845da7251",
+            "final_url": "https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html"
+          }
+        }
+      ],
+      "note": "For writes, access log fields identify the user or bot account, with no documented attribution to the specific key."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/legal/licenses.html",
+          "quote": "with a valid Odoo Enterprise Subscription for the correct number of users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e",
+            "final_url": "https://www.odoo.com/documentation/20.0/legal/licenses.html"
+          }
+        }
+      ],
+      "note": "The free Community edition is a separate offering."
+    },
+    "info.hq_country": {
+      "value": "BE",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588",
+          "quote": "Odoo has chosen to maintain a strong presence in Belgium.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "164cbdb0d780ad9f06009bccfe51c632535a7dd631d1e5ee5cf3e6de507dc908",
+            "final_url": "https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588",
+          "quote": "all of its strategic operations remain based in Walloon Brabant, including its headquarters",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "164cbdb0d780ad9f06009bccfe51c632535a7dd631d1e5ee5cf3e6de507dc908",
+            "final_url": "https://www.odoo.com/blog/odoo-news-5/odoo-becomes-the-first-belgian-decacorn-2588"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.generalatlantic.com/media-article/odoo-becomes-europes-latest-decacorn-with-e300m-follow-on-investment-from-general-atlantic-and-summit-partners/",
+          "quote": "Founder and CEO Fabien Pinckaers retains the majority of the share capital.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c7ac2ad19e9f8cc44b20ffa63240b3f4d08ca4eaa2a033dad7249775456ede2b",
+            "final_url": "https://www.generalatlantic.com/media-article/odoo-becomes-europes-latest-decacorn-with-e300m-follow-on-investment-from-general-atlantic-and-summit-partners/"
+          }
+        }
+      ],
+      "note": "Odoo’s founder retains a majority of the share capital."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.odoo.com/documentation/20.0/legal/licenses.html",
+          "quote": "It is forbidden to publish, distribute, sublicense, or sell copies of the Software",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b5b68549e3958db07e53acc01a9aeb093c1c1b890c423291e4180fb57b9c0c9e",
+            "final_url": "https://www.odoo.com/documentation/20.0/legal/licenses.html"
+          }
+        },
+        {
+          "url": "https://www.odoo.com/page/editions",
+          "quote": "Odoo Enterprise (licensed).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "737b74a12a7de6420207820f809fe05b0c7bf7038b805305475bbad30e9e3f76",
+            "final_url": "https://www.odoo.com/page/editions"
+          }
+        }
+      ],
+      "note": "The Enterprise Edition licence restricts redistribution of its add-ons."
+    }
+  },
+  "answered_at": "2026-12-12T15:23:54Z"
+}

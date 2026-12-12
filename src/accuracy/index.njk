@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: Accuracy
+description: How often the AI vendors agree, which answers stay unknown and how accuracy will be measured.
+---
+<div class="wrap prose-wide">
+  <h1>Accuracy</h1>
+  <p class="lead">These figures measure agreement between AI vendors. Two vendors can still agree on a wrong answer.</p>
+
+  <h2>Current dataset</h2>
+  <ul class="stats">
+    <li><strong>{{ v2.totals.checked }}</strong> offerings checked</li>
+    <li><strong>{{ v2.totals.facts }}</strong> applicable facts</li>
+    <li><strong>{{ v2.totals.agreed }}</strong> agreed{% if v2.totals.facts %} ({{ (v2.totals.agreed / v2.totals.facts) | pct }}){% endif %}</li>
+    <li><strong>{{ v2.totals.high or 0 }}</strong> high / <strong>{{ v2.totals.medium or 0 }}</strong> medium confidence</li>
+    <li><strong>{{ v2.totals.unresolved }}</strong> unresolved</li>
+    <li><strong>{{ v2.totals.no_evidence }}</strong> without evidence</li>
+  </ul>
+
+  <h2>Measured error rate</h2>
+  <p><strong>Not measured yet.</strong> The error rate will be measured against a golden set: about 100 CRM facts confirmed once by a person, plus random re-audits of published facts. Every error found becomes a regression case for the prompts.</p>
+
+  <h2>Confidence</h2>
+  <ul>
+    <li><strong>High:</strong> all vendors that ran agree, each with a verified quote.</li>
+    <li><strong>Medium:</strong> two of three vendors agree with verified quotes; the third disagrees or has no found quote.</li>
+    <li><strong>Unresolved:</strong> no agreement. Shown as unknown and retried at the next check.</li>
+  </ul>
+
+  <h2>Disputes</h2>
+  <p>Found a wrong fact? <a href="{{ site.repo }}/issues/new?template=dispute.yml">Open a dispute</a> with the tool, the criterion and a source. A correction requires a new research run under the same rules.</p>
+</div>

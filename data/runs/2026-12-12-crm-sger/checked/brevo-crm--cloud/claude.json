@@ -1,0 +1,664 @@
+{
+  "offering": "brevo-crm--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-5",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:04:23+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "This Data Processing Agreement and its Annex (collectively, the “DPA”) is part of the Terms of Service between You and Us",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ],
+      "note": "The DPA is Appendix 3 of the public Terms of Service and applies to every subscription."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "ANNEX 2: List of Sub-Processors",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        },
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "Sub-Processed Activity",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "Annex 2 of the DPA lists each sub-processor with activity, company location and server location (for example OVH, hosting, France)."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/features/data-security/",
+          "quote": "Our servers are located in the EU, your account data is encrypted before being backed up.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "895e624e2b8c326bc50758a74011dc83cdd5de9c18f1dbc9866e1f878b6001d4",
+            "final_url": "https://www.brevo.com/features/data-security/"
+          }
+        }
+      ],
+      "note": "DPA Annex 2 names OVH (France) and Google Cloud (Belgium) as hosting sub-processors."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "registered with the Paris Trade and Companies Register under number 498 019 298",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        },
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "Brevo GmbH, a company registered with Commercial Court Berlin-Charlottenburg under number HRB 133191",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ],
+      "note": "Default contracting party is Brevo SAS (Paris); customers in Germany, Austria and Switzerland contract with Brevo GmbH (Berlin)."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "Brevo may use Content and Usage Data to enrich and train its AI Features for the sole purpose of improving the performance of the Services provided to You",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ],
+      "note": "The terms allow training Brevo's own AI features on customer content (mainly fraud and spam prevention) and document no opt-out; third-party AI providers only process data to provide the features."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/4415092745362-Export-your-deals",
+          "quote": "You can export your deals and their attributes as a CSV file.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "9e4328bda3ca6757aac821163bb9ba34c3cd413e2dfb9b6ab0a4c81b052a6132",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/4415092745362-Export-your-deals"
+          }
+        },
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/8083674981010-Export-your-companies",
+          "quote": "Activities on companies, such as notes, files, or emails, cannot be exported.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "0050446cff86803078450d34acd296bb9087bd4d47a2eb2419743edd09c8ab9a",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/8083674981010-Export-your-companies"
+          }
+        },
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/5310065850642-Export-your-contacts-from-Brevo",
+          "quote": "you can export your contacts and their contact attributes",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "92e4732c7d9ae05dc6e469b7b4cc8e25d0fa48316b43709af82ed4d47068c767",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/5310065850642-Export-your-contacts-from-Brevo"
+          }
+        }
+      ],
+      "note": "Contacts, companies and deals export to CSV, but notes, files and emails on deals and companies cannot be exported from the interface (only via API)."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/4415092745362-Export-your-deals",
+          "quote": "You can export your deals and their attributes as a CSV file.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "9e4328bda3ca6757aac821163bb9ba34c3cd413e2dfb9b6ab0a4c81b052a6132",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/4415092745362-Export-your-deals"
+          }
+        }
+      ],
+      "note": "The export articles carry no plan restriction, unlike other Brevo help articles that show a 'Plan availability' box."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "If your account is terminated for any reason, your Customer Content will be immediately and permanently deleted",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        },
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "Upon termination of the Terms, We will, upon your request, destroy all Customer Data within three (3) months of termination.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "We grant You a limited non-exclusive, revocable, non-transferable, non-sublicensable right to access and use the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ],
+      "note": "Proprietary SaaS; no source code is published."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "We grant You a limited non-exclusive, revocable, non-transferable, non-sublicensable right to access and use the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ],
+      "note": "Brevo is only offered as a hosted service; no self-hosted edition found."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/26603296222226-Configure-SAML-Single-Sign-On-SSO-with-Brevo",
+          "quote": "Standard Brevo account (Professional and Enterprise)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5014d240ece7ada483a90677b5dde36fe964511bbc6755f65e7f55a07727be5a",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/26603296222226-Configure-SAML-Single-Sign-On-SSO-with-Brevo"
+          }
+        }
+      ],
+      "note": "SAML SSO is limited to the Professional and Enterprise plans."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/360021203440-Secure-your-account-with-two-factor-authentication-2FA",
+          "quote": "The option to Activate 2FA for all users in your account is only available on the Standard, Professional, and Enterprise plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ffd3d927a723724840922afb2a206a5e31e8a2f569255539a79a14128876b793",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/360021203440-Secure-your-account-with-two-factor-authentication-2FA"
+          }
+        }
+      ],
+      "note": "Not available on the cheapest paid plan (Starter), which only has one seat."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/33135225696914-View-your-account-activity-logs",
+          "quote": "Currently, activity logs cover account management actions only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2458cf2ccd18472bc43b9d8235b6f3ad46aac45d78eccad25e854e64d97a904f",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/33135225696914-View-your-account-activity-logs"
+          }
+        }
+      ],
+      "note": "Logs cover logins, user, API key, domain and account changes, not actions on CRM data."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.brevo.com/history",
+          "quote": "Delay in Marketing Email Campaigns",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "35466a899a653a6a9d59f4e33bfd84fc652cc7452230333befbbfcbe7c602d19",
+            "final_url": "https://status.brevo.com/history"
+          }
+        }
+      ],
+      "note": "status.brevo.com shows current status per component, including Sales CRM, and an incident history."
+    },
+    "res.restore": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/360019002539-Delete-a-deal",
+          "quote": "You cannot retrieve or reopen a deleted deal.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d1adcbd442a85e37d7bce38bc7ddc675c46214540ab43f5012ef715cf3840928",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/360019002539-Delete-a-deal"
+          }
+        },
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "this data will be permanently deleted and cannot be restored",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "We will notify You without undue delay at your email address on file or via your account on the Site after becoming aware of a Data Breach",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.brevo.com/docs/oauth-scopes",
+          "quote": "Create, modify or delete companies, deals, tasks, notes and pipelines.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69bda996190a6be5360fcd6d2ac2bc5e7fdff357ab2aac80e59895a6617576cd",
+            "final_url": "https://developers.brevo.com/docs/oauth-scopes"
+          }
+        }
+      ],
+      "note": "REST API v3 with Sales CRM endpoints for companies, deals, tasks, notes and pipelines."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/pricing.md",
+          "quote": "when the public pricing page does not publish a fixed entry price",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4ef9c93ac5f7b22cc42cb339c3190f362dec1826cd92fae7f7002e8ef606464c",
+            "final_url": "https://www.brevo.com/pricing.md"
+          }
+        }
+      ],
+      "note": "Free, Starter, Standard, Professional and the Sales packages have public prices; Enterprise is custom (contact sales)."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2025/12/03/new-unicorn-brevo-raises-583m-to-challenge-crm-giants/",
+          "quote": "Brevo’s management and employees still hold the largest share (26%) while new entrants General Atlantic and Oakley Capital each bought 25%",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a040f70fbbe99da2d3ddf987031abd3abcc9b30685f61718473ea051171c38ac",
+            "final_url": "https://techcrunch.com/2025/12/03/new-unicorn-brevo-raises-583m-to-challenge-crm-giants/"
+          }
+        }
+      ],
+      "note": "Brevo SAS is headquartered in Paris and no single company controls it; US investor General Atlantic holds a 25% minority stake."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.brevo.com/docs/oauth-scopes",
+          "quote": "Read companies, deals, tasks, notes and pipelines.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69bda996190a6be5360fcd6d2ac2bc5e7fdff357ab2aac80e59895a6617576cd",
+            "final_url": "https://developers.brevo.com/docs/oauth-scopes"
+          }
+        },
+        {
+          "url": "https://developers.brevo.com/docs/oauth-scopes",
+          "quote": "Read contacts, lists, segments, attributes and folders.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69bda996190a6be5360fcd6d2ac2bc5e7fdff357ab2aac80e59895a6617576cd",
+            "final_url": "https://developers.brevo.com/docs/oauth-scopes"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/16185997557266-Create-and-assign-a-user-role-with-predefined-permissions-to-your-users",
+          "quote": "Select the specific permissions to assign to the user role.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "854ee63d8bb48209436a3c3efce6d903d189dd5ff2d1359d7243da1e5d061eda",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/16185997557266-Create-and-assign-a-user-role-with-predefined-permissions-to-your-users"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/features/data-security/",
+          "quote": "ISO 27001:2022-certified",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "895e624e2b8c326bc50758a74011dc83cdd5de9c18f1dbc9866e1f878b6001d4",
+            "final_url": "https://www.brevo.com/features/data-security/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/responsible-disclosure/",
+          "quote": "Everyone is encouraged to report identified vulnerabilities.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0dae0f44d33956efb2f1b4fe4ca76e34520033df838028073dcd891a3557ca9b",
+            "final_url": "https://www.brevo.com/legal/responsible-disclosure/"
+          }
+        }
+      ],
+      "note": "Responsible disclosure policy with a security contact email; security.txt was not reachable."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "We will endeavor to maintain an average monthly availability of 99.8% of the Software.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ],
+      "note": "Appendix 6 of the general Terms of Service applies to all subscriptions."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.brevo.com/docs/sales-crm-webhooks",
+          "quote": "This page lists the currently supported Sales webhook events and their payloads.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "834f217bc522e926e9178590240afff729d881942888ddf93d0f081df7dd6f07",
+            "final_url": "https://developers.brevo.com/docs/sales-crm-webhooks"
+          }
+        }
+      ],
+      "note": "Webhooks cover deal and task events (created, stage and attribute updates, completion) plus contact events; no company events listed."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.brevo.com/docs/mcp-protocol",
+          "quote": "The Brevo MCP Server lets AI assistants act on your Brevo account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d88482097f95bd3d02c800509567bef74477d739dc52ceca598b65b279fa5201",
+            "final_url": "https://developers.brevo.com/docs/mcp-protocol"
+          }
+        }
+      ],
+      "note": "Official MCP server with CRM tools (deals, companies, tasks, pipelines, notes), not labelled beta."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.brevo.com/docs/api-key-authentication",
+          "quote": "scoped, short-lived tokens instead of one all-access secret",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "30c4e8d2da5fdaba40004b0aa2c36e2d59d4d6e6f8e833930a88e2100fd5aad2",
+            "final_url": "https://developers.brevo.com/docs/api-key-authentication"
+          }
+        }
+      ],
+      "note": "API keys are all-access, but OAuth 2.0 (M2M and user apps) supports scopes such as crm:read."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Activity logs record API key management but cover account management actions only; no documentation that API data actions are logged."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan",
+          "quote": "The Free plan allows only one user (the account owner).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0227e4a90bf16795fef8aa6572761bdbc94496b17291423a6ca20df73a6687e9",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan"
+          }
+        }
+      ],
+      "note": "Free plan includes basic CRM (50 open deals, 1 pipeline) but only one user."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/company/ngos/",
+          "quote": "Brevo's 20% discount is available to recognized nonprofits and charitable organizations.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4461cf45d0d674bd28e2dbd1f5245c59dce1ba47c814e9b79f7c57c573ebc17d",
+            "final_url": "https://www.brevo.com/company/ngos/"
+          }
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/pricing/",
+          "quote": "You choose your commitment period when you sign up for a plan (monthly or yearly).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc7dec551497df2ea0b05f0855094a4dcfeba6c00c6358773af4886ca3fd3e29",
+            "final_url": "https://www.brevo.com/pricing/"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "FR",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/notice/",
+          "quote": "17 rue de Salneuve, 75017, Paris, France",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6378598770e47ee04c7be1d6cf7f54248f73f9321df4e6e54f70c3f7636d25ed",
+            "final_url": "https://www.brevo.com/legal/notice/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2025/12/03/new-unicorn-brevo-raises-583m-to-challenge-crm-giants/",
+          "quote": "Brevo’s management and employees still hold the largest share (26%)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a040f70fbbe99da2d3ddf987031abd3abcc9b30685f61718473ea051171c38ac",
+            "final_url": "https://techcrunch.com/2025/12/03/new-unicorn-brevo-raises-583m-to-challenge-crm-giants/"
+          }
+        }
+      ],
+      "note": "No single controlling shareholder after the December 2025 round: management 26%, General Atlantic 25%, Oakley Capital 25%, Bpifrance and Bridgepoint 24%."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/features/data-security/",
+          "quote": "Our servers are located in the EU",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "895e624e2b8c326bc50758a74011dc83cdd5de9c18f1dbc9866e1f878b6001d4",
+            "final_url": "https://www.brevo.com/features/data-security/"
+          }
+        }
+      ],
+      "note": "Hosting at OVH in France and Google Cloud in Belgium per DPA Annex 2."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.brevo.com/legal/termsofuse/",
+          "quote": "We grant You a limited non-exclusive, revocable, non-transferable, non-sublicensable right to access and use the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a5bd2d25e9164c790d7ae43f05e232893a0053496d66ad329aaf17da6d468c7",
+            "final_url": "https://www.brevo.com/legal/termsofuse/"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 26.08,
+        "currency": "EUR",
+        "plan": "Sales Essentials"
+      },
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/de/articles/4409354969746-Passe-dein-Paket-mit-Add-ons-an",
+          "quote": "29 € pro Monat (Essentials)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ec203f2af52ae56b78792fe4e25b98e036fa557cde6649279990528bce7893c2",
+            "final_url": "https://help.brevo.com/hc/de/articles/4409354969746-Passe-dein-Paket-mit-Add-ons-an"
+          }
+        },
+        {
+          "url": "https://www.brevo.com/pricing.md",
+          "quote": "Yearly prices are annual totals for annual billing, not monthly equivalents.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4ef9c93ac5f7b22cc42cb339c3190f362dec1826cd92fae7f7002e8ef606464c",
+            "final_url": "https://www.brevo.com/pricing.md"
+          }
+        }
+      ],
+      "note": "Sales Essentials costs €29 per seat monthly or €313 per seat per year (= €26.08/month) per Brevo's pricing.md; it is an add-on that needs at least the Starter plan (€76/year)."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://help.brevo.com/hc/en-us/articles/26603296222226-Configure-SAML-Single-Sign-On-SSO-with-Brevo",
+          "quote": "Standard Brevo account (Professional and Enterprise)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5014d240ece7ada483a90677b5dde36fe964511bbc6755f65e7f55a07727be5a",
+            "final_url": "https://help.brevo.com/hc/en-us/articles/26603296222226-Configure-SAML-Single-Sign-On-SSO-with-Brevo"
+          }
+        }
+      ],
+      "note": "SSO starts with the Professional plan, which is priced per account (€499/month or €5,389/year with 10 marketing seats) plus Sales seats, so no per-user price is published."
+    }
+  }
+}

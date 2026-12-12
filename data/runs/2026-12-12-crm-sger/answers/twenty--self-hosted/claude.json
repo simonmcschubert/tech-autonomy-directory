@@ -1,0 +1,299 @@
+{
+  "offering": "twenty--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-5",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:33:37Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/twenty-config/config-variables.ts",
+          "quote": "description: 'Enable or disable telemetry logging'"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-server/src/engine/core-modules/twenty-config/config-variables.ts",
+          "quote": "TELEMETRY_ENABLED = true;"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/setup",
+          "quote": "Each variable is documented with descriptions in your admin panel"
+        }
+      ],
+      "note": "TELEMETRY_ENABLED defaults to true and sends self-hosting sign-up events to twenty-telemetry.com; it can be set to false, but it is documented only in the config reference and admin panel, not in a telemetry section of the docs."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-your-data",
+          "quote": "Export your workspace data to CSV for backups, reporting, or migration."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/data-migration/how-tos/export-faq",
+          "quote": "Exported files in the UI are in CSV format, and all API requests can be saved in JSON format."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/docker-compose",
+          "quote": "Regular backups protect your CRM data from loss."
+        }
+      ],
+      "note": "CSV export works per object including custom objects; self-hosted operators can also dump the full PostgreSQL database."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "Certain files are licensed under a commercial license."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans",
+          "quote": "Premium features are only available on the Organization plans (Cloud or Self-Hosted)"
+        }
+      ],
+      "note": "Open core: the core is AGPLv3, but premium features such as SSO, row-level permissions and audit logs are in files under a commercial licence."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration",
+          "quote": "Organization plan (cloud and self-hosted workspaces)"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/sso-configuration",
+          "quote": "Twenty supports SSO with any identity provider that speaks"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/how-tos/billing-faq",
+          "quote": "If you want to self-host and need the Premium features (SSO, row-level permissions and more), you can choose the paid Organization (Self-Hosted) license."
+        }
+      ],
+      "note": "SAML and OIDC SSO need the Organization (Self-Hosted) licence, which is the cheapest paid self-hosted licence; the free self-hosted edition has no SSO."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/settings/capabilities/member-management",
+          "quote": "If the workspace enforces two-factor authentication, they are asked to set up a new authenticator right away."
+        }
+      ],
+      "note": "The member-management docs describe workspaces that enforce two-factor authentication; in the source code, the workspace setting to enforce 2FA is not limited to a plan."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans",
+          "quote": "Check what each workspace member has been doing"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/legal/how-tos/legal-faq",
+          "quote": "Audit logs are available on the Organization plan and above."
+        }
+      ],
+      "note": "Audit logs are a Premium feature of the Organization (Self-Hosted) licence, the cheapest paid self-hosted licence; the free edition has none."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/layout/how-tos/records-faq",
+          "quote": "Deleted records are kept for 14 days by default before they are permanently removed."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/docker-compose",
+          "quote": "Regular backups protect your CRM data from loss."
+        }
+      ],
+      "note": "Users can restore soft-deleted records (retention configurable by an admin), and self-hosted operators run their own database backups and restores."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/twentyhq/twenty/releases/tag/twenty/v2.70.0",
+          "quote": "twenty-pr released this 07 Dec 16:28"
+        },
+        {
+          "url": "https://github.com/twentyhq/twenty/security/advisories/GHSA-m4vm-35cw-44rq",
+          "quote": "published GHSA-m4vm-35cw-44rq Oct 22, 2026"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/self-host/capabilities/security",
+          "quote": "When a release includes a security fix, upgrade as soon as its advisory says to"
+        }
+      ],
+      "note": "Release v2.70.0 was published on 2026-12-07, and the repository publishes GitHub security advisories."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "API access is included on every plan, Cloud and self-hosted."
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "CRUD on records: People, Companies, Opportunities, your custom objects."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Self-hosting the open source core is free."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Dedicated scale for large companies."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Talk to sales"
+        }
+      ],
+      "note": "The free edition and the Organization self-hosted licence have public prices (the self-hosting tab shows $19/$25 per user per month, rendered client-side), but Enterprise is only 'from $50k/year' with talk to sales."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "it immediately gets REST and GraphQL endpoints identical to built-in objects"
+        },
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "CRUD on records: People, Companies, Opportunities, your custom objects."
+        }
+      ],
+      "note": "The API is generated from each workspace schema, so every standard and custom object is readable; the reference lives in the in-app API playground."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "self-hosted instances include them on every plan"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "Control who can view, edit, or delete records and individual fields"
+        }
+      ],
+      "note": "Custom roles with object and field permissions are included in the free self-hosted edition; row-level permissions need the Organization licence."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/.github/SECURITY.md",
+          "quote": "Contact the team at security@twenty.com."
+        },
+        {
+          "url": "https://twenty.com/.well-known/security.txt",
+          "quote": "Policy: https://github.com/twentyhq/twenty/security/policy"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/webhooks",
+          "quote": "Twenty sends an HTTP POST to your URL whenever a record is created, updated, or deleted. All object types are covered, including custom objects."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/ai/capabilities/mcp",
+          "quote": "can read and write your CRM data through natural language"
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/ai/capabilities/mcp",
+          "quote": "For self-hosted instances, replace"
+        }
+      ],
+      "note": "The MCP server is built into Twenty at /mcp, including on self-hosted instances, with no beta label in the docs."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/developers/extend/api",
+          "quote": "An API key can do exactly what its role allows — nothing more."
+        },
+        {
+          "url": "https://docs.twenty.com/user-guide/permissions-access/capabilities/permissions",
+          "quote": "self-hosted instances include them on every plan"
+        }
+      ],
+      "note": "Each API key is assigned a role, and self-hosted instances can create custom roles with object and field permissions."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The docs do not say whether the audit log records API actions or attributes them to an API key."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.twenty.com/user-guide/billing/how-tos/billing-faq",
+          "quote": "Yes, you can use Twenty for free while self-hosting."
+        },
+        {
+          "url": "https://twenty.com/pricing",
+          "quote": "Self-hosting the open source core is free."
+        }
+      ],
+      "note": "The free self-hosted edition has no user limit or time limit."
+    },
+    "info.hq_country": {
+      "value": "FR",
+      "evidence": [
+        {
+          "url": "https://www.ycombinator.com/companies/twenty",
+          "quote": "Location: Paris, France"
+        },
+        {
+          "url": "https://twenty.com/legal/terms",
+          "quote": "is a public benefit corporation incorporated in Delaware, United States"
+        }
+      ],
+      "note": "The team is based in Paris, but the contracting entity Twenty.com PBC is incorporated in Delaware, US."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://twenty.com/legal/terms",
+          "quote": "is a public benefit corporation incorporated in Delaware, United States"
+        }
+      ],
+      "note": "Twenty.com PBC is an independent venture-backed startup (Y Combinator S23, seed led by Runa Capital); no controlling parent company was found."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE",
+          "quote": "This project is mostly licensed under the GNU Affero General Public License v3.0 (AGPLv3)"
+        }
+      ],
+      "note": "package.json declares \"AGPL-3.0\" (SPDX alias of AGPL-3.0-only); files marked /* @license Enterprise */ are under a commercial licence."
+    }
+  }
+}

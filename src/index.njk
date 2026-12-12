@@ -1,59 +1,44 @@
 ---
 layout: layouts/base.njk
-title: European SMB Software Sovereignty Decision Toolbox
-description: A structured decision guide for European SMBs choosing CRM, automation, knowledge management, AI, and workspace tooling with better privacy, control, and resilience.
+description: Open, source-checked ratings of business software for small European organisations. Researched and verified by independent AI vendors, with a public audit trail.
 ---
-
 <section class="hero">
-  <div class="section-inner">
-    <p class="eyebrow">European SMB software sovereignty</p>
-    <h1>Choose software your team can trust, govern, and recover from.</h1>
-    <p class="lead">A focused directory and editorial guide for small European teams weighing vendor jurisdiction, GDPR diligence, data residency, export paths, lock-in, resilience, agent governance, and cost.</p>
-    <p>Tech Autonomy helps European SMBs choose tools that are practical today and still controllable later. Start with the decision you need to make: compare CRM options, replace a vendor that creates too much lock-in, design a lightweight operating stack, or define which agent-assisted workflow is safe enough to delegate.</p>
-    <div class="action-row">
-      <a class="button" href="/guides/digital-sovereignty-software-stack-smb/">Start with the stack guide</a>
-      <a class="button button--secondary" href="/categories/crm/">Compare CRM options</a>
-    </div>
+  <div class="wrap">
+    <p class="eyebrow">For organisations with 5–50 people</p>
+    <h1>{{ site.tagline }}</h1>
+    <p class="lead">Can a team export its contacts, choose where data is stored and limit what an AI agent can do? Compare CRM tools using verified answers and follow each quote to its source.</p>
+    <p class="actions"><a class="button" href="/tools/">Find tools</a> <a class="button button--ghost" href="/method/">How it works</a></p>
   </div>
 </section>
 
-<section class="section">
-  <div class="section-inner">
-    <h2>Decision Surfaces</h2>
-    <p>Each section is built for a different buying question. Tool profiles explain individual products, category guides produce shortlists, comparisons settle named decisions, alternatives handle switching pressure, stacks combine tools into operating systems, and governed-agent guides define approval and recovery boundaries.</p>
-    <div class="grid">
-      <a class="card" href="/tools/">
-        <h3>Tools</h3>
-        <p>Profiles with best-for, avoid-if, sovereignty signals, source links, and review metadata.</p>
-      </a>
-      <a class="card" href="/guides/digital-sovereignty-software-stack-smb/">
-        <h3>Sovereignty Stack</h3>
-        <p>A practical starting stack for control, privacy, portability, and recovery without unnecessary infrastructure burden.</p>
-      </a>
-      <a class="card" href="/categories/">
-        <h3>Categories</h3>
-        <p>Buying guides that compare tools by data handling, operations, cost, portability, and governance.</p>
-      </a>
-      <a class="card" href="/comparisons/">
-        <h3>Comparisons</h3>
-        <p>Tool-vs-tool decisions based on use case, control trade-offs, complexity, and switching costs.</p>
-      </a>
-      <a class="card" href="/stacks/">
-        <h3>Stacks</h3>
-        <p>Recommended bundles for small teams that need tools, automations, and humans to work together safely.</p>
-      </a>
-      <a class="card" href="/agent-workflows/">
-        <h3>Governed Agents</h3>
-        <p>Delegation guides that define what agents can do, what needs approval, and how teams recover from mistakes.</p>
-      </a>
-    </div>
-  </div>
+<section class="wrap section">
+  <h2>How a fact gets published</h2>
+  <ol class="steps">
+    <li><strong>Independent research.</strong> Claude and GPT, plus Mistral when available, independently check the applicable questions from {{ v2.criteria.length }} scored criteria and {{ v2.infoFields.length }} additional filters.</li>
+    <li><strong>Quote check.</strong> A script fetches every cited page and checks that the quoted text is really there.</li>
+    <li><strong>Agreement.</strong> A fact is published only when at least two vendors agree with verified quotes. Otherwise it stays "unknown".</li>
+    <li><strong>Audit trail.</strong> Each fact shows its sources, quotes, models, date and any available archived copies. Scores are computed from the facts, never typed in.</li>
+  </ol>
 </section>
 
-<section class="section">
-  <div class="section-inner section-inner--reading">
-    <h2>How To Use This Site</h2>
-    <p>If you already know the tool you are considering, open its profile and check best-fit, avoid-if, source evidence, export depth, and agent operability. If you are still building a shortlist, begin with a category or stack page. If a vendor is already in place, use alternatives and comparisons to decide whether switching is worth the migration cost.</p>
-    <p>The editorial lens is pragmatic rather than ideological: European vendors, open-source tools, and self-hosting matter when they reduce risk without overloading a small team. Mainstream tools still win when they are easier to govern, easier to recover from, or plainly better for the workflow.</p>
-  </div>
+<section class="wrap section">
+  <h2>Categories</h2>
+  <ul class="cards">
+    {% for c in v2.categories %}
+    <li class="card{% if not c.tools.length %} card--muted{% endif %}">
+      <a href="/categories/{{ c.id }}/"><strong>{{ c.label }}</strong></a>
+      <span class="muted">{% if c.tools.length %}{{ c.tools.length }} tool{% if c.tools.length != 1 %}s{% endif %}{% elif c.status == "pilot" %}In research{% else %}Planned{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap section">
+  <h2>So far</h2>
+  <ul class="stats">
+    <li><strong>{{ v2.totals.checked }}</strong> offerings checked</li>
+    <li><strong>{{ v2.totals.agreed }}</strong> facts agreed</li>
+    <li><strong>{{ v2.totals.unresolved + v2.totals.no_evidence }}</strong> left unknown</li>
+  </ul>
+  <p class="muted"><a href="/accuracy/">See how often the AI vendors agree</a>. Accuracy against human checks has yet to be measured. Spotted a wrong fact? <a href="{{ site.repo }}/issues/new?template=dispute.yml">Dispute it</a>.</p>
 </section>

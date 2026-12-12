@@ -1,0 +1,11 @@
+{# Expects `areas` (from lib/v2/scoring.js areaScores). #}
+<ul class="areas">
+  {% for a in areas %}
+  <li class="area{% if not a.shown %} area--hidden{% endif %}">
+    <span class="area__label">{{ a.label }}</span>
+    <span class="area__bar" aria-hidden="true"><span style="width: {{ (a.score * 100) | round if a.shown else 0 }}%"></span></span>
+    <span class="area__score">{% if a.shown %}{{ a.score | pct }}{% else %}–{% endif %}</span>
+    <span class="area__cov" title="Criteria with a verified answer">{{ a.known }}/{{ a.applicable }} checked</span>
+  </li>
+  {% endfor %}
+</ul>
