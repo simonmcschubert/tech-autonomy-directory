@@ -1,0 +1,714 @@
+{
+  "offering": "folk--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-5",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:13:18Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "For detailed contractual commitments, please refer to our Data Processing Agreement (DPA).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba2aed27d22fab044f2a1c0e209bb663866daba4e939e96edb49686381557037",
+            "final_url": "https://help.folk.app/en/articles/5007534-security-privacy"
+          }
+        },
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "You must accept Our data protection addendum.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ],
+      "note": "A DPA exists and is referenced in the terms and help center, but no public copy or self-service acceptance flow was found on the website."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "The recipients of Personal Data are the following:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        },
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "Hosting (servers / databases / storage)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        }
+      ],
+      "note": "The privacy policy table lists each processor with type of data, reason and region (one entry, Sentry, has no region)."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "Personal Data are hosted by Amazon Web Services inside Aurora database that is fully-secured and not accessible outside our servers. Our AWS services are located in Ireland.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        },
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "folk's platform servers are located in Ireland, within the European Union",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba2aed27d22fab044f2a1c0e209bb663866daba4e939e96edb49686381557037",
+            "final_url": "https://help.folk.app/en/articles/5007534-security-privacy"
+          }
+        }
+      ],
+      "note": "Hosting is in Ireland by default; several sub-processors (e.g. OpenAI, enrichment providers) process data in the US."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "We, Folk Inc., a Delaware corporation, whose registered office is located at 1209 North Orange Street, Wilmington, Delaware 19801",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        },
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "These Terms of Use are governed by California law.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ],
+      "note": "The terms do not name a separate EU entity; the privacy policy names Folk Inc. (Delaware) and the terms are governed by California law."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "We never sell your personal data, and we never use customer data to train AI models.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba2aed27d22fab044f2a1c0e209bb663866daba4e939e96edb49686381557037",
+            "final_url": "https://help.folk.app/en/articles/5007534-security-privacy"
+          }
+        },
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "Under no circumstances do We (i) sell Your Personal Data and (ii) use Your Personal Data to train AI models.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007388-export-data",
+          "quote": "We currently don't allow exporting from the whole workspace, so this will need to be done group by group if you have data to export across multiple groups.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2fc768aace169965544fc29c787cf9472273f6f02810285300a18d08608a3398",
+            "final_url": "https://help.folk.app/en/articles/5007388-export-data"
+          }
+        },
+        {
+          "url": "https://help.folk.app/en/articles/5007388-export-data",
+          "quote": "What's excluded?",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "CSV export works per group view only and excludes interactions, tasks and some fields."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Import people and companies from a CSV file, or export any view as CSV.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "The pricing table marks Import/Export CSV as included on Standard, Premium and Enterprise."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "We shall remove Your Content from Our servers immediately after the end of Your subscription, except for any Content required by law or regulation to be stored for a longer period.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        },
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "we keep backups for 30 days. After this 60+30 days period, data is permanently deleted and cannot be restored.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "You hereby acknowledge that We are the sole owner of the Services’ intellectual property rights, Our technology, and Our names.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ],
+      "note": "No source code repository or open-source licence found; the product is proprietary SaaS."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "sublicense, resell, copy, modify, or host the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ],
+      "note": "folk is offered only as a hosted service; no self-hosted edition is offered on the pricing page."
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/16920000-login-issues-troubleshooting",
+          "quote": "There is no option in folk to log in using passwords. You can only sign in in two ways, Email login or Google login.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b986f3f2030203967cf3881680f0ef1dfc20d863f2941f15f69b9146fc62a0ad",
+            "final_url": "https://help.folk.app/en/articles/16920000-login-issues-troubleshooting"
+          }
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Sign in with your Google account or with a link sent to your email.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "Only Google login and email magic links are offered on every plan; no SAML or OIDC SSO was found."
+    },
+    "sec.mfa_enforcement": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/16920000-login-issues-troubleshooting",
+          "quote": "You can only sign in in two ways, Email login or Google login.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b986f3f2030203967cf3881680f0ef1dfc20d863f2941f15f69b9146fc62a0ad",
+            "final_url": "https://help.folk.app/en/articles/16920000-login-issues-troubleshooting"
+          }
+        }
+      ],
+      "note": "folk has no own 2FA setting; sign-in relies on email magic links or Google accounts, and no admin enforcement is documented."
+    },
+    "sec.audit_log": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No audit log is mentioned in the pricing comparison, help center or developer documentation."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.folk.app/",
+          "quote": "There are no updates in the last 7 days. Status update history",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "adb728495aeb347c0ebc3bf7891b377956cd6f2d444d0218958dccef60728971",
+            "final_url": "https://status.folk.app/"
+          }
+        }
+      ],
+      "note": "status.folk.app shows uptime for the last 90 days and a status update history."
+    },
+    "res.restore": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No documentation of a trash, undo or self-service restore for deleted records was found; backups are kept 30 days but restore is not documented."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "folk will notify the affected customer without undue delay after becoming aware of a personal data breach",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba2aed27d22fab044f2a1c0e209bb663866daba4e939e96edb49686381557037",
+            "final_url": "https://help.folk.app/en/articles/5007534-security-privacy"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/11666479-folk-api",
+          "quote": "folk API exposes a REST API that is organized around predictable resource-oriented URLs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d3e928d14e200289bab43790fbcb83e4f85c28689ce281bcb274de05b240f267",
+            "final_url": "https://help.folk.app/en/articles/11666479-folk-api"
+          }
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "API access & 5,000+ integrations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "The REST API with read and write access is included from the Premium plan; the cheapest Standard plan has no REST API."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/6600210-pricing-plans",
+          "quote": "If you're interested, please feel free to contact us. We'll then get back to you with a quote",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "08206f71d23168e52bee857bf8ef8ac9a9d2e998cfac77d887c7e66520f38f6c",
+            "final_url": "https://help.folk.app/en/articles/6600210-pricing-plans"
+          }
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Starting price, annual billing only",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "Standard and Premium prices are public; Enterprise shows only a starting price and is sold by quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "We, Folk Inc., a Delaware corporation, whose registered office is located at 1209 North Orange Street, Wilmington, Delaware 19801",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        }
+      ],
+      "note": "The operating team is in Paris, but the company that provides the service is Folk Inc., a US (Delaware) corporation."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/11666479-folk-api",
+          "quote": "The API covers the core objects in your CRM, so you can build integrations around:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d3e928d14e200289bab43790fbcb83e4f85c28689ce281bcb274de05b240f267",
+            "final_url": "https://help.folk.app/en/articles/11666479-folk-api"
+          }
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Build your own integrations with programmatic access to your workspace.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "The API reads people, companies, deals, custom objects, groups, notes, tasks and interactions, but is only included from the Premium plan and interaction reads are in beta."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/10063725-workspace-roles-permissions",
+          "quote": "We have 3 roles in the workspace:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74b132cdb49ea74168da33b058ddaa14f74714900d1d6e068c1520d3d1d3643e",
+            "final_url": "https://help.folk.app/en/articles/10063725-workspace-roles-permissions"
+          }
+        },
+        {
+          "url": "https://help.folk.app/en/articles/10063725-workspace-roles-permissions",
+          "quote": "On the Standard plan, all members have the same role (Admin).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74b132cdb49ea74168da33b058ddaa14f74714900d1d6e068c1520d3d1d3643e",
+            "final_url": "https://help.folk.app/en/articles/10063725-workspace-roles-permissions"
+          }
+        }
+      ],
+      "note": "Fixed Owner, Admin and Member roles (Premium) plus fixed per-group access levels; group-level permissions are an Enterprise feature; no custom roles."
+    },
+    "sec.certification": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/5007534-security-privacy",
+          "quote": "folk has completed its SOC 2 Type 1 audit and is pursuing SOC 2 Type 2.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba2aed27d22fab044f2a1c0e209bb663866daba4e939e96edb49686381557037",
+            "final_url": "https://help.folk.app/en/articles/5007534-security-privacy"
+          }
+        }
+      ],
+      "note": "Only a SOC 2 Type 1 report; Type 2 is in progress."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "We accept vulnerability reports via ... Reports may be submitted anonymously.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "WE DO NOT WARRANT THAT THE USE OF THE SERVICES SHALL BE UNINTERRUPTED OR ERROR-FREE.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ],
+      "note": "The terms provide the service as is and as available; no uptime commitment was found, including for Enterprise."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/13831839-webhooks",
+          "quote": "Webhooks let you receive real-time notifications from folk whenever specific events happen in your workspace — for example when a person is created, a deal is updated, or a company is moved to a new stage.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "97a41e1e01287cc80d1cdb63a6c5874663177507051f6a20da1d7bfa1f931428",
+            "final_url": "https://help.folk.app/en/articles/13831839-webhooks"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude",
+          "quote": "folk MCP is our hosted server: you connect it once through a secure OAuth flow",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69d66fdf6ada0fd15c49fc78d953d2933d856c154b10448a00b11525ec732b73",
+            "final_url": "https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude"
+          }
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Let AI tools like Claude and ChatGPT search and update your folk workspace.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "Hosted at https://mcp.folk.app/mcp and listed as included on all plans."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/11666479-folk-api",
+          "quote": "Treat this key as a secret — anyone with it has programmatic access to your workspace data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d3e928d14e200289bab43790fbcb83e4f85c28689ce281bcb274de05b240f267",
+            "final_url": "https://help.folk.app/en/articles/11666479-folk-api"
+          }
+        },
+        {
+          "url": "https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude",
+          "quote": "based on your role and permissions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69d66fdf6ada0fd15c49fc78d953d2933d856c154b10448a00b11525ec732b73",
+            "final_url": "https://help.folk.app/en/articles/15503108-mcp-how-to-connect-folk-to-claude"
+          }
+        }
+      ],
+      "note": "API keys have no documented scopes; MCP OAuth access inherits the user's rights."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No audit log documentation was found."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Every plan starts with a 14-day free trial. No credit card needed.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        },
+        {
+          "url": "https://help.folk.app/en/articles/6600210-pricing-plans",
+          "quote": "Once your trial has ended, you'll need to upgrade to your preferred plan if you want to keep using folk. Otherwise, your account is blocked.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "08206f71d23168e52bee857bf8ef8ac9a9d2e998cfac77d887c7e66520f38f6c",
+            "final_url": "https://help.folk.app/en/articles/6600210-pricing-plans"
+          }
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/6600241-folk-special-discounts-promo-codes",
+          "quote": "Note that we do offer 20% discount for annual plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a45f1b24ab3f267c841ad958b02c839a5bb191941df5eeb681f9337c59f2b39",
+            "final_url": "https://help.folk.app/en/articles/6600241-folk-special-discounts-promo-codes"
+          }
+        }
+      ],
+      "note": "The discounts article only publishes the annual discount and asks to contact folk for any special discount; no nonprofit price is published."
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/6600210-pricing-plans",
+          "quote": "30$/member/month (monthly plan)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "08206f71d23168e52bee857bf8ef8ac9a9d2e998cfac77d887c7e66520f38f6c",
+            "final_url": "https://help.folk.app/en/articles/6600210-pricing-plans"
+          }
+        },
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Starting price, annual billing only",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "Standard and Premium can be billed monthly; Enterprise is annual only."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "We, Folk Inc., a Delaware corporation, whose registered office is located at 1209 North Orange Street, Wilmington, Delaware 19801",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        }
+      ],
+      "note": "Legal seat of the providing company Folk Inc. is Delaware; the team and a French company FOLK operate from Paris (FR)."
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Folk Inc. appears to be an independent venture-backed company, but no source states the ownership structure."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.folk.app/privacy-policy",
+          "quote": "Our AWS services are located in Ireland.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f87baa95b0d59ade9cb3670c79055cd67022c5e6cdb227343d36aac12779987",
+            "final_url": "https://www.folk.app/privacy-policy"
+          }
+        }
+      ],
+      "note": "AWS Ireland; no other storage region is offered."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/terms-of-use",
+          "quote": "All intellectual property rights related to the Services, including but not limited to the Website, the documentation, trademarks, texts, graphics and images, belong without any limitation to Us.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9078ef77471d2d1ad93245099b8f2f9c3bf46868f9a519554933002d84b68808",
+            "final_url": "https://www.folk.app/terms-of-use"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 24,
+        "currency": "USD",
+        "plan": "Standard"
+      },
+      "evidence": [
+        {
+          "url": "https://help.folk.app/en/articles/6600210-pricing-plans",
+          "quote": "24$/member/month (yearly plan)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "08206f71d23168e52bee857bf8ef8ac9a9d2e998cfac77d887c7e66520f38f6c",
+            "final_url": "https://help.folk.app/en/articles/6600210-pricing-plans"
+          }
+        }
+      ],
+      "note": "The pricing page also has a EUR toggle showing 22 EUR per user/month billed yearly, but that value is not in the page's default visible text."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.folk.app/pricing",
+          "quote": "Sign in with your Google account or with a link sent to your email.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03d91d2fe168279b6c71ecb10ad03c9068f9357e483e04ad44d3638028dda03e",
+            "final_url": "https://www.folk.app/pricing"
+          }
+        }
+      ],
+      "note": "No plan offers SAML or OIDC SSO."
+    }
+  }
+}

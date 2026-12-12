@@ -1,136 +1,97 @@
 ---
 layout: layouts/base.njk
-title: Software Tools for European SMBs
-description: Software tools evaluated for European SMB sovereignty, privacy, resilience, portability, and governed automation decisions.
+title: Find tools
+description: Rank verified business tools by your own priorities. Filter by category, deployment, headquarters and must-have criteria.
 ---
+<div class="wrap">
+  <h1>Find tools</h1>
+  <p class="lead">Choose priorities to rank tools by the weighted mean of their area scores. Filters narrow the list. Areas with too few verified facts are left out of the fit.</p>
 
-<section class="section">
-  <div class="section-inner">
-    <p class="eyebrow">Directory</p>
-    <h1>Tools</h1>
-    <p class="lead">A structured directory of business software, starting with CRM systems evaluated for vendor jurisdiction, privacy evidence, hosting, exportability, lock-in, recovery, and governed automation.</p>
+  <div class="finder" id="finder">
+    <form class="finder__controls" id="finder-form" aria-label="Filters and priorities">
+      <fieldset>
+        <legend>Scope</legend>
+        <label>Category
+          <select name="category">
+            <option value="">All categories</option>
+            {% for c in v2.categories %}{% if c.tools.length %}<option value="{{ c.id }}">{{ c.label }}</option>{% endif %}{% endfor %}
+          </select>
+        </label>
+        <label>Deployment
+          <select name="deployment">
+            <option value="">Any</option>
+            {% for id, d in v2.method.deployments %}<option value="{{ id }}">{{ d.label }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="eu_hq"> Headquarters in the EU, EEA or Switzerland</label>
+      </fieldset>
 
-    {% if directory.tools.length %}
-      <section class="directory" data-tool-directory>
-        <div class="directory-toolbar" role="search">
-          <label for="tool-search">Search tools</label>
-          <input id="tool-search" type="search" data-tool-search placeholder="Search by name, vendor, or summary" autocomplete="off">
+      <fieldset>
+        <legend>Priorities</legend>
+        <div class="presets" role="group" aria-label="Presets">
+          {% for p in v2.method.presets %}<button type="button" class="chip" data-preset="{{ p.id }}">{{ p.label }}</button>{% endfor %}
         </div>
+        {% for a in v2.method.areas %}
+        <label class="slider">{{ a.label }}
+          <input type="range" name="w_{{ a.id }}" min="0" max="3" step="0.5" value="1">
+          <output>1</output>
+        </label>
+        {% endfor %}
+      </fieldset>
 
-        <div class="directory-layout">
-          <aside class="directory-sidebar" aria-labelledby="directory-filters-heading">
-            <div class="directory-filters__header">
-              <h2 id="directory-filters-heading">Filters</h2>
-              <button class="button button--secondary directory-reset" type="button" data-filter-reset>Reset</button>
-            </div>
+      <details class="musts">
+        <summary>Must-haves from scored criteria</summary>
+        <p class="muted">Show only tools where the verified answer is "yes".</p>
+        {% for a in v2.method.areas %}
+          <p class="musts__area">{{ a.label }}</p>
+          {% for c in v2.criteria | where("area", a.id) %}
+          <label class="check"><input type="checkbox" name="must" value="{{ c.id }}"> {{ c.question }}</label>
+          {% endfor %}
+        {% endfor %}
+      </details>
 
-            <form class="directory-filters" data-filter-form>
-              {% for group in toolFilters.filter_groups %}
-                <fieldset class="filter-group">
-                  <legend>{{ group.label }}</legend>
-                  {% if group.description %}<p>{{ group.description }}</p>{% endif %}
+      <details class="musts">
+        <summary>Additional filters ({{ v2.infoFields.length }})</summary>
+        <p class="muted">These facts narrow the list without affecting scores. Unknown answers cannot match a filter.</p>
+        {% for a in v2.method.areas %}
+          <p class="musts__area">{{ a.label }}</p>
+          {% for f in v2.infoFields | where("area", a.id) %}
+          <label>{{ f.question }}
+            <select name="{{ f.id }}">
+              <option value="">Any</option>
+              {% for value, definition in f.values %}<option value="{{ value }}">{{ value | capitalize }}</option>{% endfor %}
+            </select>
+          </label>
+          {% endfor %}
+        {% endfor %}
+        <p class="musts__area">Company, regions and licence</p>
+        {% for f in v2.attributes %}
+          {% if f.type != "price" %}
+          <label>{{ f.question }}
+            <select name="{{ f.id }}"><option value="">Any</option></select>
+          </label>
+          {% endif %}
+        {% endfor %}
+        <p class="musts__area">Maximum price per user per month</p>
+        <p class="muted">Annual billing, excluding VAT. Only verified euro prices qualify.</p>
+        <label>Cheapest paid plan (€)<input type="number" min="0" step="0.01" name="info.cheapest_paid_price" placeholder="No limit"></label>
+        <label>Cheapest plan with SSO (€)<input type="number" min="0" step="0.01" name="info.sso_plan_price" placeholder="No limit"></label>
+      </details>
+    </form>
 
-                  <div class="filter-list">
-                    {% for filter in group.filters %}
-                      <section class="filter-list__item" aria-labelledby="filter-{{ filter.id }}">
-                        <h3 id="filter-{{ filter.id }}">{{ filter.label }}</h3>
-                        <div class="option-list" aria-label="{{ filter.label }} options">
-                          {% for option in filter.options %}
-                            <label class="filter-option">
-                              <input type="checkbox" name="{{ filter.id }}" value="{{ option.value }}">
-                              <span>{{ option.label }}</span>
-                            </label>
-                          {% endfor %}
-                        </div>
-                      </section>
-                    {% endfor %}
-                  </div>
-                </fieldset>
-              {% endfor %}
-            </form>
-          </aside>
-
-          <section class="directory-results" aria-labelledby="directory-results-heading">
-            <div class="directory-results__header">
-              <h2 id="directory-results-heading">All tools</h2>
-              <p data-result-count role="status" aria-live="polite">{{ directory.tools.length }} tools</p>
-            </div>
-
-            <div class="tool-grid" data-tool-results>
-              {% for tool in directory.tools %}
-                {% set vendor = directory.vendors | findById(tool.vendor_id) %}
-                {% set category = directory.categories | findById(tool.primary_category_id) %}
-                {% set scorecards = directory.scorecards | where("entity_id", tool.id) %}
-                {% set scorecard = scorecards[0] %}
-                {% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
-                {% set summary = toolContent.data.summary if toolContent else "Profile in progress." %}
-                <article
-                  class="tool-card"
-                  data-tool-card
-                  data-name="{{ tool.name }}"
-                  data-vendor="{{ vendor.name if vendor else '' }}"
-                  data-summary="{{ summary }}"
-                  data-category="{{ tool.primary_category_id }}"
-                  data-min-employees="{{ tool.target_customer_size.min_employees if tool.target_customer_size else '' }}"
-                  data-max-employees="{{ tool.target_customer_size.max_employees if tool.target_customer_size else '' }}"
-                  data-launch-year="{{ tool.launch_year if tool.launch_year else 'unknown' }}"
-                  data-non-profit-discount="{{ tool.non_profit_discount.available if tool.non_profit_discount else 'unknown' }}"
-                  data-free-plan="{{ tool.free_plan if tool.free_plan else 'unknown' }}"
-                  data-adoption-signal="{{ tool.adoption.signal if tool.adoption else 'unknown' }}"
-                  data-vendor-country="{{ vendor.headquarters_country if vendor and vendor.headquarters_country else 'unknown' }}"
-                  data-eu-presence="{{ vendor.eu_presence if vendor and vendor.eu_presence else 'unknown' }}"
-                  data-hosting-model="{{ tool.hosting_model | join(',') }}"
-                  data-hosting-region="{{ tool.hosting_regions | join(',') }}"
-                  data-license="{{ tool.license or 'unknown' }}"
-                  data-open-source="{{ tool.open_source if tool.open_source is not undefined else 'unknown' }}"
-                  data-self-hostable="{{ tool.self_hostable }}"
-                  data-dpa-status="{{ tool.sovereignty.dpa_status if tool.sovereignty else 'unknown' }}"
-                  data-subprocessor-status="{{ tool.sovereignty.subprocessor_status if tool.sovereignty else 'unknown' }}"
-                  data-export-depth="{{ tool.sovereignty.export_depth if tool.sovereignty else 'unknown' }}"
-                  data-backup-recovery-signal="{{ tool.sovereignty.backup_recovery_signal if tool.sovereignty else 'unknown' }}"
-                  data-api-access="{{ tool.integrations.api if tool.integrations else 'unknown' }}"
-                  data-webhook-support="{{ tool.agent_operability.webhook_support if tool.agent_operability else 'unknown' }}"
-                  data-automation-surfaces="{{ tool.agent_operability.automation_surfaces | join(',') if tool.agent_operability and tool.agent_operability.automation_surfaces else '' }}"
-                  data-audit-logs="{{ tool.agent_operability.audit_logs if tool.agent_operability else 'unknown' }}"
-                  data-directory-rating="{{ scorecard.scores.directory_rating.value if scorecard and scorecard.scores.directory_rating else '' }}"
-                  data-gdpr-conformity="{{ scorecard.scores.gdpr_conformity.value if scorecard and scorecard.scores.gdpr_conformity else '' }}"
-                  data-agent-readiness="{{ scorecard.scores.agent_readiness.value if scorecard and scorecard.scores.agent_readiness else '' }}"
-                  data-agent-governance="{{ scorecard.scores.agent_governance.value if scorecard and scorecard.scores.agent_governance else '' }}"
-                  data-agent-actionability="{{ scorecard.scores.agent_actionability.value if scorecard and scorecard.scores.agent_actionability else '' }}"
-                  data-agent-recovery="{{ scorecard.scores.agent_recovery.value if scorecard and scorecard.scores.agent_recovery else '' }}"
-                  data-modern-ui="{{ scorecard.scores.modern_ui.value if scorecard and scorecard.scores.modern_ui else '' }}"
-                  data-ease-of-use="{{ scorecard.scores.ease_of_use.value if scorecard and scorecard.scores.ease_of_use else '' }}"
-                  data-complexity="{{ scorecard.scores.complexity.value if scorecard and scorecard.scores.complexity else '' }}"
-                  data-lock-in-risk="{{ scorecard.scores.lock_in_risk.value if scorecard and scorecard.scores.lock_in_risk else '' }}"
-                  data-costs="{{ scorecard.scores.costs.value if scorecard and scorecard.scores.costs else '' }}"
-                >
-                  <div class="tool-card__body">
-                    <div>
-                      <p class="tool-card__meta">{{ category.name if category else "Tool" }}{% if vendor %} · {{ vendor.name }}{% endif %}</p>
-                      <h3><a href="/tools/{{ tool.slug }}/">{{ tool.name }}</a></h3>
-                      <p>{{ summary }}</p>
-                    </div>
-                    {% if scorecard %}
-                      <dl class="tool-card__scores">
-                        {% if scorecard.scores.directory_rating %}<div><dt>Rating</dt><dd>{{ scorecard.scores.directory_rating.value }}/5</dd></div>{% endif %}
-                        {% if scorecard.scores.gdpr_conformity %}<div><dt>GDPR</dt><dd>{{ scorecard.scores.gdpr_conformity.value }}/5</dd></div>{% endif %}
-                        {% if scorecard.scores.lock_in_risk %}<div><dt>Lock-in <span class="score-dir" title="Lower is better — lock-in is a risk, so a high number is a warning">↓</span></dt><dd>{{ scorecard.scores.lock_in_risk.value }}/5</dd></div>{% endif %}
-                      </dl>
-                    {% endif %}
-                  </div>
-                </article>
-              {% endfor %}
-            </div>
-
-            <p class="empty-state directory-empty" data-empty-results hidden>No tools match the selected filters.</p>
-          </section>
-        </div>
-      </section>
-
-      <script type="application/json" id="tool-filter-data">{{ toolFilters | json | safe }}</script>
-      <script src="/assets/js/tools-directory.js" defer></script>
-    {% else %}
-      <p class="empty-state">No tools have been added yet. Add YAML files in <code>src/_data/tools/</code> to start generating profiles.</p>
-    {% endif %}
+    <div class="finder__results">
+      <p class="muted" id="finder-count" aria-live="polite"></p>
+      <ol class="results" id="finder-results">
+        {% for o in v2.offerings %}
+        <li class="result">
+          <h2><a href="/tools/{{ o.tool_id }}/#{{ o.id }}">{{ o.label }}</a></h2>
+          <p class="muted">{{ o.category_label }} · {{ o.deployment_label }}</p>
+          {% if o.checked %}{% set areas = o.areas %}{% include "partials/area-bars.njk" %}{% else %}<p class="muted">Not checked yet.</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
   </div>
-</section>
+</div>
+<script type="application/json" id="finder-data">{{ v2.finder | json | safe }}</script>
+<script type="module" src="/assets/js/finder.js"></script>

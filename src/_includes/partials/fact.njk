@@ -1,0 +1,32 @@
+{# Expects `f` (criterion or info field with .fact). #}
+{% set fact = f.fact %}
+<div class="fact">
+  <div class="fact__head">
+    <span class="fact__q">{{ f.question }} <a class="fact__rule" href="/method/#{{ f.id }}">{% if f.weight %}Weight ×{{ f.weight }}{% else %}Filter only{% endif %}</a></span>
+    {% if f.values %}
+      <span class="badge badge--{{ fact.value }}">{{ fact.value | replace("_", " ") }}</span>
+    {% else %}
+      <span class="badge badge--info">{{ fact.value | infoValue }}</span>
+    {% endif %}
+  </div>
+  {% if fact.status == "agreed" %}
+    {% if f.values %}<p class="fact__def">{{ f.values[fact.value] }}</p>{% endif %}
+    <ul class="evidence">
+      {% for ev in fact.evidence %}
+      <li><q>{{ ev.quote }}</q> <a href="{{ ev.url }}" rel="nofollow noopener">source</a>{% if ev.archive_url %} · <a href="{{ ev.archive_url }}" rel="nofollow noopener">archived copy</a>{% endif %} <span class="muted">· found by {{ ev.vendor | vendor }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="fact__meta">Agreed by {{ fact.agreed_by | vendor }} · {{ fact.confidence }} confidence</p>
+    {% for v, a in fact.answers %}
+      {% if a.supported and v not in fact.agreed_by %}
+        <p class="fact__meta">{{ v | vendor }} gave a different answer ({{ a.value | infoValue }}). <a href="{{ site.repo }}/blob/main/data/runs/{{ o.run }}/checked/{{ o.id }}/{{ v }}.json">See the evidence</a>.</p>
+      {% endif %}
+    {% endfor %}
+  {% elif fact.status == "unresolved" %}
+    <p class="fact__meta">Fewer than two vendors agreed with verified quotes. {% for v, a in fact.answers %}{{ v | vendor }} answered {{ a.value | infoValue }}{% if not a.supported and a.value != "unknown" %} (unverified){% endif %}. {% endfor %}</p>
+  {% elif fact.status == "no_evidence" %}
+    <p class="fact__meta">No answer had a quote that could be verified on a public page.</p>
+  {% elif fact.status == "not_checked" %}
+    <p class="fact__meta">Not checked yet.</p>
+  {% endif %}
+</div>

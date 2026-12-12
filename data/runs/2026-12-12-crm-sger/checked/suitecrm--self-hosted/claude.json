@@ -1,0 +1,469 @@
+{
+  "offering": "suitecrm--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-5",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:29:02Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No vendor documentation found that states whether self-hosted SuiteCRM sends usage data or how to turn it off."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "Records can be exported from any module in CSV format",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "53cad5cd9eb08e032b586429f2d8967bf05d045e0ac879dd5dd8f98d7bd7851d",
+            "final_url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/"
+          }
+        }
+      ],
+      "note": "List-view export to CSV works per module; the operator also has direct database access."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/SuiteCRM/SuiteCRM-Core",
+          "quote": "SuiteCRM is published under the AGPLv3 license.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9fc774f1aaeed17f0ed5b91f2d8bb420760ab002238f174e37eec0b6a3b968d9",
+            "final_url": "https://github.com/SuiteCRM/SuiteCRM-Core"
+          }
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/admin/licensing/",
+          "quote": "SuiteCRM is released under AGPL version 3",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e10b52568c09b14b430ce49fd976688002e021c5c81f9d688fb692501a28d0d1",
+            "final_url": "https://docs.suitecrm.com/8.x/admin/licensing/"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/admin/configuration/saml/8.7.0-saml-configuration/",
+          "quote": "To enable SAML authentication change your .env.local and set: AUTH_TYPE=saml",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1d753979a4b995a2eeaed607011899e25a9899243d552194e08554c972ea43aa",
+            "final_url": "https://docs.suitecrm.com/8.x/admin/configuration/saml/8.7.0-saml-configuration/"
+          }
+        },
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "Software cost Free to download + your infrastructure costs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f9f5577bd5d792cb271560ff45de9e25fa13232f68993dd62f844f19cb087772",
+            "final_url": "https://suitecrm.com/pricing/"
+          }
+        }
+      ],
+      "note": "SAML is built into the free self-hosted software."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/getting-started/two-factor-authentication/",
+          "quote": "Two-Factor Authentication must be enabled by your system administrator before it is available to users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "76bf5b483d4e3c7ca2483dab5e0ea4dc768d5373d14959b11bc095ea31973e03",
+            "final_url": "https://docs.suitecrm.com/8.x/user/getting-started/two-factor-authentication/"
+          }
+        },
+        {
+          "url": "https://community.suitecrm.com/t/make-two-factor-authentication-2fa-mandatory-for-users/99570",
+          "quote": "enforce it globally so that every user must activate it",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8a4a3e5b129a0c11a914129a05cee756d1c4cb049b7a1818852c38fc629f88c",
+            "final_url": "https://community.suitecrm.com/t/make-two-factor-authentication-2fa-mandatory-for-users/99570"
+          }
+        },
+        {
+          "url": "https://community.suitecrm.com/t/make-two-factor-authentication-2fa-mandatory-for-users/99570",
+          "quote": "but not via the UI",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8a4a3e5b129a0c11a914129a05cee756d1c4cb049b7a1818852c38fc629f88c",
+            "final_url": "https://community.suitecrm.com/t/make-two-factor-authentication-2fa-mandatory-for-users/99570"
+          }
+        }
+      ],
+      "note": "TOTP 2FA is set up per user; no documented admin setting forces it for all users (community thread says only via database changes)."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/views/",
+          "quote": "View Change Log: Displays a log of changes made to any audited fields on the record, allowing you to track what was changed, by whom, and when.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ad44f76ba10765839fb6a2c5533405a041388a0ea265f679c6d574ff3f40a17",
+            "final_url": "https://docs.suitecrm.com/8.x/user/core-concepts/views/"
+          }
+        },
+        {
+          "url": "https://docs.suitecrm.com/admin/administration-panel/studio/",
+          "quote": "Audit: If this is selected, changes made to the field value can be tracked from the record’s Change Log.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4830709511fe8970ec3bf42ac5185de955a60077e63af73b56917da3b8195b70",
+            "final_url": "https://docs.suitecrm.com/admin/administration-panel/studio/"
+          }
+        }
+      ],
+      "note": "Built-in auditing is a per-record change log of selected fields; no documented log of logins and admin actions."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/admin/upgrading/before-you-upgrade/",
+          "quote": "Before upgrading, create a backup of both your instance files and your database.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "33f99786c7536a21a3ccc9a384cddbbe0d5a21b647751a38db7b87dbf27edd26",
+            "final_url": "https://docs.suitecrm.com/8.x/admin/upgrading/before-you-upgrade/"
+          }
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+          "quote": "Clicking OK will permanently delete the record",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "53cad5cd9eb08e032b586429f2d8967bf05d045e0ac879dd5dd8f98d7bd7851d",
+            "final_url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/"
+          }
+        }
+      ],
+      "note": "No in-app recycle bin, but the self-hosting operator makes and restores its own file and database backups."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/8.x/admin/releases/8.10/",
+          "quote": "8.10.2 Released 31st July 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e98fb8afa6fa3dc0f6669313f3cc9ef9f6ec0973fd3c77477045ae887856b271",
+            "final_url": "https://docs.suitecrm.com/8.x/admin/releases/8.10/"
+          }
+        },
+        {
+          "url": "https://docs.suitecrm.com/8.x/admin/releases/8.10/",
+          "quote": "CVE-2026-71549: Improper Access Control",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e98fb8afa6fa3dc0f6669313f3cc9ef9f6ec0973fd3c77477045ae887856b271",
+            "final_url": "https://docs.suitecrm.com/8.x/admin/releases/8.10/"
+          }
+        }
+      ],
+      "note": "8.10.2 (31 July 2026) lists fixed CVEs; SuiteCRM 7.15.2 was released the same day."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "These endpoints handle the standard data operations for CRM modules (Accounts, Contacts, Leads, etc.)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "918f2c2a03ae6a0d4cdad0feb555165bb0285077cd538ac541884b0c4e0dc203",
+            "final_url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/"
+          }
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "Update Record (PATCH) PATCH",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "918f2c2a03ae6a0d4cdad0feb555165bb0285077cd538ac541884b0c4e0dc203",
+            "final_url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/"
+          }
+        }
+      ],
+      "note": "JSON:API-style REST API v8 with OAuth2, included in the free software."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "Software cost Free to download + your infrastructure costs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f9f5577bd5d792cb271560ff45de9e25fa13232f68993dd62f844f19cb087772",
+            "final_url": "https://suitecrm.com/pricing/"
+          }
+        },
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "The software is yours at no additional cost.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f9f5577bd5d792cb271560ff45de9e25fa13232f68993dd62f844f19cb087772",
+            "final_url": "https://suitecrm.com/pricing/"
+          }
+        }
+      ],
+      "note": "The self-hosted software licence is free; paid items are hosting and services."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "List Records (GET) GET {{suitecrm.url}}/Api/V8/module/{moduleName}",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "918f2c2a03ae6a0d4cdad0feb555165bb0285077cd538ac541884b0c4e0dc203",
+            "final_url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/"
+          }
+        },
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/",
+          "quote": "These endpoints handle the standard data operations for CRM modules (Accounts, Contacts, Leads, etc.)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "918f2c2a03ae6a0d4cdad0feb555165bb0285077cd538ac541884b0c4e0dc203",
+            "final_url": "https://docs.suitecrm.com/developer/integration-api/v8/endpoints/"
+          }
+        }
+      ],
+      "note": "Generic module endpoints read any module by name, plus relationship endpoints."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/admin/administration-panel/roles-and-security-groups/",
+          "quote": "Roles are used to define access rights to modules and determine what a user can do with a record once they have access to it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fa902ef3be9658f6132c37bb165b92cc011d20f239aafbe7c8dbe8c0bf59e6a4",
+            "final_url": "https://docs.suitecrm.com/admin/administration-panel/roles-and-security-groups/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/SuiteCRM/SuiteCRM-Core/blob/master/.github/SECURITY.md",
+          "quote": "To report a security issue, please use the GitHub Security Advisory",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "367ac2efbdee381e562b726069a08e0e358d7a924bbcbfecf0471758d964484e",
+            "final_url": "https://github.com/SuiteCRM/SuiteCRM-Core/blob/master/.github/SECURITY.md"
+          }
+        },
+        {
+          "url": "https://docs.suitecrm.com/community/security-policy/",
+          "quote": "If you have discovered a security risk within SuiteCRM, please report it via GitHub Security Advisories .",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f84caa79ed0f99888003931c8613a1c46d8f726da670b78dbe13776de8cb0ca3",
+            "final_url": "https://docs.suitecrm.com/community/security-policy/"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/core-framework/logic-hooks/",
+          "quote": "Logic hooks allow you to hook into various events in SuiteCRM to fire custom code.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "85b5d43a13ff0b83b3d08dba7bbd60ffbc9bbc7c33d886a1d92170e7b444abe7",
+            "final_url": "https://docs.suitecrm.com/developer/core-framework/logic-hooks/"
+          }
+        }
+      ],
+      "note": "No configurable webhooks in core; event notifications need custom PHP logic hooks or third-party add-ons."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No official MCP server found in the vendor's GitHub organisations, docs or roadmap, but no page states this; only third-party servers exist."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.suitecrm.com/developer/integration-api/v8/authentication/",
+          "quote": "The Password Grant allows an application to log in on behalf of a specific user using their CRM username and password.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fb1211cbf2ca6dde855ff481650e427951d06ed95d06a1147278f124a39c3a55",
+            "final_url": "https://docs.suitecrm.com/developer/integration-api/v8/authentication/"
+          }
+        }
+      ],
+      "note": "OAuth2 clients and tokens act as a CRM user with that user's role permissions; no narrower OAuth scopes are documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Field change logs record the user, but no documentation says whether API changes are logged or attributed to the OAuth client."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "Software cost Free to download + your infrastructure costs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f9f5577bd5d792cb271560ff45de9e25fa13232f68993dd62f844f19cb087772",
+            "final_url": "https://suitecrm.com/pricing/"
+          }
+        },
+        {
+          "url": "https://suitecrm.com/pricing/",
+          "quote": "The software is yours at no additional cost.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f9f5577bd5d792cb271560ff45de9e25fa13232f68993dd62f844f19cb087772",
+            "final_url": "https://suitecrm.com/pricing/"
+          }
+        }
+      ],
+      "note": "Free AGPL software with no user limit or time limit."
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://suitecrm.com/contact-us/",
+          "quote": "SuiteCRM Ltd | 73 Stirling Business Centre, Wellgreen Place, Stirling FK8 2DZ, Scotland (UK) | Reg. no. SC824064",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "beede2b16fd9978e591d7510fa2a2810f3ccb21199b3b860c7930581ad47c005",
+            "final_url": "https://suitecrm.com/contact-us/"
+          }
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064",
+          "quote": "Registered office address 73 Stirling Business Centre, Wellgreen Place, Stirling, Scotland, FK8 2DZ",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82dafdef038c78bee817b1203961cb1b12673c501b6d85ccef8d2351464a6b7d",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/SC824064"
+          }
+        }
+      ],
+      "note": "SalesAgility stopped trading; SuiteCRM Ltd (Stirling, Scotland) now develops SuiteCRM."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "Mr Matthew Lorimer Active",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bf9a827604aed4b0725a15e5f2074cc71f90d0c32c02ff133ba0583c8cc31dac",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control"
+          }
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control",
+          "quote": "Ownership of shares – More than 50% but less than 75%",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bf9a827604aed4b0725a15e5f2074cc71f90d0c32c02ff133ba0583c8cc31dac",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/SC824064/persons-with-significant-control"
+          }
+        },
+        {
+          "url": "https://suitecrm.com/new-era-for-suitecrm/",
+          "quote": "the existing team will continue to manage and support the SuiteCRM application as SuiteCRM Ltd.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0fe54f950ff21821f213a0ea47ce6352e290b86978e3d2fa4362362730757bae",
+            "final_url": "https://suitecrm.com/new-era-for-suitecrm/"
+          }
+        }
+      ],
+      "note": "SuiteCRM Ltd's only person with significant control is an individual, not a company."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/SuiteCRM/SuiteCRM-Core/blob/master/core/backend/Kernel.php",
+          "quote": "the terms of the GNU Affero General Public License version 3 as published by the",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d907012ec354eda3371b7d1347d6ad6a6f7171e2d21bdeb8c758f889c1332463",
+            "final_url": "https://github.com/SuiteCRM/SuiteCRM-Core/blob/master/core/backend/Kernel.php"
+          }
+        },
+        {
+          "url": "https://github.com/SuiteCRM/SuiteCRM-Core",
+          "quote": "SuiteCRM is published under the AGPLv3 license.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9fc774f1aaeed17f0ed5b91f2d8bb420760ab002238f174e37eec0b6a3b968d9",
+            "final_url": "https://github.com/SuiteCRM/SuiteCRM-Core"
+          }
+        }
+      ],
+      "note": "File headers say AGPL version 3 without 'or later' and add Section 7 terms (logo attribution); composer.json metadata says GPL-3.0-or-later."
+    }
+  }
+}

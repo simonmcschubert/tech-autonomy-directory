@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+title: Data & MCP
+description: Download the Tech Autonomy dataset under CC BY 4.0, use the JSON API, or connect an AI assistant through the MCP server.
+---
+<div class="wrap prose-wide">
+  <h1>Data &amp; MCP</h1>
+  <p class="lead">All data is open under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit "Tech Autonomy (tech-autonomy.eu)". The pipeline that produces it is open source in the <a href="{{ site.repo }}">repository</a>.</p>
+
+  <h2>Downloads and JSON API</h2>
+  <ul>
+    <li><a href="/api/v2/offerings.json"><code>/api/v2/offerings.json</code></a>: every offering with area scores, coverage and fact values.</li>
+    <li><code>/api/v2/offerings/&lt;id&gt;.json</code>: one offering with full facts, evidence quotes, sources, archive links and models. Example: {% if v2.apiFull.length %}<a href="/api/v2/offerings/{{ v2.apiFull[0].id }}.json"><code>{{ v2.apiFull[0].id }}.json</code></a>{% endif %}</li>
+    <li><a href="/api/v2/method.json"><code>/api/v2/method.json</code></a>: the method with areas, criteria, info fields, presets and agreement rules.</li>
+    <li><a href="/api/v2/offerings.csv"><code>/api/v2/offerings.csv</code></a>: one row per offering, one column per fact.</li>
+  </ul>
+  <p>The source of truth is the YAML in the repository: <a href="{{ site.repo }}/tree/main/data/facts"><code>data/facts/</code></a> and the full run logs in <a href="{{ site.repo }}/tree/main/data/runs"><code>data/runs/</code></a>.</p>
+
+  <h2>MCP server</h2>
+  <p>Connect an AI assistant to the dataset. The server is read-only, needs no account and speaks streamable HTTP.</p>
+  <pre><code>{{ site.url }}/mcp</code></pre>
+  <p>Claude Code:</p>
+  <pre><code>claude mcp add --transport http tech-autonomy {{ site.url }}/mcp</code></pre>
+  <p>Codex (<code>~/.codex/config.toml</code>):</p>
+  <pre><code>[mcp_servers.tech-autonomy]
+url = "{{ site.url }}/mcp"</code></pre>
+  <p>Tools:</p>
+  <ul>
+    <li><code>find_offerings</code> ranks tools by area weights. Use <code>must_have</code> for required yes answers and <code>filters</code> for additional facts. For example, <code>{"filters":{"ai.official_mcp_server":"yes","info.sso_plan_price":25}}</code> requires an official MCP server and a plan with single sign-on for at most €25 per user per month, billed annually before VAT.</li>
+    <li><code>get_offering</code>: all facts of one offering with quotes and sources.</li>
+    <li><code>compare</code>: area scores and differing facts of two to five offerings.</li>
+    <li><code>explain_score</code>: how an area score was computed, criterion by criterion.</li>
+    <li><code>get_method</code>: areas, criteria and the agreement rules.</li>
+  </ul>
+</div>

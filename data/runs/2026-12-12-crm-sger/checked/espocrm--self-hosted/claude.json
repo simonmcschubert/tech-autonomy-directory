@@ -1,0 +1,517 @@
+{
+  "offering": "espocrm--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-5",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:09:10Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/config-params/",
+          "quote": "notifications about new versions in admin panel",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a05712596e6eba427414009c070b1208d08f9c46ef390e7dcb877dfe3d4177a7",
+            "final_url": "https://docs.espocrm.com/administration/config-params/"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/config-params/",
+          "quote": "notifications about new extension versions in admin panel",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a05712596e6eba427414009c070b1208d08f9c46ef390e7dcb877dfe3d4177a7",
+            "final_url": "https://docs.espocrm.com/administration/config-params/"
+          }
+        }
+      ],
+      "note": "No usage telemetry found in the source; the only phone-home is a version check (core and installed extension names) to the vendor's server, on by default and documented as config parameters that can be set to false."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/user-guide/export/",
+          "quote": "The Export feature allows you to extract record data in XLSX (Spreadsheet) and CSV formats.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c6fa6933fe8c71e3c20722a13f6e3c4e4b1d40d8ddc30524e5472ded6e35fbd3",
+            "final_url": "https://docs.espocrm.com/user-guide/export/"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/extensions/export-import/overview/",
+          "quote": "The Export Import extension is a tool for transferring data between EspoCRM instances using CLI commands.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b162a5dbca8b6629e9412da1c706a4e7011d49bcf717348ffd8df79528ff713b",
+            "final_url": "https://docs.espocrm.com/extensions/export-import/overview/"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/extensions/export-import/export/",
+          "quote": "Skip exporting data. By default, all data will be exported / imported.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5cdab6ee2a34097d7d5b0bd982c60eed4d104b74bc446746cc91a79469018549",
+            "final_url": "https://docs.espocrm.com/extensions/export-import/export/"
+          }
+        }
+      ],
+      "note": "Per-list CSV/XLSX export in the core plus the free Export Import extension (JSON) and full database backups on self-hosted installs."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "EspoCRM is licensed under the GNU Affero General Public License v3 (AGPLv3).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7",
+            "final_url": "https://www.espocrm.com/download/"
+          }
+        },
+        {
+          "url": "https://www.espocrm.com/extentions/advanced-pack/",
+          "quote": "Advanced Pack is an official add-on for EspoCRM. The extension includes: Reports Business Process Management Workflows",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b665af335387c9bbc0190059ac3c63fdb4e14469312db9d1c36d745a26e6d5b2",
+            "final_url": "https://www.espocrm.com/extensions/advanced-pack/"
+          }
+        },
+        {
+          "url": "https://www.espocrm.com/extension-license-agreement/",
+          "quote": "change, disable, or circumvent the license key functionality in the Software",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e5c444219d696dd50c114202687ca33d73d0372939ade84f82f616ed1acb967f",
+            "final_url": "https://www.espocrm.com/extension-license-agreement/"
+          }
+        }
+      ],
+      "note": "The core is AGPLv3, but important features such as reports, workflows and BPM come in paid extensions under a proprietary, licence-key-protected agreement (open core)."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/oidc/",
+          "quote": "EspoCRM supports authentication over the OIDC protocol.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b0d35b56f6aa7ed1d3fcfa89b8c901ea826ac1f8b700ab3dcf87c52219b8e81",
+            "final_url": "https://docs.espocrm.com/administration/oidc/"
+          }
+        }
+      ],
+      "note": "OIDC is part of the free AGPL core (as of v7.3)."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/security/",
+          "quote": "Require regular users to set up 2FA with the corresponding parameter. Can be enabled at Administration > Authentication.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e4486967856febe2e72d1d75d5a780ecacb3008ffaf7f653d9fb649b5e5f67df",
+            "final_url": "https://docs.espocrm.com/administration/security/"
+          }
+        }
+      ],
+      "note": "The setting forces regular users; admin accounts are not covered by the parameter."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json",
+          "quote": "Log of user actions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3cb8ac976ee3252fb64a31112abc79bb501569dc4063fe7a9a3adf6e45e9cfaa",
+            "final_url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json",
+          "quote": "Login history.",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/roles-management/",
+          "quote": "Allows to view the Audit Log. (as of v8.2)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7252e7cbc86a332a1803608a41df44f105bd79df7adceca5a677b3c0da17908",
+            "final_url": "https://docs.espocrm.com/administration/roles-management/"
+          }
+        }
+      ],
+      "note": "Core includes Action History (user actions), Auth Log (logins) and a field Audit Log, all in the free self-hosted edition."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/backup-and-restore/",
+          "quote": "This article outlines backup and restore methods for EspoCRM in various environments",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26",
+            "final_url": "https://docs.espocrm.com/administration/backup-and-restore/"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/backup-and-restore/",
+          "quote": "To make a full backup of your EspoCRM instance you need to copy EspoCRM files and dump the database.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1972178120dcdccd81bc3bf76517b9eae7faaba36cfaa97fea3ab20ba0ff3c26",
+            "final_url": "https://docs.espocrm.com/administration/backup-and-restore/"
+          }
+        }
+      ],
+      "note": "Self-hosted operators run their own backups and restores."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "Latest Release EspoCRM 10.1.6 (December 11, 2026)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7",
+            "final_url": "https://www.espocrm.com/download/"
+          }
+        },
+        {
+          "url": "https://github.com/espocrm/espocrm/security/advisories/GHSA-gmhh-ff8j-mc57",
+          "quote": "Global Stream does not perform access check",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "92c77c229158a030bb6d2c4ef1c2206d4a41c0eff3d9df682b5cdf2c851cdf93",
+            "final_url": "https://github.com/espocrm/espocrm/security/advisories/GHSA-gmhh-ff8j-mc57"
+          }
+        }
+      ],
+      "note": "Releases in December 2026 and security advisories with patched versions published in December 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "All operations you perform using the UI, you can implement via API calls using your programming language.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b",
+            "final_url": "https://docs.espocrm.com/development/api/"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "CRUD operations – an article on create, read, update, delete operations;",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b",
+            "final_url": "https://docs.espocrm.com/development/api/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "EspoCRM is a free, open-source CRM you host on your own server.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7",
+            "final_url": "https://www.espocrm.com/download/"
+          }
+        },
+        {
+          "url": "https://www.espocrm.com/espocrm-commercial-license/",
+          "quote": "Reach out to us for more information regarding our Commercial License.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25a73e317dd5ff23f3661f7a92baae54de13a6d1998483ce6b9490a7849b00cb",
+            "final_url": "https://www.espocrm.com/espocrm-commercial-license/"
+          }
+        }
+      ],
+      "note": "The AGPL edition is free, but the commercial (non-copyleft) licence requires contacting the vendor; paid extension prices were not visible in the fetched pages."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "All operations you perform using the UI, you can implement via API calls using your programming language.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b",
+            "final_url": "https://docs.espocrm.com/development/api/"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "The OpenAPI specification for your Espo instance (including custom entity types and fields) covering the main CRUD operations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b",
+            "final_url": "https://docs.espocrm.com/development/api/"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/roles-management/",
+          "quote": "Roles are used to grant or restrict access for users. An administrator can manage Roles under Administration > Roles.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7252e7cbc86a332a1803608a41df44f105bd79df7adceca5a677b3c0da17908",
+            "final_url": "https://docs.espocrm.com/administration/roles-management/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md",
+          "quote": "If you believe you have discovered a vulnerability in EspoCRM",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1ddd8bf6d0609f6dbb25b6311588a7258fc706d70cd345bb4dc020632dd02874",
+            "final_url": "https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md",
+          "quote": "Or create a private vulnerability report on GitHub.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1ddd8bf6d0609f6dbb25b6311588a7258fc706d70cd345bb4dc020632dd02874",
+            "final_url": "https://raw.githubusercontent.com/espocrm/espocrm/master/.github/SECURITY.md"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/webhooks/",
+          "quote": "Webhooks allow other applications to subscribe to specific events happening in EspoCRM and receive data related to those events.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6823e2ac5c9fd5c3f17c32dad6b8d927b3cdd2e1511ee882a408009207d7e788",
+            "final_url": "https://docs.espocrm.com/administration/webhooks/"
+          }
+        }
+      ],
+      "note": "Events per entity type: create, update, delete and field update."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/extensions/mcp/",
+          "quote": "Official MCP server for EspoCRM",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c15e56768253835b48f9a89174d1d0462af98593d0cd8c655abffc4a29a41703",
+            "final_url": "https://www.espocrm.com/extensions/mcp/"
+          }
+        },
+        {
+          "url": "https://www.espocrm.com/extensions/mcp/",
+          "quote": "This extension is distributed for free under the AGPLv3 license.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c15e56768253835b48f9a89174d1d0462af98593d0cd8c655abffc4a29a41703",
+            "final_url": "https://www.espocrm.com/extensions/mcp/"
+          }
+        }
+      ],
+      "note": "Released as an extension (version 0.4.1, November 2026), not labelled beta."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/development/api/",
+          "quote": "Apply a needed role to the user to grant access to specific scopes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb4961db172040472df0f2c895c9dd79ad210c92a0a8dd308ef928c3dddcc63b",
+            "final_url": "https://docs.espocrm.com/development/api/"
+          }
+        },
+        {
+          "url": "https://docs.espocrm.com/administration/authentication/oauth-server/",
+          "quote": "Scopes cannot broaden user's access",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7296af09121443661ac9b69c2d0dbf50b770f9326498f28f5b2da2ce183975bf",
+            "final_url": "https://docs.espocrm.com/administration/authentication/oauth-server/"
+          }
+        }
+      ],
+      "note": "Dedicated API users get their own roles; OAuth clients (v10.1) can be limited with scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.espocrm.com/administration/config-params/",
+          "quote": "disable auth log records for successful connections of API users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a05712596e6eba427414009c070b1208d08f9c46ef390e7dcb877dfe3d4177a7",
+            "final_url": "https://docs.espocrm.com/administration/config-params/"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json",
+          "quote": "Log of user actions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3cb8ac976ee3252fb64a31112abc79bb501569dc4063fe7a9a3adf6e45e9cfaa",
+            "final_url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/i18n/en_US/Admin.json"
+          }
+        }
+      ],
+      "note": "API calls run as a dedicated API user, and the auth log (with request URL and method) and action history record that user by default."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "EspoCRM is a free, open-source CRM you host on your own server.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7",
+            "final_url": "https://www.espocrm.com/download/"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/privacy-policy/",
+          "quote": "EspoCRM, Inc., a Delaware corporation",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "51825e8be6e33a92a97cb92de291985f27679bf5fc640e0fadef4761e1885cd4",
+            "final_url": "https://www.espocrm.com/privacy-policy/"
+          }
+        },
+        {
+          "url": "https://www.espocrm.com/privacy-policy/",
+          "quote": "EspoCRM is based in the United States",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "51825e8be6e33a92a97cb92de291985f27679bf5fc640e0fadef4761e1885cd4",
+            "final_url": "https://www.espocrm.com/privacy-policy/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.espocrm.com/about-us/",
+          "quote": "The team behind EspoCRM was formed in 2008, during the global financial crisis, by three friends",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "efea2fad601b284d0c6091404bdf11bb385a8153df1fdf0adafd0a8f532a0bb4",
+            "final_url": "https://www.espocrm.com/about-us/"
+          }
+        }
+      ],
+      "note": "Founder-led company; no parent company is named on the vendor's pages, but no register entry was checked."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Core/Application.php",
+          "quote": "the Free Software Foundation, either version 3 of the License, or",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "53af3c5378362ef8904f433dd6806fb13606fe10b59965eb35e15666c04a6ada",
+            "final_url": "https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Core/Application.php"
+          }
+        },
+        {
+          "url": "https://www.espocrm.com/download/",
+          "quote": "EspoCRM is licensed under the GNU Affero General Public License v3 (AGPLv3).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3ea661fec4154108dd88310174b3a64cbdd9dd9edba5f1ebd8b06290534c8a7",
+            "final_url": "https://www.espocrm.com/download/"
+          }
+        }
+      ],
+      "note": "composer.json declares AGPL-3.0-or-later; source headers add a Section 7(b) attribution term."
+    }
+  }
+}

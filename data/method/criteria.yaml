@@ -1,0 +1,404 @@
+# Criteria catalogue, method 2.0.0.
+#
+# Each scored criterion is answered per offering with yes, partial, no or unknown,
+# and backed by a quote from a specific public page. `applies_to` lists the
+# deployment types the criterion applies to; for others the answer is
+# not_applicable. `weight` (1–3) is the weight inside the area. `look_at` tells
+# the research agents where the evidence usually is.
+#
+# Info fields are researched and checked the same way but are not scored. They
+# are shown on tool pages and can be used as filters. Choice fields keep
+# the same answer definitions as scored questions and have no weight.
+
+criteria:
+  # --- Data protection & jurisdiction -------------------------------------
+  - id: dp.dpa_published
+    area: data_protection
+    question: Is a GDPR data processing agreement (Art. 28) available without negotiation?
+    values:
+      "yes": A DPA is published on the website or can be accepted self-service (for example in the admin console).
+      partial: A DPA exists but is only sent on request or only for some plans.
+      "no": No DPA is offered, or the vendor states that customers cannot get one.
+    applies_to: [vendor_cloud]
+    weight: 3
+    look_at: Legal, privacy, trust or GDPR pages; "DPA", "data processing addendum", "Auftragsverarbeitung".
+
+  - id: dp.subprocessors_published
+    area: data_protection
+    question: Is there a public list of subprocessors with their purpose and location?
+    values:
+      "yes": A public list names each subprocessor with its purpose and location or region.
+      partial: A list exists but lacks purpose or location, or is only available on request or after login.
+      "no": No subprocessor list is available.
+    applies_to: [vendor_cloud]
+    weight: 2
+    look_at: Trust center, legal pages, DPA annex.
+
+  - id: dp.eu_data_residency
+    area: data_protection
+    question: Can customer content be stored in the EU/EEA or Switzerland?
+    values:
+      "yes": Storage of customer content in the EU/EEA/CH is the default or can be chosen on all paid plans.
+      partial: EU/EEA/CH storage only on some plans, only for some data, or only on request.
+      "no": Customer content is stored outside the EU/EEA/CH only.
+    applies_to: [vendor_cloud]
+    weight: 3
+    look_at: Data residency, data location, hosting or trust pages; DPA annex on locations.
+
+  - id: dp.eu_contracting_entity
+    area: data_protection
+    question: Do customers in the EU contract with a company based in the EU/EEA or Switzerland?
+    values:
+      "yes": The terms name an EU/EEA/CH entity as the contracting party for EU customers.
+      "no": EU customers contract with an entity outside the EU/EEA/CH.
+    applies_to: [vendor_cloud]
+    weight: 2
+    look_at: Terms of service ("you are contracting with"), imprint, DPA parties.
+
+  - id: dp.no_ai_training_on_customer_data
+    area: data_protection
+    question: Does the vendor commit not to use customer content to train AI models?
+    values:
+      "yes": Terms, DPA or an official policy state that customer content is not used to train AI models (or only with opt-in).
+      partial: Customer content can be used for training, but the customer can opt out, or the commitment covers only some plans.
+      "no": Customer content is used for training by default without an opt-out.
+    applies_to: [vendor_cloud]
+    weight: 2
+    look_at: AI terms, AI or trust FAQ, DPA, privacy policy.
+
+  - id: dp.telemetry_opt_in
+    area: data_protection
+    question: Does the self-hosted software avoid sending usage data to the vendor unless the operator opts in?
+    values:
+      "yes": No telemetry, or telemetry is off by default (opt-in).
+      partial: Telemetry is on by default but documented and can be switched off.
+      "no": Telemetry is on by default and cannot be switched off, or is undocumented.
+    applies_to: [self_hosted]
+    weight: 2
+    look_at: Self-hosting or admin documentation on telemetry, usage statistics, "phone home", privacy settings.
+
+  # --- Export & exit -------------------------------------------------------
+  - id: exit.full_export
+    area: exit
+    question: Can an admin export all core data self-service in a documented format?
+    values:
+      "yes": Self-service export of all core objects (for example CSV, JSON or a standard format) is documented.
+      partial: Export misses core objects, needs support, or uses an undocumented format.
+      "no": No self-service export of core data.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 3
+    look_at: Help center articles on export, backup or migration; admin documentation.
+
+  - id: exit.export_on_all_plans
+    area: exit
+    question: Is the data export available on all paid plans?
+    values:
+      "yes": The export described in exit.full_export is available on every paid plan.
+      partial: Export is limited on lower plans (for example fewer objects or a size limit).
+      "no": Export is only available on higher or enterprise plans.
+    applies_to: [vendor_cloud]
+    weight: 2
+    look_at: Pricing comparison table, export help articles.
+
+  - id: exit.deletion_documented
+    area: exit
+    question: Is the deletion of customer data after cancellation documented with a time frame?
+    values:
+      "yes": Documentation, terms or DPA state that customer data is deleted after cancellation and give a time frame.
+      partial: Deletion is mentioned without a time frame, or only on request.
+      "no": Nothing is documented about deletion.
+    applies_to: [vendor_cloud]
+    weight: 1
+    look_at: DPA, terms, data retention or account deletion help pages.
+
+  - id: exit.open_source_licence
+    area: exit
+    question: Is the core product available under an OSI-approved open-source licence?
+    values:
+      "yes": The core product's source code is published under an OSI-approved licence.
+      partial: Source is available under a non-OSI licence, or important features are closed (open core).
+      "no": The product is proprietary.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 2
+    look_at: Code repository LICENSE file, pricing page (community vs enterprise edition).
+
+  - id: exit.self_host_option
+    area: exit
+    question: Can the same product be run by the customer or a hosting partner of its choice?
+    values:
+      "yes": A self-hosted edition with the core features is available to all customers.
+      partial: Self-hosting is only available for enterprise customers or lacks core features.
+      "no": The product is only available as the vendor's cloud service.
+    applies_to: [vendor_cloud]
+    weight: 1
+    look_at: Pricing, download or deployment pages.
+
+  # --- Security & admin ----------------------------------------------------
+  - id: sec.sso
+    area: security
+    question: Does the product support single sign-on (SAML or OpenID Connect) without an enterprise plan?
+    values:
+      "yes": SSO via SAML or OIDC is available on the cheapest paid plan or at no extra charge.
+      partial: SSO is available only on higher plans or as a paid add-on.
+      "no": No SAML or OIDC SSO.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 2
+    look_at: Pricing comparison table, security or SSO help pages.
+
+  - id: sec.mfa_enforcement
+    area: security
+    question: Can an admin enforce two-factor authentication for all users?
+    values:
+      "yes": Admins can require 2FA/MFA for all users of the account.
+      partial: 2FA is available but cannot be enforced by an admin, or enforcement needs a higher plan.
+      "no": No 2FA.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 3
+    look_at: Security settings help pages, admin documentation.
+
+  - id: sec.audit_log
+    area: security
+    question: Is there an admin audit log of user and admin actions?
+    values:
+      "yes": An audit log of logins and admin and user actions is available on standard paid plans.
+      partial: The audit log is limited (for example logins only) or only on higher plans.
+      "no": No audit log.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 2
+    look_at: Admin or security documentation, pricing comparison.
+
+  # --- Resilience ----------------------------------------------------------
+  - id: res.status_page
+    area: resilience
+    question: Is there a public status page with an incident history?
+    values:
+      "yes": A public status page shows current status and past incidents.
+      partial: A status page exists but shows no incident history.
+      "no": No public status page.
+    applies_to: [vendor_cloud]
+    weight: 1
+    look_at: status.<vendor domain>, footer links, help center.
+
+  - id: res.restore
+    area: resilience
+    question: Can customers restore deleted or overwritten data themselves?
+    values:
+      "yes": Self-service restore of deleted items or earlier versions for at least 30 days, or self-service backups.
+      partial: Restore only for a shorter period, only for some objects, or only through support.
+      "no": Deleted data cannot be restored.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 2
+    look_at: Help pages on trash, recycle bin, version history, backup and restore.
+
+  - id: res.breach_notification
+    area: resilience
+    question: Does the vendor commit to notifying customers of personal data breaches within a defined time?
+    values:
+      "yes": The DPA or terms commit to notification within a stated time (for example 24, 48 or 72 hours) or "without undue delay".
+      "no": No notification commitment found.
+    applies_to: [vendor_cloud]
+    weight: 1
+    look_at: DPA section on personal data breaches.
+
+  - id: res.active_maintenance
+    area: resilience
+    question: Is the self-hosted software actively maintained?
+    values:
+      "yes": A release in the last 6 months and published security updates.
+      partial: A release in the last 6–18 months.
+      "no": No release in the last 18 months, or the project is archived.
+    applies_to: [self_hosted]
+    weight: 3
+    look_at: Releases page of the code repository, changelog.
+
+  # --- AI & automation access ----------------------------------------------
+  - id: ai.public_api
+    area: ai_access
+    question: Is there a documented public API for reading and writing data?
+    values:
+      "yes": A documented REST or GraphQL API with read and write access is available on standard paid plans.
+      partial: The API is read-only, limited, or only on higher plans.
+      "no": No public API.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 3
+    look_at: Developer documentation, API reference, pricing comparison.
+
+  # --- Cost transparency ---------------------------------------------------
+  - id: cost.public_pricing
+    area: cost
+    question: Are prices public for all cloud plans or all self-hosted software licences, as applicable?
+    values:
+      "yes": Prices are public for every plan or licence of this offering, including the highest tier. An explicitly free licence counts as a published price of zero.
+      partial: Some prices are public, but at least one plan or licence requires a quote.
+      "no": No prices are public for this offering.
+    applies_to: [vendor_cloud, self_hosted]
+    weight: 3
+    look_at: Pricing and licensing pages. For self-hosted software, check licence prices only. Exclude hosting, staff and optional services.
+
+info_fields:
+  # Filter-only questions, grouped by area.
+  - id: dp.non_us_jurisdiction
+    type: choice
+    area: data_protection
+    question: Are both the vendor and its ultimate parent company headquartered outside the United States?
+    values:
+      "yes": Neither the vendor nor its ultimate parent company is headquartered in the US.
+      "no": The vendor or its ultimate parent company is headquartered in the US.
+    applies_to: [vendor_cloud]
+    look_at: About page, imprint, investor or acquisition announcements, company register.
+
+  - id: exit.api_read_access
+    type: choice
+    area: exit
+    question: Can all core data be read through a documented API?
+    values:
+      "yes": The public API documentation covers read access to all core objects.
+      partial: The API covers only some core objects, or only on higher plans.
+      "no": No documented read API.
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: Developer or API reference.
+
+  - id: sec.role_permissions
+    type: choice
+    area: security
+    question: Can admins restrict what users see and do with roles or permission sets?
+    values:
+      "yes": Configurable roles or permission sets control access to data and actions.
+      partial: Only fixed roles (for example admin and member).
+      "no": All users have the same rights.
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: User management and permissions documentation.
+
+  - id: sec.certification
+    type: choice
+    area: security
+    question: Does the vendor hold a current independent security certification for this service?
+    values:
+      "yes": A current ISO/IEC 27001 certificate, SOC 2 Type II report or BSI C5 attestation covers the service.
+      partial: Certification covers only the hosting provider or another part of the company, or is announced as in progress.
+      "no": No independent certification.
+    applies_to: [vendor_cloud]
+    look_at: Trust center, security or compliance pages.
+
+  - id: sec.vulnerability_disclosure
+    type: choice
+    area: security
+    question: Is there a public way to report security vulnerabilities?
+    values:
+      "yes": A vulnerability disclosure policy, security.txt, SECURITY.md or bug bounty programme is published.
+      "no": No published way to report vulnerabilities.
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: /.well-known/security.txt, security page, SECURITY.md in the repository.
+
+  - id: res.uptime_sla
+    type: choice
+    area: resilience
+    question: Is an uptime SLA published?
+    values:
+      "yes": An uptime commitment is published for standard paid plans.
+      partial: An SLA exists only for enterprise plans or on request.
+      "no": No uptime SLA.
+    applies_to: [vendor_cloud]
+    look_at: SLA page, terms, pricing comparison.
+
+  - id: ai.webhooks
+    type: choice
+    area: ai_access
+    question: Can the tool notify other systems of changes through webhooks or event subscriptions?
+    values:
+      "yes": Configurable webhooks or event subscriptions for core objects.
+      partial: Webhooks for only a few events, or only on higher plans.
+      "no": No webhooks.
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: Developer documentation on webhooks or events.
+
+  - id: ai.official_mcp_server
+    type: choice
+    area: ai_access
+    question: Does the vendor provide an official MCP server for AI agents?
+    values:
+      "yes": An official MCP server from the vendor is generally available.
+      partial: An official MCP server is in beta or preview.
+      "no": No official MCP server (community servers do not count).
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: Developer documentation, changelog, announcements, the vendor's GitHub organisation.
+
+  - id: ai.scoped_access
+    type: choice
+    area: ai_access
+    question: Can API access be limited to specific permissions (least privilege)?
+    values:
+      "yes": OAuth scopes or API tokens with configurable permissions.
+      partial: API tokens inherit the full rights of a user or role, without narrower scopes.
+      "no": API access cannot be limited.
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: API authentication documentation.
+
+  - id: ai.api_actions_audited
+    type: choice
+    area: ai_access
+    question: Are actions taken through the API recorded in the audit log?
+    values:
+      "yes": The audit log records API actions and identifies the token, app or integration.
+      partial: API actions are logged but not attributed to the token or app.
+      "no": API actions are not recorded in an audit log.
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: Audit log documentation.
+
+  - id: cost.free_option
+    type: choice
+    area: cost
+    question: Can a small team use the product for free?
+    values:
+      "yes": A free plan or free self-hosted edition is usable by a team of at least 3 people without a time limit.
+      partial: A free plan exists but is limited to fewer than 3 users or to core features only for a short time.
+      "no": Only a time-limited trial, or no free option.
+    applies_to: [vendor_cloud, self_hosted]
+    look_at: Pricing page, download page.
+
+  - id: cost.nonprofit_discount
+    type: choice
+    area: cost
+    question: Is a discount for nonprofits published?
+    values:
+      "yes": A nonprofit discount or programme is published.
+      "no": No published nonprofit discount.
+    applies_to: [vendor_cloud]
+    look_at: Pricing page, nonprofit or "for good" programme pages.
+
+  - id: cost.monthly_billing
+    type: choice
+    area: cost
+    question: Can paid plans be billed monthly?
+    values:
+      "yes": Monthly billing is available for the paid plans.
+      partial: Monthly billing only for some plans.
+      "no": Only annual contracts.
+    applies_to: [vendor_cloud]
+    look_at: Pricing page, billing FAQ.
+
+  # Company, region, licence and price filters.
+  - id: info.hq_country
+    question: In which country is the vendor headquartered (ISO 3166-1 alpha-2)?
+    type: country
+    applies_to: [vendor_cloud, self_hosted]
+  - id: info.ultimate_parent
+    question: What is the vendor's ultimate parent company, if any, and its country?
+    type: text
+    applies_to: [vendor_cloud, self_hosted]
+  - id: info.data_regions
+    question: In which regions can customer content be stored?
+    type: list
+    applies_to: [vendor_cloud]
+  - id: info.licence
+    question: Which licence applies to the core product (SPDX identifier, or "proprietary")?
+    type: text
+    applies_to: [vendor_cloud, self_hosted]
+  - id: info.cheapest_paid_price
+    question: What does the cheapest paid plan cost per user per month in EUR (billed annually, excluding VAT)? Give the plan name.
+    type: price
+    applies_to: [vendor_cloud]
+  - id: info.sso_plan_price
+    question: What does the cheapest plan with SAML or OIDC SSO cost per user per month in EUR (billed annually, excluding VAT)? Give the plan name.
+    type: price
+    applies_to: [vendor_cloud]

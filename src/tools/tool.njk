@@ -1,120 +1,49 @@
 ---
 layout: layouts/base.njk
 pagination:
-  data: directory.tools
+  data: v2.tools
   size: 1
   alias: tool
-permalink: "/tools/{{ tool.slug }}/"
+  addAllPagesToCollections: true
+permalink: "/tools/{{ tool.id }}/"
 eleventyComputed:
-  title: "{{ tool.name }} Software Review for European SMBs"
-  description: "{% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}{{ toolContent.data.summary if toolContent else tool.summary or tool.name }}"
+  title: "{{ tool.name }}: verified facts and scores"
+  description: "{{ tool.name }} rated for small European organisations: data protection, export and exit, security, resilience, AI access and cost transparency, each fact verified by independent AI vendors."
 ---
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/tools/">Tools</a> › <a href="/categories/{{ tool.category }}/">{{ tool.category_label }}</a></nav>
+  <h1>{{ tool.name }}</h1>
+  <p class="lead">By {{ tool.vendor }} · <a href="{{ tool.homepage }}" rel="nofollow noopener">{{ tool.homepage | replace("https://", "") }}</a></p>
 
-{% set vendor = directory.vendors | findById(tool.vendor_id) %}
-{% set category = directory.categories | findById(tool.primary_category_id) %}
-{% set scorecards = directory.scorecards | where("entity_id", tool.id) %}
-{% set scorecard = scorecards[0] %}
-{% set review = directory.reviews | findById(scorecard.review_id) if scorecard %}
-{% set sources = directory.sources | whereIdIn(review.source_ids) if review %}
-{% set toolContent = collections.toolContent | findContentForEntity(tool.id) %}
-{% set editorial = toolContent.data if toolContent else {} %}
-
-<section class="section">
-  <div class="section-inner section-inner--reading">
-    {% set breadcrumbs = [
-      { label: "Tools", url: "/tools/" },
-      { label: tool.name }
-    ] %}
-    {% include "components/breadcrumbs.njk" %}
-
-    <p class="eyebrow">{% if category %}<a href="/categories/{{ category.slug }}/">{{ category.name }}</a>{% else %}Tool profile{% endif %}</p>
-    <h1>{{ tool.name }}</h1>
-    <p class="lead">{{ editorial.summary or "This profile is ready for editorial content." }}</p>
-    {% if editorial.seo and editorial.seo.direct_answer %}
-      {% set seo = editorial.seo %}
-      {% set aeo = editorial.aeo %}
-      {% include "components/review-meta.njk" %}
-      {% include "components/direct-answer.njk" %}
-    {% endif %}
-
-    <dl class="metadata">
-      {% if vendor %}<div><dt>Vendor</dt><dd>{{ vendor.name }}</dd></div>{% endif %}
-      {% if vendor %}<div><dt>Jurisdiction</dt><dd>{{ vendor.jurisdiction or "Unknown" }}</dd></div>{% endif %}
-      <div><dt>Status</dt><dd>{{ tool.status }}</dd></div>
-      {% if review %}<div><dt>Last reviewed</dt><dd>{{ review.reviewed_at | readableDate }}</dd></div>{% endif %}
-      {% if review and review.next_review_due %}<div><dt>Review due</dt><dd>{{ review.next_review_due | readableDate }}{% if review.next_review_due | isOverdue %} <span class="review-flag review-flag--overdue" title="This review is past its due date — re-check the vendor's current pages before relying on these scores">review overdue</span>{% endif %}</dd></div>{% endif %}
-      {% if tool.homepage_url %}<div><dt>Homepage</dt><dd><a href="{{ tool.homepage_url }}">{{ tool.homepage_url }}</a></dd></div>{% endif %}
-    </dl>
-
-    {% include "components/sovereignty-signals.njk" %}
-
-    {% if editorial.best_for or editorial.avoid_if %}
-      <div class="decision-grid">
-        {% if editorial.best_for %}
-          <section>
-            <h2>Best For</h2>
-            <p>{{ editorial.best_for }}</p>
-          </section>
-        {% endif %}
-        {% if editorial.avoid_if %}
-          <section>
-            <h2>Avoid If</h2>
-            <p>{{ editorial.avoid_if }}</p>
-          </section>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    {% if toolContent and toolContent.templateContent %}
-      <h2>Practical Take</h2>
-      {{ toolContent.templateContent | safe }}
-    {% endif %}
-
-    <h2>Agent Fit</h2>
-    <p>Agent fit measures whether this tool gives a small team usable data, stable action surfaces, approval boundaries, and recovery paths for delegated work.</p>
-
-    {% if scorecard %}
-      <div class="agent-score-grid">
-        {% for key in ["agent_readiness", "agent_governance", "agent_actionability", "agent_recovery"] %}
-          {% set score = scorecard.scores[key] %}
-          {% if score %}
-            <section>
-              <h3>{{ key | labelize }}</h3>
-              <p><strong>{{ score | scoreLabel }}</strong></p>
-              <p>{{ score.reason }}</p>
-            </section>
+  {% for o in tool.offerings %}
+  <section class="offering" id="{{ o.id }}">
+    <h2>{{ o.label }} <span class="tag">{{ o.deployment_label }}</span></h2>
+    {% if o.checked %}
+      <p class="muted">Checked {{ o.checked_at | readableDate }} by {% for v, m in o.models %}{{ m }}{% if not loop.last %}, {% endif %}{% endfor %} · scored with <a href="/method/">method {{ o.method_version }}</a>{% if o.research_method_version != o.method_version %} · researched with {{ o.research_method_version }}{% endif %} · <a href="{{ site.repo }}/tree/main/data/runs/{{ o.run }}">audit trail</a></p>
+      {% if o.prompt_version %}<p class="muted">Research brief · <a href="{{ site.repo }}/blob/main/prompts/{{ o.prompt_version }}.md">{{ o.prompt_version }}</a></p>{% endif %}
+      {% set areas = o.areas %}{% include "partials/area-bars.njk" %}
+      {% for area in v2.method.areas %}
+        {% set items = o.criteria | where("area", area.id) %}
+        {% set filters = o.info | where("area", area.id) %}
+        {% if items.length %}
+        <details class="area-detail"{% if loop.first %} open{% endif %}>
+          <summary>{{ area.label }}</summary>
+          {% for f in items %}{% include "partials/fact.njk" %}{% endfor %}
+          {% if filters.length %}
+          <h3 class="fact__filters">Filters only</h3>
+          {% for f in filters %}{% include "partials/fact.njk" %}{% endfor %}
           {% endif %}
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    {% if tool.agent_operability %}
-      <h2>Agent Operability</h2>
-      <dl class="metadata">
-        <div><dt>API quality</dt><dd>{{ tool.agent_operability.api_quality | formatValue }}</dd></div>
-        <div><dt>Webhooks</dt><dd>{{ tool.agent_operability.webhook_support | formatValue }}</dd></div>
-        <div><dt>OAuth</dt><dd>{{ tool.agent_operability.oauth_support | formatValue }}</dd></div>
-        <div><dt>Granular permissions</dt><dd>{{ tool.agent_operability.granular_permissions | formatValue }}</dd></div>
-        <div><dt>Audit logs</dt><dd>{{ tool.agent_operability.audit_logs | formatValue }}</dd></div>
-        <div><dt>Reversible actions</dt><dd>{{ tool.agent_operability.reversible_actions | formatValue }}</dd></div>
-        <div><dt>Structured data quality</dt><dd>{{ tool.agent_operability.structured_data_quality | formatValue }}</dd></div>
-        <div><dt>Automation surfaces</dt><dd>{{ tool.agent_operability.automation_surfaces | formatValue }}</dd></div>
-      </dl>
-    {% endif %}
-
-    {% if scorecard %}
-      <h2>Score Summary</h2>
-      {% set scores = scorecard.scores %}
-      {% include "components/score-list.njk" %}
+        </details>
+        {% endif %}
+      {% endfor %}
+      <details class="area-detail">
+        <summary>Company and price facts (not scored)</summary>
+        {% for f in o.info %}{% if not f.area %}{% include "partials/fact.njk" %}{% endif %}{% endfor %}
+      </details>
+      <p class="muted">Wrong or outdated? <a href="{{ site.repo }}/issues/new?template=dispute.yml&title={{ ('Dispute: ' + o.id) | urlencode }}&offering={{ o.id }}">Request a re-check</a>.</p>
     {% else %}
-      <p class="empty-state">No scorecard has been added yet.</p>
+      <p>Not checked yet.</p>
     {% endif %}
-
-    {% if editorial.aeo and editorial.aeo.follow_up_questions %}
-      {% set aeo = editorial.aeo %}
-      {% include "components/related-questions.njk" %}
-    {% endif %}
-    {% include "components/source-list.njk" %}
-    {% include "components/structured-data.njk" %}
-  </div>
-</section>
+  </section>
+  {% endfor %}
+</div>

@@ -1,6 +1,6 @@
 {
-  "name": "eu-smb-workspace-tooling-directory",
-  "version": "0.1.0",
+  "name": "tech-autonomy",
+  "version": "2.0.0-draft",
   "private": true,
   "type": "commonjs",
   "packageManager": "pnpm@10.34.4",
@@ -12,16 +12,18 @@
     "build": "eleventy",
     "build:worker": "pnpm check",
     "deploy": "pnpm install --frozen-lockfile && SITE_URL=${SITE_URL:-https://tech-autonomy.eu} pnpm build:worker && pnpm exec wrangler deploy",
-    "validate:data": "node scripts/validate-data.js",
-    "validate:aeo": "node scripts/validate-aeo.js",
     "validate:links": "node scripts/validate-links.js",
-    "check": "pnpm validate:data && pnpm build && pnpm validate:aeo && pnpm validate:links"
+    "check": "pnpm v2:validate && pnpm build && pnpm test && pnpm validate:links",
+    "v2:validate": "node scripts/v2/validate.js",
+    "v2:score": "node scripts/v2/score.js",
+    "test": "node --test test/v2/*.test.js"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
     "js-yaml": "^4.1.0"
   },
   "devDependencies": {
+    "pdfjs-dist": "^6.5.438",
     "wrangler": "^4.105.0"
   }
 }

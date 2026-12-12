@@ -1,87 +1,46 @@
 <!doctype html>
 {% set currentUrl = page.url if page.url else "" %}
 <html lang="{{ site.language }}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% set metaTitle = seo.title if seo and seo.title else title %}
-    {% set metaDescription = description or summary or (seo.direct_answer if seo and seo.direct_answer else site.description) %}
-    <title>{% if metaTitle %}{{ metaTitle }} | {% endif %}{{ site.name }}</title>
-    <meta name="description" content="{{ metaDescription }}">
-    {% if currentUrl %}<link rel="canonical" href="{{ site.url }}{{ currentUrl }}">{% endif %}
-    {% if alternates and alternates.length %}
-      {% for alternate in alternates %}
-        <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ site.url }}{{ alternate.url }}">
-      {% endfor %}
-    {% endif %}
-    {% set pageTitle = metaTitle + " | " + site.name if metaTitle else site.name %}
-    {% set ogImage = site.url + (image or site.ogImage) %}
-    <meta property="og:type" content="{{ ogType or 'website' }}">
-    <meta property="og:site_name" content="{{ site.name }}">
-    <meta property="og:title" content="{{ pageTitle }}">
-    <meta property="og:description" content="{{ metaDescription }}">
-    {% if currentUrl %}<meta property="og:url" content="{{ site.url }}{{ currentUrl }}">{% endif %}
-    <meta property="og:image" content="{{ ogImage }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ pageTitle }}">
-    <meta name="twitter:description" content="{{ metaDescription }}">
-    <meta name="twitter:image" content="{{ ogImage }}">
-    <link rel="stylesheet" href="/assets/css/main.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="site-brand" href="/" aria-label="{{ site.name }} home">
-          <svg class="site-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <rect class="site-brand__mark-base" x="3" y="3" width="26" height="26" rx="7"></rect>
-            <path class="site-brand__mark-path" d="M9 16h14M16 9v14M11 11l10 10M21 11L11 21"></path>
-          </svg>
-          <span>{{ site.name }}</span>
-        </a>
-        <nav class="site-nav" aria-label="Main navigation">
-          {% for item in site.navigation %}
-            <a href="{{ item.url }}" {% if currentUrl and currentUrl.startsWith(item.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
-          {% endfor %}
-        </nav>
-        <button class="site-search-trigger" type="button" data-search-open aria-label="Open site search" aria-haspopup="dialog" aria-expanded="false">
-          <span>Search</span>
-          <kbd>⌘K</kbd>
-        </button>
-      </div>
-    </header>
-
-    <div class="site-search" data-site-search hidden>
-      <div class="site-search__overlay" data-search-overlay></div>
-      <section class="site-search__dialog" role="dialog" aria-modal="true" aria-labelledby="site-search-heading">
-        <div class="site-search__bar">
-          <svg class="site-search__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m16 16 4 4"></path>
-          </svg>
-          <div>
-            <h2 id="site-search-heading">Search</h2>
-            <input id="site-search-input" type="search" data-search-input placeholder="Find tools, guides, comparisons..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results">
-          </div>
-          <button class="site-search__close" type="button" data-search-close aria-label="Close search">Esc</button>
-        </div>
-        <div class="site-search__results" id="site-search-results" data-search-results role="listbox" aria-label="Search results"></div>
-        <p class="site-search__empty" data-search-empty hidden>No matching pages found.</p>
-      </section>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set metaDescription = description or site.description %}
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ metaDescription }}">
+  {% if currentUrl %}<link rel="canonical" href="{{ site.url }}{{ currentUrl }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.name }}">
+  <meta property="og:description" content="{{ metaDescription }}">
+  {% if currentUrl %}<meta property="og:url" content="{{ site.url }}{{ currentUrl }}">{% endif %}
+  <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="alternate" type="application/json" href="/api/v2/offerings.json" title="Tech Autonomy dataset">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/" aria-label="{{ site.name }} home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="7"></rect><path d="M10 16.5l4 4 8-9"></path></svg>
+        <span>{{ site.name }}</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        {% for item in site.navigation %}
+          <a href="{{ item.url }}" {% if currentUrl and currentUrl.startsWith(item.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
     </div>
-
-    <main id="main">
-      {{ content | safe }}
-    </main>
-
-    <footer class="site-footer">
-      <div class="site-footer__inner">
-        <nav class="site-footer__nav" aria-label="Legal navigation">
-          <a href="/imprint/">Imprint</a>
-          <a href="/privacy/">Privacy</a>
-        </nav>
-      </div>
-    </footer>
-    <script src="/assets/js/site-search.js" defer></script>
-  </body>
+  </header>
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>Facts researched and verified by AI. Data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="{{ site.repo }}">Source, data and audit trail on GitHub</a>.</p>
+      <nav aria-label="Legal"><a href="/imprint/">Imprint</a> <a href="/privacy/">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
 </html>

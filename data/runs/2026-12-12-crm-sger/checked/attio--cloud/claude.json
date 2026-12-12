@@ -1,0 +1,730 @@
+{
+  "offering": "attio--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-5",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-12T15:03:44Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/attio-data-processing-addendum",
+          "quote": "By accepting our Attio Customer Agreement, you agree to the terms of this DPA.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "07c27dde0a0ec4a8c5560783171b4ff3402b06860cafd047ed22634fc46a6d7e",
+            "final_url": "https://attio.com/legal/attio-data-processing-addendum"
+          }
+        }
+      ],
+      "note": "The DPA is published on the website and forms part of the customer agreement without separate signature."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/attio-data-processing-addendum",
+          "quote": "Hosting provider; Large language model for platform functionality.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "07c27dde0a0ec4a8c5560783171b4ff3402b06860cafd047ed22634fc46a6d7e",
+            "final_url": "https://attio.com/legal/attio-data-processing-addendum"
+          }
+        },
+        {
+          "url": "https://trust.attio.com/subprocessors",
+          "quote": "Google Cloud EMEA Limited, 70 Sir John Rogerson's Quay, Dublin 2, Dublin D02 R296, Ireland",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "26c77ef08ac1c260f2e8aff6db6c47e071983fc192d522d516f0c22b3d257abf",
+            "final_url": "https://trust.attio.com/subprocessors"
+          }
+        }
+      ],
+      "note": "DPA Annex A and the trust center list each subprocessor with its address and purpose."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.attio.com/faq",
+          "quote": "Attio is hosted on Google Cloud Platform in the EU. We do not offer other data residency options at this time.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "ac8d7171c83a5a528461fccd315bf45033dece031ee066fba3c3d4efa66c8dce",
+            "final_url": "https://trust.attio.com/faq"
+          }
+        }
+      ],
+      "note": "EU hosting is the default for all customers; the DPA says backups go to a different geographical region, which is not named, and the trust center page is rendered with JavaScript."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/services-agreement",
+          "quote": "In all other cases, Attio Limited, a company incorporated in England and Wales",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6aed6cd971a597f4fc902d6e49c892a6b2b5da3dbac7aadd83122495264f68c2",
+            "final_url": "https://attio.com/legal/services-agreement"
+          }
+        }
+      ],
+      "note": "Customers outside the US contract with Attio Limited in the United Kingdom, which is not in the EU/EEA/CH."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/services-agreement",
+          "quote": "Attio will not use Customer Data to train, develop, improve or fine-tune any machine learning model, artificial intelligence system, large language model, or similar technology",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6aed6cd971a597f4fc902d6e49c892a6b2b5da3dbac7aadd83122495264f68c2",
+            "final_url": "https://attio.com/legal/services-agreement"
+          }
+        },
+        {
+          "url": "https://attio.com/help/reference/attio-ai/attio-ai-policy",
+          "quote": "We don't train our own models on customer data, and we don't allow third-party AI providers to train their models on it either.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8951074193d0cad04ef28f64340fc2397cb478092fe23eb1c3580878cbd899ca",
+            "final_url": "https://attio.com/help/reference/attio-ai/attio-ai-policy"
+          }
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data",
+          "quote": "Your workspace data will be downloaded to a zip file containing various CSV files",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "049c0e59bfc6477a749345a48f3fb78224e9ad8f93b80edb1b181aaa5a90a83a",
+            "final_url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data"
+          }
+        },
+        {
+          "url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data",
+          "quote": "Companies, People, Deals, Users, and Workspaces",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "049c0e59bfc6477a749345a48f3fb78224e9ad8f93b80edb1b181aaa5a90a83a",
+            "final_url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data"
+          }
+        }
+      ],
+      "note": "Admin workspace export covers records, custom objects, lists, notes, tasks and files; emails are not included and meetings and call recordings need the API."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data",
+          "quote": "Available on all plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "049c0e59bfc6477a749345a48f3fb78224e9ad8f93b80edb1b181aaa5a90a83a",
+            "final_url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data"
+          }
+        }
+      ]
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/attio-data-processing-addendum",
+          "quote": "comply with any request by Customer to delete Customer Personal Data within thirty (30) days of such request",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "07c27dde0a0ec4a8c5560783171b4ff3402b06860cafd047ed22634fc46a6d7e",
+            "final_url": "https://attio.com/legal/attio-data-processing-addendum"
+          }
+        },
+        {
+          "url": "https://attio.com/help/reference/workspace-settings-billing/delete-a-workspace",
+          "quote": "Your workspace and all of its data are deleted right away, and your subscription is canceled.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8b7f920a9281e3c0cc4a746d4289e0d8551ce65edb874810e1f8b30a36c8364e",
+            "final_url": "https://attio.com/help/reference/workspace-settings-billing/delete-a-workspace"
+          }
+        }
+      ],
+      "note": "Deletion has a time frame only on request (30 days) or when an admin deletes the workspace; no automatic deletion period after cancellation is stated."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/services-agreement",
+          "quote": "reverse engineer, decompile, disassemble or otherwise attempt to discover the source code",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6aed6cd971a597f4fc902d6e49c892a6b2b5da3dbac7aadd83122495264f68c2",
+            "final_url": "https://attio.com/legal/services-agreement"
+          }
+        }
+      ],
+      "note": "Attio is a proprietary SaaS product; no source code of the core product is published."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/attio-data-processing-addendum",
+          "quote": "The Attio platform is hosted on Google Cloud Platform.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "07c27dde0a0ec4a8c5560783171b4ff3402b06860cafd047ed22634fc46a6d7e",
+            "final_url": "https://attio.com/legal/attio-data-processing-addendum"
+          }
+        }
+      ],
+      "note": "No self-hosted edition is offered on the pricing or download pages."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "Pro teams can add SSO, SCIM, audit logs, and advanced data controls with the Governance add-on for €25 per seat a month, billed annually. Governance is included with Ultra.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        },
+        {
+          "url": "https://attio.com/help/reference/workspace-settings-billing/security/single-sign-on",
+          "quote": "Also available on Pro with the Governance add-on.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b4fe645b74f6a9fe5e9d2f5c5188c45b0ac54328b4607a9239e5d4d41bd9cb1e",
+            "final_url": "https://attio.com/help/reference/workspace-settings-billing/security/single-sign-on"
+          }
+        }
+      ],
+      "note": "SAML SSO only on Ultra/Enterprise or Pro with a paid add-on; not on Plus."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No native 2FA is documented (sign-in by Google, emailed temporary password or SAML SSO); admins can only require SSO on higher plans, which enforces the identity provider's MFA indirectly."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://attio.com/help/reference/workspace-settings-billing/security/export-audit-logs",
+          "quote": "Available on enterprise and ultra plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de4f5a6a3f4708d98853bf9d37736e25c5b7f85c0188175699123481dee72197",
+            "final_url": "https://attio.com/help/reference/workspace-settings-billing/security/export-audit-logs"
+          }
+        },
+        {
+          "url": "https://attio.com/help/reference/workspace-settings-billing/security/export-audit-logs",
+          "quote": "The audit log doesn't include record views, sign-ins, admin actions such as changes to members or permissions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de4f5a6a3f4708d98853bf9d37736e25c5b7f85c0188175699123481dee72197",
+            "final_url": "https://attio.com/help/reference/workspace-settings-billing/security/export-audit-logs"
+          }
+        }
+      ],
+      "note": "Only on Ultra/Enterprise or Pro with the Governance add-on, and it excludes sign-ins and admin actions."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.attio.com/incidents/01M8C5ENTBR6CT0C86KQSNPE4F",
+          "quote": "We have identified an issue affecting our primary web application.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1dcaf73d00416761a1694acf16f9b6ebeeeed7df5068aa92f6b62aa1635a91cd",
+            "final_url": "https://status.attio.com/incidents/01M8C5ENTBR6CT0C86KQSNPE4F"
+          }
+        },
+        {
+          "url": "https://status.attio.com/",
+          "quote": "We’re not aware of any issues affecting our systems.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "011d7e6ebdf4026b9fa543031b24e1b0bdfd86bf7c2ef04f48ea6a6bc0062e8e",
+            "final_url": "https://status.attio.com/"
+          }
+        }
+      ],
+      "note": "The incident.io status page shows 90 days of uptime per component with linked past incidents."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data",
+          "quote": "You can generate a backup on demand, download it, and retain it outside of Attio",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "049c0e59bfc6477a749345a48f3fb78224e9ad8f93b80edb1b181aaa5a90a83a",
+            "final_url": "https://attio.com/help/reference/imports-exports/back-up-your-workspace-data"
+          }
+        },
+        {
+          "url": "https://attio.com/help/reference/managing-your-data/records/merge-and-delete-records",
+          "quote": "once a record is deleted, it cannot be recovered by you or your team",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d583b1202d1c1f20d1d639fb5c0b583289273d4aac83e6e4ecd5de2e7f342108",
+            "final_url": "https://attio.com/help/reference/managing-your-data/records/merge-and-delete-records"
+          }
+        }
+      ],
+      "note": "Rated yes only because self-service CSV backups exist; there is no trash or undo for deleted records."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/attio-data-processing-addendum",
+          "quote": "notify the Customer without undue delay and in any event no later than seventy-two (72) hours after becoming aware of any Personal Data Breach",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "07c27dde0a0ec4a8c5560783171b4ff3402b06860cafd047ed22634fc46a6d7e",
+            "final_url": "https://attio.com/legal/attio-data-processing-addendum"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.attio.com/rest-api/overview",
+          "quote": "Attio provides a public REST API which exchanges JSON over HTTPS.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dbe6137e5dd3da07c5c5407fc3ff63174f20f3b21eaab168104fea1d83a1f385",
+            "final_url": "https://docs.attio.com/rest-api/overview"
+          }
+        }
+      ],
+      "note": "The pricing comparison shows API and webhooks on every plan, and the reference has create, update and delete endpoints."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "Includes 5 seats, annual billing.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        },
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "No. Ultra is available for purchase on your own.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        }
+      ],
+      "note": "Free, Plus, Pro and Ultra all show prices, including the top Ultra plan."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/services-agreement",
+          "quote": "Attio Limited, a company incorporated in England and Wales",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6aed6cd971a597f4fc902d6e49c892a6b2b5da3dbac7aadd83122495264f68c2",
+            "final_url": "https://attio.com/legal/services-agreement"
+          }
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/10719702/persons-with-significant-control",
+          "quote": "Ownership of shares – More than 25% but not more than 50%",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8053fed1d392a29ee6325f4d013634dd40aa659a16a2ef6eab8708932bffc66f",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/10719702/persons-with-significant-control"
+          }
+        }
+      ],
+      "note": "Attio Limited is London-based and its only registered person with significant control is an individual (the founder), not a US parent; Attio Inc. (Delaware) serves US customers."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.attio.com/rest-api/endpoint-reference/records/list-records",
+          "quote": "Lists people, company or other records, with the option to filter and sort results.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3c716fe1aada38c8a15abf0c162cca97946aa69e3e1920a7aeaf30b2189ea1f1",
+            "final_url": "https://docs.attio.com/rest-api/endpoint-reference/records/list-records"
+          }
+        }
+      ],
+      "note": "The API reference covers records of all objects, list entries, notes, tasks, comments, files, meetings and call recordings."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/help/reference/managing-your-data/objects/manage-access-to-objects",
+          "quote": "Set object permissions to control which actions members, teams, and automations can take on objects and their records.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d3cb9eb7bc5cd2964faad5e5c7359e1bad99a1b866ab23a3a5d80ebffa95080a",
+            "final_url": "https://attio.com/help/reference/managing-your-data/objects/manage-access-to-objects"
+          }
+        }
+      ],
+      "note": "Per-team and per-member access levels need Pro or higher; Plus has workspace-wide settings only."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/help/reference/workspace-settings-billing/security/security-at-attio",
+          "quote": "The Attio Trust Center is our public hub for SOC 2, ISO 27001, penetration test reports, and other security documentation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "541fecfdea45a9008ca0e031d4e17b780cb368d16f214d2ba912b414c7302a24",
+            "final_url": "https://attio.com/help/reference/workspace-settings-billing/security/security-at-attio"
+          }
+        },
+        {
+          "url": "https://trust.attio.com/",
+          "quote": "the robust ISO 27001 programme that Attio has proudly maintained for several years",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "e6cccc1b6f0d23b21324afd1c828617a68734d9d4c93683009b2ef5756ee38b3",
+            "final_url": "https://trust.attio.com/"
+          }
+        }
+      ],
+      "note": "The trust center lists an ISO 27001:2022 certificate; the SOC 2 report is Type 1 (October 2026), not Type II."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/disclosure-policy",
+          "quote": "please fill out our Vulnerability Disclosure Form",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "099c6540f46a403f397444d5a6e1bb28dab8ae4567c627801268c2cd5ebafffe",
+            "final_url": "https://attio.com/legal/disclosure-policy"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/services-agreement",
+          "quote": "Attio Services are provided “as is” and “as available”",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6aed6cd971a597f4fc902d6e49c892a6b2b5da3dbac7aadd83122495264f68c2",
+            "final_url": "https://attio.com/legal/services-agreement"
+          }
+        }
+      ],
+      "note": "No uptime commitment was found in the Services Agreement or on the pricing page."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.attio.com/rest-api/guides/webhooks",
+          "quote": "Webhooks allow you to subscribe to changes that happen in Attio and then receive real-time HTTP requests to a chosen target URL",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a99dfb29dfd9830569b204aa6fdb841d0236feca30b5e891c2b3acb76671d321",
+            "final_url": "https://docs.attio.com/rest-api/guides/webhooks"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "Every plan includes the Attio MCP server",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        },
+        {
+          "url": "https://attio.com/help/reference/attio-ai/attio-mcp",
+          "quote": "Using the Model Context Protocol, Attio MCP enables compatible AI assistants to securely access and take action on your CRM data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9a26aa155016a724a4fb5530696914708b386559105a986dcb5cf340a1bd0eba",
+            "final_url": "https://attio.com/help/reference/attio-ai/attio-mcp"
+          }
+        }
+      ],
+      "note": "Hosted at mcp.attio.com, announced February 2026, not labelled beta."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.attio.com/rest-api/guides/authentication",
+          "quote": "Both OAuth access tokens and single-workspace access tokens use scopes to control the resources that the token has access to and the actions that can be performed on those resources.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c9da7288ba414b8fab75ba62ab9790c278e613df68d23c328bac140775a15394",
+            "final_url": "https://docs.attio.com/rest-api/guides/authentication"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/help/reference/workspace-settings-billing/security/export-audit-logs",
+          "quote": "Integrations: Access tokens created in Workspace settings under Developers, such as tokens used by Zapier or your own API scripts.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de4f5a6a3f4708d98853bf9d37736e25c5b7f85c0188175699123481dee72197",
+            "final_url": "https://attio.com/help/reference/workspace-settings-billing/security/export-audit-logs"
+          }
+        }
+      ],
+      "note": "Audit log entries name the integration token or app as actor; the audit log itself needs Ultra/Enterprise or Pro with the Governance add-on."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "The Free plan costs nothing for up to three users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "Venture-backed startups with up to 10 seats get 80% off the annual Pro plan",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        }
+      ],
+      "note": "Only a startup discount is published; no nonprofit programme was found on the pricing page or in the sitemap."
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "On Plus and Pro, paying annually costs about 20% less than paying monthly. Ultra is billed annually only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/services-agreement",
+          "quote": "Attio Limited, a company incorporated in England and Wales",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6aed6cd971a597f4fc902d6e49c892a6b2b5da3dbac7aadd83122495264f68c2",
+            "final_url": "https://attio.com/legal/services-agreement"
+          }
+        },
+        {
+          "url": "https://attio.com/about",
+          "quote": "Attio began in London",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd6e948cd74b8d6733972edf124729c9c2ca1e56c37293214a4c83a7820913e0",
+            "final_url": "https://attio.com/about"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/10719702/persons-with-significant-control",
+          "quote": "Ownership of voting rights - More than 25% but not more than 50%",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8053fed1d392a29ee6325f4d013634dd40aa659a16a2ef6eab8708932bffc66f",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/10719702/persons-with-significant-control"
+          }
+        }
+      ],
+      "note": "Companies House lists one individual (the founder) as the only person with significant control of Attio Limited; no corporate parent is registered."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://trust.attio.com/faq",
+          "quote": "Attio is hosted on Google Cloud Platform in the EU.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "ac8d7171c83a5a528461fccd315bf45033dece031ee066fba3c3d4efa66c8dce",
+            "final_url": "https://trust.attio.com/faq"
+          }
+        }
+      ],
+      "note": "The exact Google Cloud region or country is not stated."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://attio.com/legal/services-agreement",
+          "quote": "a limited, non-transferable, non-exclusive, non-sublicensable and revocable licence during the Term",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6aed6cd971a597f4fc902d6e49c892a6b2b5da3dbac7aadd83122495264f68c2",
+            "final_url": "https://attio.com/legal/services-agreement"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 35,
+        "currency": "EUR",
+        "plan": "Plus"
+      },
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "For small teams building their first sales process.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        },
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "On Plus and Pro, paying annually costs about 20% less than paying monthly.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        }
+      ],
+      "note": "Plus costs €35 per month per workspace with 1 seat included, billed annually (€45 monthly); extra seats cost €31 each per month billed annually. The prices are shown in spans that the toggle switches."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 110,
+        "currency": "EUR",
+        "plan": "Pro + Governance add-on"
+      },
+      "evidence": [
+        {
+          "url": "https://attio.com/pricing",
+          "quote": "Governance add-on for €25 per seat a month, billed annually",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f03c57a2b5810eb1d531126fd771e2fc73ae3db3879a09433ca7619ad0611db2",
+            "final_url": "https://attio.com/pricing/eur"
+          }
+        }
+      ],
+      "note": "Pro costs €85 per month with 1 seat (extra seats €74), billed annually, plus €25 per seat for Governance, so €110 for the first seat and €99 for each extra seat; Ultra includes SSO at €850 per month for 5 seats (extra seats €167)."
+    }
+  }
+}
