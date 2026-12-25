@@ -1,0 +1,558 @@
+{
+  "offering": "passbolt--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:47:18Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/security",
+          "quote": "No trackers We cannot track what Passbolt servers are doing, we don't know where they are and don't want to know. Our servers do not send usage data or any form of analytics to us.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6d4031b2fedfb1d7b661b3a2eb5a27b3ea7e42e82ad111e68cfd66cc29d9f779",
+            "final_url": "https://www.passbolt.com/security"
+          }
+        }
+      ],
+      "note": "The vendor's security model page states self-hosted servers send no usage data or analytics, so no telemetry exists that would need opting in to."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/user/basic-features/browser/export/",
+          "quote": "Click on the \"Export\" or \"Export all\" button. Choose the right format for the export.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba0d25163c498c83e54cb95e26c5c34bfa8fafdc2f44736fa3a5553339bb5e4a",
+            "final_url": "https://www.passbolt.com/docs/user/basic-features/browser/export/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/user/basic-features/browser/export/",
+          "quote": "Passbolt export system supports the following file formats: Kdbx Keepass, KeepassXC & others ... Cleartext CSV files, in the dialects of several password managers and browsers, only when your administrator allows them in the export policies",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba0d25163c498c83e54cb95e26c5c34bfa8fafdc2f44736fa3a5553339bb5e4a",
+            "final_url": "https://www.passbolt.com/docs/user/basic-features/browser/export/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Import / export (kdbx, csv) Included in Community Edition Included in Pro Edition Included in Enterprise Edition",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "Self-service export of all resources to KDBX (always) or CSV (admin-enabled since 5.10) is documented and included in every edition."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/passbolt/passbolt_api/blob/master/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "89a72ad191500ed4b64b31898ee77bc3bbf3c91762b90474d780bce206f6c870",
+            "final_url": "https://github.com/passbolt/passbolt_api/blob/master/LICENSE.txt"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Passbolt pro is distributed under AGPL V3. It means that you have access to the entire source code.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "Core product (Community and Pro) is published under AGPL-3.0, an OSI-approved licence."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Single Sign On (SSO) with OpenID Not included in Community Edition Included in Pro Edition Included in Enterprise Edition",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Single Sign On (SSO) with Microsoft, Google & OpenID Account recovery (Escrow) Activity log (audit changes)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "OpenID Connect SSO (plus Microsoft, Google, AD FS) is included in the Pro edition, the cheapest paid plan, at no extra charge."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "MFA Policies Not included in Community Edition Included in Pro Edition Included in Enterprise Edition",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/",
+          "quote": "Since version 3.10.0, Passbolt Pro Edition supports MFA Policy.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0760b53bcd57a3e39904939c5515fefa9318094d3e378b1894e35b078b9bcc31",
+            "final_url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/",
+          "quote": "Unlike the policy above, this setting is enforced by the server.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0760b53bcd57a3e39904939c5515fefa9318094d3e378b1894e35b078b9bcc31",
+            "final_url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/"
+          }
+        }
+      ],
+      "note": "Admin-enforced MFA policy (mandatory 2FA for all users) is a Pro edition feature, i.e. available on the cheapest paid plan; the free Community Edition only offers per-user 2FA."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "passbolt records an action log in every edition. Reading that history inside passbolt, through the Activity tab of a resource or the /actionlog API, requires the Pro Edition or a Cloud plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916",
+            "final_url": "https://www.passbolt.com/docs/admin/audit-log/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Activity log (audit changes) Not included in Community Edition Included in Pro Edition Included in Enterprise Edition",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "Admin/user action audit log (resources, secrets, permission changes, user accounts) is available on the standard paid Pro plan and as syslog/file forwarding."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/hosting/backup/",
+          "quote": "Regular backups are essential for protecting your passbolt data. This section covers backup procedures for different deployment methods.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236",
+            "final_url": "https://www.passbolt.com/docs/hosting/maintenance/backup/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/backup/",
+          "quote": "The database is restored with the mysql_import command, the counterpart of the sql_export used for backups.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236",
+            "final_url": "https://www.passbolt.com/docs/hosting/maintenance/backup/"
+          }
+        }
+      ],
+      "note": "Self-service backup and restore procedures are documented for every deployment method (CE/Pro); deleted items have no trash, but earlier secret versions can be read in the secret history and re-set manually."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/passbolt/passbolt_api/releases",
+          "quote": "released this 10 Dec 14:08 v5.19.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4d2edfdcf33f9bf7f2c77571db21c86a65e7a56309b2e540ec08f6d3bacdb1c7",
+            "final_url": "https://github.com/passbolt/passbolt_api/releases"
+          }
+        },
+        {
+          "url": "https://github.com/passbolt/passbolt_api/releases",
+          "quote": "PB-56997 Bump symfony/serializer package to v7.4.24 (CVE-2026-133752)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4d2edfdcf33f9bf7f2c77571db21c86a65e7a56309b2e540ec08f6d3bacdb1c7",
+            "final_url": "https://github.com/passbolt/passbolt_api/releases"
+          }
+        }
+      ],
+      "note": "Latest release v5.19.0 was published 2026-12-10 (GitHub API), 15 days before today, and release notes include published security fixes (CVEs)."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/getting-started/",
+          "quote": "The API works over HTTPS in a REST fashion, so it is language framework agnostic.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fac79096dc56d541868a08adfdf77dd698e86e81091c377347044aaceb1c1a65",
+            "final_url": "https://www.passbolt.com/docs/development/getting-started/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Resources get Get multiple resources. post Create a resource. get Get a resource. put Update a resource. del Delete a resource.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1",
+            "final_url": "https://www.passbolt.com/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Browser extensions & CLI Open API Role Based Access Control Password expiry",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "Documented REST API with read and write endpoints is available in all editions, including the free Community Edition."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free forever Community Edition ... Free With unlimited users Open source under AGPLV3 license",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "€4.5 /month per user Billed annually Minimum 10 users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Custom Get a quote tailored to your requirements Everything in Pro Edition + High availability consulting",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "Community (free) and Pro (€4.5/user/month billed annually) licence prices are public, but the highest Enterprise licence requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Resources get Get multiple resources ... Secrets get View user's secret for a resource ... Users get Get multiple users ... Folders get Get multiple folders ... Groups get Get multiple groups ... Tags get Get personal tags and shared tags",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"folders get get multiple folders\""
+          }
+        }
+      ],
+      "note": "The API reference documents read endpoints for all core object types: resources, secrets, users, folders, groups, tags, comments and permissions."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/",
+          "quote": "Passbolt proposes two system roles \"admin\" and \"user\".",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21",
+            "final_url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/",
+          "quote": "Passbolt offers three permissions on the resource level: Owner : can manage share settings, delete, update, read.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21",
+            "final_url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/",
+          "quote": "Operation / Folder Permission Owner Update Read View resource metadata and secret Yes Yes Yes ... Share resource, e.g. edit permissions Yes No No",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21",
+            "final_url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/"
+          }
+        }
+      ],
+      "note": "Configurable permission sets (owner/update/read) per resource and folder, plus group managers and RBAC roles, control what users can see and do."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "Do not submit the vulnerability to GitHub as this would make it public and potentially exploitable.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb5d9e2e6ee855a14d85bd197f417d915dcee62a0064103c8d9b8c55d7dc0849",
+            "final_url": "https://www.passbolt.com/docs/contribute/security/vulnerability/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "Passbolt SA bug bounty program outlines the scope for security researchers and bug bounty hunters working on the Passbolt product.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb5d9e2e6ee855a14d85bd197f417d915dcee62a0064103c8d9b8c55d7dc0849",
+            "final_url": "https://www.passbolt.com/docs/contribute/security/vulnerability/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/.well-known/security.txt",
+          "quote": "Contact: mailto:security@passbolt.com Preferred-Languages: en Canonical: https://www.passbolt.com/.well-known/security.txt",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"contact: mailto:security@passbolt.com preferred-languages: en canonical: https:/\""
+          }
+        }
+      ],
+      "note": "Published responsible-disclosure page with security@passbolt.com contact, bug bounty program, and a signed security.txt."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Action logs Authentication (GPGAuth) Authentication (JWT) Avatars Comments Directory Sync Favorites Folders GPG keys Groups ... Resources Resource types Roles Secrets Settings Shares Tags Users",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"action logs authentication (gpgauth) authentication (jwt) avatars comments direc\""
+          }
+        }
+      ],
+      "note": "The official API reference menu lists all endpoint groups (no webhook or event-subscription group; the word 'webhook' does not occur anywhere in the reference), and the vendor's own automation guide describes driving Passbolt via API calls from external triggers rather than Passbolt-side webhooks."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/orgs/passbolt/repositories?q=mcp",
+          "quote": "No repositories matched your search.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c816c723b0e0bdeee04a0a6f89383ffbd72dda06efcdd25dcf687d0c859cfc0a",
+            "final_url": "https://github.com/orgs/passbolt/repositories?q=mcp"
+          }
+        }
+      ],
+      "note": "Searching the official passbolt GitHub organisation for 'mcp' returns no repositories; only third-party community MCP servers exist."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/authentication/",
+          "quote": "Send the access token on every following request, in an Authorization: Bearer <access_token> header.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2eec1cb8d986e68ef0af223f75897f06f9d0db1135aa16991a0b6e6ea31691ec",
+            "final_url": "https://www.passbolt.com/docs/development/authentication/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/development/authentication/",
+          "quote": "JWT-based authentication is the preferred way to interact with the Passbolt API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2eec1cb8d986e68ef0af223f75897f06f9d0db1135aa16991a0b6e6ea31691ec",
+            "final_url": "https://www.passbolt.com/docs/development/authentication/"
+          }
+        }
+      ],
+      "note": "API tokens are per-user JWTs (or GPG sessions) that inherit the user's role and resource permissions; no OAuth scopes or narrower configurable token permissions are documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "passbolt writes one row per authenticated API call, except for the calls excluded by its logging denylist, which an operator can extend.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916",
+            "final_url": "https://www.passbolt.com/docs/admin/audit-log/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "Each entry shows the author's avatar and name, the sentence above, and a relative date whose tooltip carries the exact timestamp.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916",
+            "final_url": "https://www.passbolt.com/docs/admin/audit-log/"
+          }
+        }
+      ],
+      "note": "API actions are recorded in the audit log and attributed to the calling user, but not to a specific token, app or integration."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free forever Community Edition ... Free With unlimited users Open source under AGPLV3 license",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "The self-hosted Community Edition is free forever with unlimited users, usable by teams of any size without a time limit."
+    },
+    "info.hq_country": {
+      "value": "LU",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/credits",
+          "quote": "Passbolt software and website are owned and distributed by: Passbolt SA 9 Avenue du Blues L-4368 Belvaux Luxembourg Trade registry No.: B211048",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "597221f6cf16f72627412d978625f2f7ed28ac353a0b8db4df92c702f23192d7",
+            "final_url": "https://www.passbolt.com/credits"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/about",
+          "quote": "Passbolt is a remote-first company and our headquarters are conveniently located in Luxembourg, at the center of Europe",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "10bf78a8d4f619ecdbfafd7f427bcb70e67dacdb3e3efd787ec4ceff1a19a2f9",
+            "final_url": "https://www.passbolt.com/about"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/about",
+          "quote": "Passbolt is backed by some of the most prominent funds in western Europe. They have been supporting the company strategically and financially for several years",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "10bf78a8d4f619ecdbfafd7f427bcb70e67dacdb3e3efd787ec4ceff1a19a2f9",
+            "final_url": "https://www.passbolt.com/about"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/credits",
+          "quote": "Passbolt SA 9 Avenue du Blues L-4368 Belvaux Luxembourg Trade registry No.: B211048",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "597221f6cf16f72627412d978625f2f7ed28ac353a0b8db4df92c702f23192d7",
+            "final_url": "https://www.passbolt.com/credits"
+          }
+        }
+      ],
+      "note": "Passbolt SA is an independent, privately held company registered in Luxembourg; its venture-capital backers are minority investors, not a controlling parent company."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/passbolt/passbolt_api/blob/master/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "89a72ad191500ed4b64b31898ee77bc3bbf3c91762b90474d780bce206f6c870",
+            "final_url": "https://github.com/passbolt/passbolt_api/blob/master/LICENSE.txt"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "License type AGPL V3 AGPL V3 AGPL V3",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "All self-hosted editions (Community, Pro, Enterprise) are distributed under the AGPL v3 licence."
+    }
+  }
+}

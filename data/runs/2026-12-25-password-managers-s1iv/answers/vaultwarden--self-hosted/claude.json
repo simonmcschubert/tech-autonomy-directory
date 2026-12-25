@@ -1,0 +1,273 @@
+{
+  "offering": "vaultwarden--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:52:34Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://myownsuite.org/docs/apps/vaultwarden/",
+          "quote": "The Vaultwarden 1.37.5 configuration template defines no telemetry, analytics, usage-reporting, crash-reporting, or phone-home settings."
+        }
+      ],
+      "note": "Third-party review; no vendor statement was found, but a search of the current source and wiki also found no telemetry (the admin diagnostics page checks GitHub for new versions, and mobile push via Bitwarden's relay is opt-in)."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/export-shared-vaults/",
+          "quote": "can export all shared vault data by using this instructions in this article"
+        },
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": "Exports can be downloaded in a few formats"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+          "quote": "stores almost all important vaultwarden data/state (database entries, user/org/device metadata, etc.)"
+        }
+      ],
+      "note": "Export comes from the Bitwarden web vault bundled with Vaultwarden (JSON or CSV); shared-vault exports leave out attachments, trash and Sends, which the operator can copy from the data folder and database."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "Vaultwarden is an open source project and does not offer rewards"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect",
+          "quote": "To use an external source of authentication your SSO will need to support OpenID Connect"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template",
+          "quote": "Controls whether users can login using an OpenID Connect identity provider"
+        }
+      ],
+      "note": "OpenID Connect only, no SAML; included at no charge, and a master password is still required."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki",
+          "quote": "Require two-step login"
+        },
+        {
+          "url": "https://bitwarden.com/help/policies/",
+          "quote": "policy to require members to use any two-step login method to access their vaults"
+        }
+      ],
+      "note": "Enforced per organization through a policy that Vaultwarden lists as supported."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template",
+          "quote": "Controls whether event logging is enabled for organizations"
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "timestamped records that capture changes and usage across your Teams or Enterprise organization"
+        }
+      ],
+      "note": "Organization event logs are included but disabled by default (ORG_EVENTS_ENABLED); they cover logins, item, member and policy changes, not actions in the server admin panel."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template",
+          "quote": "If unset (the default) or 0, trashed items are not auto-deleted."
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+          "quote": "Since version 1.32.1 there is also a built-in command to do SQLite backups"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+          "quote": "Make sure vaultwarden is stopped, and then simply replace each file or directory in the"
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0",
+          "quote": "This release contains security fixes for the following advisories. We strongly advise updating as soon as possible."
+        }
+      ],
+      "note": "Version 1.38.0 was released on 2026-12-20."
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki",
+          "quote": "This feature is partially added, but only to support the Bitwarden Directory Connector."
+        }
+      ],
+      "note": "Of the Bitwarden Public API only the directory import endpoint exists in the current source; pull requests for further endpoints are still open."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "you may not impose a license fee, royalty, or other charge for exercise of rights granted under this License"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "Vaultwarden has no hosted service"
+        }
+      ],
+      "note": "There is one free AGPL edition and no paid licence."
+    },
+    "exit.api_read_access": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki",
+          "quote": "This feature is partially added, but only to support the Bitwarden Directory Connector."
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md",
+          "quote": "Directory import into its own organization"
+        }
+      ],
+      "note": "The only public API endpoint in the current source is a directory import (write); the threat model says an organization API key must not reach item content. Reading items works only through Bitwarden clients such as the CLI."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md",
+          "quote": "Other collections, write access to read-only collections, Admin-level metadata"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template",
+          "quote": "Enables the Custom member role with granular permissions for organizations."
+        }
+      ],
+      "note": "Access is set per collection for users and groups on top of the fixed roles; the freely configurable Custom role is experimental and off by default."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "If you believe you've found a security issue in our application, we encourage you to notify us."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://vaultwarden.discourse.group/t/enable-event-logging-organization/2080",
+          "quote": "they are only added to the database and viewable via the admin interface per organization"
+        },
+        {
+          "url": "https://vaultwarden.discourse.group/t/enable-event-logging-organization/2080",
+          "quote": "Nothing like that is send out to logs or whatever."
+        }
+      ],
+      "note": "Maintainer statement from 2024 about organization events; the current source and wiki contain no mention of webhooks."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/FAQs",
+          "quote": "The Vaultwarden project does not, and probably will never develop a custom client."
+        }
+      ],
+      "note": "Indirect evidence: the project builds no clients of its own, its repository and wiki do not mention MCP, and the MCP servers found are community projects."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/personal-api-key/",
+          "quote": "This value will always be"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md",
+          "quote": "Directory import into its own organization"
+        }
+      ],
+      "note": "A personal API key always has the single scope \"api\" and acts as the user; the organization API key is fixed to directory import. Neither has configurable permissions."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No documentation covers this; in the source, actions of a client logged in with a personal API key appear as normal user events without the key, while the directory import endpoint writes no events."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md",
+          "quote": "Vaultwarden is an unofficial, self-hosted server for the Bitwarden clients"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "you may not impose a license fee, royalty, or other charge for exercise of rights granted under this License"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki",
+          "quote": "Vaultwarden is targeted towards individuals, families, and smaller organizations."
+        }
+      ],
+      "note": "Free self-hosted software without a user or time limit."
+    },
+    "info.hq_country": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Vaultwarden is a community project without a legal entity or registered seat; the lead maintainer's GitHub profile gives Spain, but that is not a headquarters."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "This project is not associated with"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "The maintainers work together to set the direction for the project"
+        }
+      ],
+      "note": "Volunteer project run by its maintainers; one maintainer works for Bitwarden but contributes on their own time and independently of it."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/Cargo.toml",
+          "quote": "license = \"AGPL-3.0-only\""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "offering": "bitwarden--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:42:50Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/configure-push-relay/",
+          "quote": "By default, your self-hosted Bitwarden server is configured to communicate"
+        },
+        {
+          "url": "https://bitwarden.com/help/configure-push-relay/",
+          "quote": "timestamp for the most recent connection"
+        },
+        {
+          "url": "https://bitwarden.com/help/configure-push-relay/",
+          "quote": "or disable push relay entirely."
+        }
+      ],
+      "note": "The default push relay records the installation ID and last connection time, which I counted as service usage metadata."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": "can export shared vault items via the web app or CLI."
+        },
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": ".zip exports are currently only available for individual vault data."
+        }
+      ],
+      "note": "The ZIP export with attachments is limited to individual vaults."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md",
+          "quote": "Commercial.Core and SSO integration: Code for certain new modules"
+        },
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md",
+          "quote": "released under the Bitwarden License, a \"source available\" license."
+        }
+      ],
+      "note": "The core server uses AGPLv3, but commercial modules including SSO have separate production licensing."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/password-manager-plans/",
+          "quote": "enterprise-only tools like SSO authentication, enterprise policy enforcement, and a self-host option."
+        },
+        {
+          "url": "https://bitwarden.com/help/about-sso/",
+          "quote": "SAML 2.0 and OIDC configuration options that support integration with a wide variety of IdPs."
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/policies/",
+          "quote": "Enterprise policies allow Enterprise organizations to enforce security rules and default settings for all members, like mandating the use of a two-step login."
+        }
+      ],
+      "note": "Enforcement requires Enterprise."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "timestamped records that capture changes and usage across your Teams or Enterprise organization."
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Logged in ( 1000)"
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Edited item item-identifier."
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Invited user user-identifier."
+        }
+      ],
+      "note": "Enterprise includes the Teams event log for sign-ins, item changes and administrative activity."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/backup-on-premise/",
+          "quote": "stored in the ./bwdata/mssql/backups directory for 30 days."
+        },
+        {
+          "url": "https://bitwarden.com/help/backup-on-premise/",
+          "quote": "you can use ./bwdata/mssql/backups to restore a nightly backup."
+        }
+      ],
+      "note": "The built-in Docker database has nightly backups, while Lite operators manage their own backups."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/self-host/releases/tag/v2026.11.0",
+          "quote": "Update Core version to v2026.11.0"
+        },
+        {
+          "url": "https://community.bitwarden.com/t/bitwarden-self-host-patch-available-for-nginx-cve-2026-123007-and-cve-2026-123633/104165",
+          "quote": "This Bitwarden patch is specifically to address nginx CVEs CVE-2026-123007 and CVE-2026-123633."
+        }
+      ],
+      "note": "Bitwarden published the self-hosted security update in November 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/bitwarden-apis/",
+          "quote": "The Vault Management API allows most actions that can be taken by the Bitwarden CLI to be taken in the form of RESTful API calls"
+        },
+        {
+          "url": "https://bitwarden.com/help/cli/",
+          "quote": "The create command creates a new object"
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Add a new item to your vault."
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Retrieve an item from your vault."
+        }
+      ],
+      "note": "Vault reads and writes use the documented local REST API through bw serve, while the separate Public API handles organization administration."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/pricing/business/",
+          "quote": "Premium $1.65 per month"
+        },
+        {
+          "url": "https://bitwarden.com/pricing/business/",
+          "quote": "Families $3.99 per month"
+        },
+        {
+          "url": "https://bitwarden.com/pricing/business/",
+          "quote": "Enterprise For businesses needing advanced protection and control. $6 per month / per user billed annually"
+        },
+        {
+          "url": "https://bitwarden.com/help/self-host-an-organization/",
+          "quote": "Only Families and Enterprise organizations can be imported to self-hosted servers."
+        }
+      ],
+      "note": "Bitwarden publishes prices for paid individual, Families and Enterprise licenses."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Retrieve a list of items in your vault."
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Retrieve an attachment."
+        },
+        {
+          "url": "https://bitwarden.com/help/cli/",
+          "quote": "The list command retrieves an array of objects ( items, folders, collections, and more) from your vault:"
+        }
+      ],
+      "note": "The Vault Management API runs through the CLI and reads the signed-in user's accessible vault data."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/user-types-access-control/",
+          "quote": "When assigning a custom role to a new or existing member, check the additional permissions you want to grant:"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/bitwarden-security-white-paper/",
+          "quote": "the Bitwarden Vulnerability Disclosure Program enlists the help of the hacker community at HackerOne to make Bitwarden more secure."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/http-event-collector/",
+          "quote": "Bitwarden will use to send events to your SIEM monitoring platform."
+        },
+        {
+          "url": "https://bitwarden.com/help/http-event-collector/",
+          "quote": "Enter your HTTP Event Collector URL and HTTP Event Collector Token."
+        },
+        {
+          "url": "https://bitwarden.com/help/releasenotes/",
+          "quote": "Bitwarden Teams and Enterprise organizations can now integrate with any HTTP event collector compatible platform"
+        },
+        {
+          "url": "https://bitwarden.com/help/self-host-an-organization/",
+          "quote": "utilize all paid features provided by their chosen plan."
+        }
+      ],
+      "note": "The generic HTTP Event Collector integration forwards event logs, including vault item changes, to a configured endpoint."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/mcp-server",
+          "quote": "A Model Context Protocol (MCP) server that provides AI assistants with secure access"
+        },
+        {
+          "url": "https://github.com/bitwarden/mcp-server",
+          "quote": "For self-hosted Bitwarden instances, set BW_API_BASE_URL and BW_IDENTITY_URL to your server URLs."
+        },
+        {
+          "url": "https://github.com/bitwarden/mcp-server/releases/tag/v2026.7.0",
+          "quote": "Includes the latest Bitwarden CLI and dependency updates."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "When using the API for organization management, you will always use grant_type=client_credentials and scope=api.organization."
+        },
+        {
+          "url": "https://bitwarden.com/help/personal-api-key/",
+          "quote": "scope: \"api\" (This value will always be \"api\")."
+        }
+      ],
+      "note": "The organization and personal credentials each have a fixed scope."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The event log documentation describes reading events through the API but does not confirm how API writes are logged or attributed."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/licensing-on-premise/",
+          "quote": "Self-hosting Bitwarden is free, however some features must be unlocked in your self-hosted instance with a registered license file."
+        },
+        {
+          "url": "https://bitwarden.com/help/self-host-an-organization/",
+          "quote": "Only Families and Enterprise organizations can be imported to self-hosted servers."
+        }
+      ],
+      "note": "Individual vaults are free, but sharing a self-hosted organization vault requires a paid license."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/about/",
+          "quote": "Bitwarden is a corporation headquartered in Santa Barbara, California with employees located in the U.S. and around the world."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/blog/accelerating-value-for-bitwarden-users-bitwarden-raises-usd100-million/",
+          "quote": "PSG, the lead investor, has taken a minority position in the Company"
+        }
+      ],
+      "note": "The investment announcement identifies a minority investor but does not establish current ultimate control."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE.txt",
+          "quote": "The default license throughout the repository is AGPL v3.0 unless the header specifies another license."
+        }
+      ],
+      "note": "This applies to the core server, excluding separately licensed commercial modules."
+    }
+  }
+}

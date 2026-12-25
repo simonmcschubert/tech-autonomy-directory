@@ -1,0 +1,509 @@
+{
+  "offering": "passbolt--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:37:50Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/terms/cloud/dpa",
+          "quote": "This DPA, as defined below, forms part of the Contract for Services under the Passbolt Cloud Customers Terms and Conditions"
+        },
+        {
+          "url": "https://www.passbolt.com/terms/cloud/customer",
+          "quote": "which are hereby incorporated by reference, shall apply"
+        }
+      ],
+      "note": "The DPA is published and applies automatically through the cloud customer terms; a signed copy is available by email."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/terms/cloud/dpa",
+          "quote": "The Service Provider currently uses the following Contracted Processors:"
+        },
+        {
+          "url": "https://www.passbolt.com/terms/cloud/dpa",
+          "quote": "Hosting of Passbolt websites and cloud data"
+        },
+        {
+          "url": "https://www.passbolt.com/terms/cloud/dpa",
+          "quote": "Cloud Site data is hosted in Belgium and Germany."
+        }
+      ],
+      "note": "Schedule 3 of the DPA lists each processor with activity, type of data, headquarters location and safeguards; the Luxembourg hosting provider of Cloud Sovereign is not named."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Passbolt Cloud Business is hosted in Europe on the Google Cloud platform (GCP) in their Belgium and Germany data centers."
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Hosted in Luxembourg, in a sovereign private data center"
+        }
+      ],
+      "note": "EU hosting is the default on all cloud plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/terms/cloud/customer",
+          "quote": "Passbolt SA, a private company organised under the laws of the Grand Duchy of Luxembourg with registered office in 9 Avenue du Blues, L-4368 Belvaux, Luxembourg"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The cloud terms, DPA and privacy policy contain no statement on using customer content to train AI models."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/user/basic-features/browser/export/",
+          "quote": "If you want to export all the passwords you have access to, you can click on the menu next to \"Folders\"."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/user/basic-features/browser/export/",
+          "quote": "cleartext CSV exports are not allowed by default, so the export format list only offers the encrypted KDBX formats"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "We can provide you with a backup of your cloud database if you contact us."
+        }
+      ],
+      "note": "Self-service export (KDBX, optionally CSV) covers only the resources the exporting user can access, not users, groups or permissions; a full database backup goes through support."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Import / export (kdbx, csv) Included in Cloud Business"
+        }
+      ],
+      "note": "The comparison table also marks it as included in Cloud Sovereign and Cloud Enterprise."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/terms/cloud/dpa",
+          "quote": "Once they terminate their Passbolt cloud account the data are automatically deleted from our backups within 6 weeks."
+        },
+        {
+          "url": "https://www.passbolt.com/terms/cloud/dpa",
+          "quote": "shall be performed by the Processor within 30 Business Days after the date of the request"
+        }
+      ],
+      "note": "The privacy policy gives 60 days for purging terminated cloud account data from backups."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/passbolt/passbolt_api",
+          "quote": "GNU Affero General Public License (AGPL) as published by the Free Software Foundation version 3"
+        },
+        {
+          "url": "https://www.passbolt.com/security",
+          "quote": "Passbolt is 100% open source, even the commercial version."
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Passbolt on your own server"
+        },
+        {
+          "url": "https://www.passbolt.com/ce/docker",
+          "quote": "Passbolt Cloud offers all the features of Passbolt Pro, without the hassle of self-hosting."
+        }
+      ],
+      "note": "Self-hosted Community (free) and Pro editions are available to all customers."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Single Sign On (SSO) with Microsoft Included in Cloud Business"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Single Sign On (SSO) with Google Included in Cloud Business"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/sso/microsoft/",
+          "quote": "Passbolt SSO leverages Entra ID OAuth2/OpenID on top of the existing challenge-based authentication"
+        }
+      ],
+      "note": "The cloud plan table names only Microsoft and Google as identity providers; both use OpenID Connect."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/",
+          "quote": "passbolt reminds users to configure multi factor authentication, it does not force them to."
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Multi-Factor Authentication Included in Cloud Business"
+        }
+      ],
+      "note": "The admin MFA policy can only prompt users; they can postpone the setup indefinitely."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Activity log (audit changes) Included in Cloud Business"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "resources created and updated, secrets read and updated, permission changes, folders created and updated, and user accounts created, updated and deleted"
+        }
+      ],
+      "note": "Exports are not recorded, and syslog forwarding is not included in Cloud Business."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://passboltstatus.com/history",
+          "quote": "Passbolt Cloud: signups and free trials temporarily disabled"
+        },
+        {
+          "url": "https://passboltstatus.com/history",
+          "quote": "The incident has been resolved."
+        }
+      ],
+      "note": "status.passbolt.com redirects to passboltstatus.com, which shows current status, uptime and past incidents."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/resource-policies/secret-history/",
+          "quote": "When a secret is updated, passbolt keeps the previous revision instead of discarding it."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/user/advanced-features/secret-history/",
+          "quote": "You can view a past value, but you cannot restore it in one click."
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Secret history Included in Cloud Business"
+        }
+      ],
+      "note": "Secret history (beta, off until an admin enables it) covers only overwritten secrets and keeps a limited number of revisions; no recycle bin for deleted resources was found."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/terms/cloud/dpa",
+          "quote": "The Processor shall notify the Customer without undue delay and in any case within forty-eight (48) hours after becoming aware thereof of a Personal Data Breach"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "This is a low-level overview of the API and its endpoints"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/development/getting-started/",
+          "quote": "The API works over HTTPS in a REST fashion, so it is language framework agnostic."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Requires the Pro Edition, the Enterprise Edition or a Cloud plan."
+        }
+      ],
+      "note": "The reference documents read and write endpoints for resources, folders, groups, users, shares and tags; no cloud plan restriction was found."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Get a quote tailored to your requirements"
+        }
+      ],
+      "note": "Cloud Business and Cloud Sovereign have public prices; Cloud Enterprise requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge",
+          "quote": "Our headquarters remain in Luxembourg and all our investors are based in Europe."
+        },
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge",
+          "quote": "Passbolt is and will remain an independent company."
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple resources."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "View user's secret for a resource."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple folders."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple users."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple groups."
+        }
+      ],
+      "note": "Secrets are returned end-to-end encrypted and only for resources the API user can access."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/2026-a-year-in-review",
+          "quote": "which allowed administrators to create custom roles and delegate specific responsibilities without granting full admin access"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Role Based Access Control Included in Cloud Business"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/",
+          "quote": "Passbolt offers three permissions on the resource level"
+        }
+      ],
+      "note": "Some RBAC restrictions apply only in the interface, not at the API level."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "SOC2 Type II Audited"
+        },
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-clears-three-security-and-compliance-audits",
+          "quote": "SOC 2 compliance is essential for Cloud solutions providers like passbolt to demonstrate that their security processes meet industry standards."
+        }
+      ],
+      "note": "The latest audit period found is January 2024 to January 2025; the July 2026 GDPR audit report and the current pricing page still list SOC 2 Type II, and ISO 27001 covers only the hosting."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "If you've found a security-related issue with Passbolt, please email"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "Acknowledging receipt of your report within 48 hours"
+        }
+      ],
+      "note": "A security.txt is also published."
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/terms/cloud/customer",
+          "quote": "The Service is provided \"AS IS\" and \"AS AVAILABLE\" without any warranties of any kind."
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "4 hours SLA email and phone support"
+        }
+      ],
+      "note": "The SLA on the pricing page covers support response times only; no uptime commitment was found for any cloud plan."
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The API reference, documentation and roadmap mention no webhooks, but no vendor statement confirms that they are missing."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Only community MCP servers were found and none is in Passbolt's GitHub organisation, but no vendor statement confirms that there is no official one."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/getting-started/",
+          "quote": "A passbolt user account if you want to access protected data."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "Mind that RBAC restricts the interface, not the API"
+        }
+      ],
+      "note": "API clients log in as a user with an OpenPGP key and JWT and inherit that user's rights; no narrower token scopes are documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "passbolt writes one row per authenticated API call, except for the calls excluded by its logging denylist"
+        }
+      ],
+      "note": "Entries name the acting user, not a token, app or integration."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Try 7 days for free"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "At the end of your trial period, you will receive an email informing you that your trial is about to expire."
+        }
+      ],
+      "note": "Answered for the cloud offering only; the separate self-hosted Community Edition is free with unlimited users."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/contact/non-profit",
+          "quote": "you are eligible to receive a discount on Passbolt products and services"
+        }
+      ],
+      "note": "The discount is granted on request at Passbolt's discretion, excludes organisations with a religious affiliation, and has no published rate."
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "/month per user Billed monthly"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Frequency monthly / yearly yearly yearly"
+        }
+      ],
+      "note": "Only Cloud Business can be billed monthly; Cloud Sovereign and Cloud Enterprise are yearly."
+    },
+    "info.hq_country": {
+      "value": "LU",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/about",
+          "quote": "our headquarters are conveniently located in Luxembourg"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge",
+          "quote": "Passbolt is and will remain an independent company."
+        }
+      ],
+      "note": "Passbolt SA is venture-backed (Series A led by Airbridge Equity Partners, January 2025); no controlling parent or later acquisition was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Hosted in Belgium & Germany, in GCP datacenters"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Hosted in Luxembourg, in a sovereign private data center"
+        }
+      ],
+      "note": "Cloud Business: Belgium and Germany; Cloud Sovereign and Enterprise: Luxembourg."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/composer.json",
+          "quote": "\"license\": \"AGPL-3.0-or-later\""
+        },
+        {
+          "url": "https://github.com/passbolt/passbolt_api",
+          "quote": "GNU Affero General Public License (AGPL) as published by the Free Software Foundation version 3"
+        }
+      ],
+      "note": "composer.json states AGPL-3.0-or-later, while the README and API reference refer to AGPL version 3."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 4.5,
+        "currency": "EUR",
+        "plan": "Cloud Business"
+      },
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud?term=yearly",
+          "quote": "€4.5 /month per user Billed annually"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "For agile teams & businesses that want to benefit from all the advantages of open source password management without the on-premise overhead. €5 /month per user Billed monthly"
+        }
+      ],
+      "note": "Minimum 10 users; EUR 5 when billed monthly."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 4.5,
+        "currency": "EUR",
+        "plan": "Cloud Business"
+      },
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/cloud?term=yearly",
+          "quote": "€4.5 /month per user Billed annually"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/cloud",
+          "quote": "Single Sign On (SSO) with Google Included in Cloud Business"
+        }
+      ],
+      "note": "Minimum 10 users; SSO with Microsoft and Google is included in this cheapest plan."
+    }
+  }
+}

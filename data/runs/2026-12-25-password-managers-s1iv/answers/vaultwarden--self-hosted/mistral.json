@@ -1,0 +1,287 @@
+{
+  "offering": "vaultwarden--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:50:59Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "Vaultwarden has no hosted service. Test only on instances you run yourself"
+        }
+      ],
+      "note": "The server source contains no telemetry or usage-reporting code, and with no vendor-hosted service there is nothing that phones home; no usage data is sent unless the operator opts in."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": "Exports can be downloaded in a few formats: .json (plaintext) .csv (plaintext) .json (Encrypted) .zip (with attachments)"
+        },
+        {
+          "url": "https://bitwarden.com/help/export-shared-vaults/",
+          "quote": "Admins, owners, and custom users with the correct permissions can export all shared vault data"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+          "quote": "vaultwarden data should be backed up regularly, preferably via an automated process (e.g., cron job)."
+        }
+      ],
+      "note": "Self-service export of personal and organization vaults in .json/.csv/encrypted .json via the bundled web vault, plus documented admin backup of the whole data directory."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        }
+      ],
+      "note": "The full source code is published in the repository under AGPL-3.0, an OSI-approved open-source licence."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect",
+          "quote": "To use an external source of authentication your SSO will need to support OpenID Connect"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect",
+          "quote": "SSO_ENABLED : Activate the SSO"
+        }
+      ],
+      "note": "OIDC-based SSO ships with the self-hosted server (SSO_ENABLED) at no extra charge; there is no enterprise plan gating it."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Home",
+          "quote": "Certain enterprise policies: Require two-step login"
+        },
+        {
+          "url": "https://bitwarden.com/help/policies/",
+          "quote": "like mandating the use of a two-step login"
+        }
+      ],
+      "note": "Organization admins can enforce the \"Require two-step login\" policy for all members on self-hosted Vaultwarden; no paid plan is required."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Track your organization's activity and investigate incidents with event logs, timestamped records that capture changes and usage"
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Bitwarden records over 60 event types"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/.env.template",
+          "quote": "This setting applies to organizations."
+        }
+      ],
+      "note": "Org event logs (60+ event types incl. logins, cipher and admin actions) are supported on self-hosted Vaultwarden once ORG_EVENTS_ENABLED=true; no paid plan restriction."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/managing-items/",
+          "quote": "Deleted items are sent to the trash, where they remain for 30 days after deletion."
+        },
+        {
+          "url": "https://bitwarden.com/help/managing-items/",
+          "quote": "you can Restore an item to your vault"
+        }
+      ],
+      "note": "Self-service restore from trash for 30 days (Vaultwarden retention configurable via TRASH_AUTO_DELETE_DAYS, default 30)."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/releases",
+          "quote": "1.38.0 Latest"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0",
+          "quote": "released this 20 Dec 21:12"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/security/advisories",
+          "quote": "GHSA-x9cq-f669-vrr4 published Dec 20, 2026 by dani-garcia"
+        }
+      ],
+      "note": "Latest release 1.38.0 was published 2026-12-20, five days before today, and security advisories were published on Dec 20, 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "A nearly complete implementation of the Bitwarden Client API is provided, including:"
+        },
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "For self-hosted instances: https://your.domain.com/api/docs/"
+        },
+        {
+          "url": "https://bitwarden.com/help/personal-api-key/",
+          "quote": "scope: \"api\" (This value will always be \"api\" )"
+        }
+      ],
+      "note": "A documented REST API (Swagger UI at /api/docs/ on the self-hosted instance, plus the personal API key) offers read and write access at no charge on self-hosted."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "AGPL-3.0 Licensed"
+        }
+      ],
+      "note": "The self-hosted software has a single licence, AGPL-3.0, which is explicitly free — a published price of zero; there are no paid tiers."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "For self-hosted instances: https://your.domain.com/api/docs/"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "A nearly complete implementation of the Bitwarden Client API is provided, including:"
+        }
+      ],
+      "note": "The documented client API (Swagger at /api/docs/) exposes read endpoints for all core objects: ciphers, folders, collections, sends, attachments and organization objects."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Home",
+          "quote": "Custom roles (setting an environment variable is required in order to enable it)"
+        },
+        {
+          "url": "https://bitwarden.com/help/user-types-access-control/",
+          "quote": "Member roles control what users can do, like configuring SSO or managing device approvals."
+        }
+      ],
+      "note": "Configurable custom roles with granular permissions (EXPERIMENTAL_CUSTOM_ROLES) plus fixed owner/admin/user/manager roles control access to data and actions."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "You can open a private vulnerability report on GitHub."
+        }
+      ],
+      "note": "SECURITY.md publishes a vulnerability disclosure policy with private GitHub advisories and an encrypted security contact."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "integrations with Security Information and Event Management (SIEM) platforms that leverage event logs"
+        },
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "get/public/collections get/public/events get/public/groups get/public/members get/public/policies"
+        }
+      ],
+      "note": "Neither Vaultwarden nor the documented Bitwarden API offers webhooks or event subscriptions; external systems consume the /events endpoint or SIEM integrations instead."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Home",
+          "quote": "Vaultwarden implements the Bitwarden APIs required for most functionality, including:"
+        }
+      ],
+      "note": "The Vaultwarden project publishes no official MCP server; only community/third-party MCP servers exist, which do not count."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/personal-api-key/",
+          "quote": "scope: \"api\" (This value will always be \"api\" )"
+        }
+      ],
+      "note": "The only API scope is the full \"api\" scope, so API keys inherit the complete rights of the user; no narrower scopes exist."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Client application and IP address"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/src/db/models/event.rs",
+          "quote": "pub device_type: Option<i32>, pub ip_address: Option<String>, pub act_user_uuid: Option<UserId>"
+        }
+      ],
+      "note": "API actions appear in the org event log with acting user, device type and IP, but are not attributed to a specific API token or integration."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Disable-registration-of-new-users",
+          "quote": "By default, anyone who can access your instance can register for a new account."
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "AGPL-3.0 Licensed"
+        }
+      ],
+      "note": "The free AGPL self-hosted edition has no user limit and no time limit, so a team of any size can use it for free."
+    },
+    "info.hq_country": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "Vaultwarden has no hosted service."
+        }
+      ],
+      "note": "Vaultwarden is a volunteer-run community open-source project with no legal entity, imprint or published headquarters, so no HQ country can be evidenced."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/FAQs",
+          "quote": "Is Vaultwarden associated with the Bitwarden project or Bitwarden, Inc?"
+        }
+      ],
+      "note": "Independent community project: the FAQ answers \"Short answer, No\" — no other company controls the vendor."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "AGPL-3.0 Licensed"
+        }
+      ],
+      "note": "The LICENSE.txt contains the plain AGPL v3 text with no \"or later version\" program notice, i.e. AGPL-3.0-only."
+    }
+  }
+}

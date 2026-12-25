@@ -1,0 +1,690 @@
+{
+  "offering": "dashlane--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:47:47Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dashlane.com/terms/business/dpa",
+          "quote": "Download Dashlane Data Processing Addendum",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "9b3975599895f8fa819746da8141194d5250f69de1f1593b0284aa069cf0a1f2",
+            "final_url": "https://www.dashlane.com/terms/business/dpa"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dashlane.com/privacy/subprocessors",
+          "quote": "Amazon WebServices, Inc. (AWS) Ireland, Germany Storage and processing of encrypted Secured Data.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "2d638ca305ab6e1490c46e7d1b2da340b2e5133768ea7806874a66d6739e08b2",
+            "final_url": "https://www.dashlane.com/privacy/subprocessors"
+          }
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/37497083212434-Data-residency-setup-during-Dashlane-Omnix-trial-creation",
+          "quote": "Dashlane stores your organization's important data at rest in the EU by default.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "1b956f154cc908530406867f3a0f1056a01c7a77390583a53ea65bbdddca5a88",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/37497083212434-Data-residency-setup-during-Dashlane-Omnix-trial-creation"
+          }
+        }
+      ],
+      "note": "Direct purchases default to the EU and teams can select the region during setup."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The default counterparty is Dashlane SAS for eurozone clients and Dashlane USA, Inc. for other EU clients, so a single EU-wide answer would be misleading."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/36305045093138-10-AI-at-Dashlane",
+          "quote": "This means user data is never used to train models and inference runs in a privacy-preserving way.",
+          "check": {
+            "status": "fetch_failed",
+            "reason": "HTTP 403"
+          }
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/32905278138002-Export-your-Dashlane-data-to-a-CSV",
+          "quote": "You can't export secrets using a CSV file.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "805f8cbcc331fd6e980d9338883b31e5e30162e79feaac6d8b9891296d9d132a",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/32905278138002-Export-your-Dashlane-data-to-a-CSV"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/7874554196626-Export-your-Dashlane-data-to-a-secure-DASH-file",
+          "quote": "Passkeys can't be exported in a DASH file.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "82a37c0f61524fd43996759248a887093bb07a81036637c2ef64719d150728c9",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/7874554196626-Export-your-Dashlane-data-to-a-secure-DASH-file"
+          }
+        }
+      ],
+      "note": "CSV and DASH exports both omit working passkeys and Secure Note attachments."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/32905278138002-Export-your-Dashlane-data-to-a-CSV",
+          "quote": "For all plans",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "805f8cbcc331fd6e980d9338883b31e5e30162e79feaac6d8b9891296d9d132a",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/32905278138002-Export-your-Dashlane-data-to-a-CSV"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/7874554196626-Export-your-Dashlane-data-to-a-secure-DASH-file",
+          "quote": "If you're a plan admin, you can allow all exports.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "82a37c0f61524fd43996759248a887093bb07a81036637c2ef64719d150728c9",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/7874554196626-Export-your-Dashlane-data-to-a-secure-DASH-file"
+          }
+        }
+      ],
+      "note": "Administrators control whether members can export business items."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dashlane.com/uploads/2026/04/Dashlane-2026-DPA-FINAL.pdf",
+          "quote": "Dashlane will delete all Personal Data on Dashlane’s systems upon Client’s request",
+          "check": {
+            "status": "fetch_failed",
+            "reason": "Invalid PDF structure."
+          }
+        },
+        {
+          "url": "https://www.dashlane.com/uploads/2026/04/Dashlane-2026-DPA-FINAL.pdf",
+          "quote": "no later than 90 days after such expiration or termination.",
+          "check": {
+            "status": "fetch_failed",
+            "reason": "Invalid PDF structure."
+          }
+        }
+      ],
+      "note": "The DPA gives 90 days for requested deletion and requires clients or users to delete some account data themselves."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/32877605633042-9-Compliance-certifications",
+          "quote": "Dashlane’s client applications are source available",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "81b518e6a20f0bdaa4b16d82ef6a7e48164f9c31e9f2374b8ba9816f428a93bf",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/32877605633042-9-Compliance-certifications"
+          }
+        },
+        {
+          "url": "https://github.com/Dashlane/dashlane-web-extension/blob/main/LICENSE.md",
+          "quote": "Creative Commons Attribution-NonCommercial 4.0 International",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "41cf3cd034d9123d3e872b8c6cff8db57917d1b7b618806bdfc09f731ae83cf5",
+            "final_url": "https://github.com/Dashlane/dashlane-web-extension/blob/main/LICENSE.md"
+          }
+        }
+      ],
+      "note": "The published web extension has a noncommercial licence."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/en-gb/bitwarden-vs-dashlane/",
+          "quote": "Dashlane does not currently have a self-hosted option.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e5b603c2fcba1beff107f8e226ffb811d714eedba78aec0d088af7a2ea84ab4b",
+            "final_url": "https://bitwarden.com/en-gb/bitwarden-vs-dashlane/"
+          }
+        }
+      ],
+      "note": "Self-hosted SSO and SCIM cover integrations only."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/360013149040-Integrate-Dashlane-with-your-Identity-Provider-IdP-for-SSO-and-SCIM",
+          "quote": "Admins of organizations with Password Management or Credential Protection can integrate Dashlane with many SAML 2.0 Identity Providers (IdPs)",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "6ba8f2844999c37f9decff4347b3c292aeea53ce1dc4833cf0c9eb778e7ba4fa",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/360013149040-Integrate-Dashlane-with-your-Identity-Provider-IdP-for-SSO-and-SCIM"
+          }
+        },
+        {
+          "url": "https://www.dashlane.com/pricing",
+          "quote": "Integrate with SSO, SCIM, & more",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "a0f48bf885f9aa789ea9be69c4608cd9493cc9cb39962afe5f01fc8238fa0b77",
+            "final_url": "https://www.dashlane.com/pricing"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/210826449-Controls-for-professional-plans",
+          "quote": "Turn on the Enforce 2-factor authentication (2FA) policy to require all plan members to turn on 2FA whenever they log in from a new device.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "38a374cdbaa20b2140e5de781c53efafb0d4fbebd924c7918bf1cf418c938bd0",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/210826449-Controls-for-professional-plans"
+          }
+        }
+      ],
+      "note": "Dashlane enforces this for members using a Master Password, while SSO users depend on their identity provider."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log",
+          "quote": "A member logged in on a device",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "b8fb79d610bb1411135af3e9bcc5291d34cb6015d3421d7655cffe7c1de54286",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log",
+          "quote": "An admin turned SSO on or off",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "b8fb79d610bb1411135af3e9bcc5291d34cb6015d3421d7655cffe7c1de54286",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log",
+          "quote": "A member requested or recovered the account",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "b8fb79d610bb1411135af3e9bcc5291d34cb6015d3421d7655cffe7c1de54286",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log"
+          }
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.dashlane.com/pages/history/5aabcb89fccc4b04d3774443",
+          "quote": "Back to current status",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8f1fc0673c53f74050143fba3fd243d133ad6224d6f3cd43b3238b4f43673072",
+            "final_url": "https://status.dashlane.com/pages/history/5aabcb89fccc4b04d3774443"
+          }
+        },
+        {
+          "url": "https://status.dashlane.com/pages/history/5aabcb89fccc4b04d3774443",
+          "quote": "This issue is now resolved. Thank you for your patience.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8f1fc0673c53f74050143fba3fd243d133ad6224d6f3cd43b3238b4f43673072",
+            "final_url": "https://status.dashlane.com/pages/history/5aabcb89fccc4b04d3774443"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/7874554196626-Export-your-Dashlane-data-to-a-secure-DASH-file",
+          "quote": "you can use the DASH file to restore your account.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "82a37c0f61524fd43996759248a887093bb07a81036637c2ef64719d150728c9",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/7874554196626-Export-your-Dashlane-data-to-a-secure-DASH-file"
+          }
+        }
+      ],
+      "note": "Users can restore from a previously exported DASH backup."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dashlane.com/uploads/2026/04/Dashlane-2026-DPA-FINAL.pdf",
+          "quote": "Dashlane will notify Client within 36 hours of any Information Security Incident",
+          "check": {
+            "status": "fetch_failed",
+            "reason": "Invalid PDF structure."
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/Dashlane/public-api-documentation",
+          "quote": "The Dashlane Public API provides read-only access to valuable insights and functionalities related to your Dashlane team account, its members and their devices.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "06538ba3d1f0e47dbcfe74e35a61f408e4adb411aa6e517dc0440fff7cb3615f",
+            "final_url": "https://github.com/Dashlane/public-api-documentation"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes",
+          "quote": "Omnix Enterprise: Combines both plans in one package, with custom pricing for organizations of 50 employees or more.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "ccec7624c9879635bdcd09640a33596b61320e9d7ad87e79af07525343798f23",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes",
+          "quote": "Omnix Password Management: Helps organizations store, manage, and access employee credentials at $8/8€ per user, per month.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "ccec7624c9879635bdcd09640a33596b61320e9d7ad87e79af07525343798f23",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes"
+          }
+        }
+      ],
+      "note": "Dashlane publishes a seat price for Password Management and quotes Enterprise individually."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Dashlane's company profile lists Paris and Forge lists New York, and ultimate control could not be established."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/23955544757266-Dashlane-public-API",
+          "quote": "The public API integration doesn't have logs, group sharing, or vault-related endpoints",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "2c8d76ae4cb52ca31c5642adc35b95e7a6d14f430a8242d0f47f1b23fecde7c2",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/23955544757266-Dashlane-public-API"
+          }
+        }
+      ],
+      "note": "The API covers plan, member, device and password health data only."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/13734250580370-Share-collections-with-members-of-professional-plans",
+          "quote": "You can assign each person or group a role for the shared collection.",
+          "check": {
+            "status": "fetch_failed",
+            "reason": "HTTP 403"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/32877451371154-5-Enterprise-features",
+          "quote": "Scoped Group Managers can manage membership within assigned groups but have no access to other organizational data.",
+          "check": {
+            "status": "fetch_failed",
+            "reason": "HTTP 403"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/32877605633042-9-Compliance-certifications",
+          "quote": "Dashlane undergoes annual SOC 2 Type II audits conducted by independent assessors.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "81b518e6a20f0bdaa4b16d82ef6a7e48164f9c31e9f2374b8ba9816f428a93bf",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/32877605633042-9-Compliance-certifications"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dashlane.com/blog/dashlane-bug-bounty-program",
+          "quote": "We also have a Vulnerability Disclosure Program on Intigriti.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "8ddd43584bf991de4e270baf9f46d4223a3e6eceb00ebe78048a668c4e6c4045",
+            "final_url": "https://www.dashlane.com/blog/dashlane-bug-bounty-program"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dashlane.com/terms/business",
+          "quote": "the Services available 99.9% of the time in any calendar month",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "f17ea4244eda9d7443a7a06a9e08cbc3fd16a4219d82200c3bdbf8341a3f7d1e",
+            "final_url": "https://www.dashlane.com/terms/business"
+          }
+        }
+      ],
+      "note": "The business terms specify a reasonable-efforts target with exclusions and no uptime warranty."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/17674635955730-Track-team-activity-for-your-professional-plan-with-Splunk",
+          "quote": "When you turn on Splunk integration for your team, we send your Activity Logs automatically to Splunk.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "1dbe33162a46d23f61d691073bcc28a0559295f26dfa14c0eac00b5d9be34af0",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/17674635955730-Track-team-activity-for-your-professional-plan-with-Splunk"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log",
+          "quote": "adds, imports, edits, or deletes a login",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "b8fb79d610bb1411135af3e9bcc5291d34cb6015d3421d7655cffe7c1de54286",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/4414606120210-Explore-the-Activity-Log"
+          }
+        }
+      ],
+      "note": "Configured SIEM integrations receive activity events, including vault changes when additional logging is enabled."
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/33230087698194-Beta-MCP-server-for-AI-powered-Activity-Log-access",
+          "quote": "Beta: MCP server for AI-powered Activity Log access",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "313b420134ff2980f7e2dbad873db31051d31546f4f2f23a6dc965e59af6d4e7",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/33230087698194-Beta-MCP-server-for-AI-powered-Activity-Log-access"
+          }
+        }
+      ],
+      "note": "The official CLI server provides read-only access to activity logs."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/32877451371154-5-Enterprise-features",
+          "quote": "The API uses OAuth 2.0 with scoped permissions",
+          "check": {
+            "status": "fetch_failed",
+            "reason": "HTTP 403"
+          }
+        }
+      ],
+      "note": "The security documentation describes OAuth scopes, although the key setup guide does not show how to select them."
+    },
+    "ai.api_actions_audited": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/23955544757266-Dashlane-public-API",
+          "quote": "Dashlane doesn't log who creates the keys or when and how the API is called",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "2c8d76ae4cb52ca31c5642adc35b95e7a6d14f430a8242d0f47f1b23fecde7c2",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/23955544757266-Dashlane-public-API"
+          }
+        }
+      ],
+      "note": "The activity log lists key events, but the API guide explicitly excludes call logging."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/209420945-Compare-Dashlane-professional-plans",
+          "quote": "Yes, you can try all the Omnix platform features during a free 14-day trial.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "4cc28c958bff35b7db74336942c366f799f238136988bd104f14210e4bc0c84a",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/209420945-Compare-Dashlane-professional-plans"
+          }
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/202665962-Free-trials-and-discounts-on-Dashlane-plans",
+          "quote": "Dashlane offers a 10 percent discount to nonprofit organizations signing up for professional plans.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "a60b5635d9d4ce0c2f4cfb2335c9a31455b172583a8fa79e5361afcea9ba92c0",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/202665962-Free-trials-and-discounts-on-Dashlane-plans"
+          }
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/209265965-Common-billing-questions-for-admins-of-professional-plans",
+          "quote": "The Dashlane Starter plan renews monthly. All the other professional plans renew annually.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "f5fd3e11b5c2fb753a6d2ba9c8282c5ef5063998fd536ec971f56017dd968b49",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/209265965-Common-billing-questions-for-admins-of-professional-plans"
+          }
+        },
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/209420945-Compare-Dashlane-professional-plans",
+          "quote": "Dashlane no longer sells Starter, Team, and Standard plans.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "4cc28c958bff35b7db74336942c366f799f238136988bd104f14210e4bc0c84a",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/209420945-Compare-Dashlane-professional-plans"
+          }
+        }
+      ],
+      "note": "Monthly renewal applies only to the discontinued Starter plan."
+    },
+    "info.hq_country": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Dashlane's LinkedIn profile names Paris as headquarters while Forge names New York."
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Public information confirms private ownership but does not establish whether another company controls Dashlane."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/37497083212434-Data-residency-setup-during-Dashlane-Omnix-trial-creation",
+          "quote": "in our physical EU west AWS region or USA East AWS region.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "1b956f154cc908530406867f3a0f1056a01c7a77390583a53ea65bbdddca5a88",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/37497083212434-Data-residency-setup-during-Dashlane-Omnix-trial-creation"
+          }
+        }
+      ],
+      "note": "The region selected when creating the team covers encrypted vault data and backups."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.dashlane.com/terms/business",
+          "quote": "a limited, non-exclusive, non-transferable license to access and use",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "f17ea4244eda9d7443a7a06a9e08cbc3fd16a4219d82200c3bdbf8341a3f7d1e",
+            "final_url": "https://www.dashlane.com/terms/business"
+          }
+        }
+      ],
+      "note": "The business terms govern the cloud service and a separate noncommercial licence covers the published extension."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 8,
+        "currency": "EUR",
+        "plan": "Omnix Password Management"
+      },
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes",
+          "quote": "Omnix Password Management: Helps organizations store, manage, and access employee credentials at $8/8€ per user, per month.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "ccec7624c9879635bdcd09640a33596b61320e9d7ad87e79af07525343798f23",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes"
+          }
+        },
+        {
+          "url": "https://www.dashlane.com/pricing",
+          "quote": "Per user/month billed annually",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "a0f48bf885f9aa789ea9be69c4608cd9493cc9cb39962afe5f01fc8238fa0b77",
+            "final_url": "https://www.dashlane.com/pricing"
+          }
+        }
+      ],
+      "note": "The lower-priced Credential Protection product does not include password management."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 8,
+        "currency": "EUR",
+        "plan": "Omnix Password Management"
+      },
+      "evidence": [
+        {
+          "url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes",
+          "quote": "Omnix Password Management: Helps organizations store, manage, and access employee credentials at $8/8€ per user, per month.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "ccec7624c9879635bdcd09640a33596b61320e9d7ad87e79af07525343798f23",
+            "final_url": "https://support.dashlane.com/hc/en-us/articles/37023818065938-FAQ-about-professional-plan-changes"
+          }
+        },
+        {
+          "url": "https://www.dashlane.com/pricing",
+          "quote": "Per user/month billed annually",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "a0f48bf885f9aa789ea9be69c4608cd9493cc9cb39962afe5f01fc8238fa0b77",
+            "final_url": "https://www.dashlane.com/pricing"
+          }
+        },
+        {
+          "url": "https://www.dashlane.com/pricing",
+          "quote": "Integrate with SSO, SCIM, & more",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "a0f48bf885f9aa789ea9be69c4608cd9493cc9cb39962afe5f01fc8238fa0b77",
+            "final_url": "https://www.dashlane.com/pricing"
+          }
+        }
+      ]
+    }
+  }
+}

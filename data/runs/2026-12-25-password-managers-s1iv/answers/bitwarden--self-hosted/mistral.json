@@ -1,0 +1,318 @@
+{
+  "offering": "bitwarden--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:39:41.949Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/hosting-faqs/",
+          "quote": "your server will make outbound connections for functionality such as updates, pushing notifications to clients ... deploy with one of the offline guides so that the server does not make any outbound connections outside your infrastructure"
+        },
+        {
+          "url": "https://bitwarden.com/help/hosting-faqs/",
+          "quote": "Installation ids keys are used when installing Bitwarden on-premises in order to: Register your installation and contain email so that we can contact you for important security updates"
+        }
+      ],
+      "note": "Self-hosted servers send no usage telemetry to Bitwarden; outbound connections are only for updates, push notifications and licence validation, and can be disabled entirely via the offline deployment guides."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/export-organization-items/",
+          "quote": "Admins, owners, and custom users with the correct permissions can export all shared vault data"
+        },
+        {
+          "url": "https://bitwarden.com/help/export-organization-items/",
+          "quote": "Exports can be made in a few different formats, however Bitwarden recommends using an encrypted .json option for best security and a more complete export"
+        },
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": "Export your vault data, including logins and notes, to back up important information or transfer to a new Bitwarden vault"
+        }
+      ],
+      "note": "Self-service export of individual and organization vaults in documented .json, .csv and encrypted .json formats; the Public API also offers an Export Organization Items endpoint."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE.txt",
+          "quote": "Source code in this repository is covered by one of two licenses: (i) the GNU Affero General Public License (AGPL) v3.0 (ii) the Bitwarden License v1.0 ... Bitwarden Licensed code is found only in the /bitwarden_license directory"
+        }
+      ],
+      "note": "The repo default is the OSI-approved AGPL v3.0, but the /bitwarden_license directory (which contains Sso, Scim and commercial core code) is under the non-OSI Bitwarden License v1.0, i.e. an open-core setup."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/about-sso/",
+          "quote": "Using single sign-on (SSO), Enterprise organizations can leverage their existing Identity Provider (IdP) to authenticate members with Bitwarden"
+        }
+      ],
+      "note": "SAML 2.0 and OIDC login with SSO is documented for Enterprise organizations only; the cheaper self-hostable plan (Families) does not include SSO, so SSO is only on the higher plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/policies/",
+          "quote": "Enterprise policies allow Enterprise organizations to enforce security rules and default settings for all members, like mandating the use of a two-step login"
+        }
+      ],
+      "note": "The 'Require two-step login' policy that lets admins enforce 2FA for all members is Enterprise-only; lower self-hostable plans cannot enforce 2FA."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Track your organization's activity and investigate incidents with event logs, timestamped records that capture changes and usage across your Teams or Enterprise organization"
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Bitwarden records over 60 event types, and each is listed below with their type codes"
+        }
+      ],
+      "note": "Event logs capture logins (type 1000), item, member, group, collection and policy/admin actions, are retained indefinitely and are available on the paid Teams and Enterprise plans."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/managing-items/",
+          "quote": "Deleted items are sent to the trash, where they remain for 30 days after deletion. Once 30 days have elapsed, the item will be permanently deleted and not recoverable. In the trash, you can Restore"
+        },
+        {
+          "url": "https://bitwarden.com/help/hosting-faqs/",
+          "quote": "Bitwarden takes automated nightly backups of the bitwarden-mssql database container in order to protect your stored credentials. For help with manual backups, or help restoring a backup, see Backup your Hosted Data"
+        }
+      ],
+      "note": "Users can self-service restore deleted items from the trash for 30 days; admins can additionally back up and restore the whole server database."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/releases",
+          "quote": "Version 2026.11.4 Latest"
+        },
+        {
+          "url": "https://github.com/bitwarden/server/releases",
+          "quote": "15 Dec 22:35 v2026.11.4"
+        }
+      ],
+      "note": "Latest self-hosted server release v2026.11.4 was published on 2026-12-15, ten days before 2026-12-25; releases ship every few days and include security fixes."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "The Bitwarden Public API provides organizations a suite of tools for managing members, shared folders (collections), groups, event logs, and policies"
+        },
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "The Public API is a RESTful API with predictable resource-oriented URLs, accepts JSON-encoded request bodies, returns JSON-encoded responses, and uses standard HTTP response codes, authentication, and verbs"
+        },
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "Access to the Bitwarden Public API is available for all Enterprise and Teams organizations"
+        }
+      ],
+      "note": "Documented REST API (OpenAPI/swagger) with read and write on paid plans; on self-hosted instances the base URL is https://your.domain.com/api."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "quote": "Get basic password management today. Always free"
+        },
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "quote": "per month / per user billed annually"
+        },
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "quote": "Pricing shown in USD and based on an annual subscription. Taxes not included."
+        },
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "quote": "Billed annually at $19.80"
+        },
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "quote": "Billed annually at $47.88"
+        }
+      ],
+      "note": "Every plan has a public price: Free $0, Premium $19.80/yr, Families $47.88/yr (up to 6 users), Teams $4 and Enterprise $6 per user/month billed annually; no quote-only tier."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "This API does not allow for management of individual vault items. If this is what you need to accomplish, use the Vault Management API instead"
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Vault Management API, accessible from the Bitwarden CLI using the `bw serve` command"
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Retrieve an existing item from your vault"
+        }
+      ],
+      "note": "The Public API reads members, collections, groups, policies, events and exports all organization items; the documented Vault Management API covers individual vault items (GET/POST/PUT/DELETE on items, folders, attachments)."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/user-types-access-control/",
+          "quote": "Member roles control what users can do, like configuring SSO or managing device approvals"
+        },
+        {
+          "url": "https://bitwarden.com/help/user-types-access-control/",
+          "quote": "Enterprise teams can build custom roles tailored to their needs, ideal for least-privileged security models"
+        }
+      ],
+      "note": "Configurable custom roles with granular permissions control access to data and actions (Enterprise plans); fixed default roles (owner, admin, user) exist on all organization plans."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/SECURITY.md",
+          "quote": "If you believe you've found a security issue in our product or service, we encourage you to please submit a report through our HackerOne Program"
+        },
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/SECURITY.md",
+          "quote": "# Disclosure Policy"
+        }
+      ],
+      "note": "SECURITY.md in the vendor's server repository publishes a disclosure policy and points to the HackerOne bug bounty program (hackerone.com/bitwarden)."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/http-event-collector/",
+          "quote": "the generic HEC integration works with any HTTP ingestion compatible SIEM platform"
+        },
+        {
+          "url": "https://bitwarden.com/help/http-event-collector/",
+          "quote": "generate the credentials that Bitwarden will use to send events to your SIEM monitoring platform"
+        },
+        {
+          "url": "https://bitwarden.com/help/http-event-collector/",
+          "quote": "Have a Bitwarden Teams or Enterprise plan."
+        }
+      ],
+      "note": "No native webhook subscriptions for arbitrary objects; instead the 60+ event types (item, member, policy changes) are pushed over HTTP to any ingestion endpoint via the generic HEC integration, but only on Teams/Enterprise plans."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/blog/bitwarden-mcp-server/",
+          "quote": "Bitwarden introduces its Model Context Protocol (MCP) server, which provides the infrastructure for secure AI agent integration with password management"
+        },
+        {
+          "url": "https://github.com/bitwarden/mcp-server",
+          "quote": "MCP server for interaction with Bitwarden."
+        }
+      ],
+      "note": "Official MCP server maintained in the vendor's GitHub org (bitwarden/mcp-server), distributed as npm @bitwarden/mcp-server, announced 2025-07-10; supports self-hosted instances via BW_API_BASE_URL/BW_IDENTITY_URL."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "Your organization API key enables full access to your organization."
+        },
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "you will always use grant_type=client_credentials and scope=api.organization"
+        }
+      ],
+      "note": "The OAuth scope is fixed (api.organization for organization keys, api for personal keys); tokens carry the full rights of the organization or user and there are no narrower configurable permissions."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/clients/pull/10660",
+          "quote": "Enable event logs to show events logged by the Public API"
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "For each event, the event logs page displays the: Timestamp of the event Client application and IP address Member connected to the event Event description"
+        }
+      ],
+      "note": "Actions taken through the Public API are recorded in the event log and exposed via /public/events with an acting member and client, but the documentation does not state that the specific API token or app is identified."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "quote": "Get basic password management today. Always free"
+        },
+        {
+          "url": "https://bitwarden.com/pricing/",
+          "quote": "Share vault items with one other user"
+        },
+        {
+          "url": "https://bitwarden.com/help/self-host-an-organization/",
+          "quote": "Only Families and Enterprise organizations can be imported to self-hosted servers."
+        }
+      ],
+      "note": "The free plan is permanent but vault sharing is limited to one other user (2 people), and a self-hosted organization requires the paid Families or Enterprise plan, so a team of 3+ cannot use the self-hosted offering for free."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/about/",
+          "quote": "1 North Calle Cesar Chavez, Suite 102 Santa Barbara, CA 93103 USA"
+        },
+        {
+          "url": "https://bitwarden.com/about/",
+          "quote": "The company is headquartered in Santa Barbara, California"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/about/",
+          "quote": "Bitwarden, Inc. is the parent company of 8bit Solutions LLC"
+        },
+        {
+          "url": "https://techcrunch.com/2022/09/06/open-source-password-manager-bitwarden-raises-100m/",
+          "quote": "has raised $100 million in a round of funding led by PSG, with participation from Battery Ventures"
+        }
+      ],
+      "note": "Bitwarden, Inc. is itself the top company: an independent, privately held corporation whose only named parent relationship is to its own subsidiary 8bit Solutions LLC; PSG and Battery Ventures are minority growth investors, so no other company controls the vendor."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE.txt",
+          "quote": "The default license throughout the repository is AGPL v3.0 unless the header specifies another license. Bitwarden Licensed code is found only in the /bitwarden_license directory."
+        }
+      ],
+      "note": "The self-hosted server repository defaults to AGPL-3.0 (SPDX AGPL-3.0-only); only the /bitwarden_license directory (SSO, SCIM, commercial core) is under the non-OSI Bitwarden License v1.0, and the client apps are GPL-3.0."
+    }
+  }
+}

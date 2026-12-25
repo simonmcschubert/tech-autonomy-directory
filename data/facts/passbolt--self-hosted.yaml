@@ -1,0 +1,994 @@
+offering: passbolt--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-password-managers-s1iv
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/security
+        quote: Our servers do not send usage data or any form of analytics to us.
+        found_via: plain
+        page_sha256: 6d4031b2fedfb1d7b661b3a2eb5a27b3ea7e42e82ad111e68cfd66cc29d9f779
+        vendor: claude
+      - url: https://github.com/passbolt/passbolt_api
+        quote: Passbolt doesn't collect personal data or telemetry, and can be deployed in an air-gapped environment.
+        found_via: plain
+        page_sha256: 3a94ab42af08a86318c5382050652e0928dbe59e906569e050ae080b418a15e9
+        vendor: claude
+      - url: https://www.passbolt.com/solutions/for-security-teams
+        quote: >-
+          Passbolt is self-hosted and supports isolated or air-gapped deployments, without telemetry or mandatory
+          external dependencies
+        found_via: plain
+        page_sha256: b637ad0c3daec5181836901c08b3ff149ab5c046a9ed33b3a4ae5e1620b9192b
+        vendor: openai
+      - url: https://www.passbolt.com/security
+        quote: >-
+          No trackers We cannot track what Passbolt servers are doing, we don't know where they are and don't want to
+          know. Our servers do not send usage data or any form of analytics to us.
+        found_via: plain
+        page_sha256: 6d4031b2fedfb1d7b661b3a2eb5a27b3ea7e42e82ad111e68cfd66cc29d9f779
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/hosting/maintenance/backup/
+        quote: Database - All user data, resources, and configuration
+        found_via: plain
+        page_sha256: a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236
+        vendor: openai
+      - url: https://www.passbolt.com/docs/hosting/maintenance/backup/from-packages/
+        quote: >-
+          Under the hood, it uses the dump tool that matches your database engine and version (mariadb-dump, mysqldump,
+          or pg_dump)
+        found_via: plain
+        page_sha256: 867792b6010fa5ef5edd691ae89a7b7135862d02894191792c891be277cfe6f7
+        vendor: openai
+      - url: https://www.passbolt.com/docs/user/basic-features/browser/export/
+        quote: Click on the "Export" or "Export all" button. Choose the right format for the export.
+        found_via: plain
+        page_sha256: ba0d25163c498c83e54cb95e26c5c34bfa8fafdc2f44736fa3a5553339bb5e4a
+        vendor: mistral
+      - url: https://www.passbolt.com/docs/user/basic-features/browser/export/
+        quote: >-
+          Passbolt export system supports the following file formats: Kdbx Keepass, KeepassXC & others ... Cleartext CSV
+          files, in the dialects of several password managers and browsers, only when your administrator allows them in
+          the export policies
+        found_via: plain
+        page_sha256: ba0d25163c498c83e54cb95e26c5c34bfa8fafdc2f44736fa3a5553339bb5e4a
+        vendor: mistral
+      - url: https://www.passbolt.com/pricing/pro
+        quote: >-
+          Import / export (kdbx, csv) Included in Community Edition Included in Pro Edition Included in Enterprise
+          Edition
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Passbolt pro is distributed under AGPL V3. It means that you have access to the entire source code.
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://github.com/passbolt/passbolt_api
+        quote: >-
+          under the terms of the GNU Affero General Public License (AGPL) as published by the Free Software Foundation
+          version 3
+        found_via: plain
+        page_sha256: 3a94ab42af08a86318c5382050652e0928dbe59e906569e050ae080b418a15e9
+        vendor: claude
+      - url: https://raw.githubusercontent.com/passbolt/passbolt_api/master/README.md
+        quote: >-
+          under the terms of the GNU Affero General Public License (AGPL) as published by the Free Software Foundation
+          version 3.
+        found_via: plain
+        page_sha256: 92ef3a13bf808fc21d1da50a66bc963c645d4347540d3de1f39ed8f6bec3d12b
+        vendor: openai
+      - url: https://github.com/passbolt/passbolt_api/blob/master/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 89a72ad191500ed4b64b31898ee77bc3bbf3c91762b90474d780bce206f6c870
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Single Sign On (SSO) with Microsoft, Google & OpenID
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Single Sign On (SSO) with OpenID Not included in Community Edition Included in Pro Edition
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://www.passbolt.com/docs/admin/authentication/sso/okta/
+        quote: passbolt Pro Edition supports SSO with Okta through OpenID Connect.
+        found_via: plain
+        page_sha256: 073c20f48b89b3a3d6638e9edff110f2885d356b6d8f353fa051dcc0a195a7eb
+        vendor: openai
+      - url: https://www.passbolt.com/pricing/pro
+        quote: >-
+          Single Sign On (SSO) with OpenID Not included in Community Edition Included in Pro Edition Included in
+          Enterprise Edition
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Single Sign On (SSO) with Microsoft, Google & OpenID Account recovery (Escrow) Activity log (audit changes)
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/admin/authentication/mfa-policy/
+        quote: passbolt reminds users to configure multi factor authentication, it does not force them to.
+        found_via: plain
+        page_sha256: 0760b53bcd57a3e39904939c5515fefa9318094d3e378b1894e35b078b9bcc31
+        vendor: claude
+      - url: https://www.passbolt.com/docs/admin/authentication/mfa-policy/
+        quote: 'Prompt does not block sign-in and does not restrict access: a user can postpone the invitation indefinitely'
+        found_via: plain
+        page_sha256: 0760b53bcd57a3e39904939c5515fefa9318094d3e378b1894e35b078b9bcc31
+        vendor: claude
+      - url: https://www.passbolt.com/docs/admin/authentication/mfa-policy/
+        quote: >-
+          Prompt does not block sign-in and does not restrict access: a user can postpone the invitation indefinitely,
+          one session at a time.
+        found_via: plain
+        page_sha256: 0760b53bcd57a3e39904939c5515fefa9318094d3e378b1894e35b078b9bcc31
+        vendor: openai
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: >-
+          The audit log presents those rows as activity entries: resources created and updated, secrets read and
+          updated, permission changes, folders created and updated, and user accounts created, updated and deleted.
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: claude
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Activity log (audit changes) Not included in Community Edition Included in Pro Edition
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: The whole action log Administrators only
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: openai
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: permission changes, folders created and updated, and user accounts created, updated and deleted.
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: openai
+      - url: https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/
+        quote: password_delete, user_login, user_logout and share
+        found_via: plain
+        page_sha256: 3919aa048d7fe43c61deaecb8db55a6811fba8013e36b44cce2a9259bd7cb666
+        vendor: openai
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: >-
+          passbolt records an action log in every edition. Reading that history inside passbolt, through the Activity
+          tab of a resource or the /actionlog API, requires the Pro Edition or a Cloud plan.
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: mistral
+      - url: https://www.passbolt.com/pricing/pro
+        quote: >-
+          Activity log (audit changes) Not included in Community Edition Included in Pro Edition Included in Enterprise
+          Edition
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/hosting/maintenance/backup/
+        quote: This section covers backup procedures for different deployment methods.
+        found_via: plain
+        page_sha256: a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236
+        vendor: claude
+      - url: https://www.passbolt.com/docs/hosting/maintenance/backup/
+        quote: The database is restored with the mysql_import command, the counterpart of the sql_export used for backups.
+        found_via: plain
+        page_sha256: a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236
+        vendor: claude
+      - url: https://www.passbolt.com/docs/hosting/backup/
+        quote: >-
+          Regular backups are essential for protecting your passbolt data. This section covers backup procedures for
+          different deployment methods.
+        found_via: plain
+        page_sha256: a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236
+        vendor: mistral
+      - url: https://www.passbolt.com/docs/hosting/backup/
+        quote: The database is restored with the mysql_import command, the counterpart of the sql_export used for backups.
+        found_via: plain
+        page_sha256: a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/passbolt/passbolt_api/master/CHANGELOG.md
+        quote: '## [5.19.0] - 2026-12-10 ### Added'
+        found_via: plain
+        page_sha256: b0a4cb90553dfd8aefefd927061daa5a8837ac942bd591d9075f9b0eedf3aa24
+        vendor: claude
+      - url: https://raw.githubusercontent.com/passbolt/passbolt_api/master/CHANGELOG.md
+        quote: Bump symfony/serializer package to v7.4.24 (CVE-2026-133752)
+        found_via: plain
+        page_sha256: b0a4cb90553dfd8aefefd927061daa5a8837ac942bd591d9075f9b0eedf3aa24
+        vendor: claude
+      - url: https://www.passbolt.com/blog/2026-a-year-in-review
+        quote: 12 major API and browser extension releases (Passbolt 5.8 to 5.19)
+        found_via: plain
+        page_sha256: c3bcaf727ee86d94a3c9d23c5ebc1ecf80271c731121a146883bd3ca3a047408
+        vendor: claude
+      - url: https://www.passbolt.com/changelog/web/superstylin-browser-extension-api
+        quote: Release date November 12th, 2026
+        found_via: plain
+        page_sha256: d46aeb57310b50163ce4d3c48f9bb5d6c2eb9bcadfe5a075a86354d6afb83fde
+        vendor: openai
+      - url: https://www.passbolt.com/changelog/web/superstylin-browser-extension-api
+        quote: >-
+          This release also drives performance improvements on sharing operations, updates dependencies, and brings in
+          essential security fixes.
+        found_via: plain
+        page_sha256: d46aeb57310b50163ce4d3c48f9bb5d6c2eb9bcadfe5a075a86354d6afb83fde
+        vendor: openai
+      - url: https://github.com/passbolt/passbolt_api/releases
+        quote: released this 10 Dec 14:08 v5.19.0
+        found_via: plain
+        page_sha256: 4d2edfdcf33f9bf7f2c77571db21c86a65e7a56309b2e540ec08f6d3bacdb1c7
+        vendor: mistral
+      - url: https://github.com/passbolt/passbolt_api/releases
+        quote: PB-56997 Bump symfony/serializer package to v7.4.24 (CVE-2026-133752)
+        found_via: plain
+        page_sha256: 4d2edfdcf33f9bf7f2c77571db21c86a65e7a56309b2e540ec08f6d3bacdb1c7
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/development/getting-started/
+        quote: The API works over HTTPS in a REST fashion, so it is language framework agnostic.
+        found_via: plain
+        page_sha256: fac79096dc56d541868a08adfdf77dd698e86e81091c377347044aaceb1c1a65
+        vendor: claude
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get multiple resources. post Create a resource. get Get a resource.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: claude
+      - url: https://www.passbolt.com/docs/development/getting-started/
+        quote: The API works over HTTPS in a REST fashion
+        found_via: plain
+        page_sha256: fac79096dc56d541868a08adfdf77dd698e86e81091c377347044aaceb1c1a65
+        vendor: openai
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get a resource.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: openai
+      - url: https://www.passbolt.com/docs/api/
+        quote: Create a resource.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: openai
+      - url: https://www.passbolt.com/docs/api/
+        quote: >-
+          Resources get Get multiple resources. post Create a resource. get Get a resource. put Update a resource. del
+          Delete a resource.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: mistral
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Browser extensions & CLI Open API Role Based Access Control Password expiry
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/pricing/pro
+        quote: €4.5 /month per user Billed annually
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://www.passbolt.com/pricing/pro
+        quote: >-
+          Enterprise Edition Engineered for the enterprise with sophisticated operations and advanced compliance
+          requirements. Custom Get a quote tailored to your requirements
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Custom Get a quote tailored to your requirements
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: openai
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Free forever Community Edition ... Free With unlimited users Open source under AGPLV3 license
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+      - url: https://www.passbolt.com/pricing/pro
+        quote: €4.5 /month per user Billed annually Minimum 10 users.
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Custom Get a quote tailored to your requirements Everything in Pro Edition + High availability consulting
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get multiple folders. post Create a folder. get Get a folder.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: claude
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get multiple resources. post Create a resource. get Get a resource.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: claude
+      - url: https://www.passbolt.com/docs/api/
+        quote: View user's secret for a resource.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: claude
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get multiple users. post Create a user. get Get a user.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: claude
+      - url: https://www.passbolt.com/docs/development/resources/viewing/
+        quote: GET /resources.json returns every resource you have access to.
+        found_via: plain
+        page_sha256: cd1955bb608772734650c0ba00f59b35e45eae97b47fd59b688b38b7e32b109a
+        vendor: openai
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get multiple folders.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: openai
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get multiple groups.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: openai
+      - url: https://www.passbolt.com/docs/api/
+        quote: Get multiple users.
+        found_via: plain
+        page_sha256: 1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1
+        vendor: openai
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/admin/role-based-access-control/
+        quote: According to the administrator choices, users can be restricted to some functionalities.
+        found_via: plain
+        page_sha256: bcdaf95ea6849267b7b0c90f21014b6817d41b56da35da9f82ba13f027c2567d
+        vendor: claude
+      - url: https://github.com/passbolt/passbolt_api/releases/tag/v5.8.0
+        quote: making it possible to create additional roles and assign them to users for more granular control
+        found_via: plain
+        page_sha256: bb443dd956bb8b6710e549177ee7ab53945bf715df4b8afa498fa067f84e9693
+        vendor: claude
+      - url: https://www.passbolt.com/docs/admin/role-based-access-control/
+        quote: The administrator has only to chose between allow or deny options for the functionalities.
+        found_via: plain
+        page_sha256: bcdaf95ea6849267b7b0c90f21014b6817d41b56da35da9f82ba13f027c2567d
+        vendor: openai
+      - url: https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/
+        quote: Passbolt offers three permissions on the resource level
+        found_via: plain
+        page_sha256: 68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21
+        vendor: openai
+      - url: https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/
+        quote: Passbolt proposes two system roles "admin" and "user".
+        found_via: plain
+        page_sha256: 68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21
+        vendor: mistral
+      - url: https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/
+        quote: >-
+          Passbolt offers three permissions on the resource level: Owner : can manage share settings, delete, update,
+          read.
+        found_via: plain
+        page_sha256: 68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21
+        vendor: mistral
+      - url: https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/
+        quote: >-
+          Operation / Folder Permission Owner Update Read View resource metadata and secret Yes Yes Yes ... Share
+          resource, e.g. edit permissions Yes No No
+        found_via: plain
+        page_sha256: 68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/contribute/security/vulnerability/
+        quote: If you've found a security-related issue with Passbolt, please email
+        found_via: plain
+        page_sha256: bb5d9e2e6ee855a14d85bd197f417d915dcee62a0064103c8d9b8c55d7dc0849
+        vendor: claude
+      - url: https://www.passbolt.com/docs/contribute/security/vulnerability/
+        quote: >-
+          Passbolt SA bug bounty program outlines the scope for security researchers and bug bounty hunters working on
+          the Passbolt product.
+        found_via: plain
+        page_sha256: bb5d9e2e6ee855a14d85bd197f417d915dcee62a0064103c8d9b8c55d7dc0849
+        vendor: claude
+      - url: https://www.passbolt.com/docs/contribute/security/vulnerability/
+        quote: Do not submit the vulnerability to GitHub as this would make it public and potentially exploitable.
+        found_via: plain
+        page_sha256: bb5d9e2e6ee855a14d85bd197f417d915dcee62a0064103c8d9b8c55d7dc0849
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: unknown
+    status: no_evidence
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'no'
+        supported: false
+  ai.official_mcp_server:
+    value: 'no'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: 'no'
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+    evidence:
+      - url: https://security.edebost.com/en/ecosystem/passbolt/
+        quote: no official MCP server, several community ones.
+        found_via: plain
+        page_sha256: 10ec9864cf2c9c801f97dcb565909c643e3f9da0af09299507ffe901c635a9de
+        vendor: openai
+      - url: https://github.com/orgs/passbolt/repositories?q=mcp
+        quote: No repositories matched your search.
+        found_via: plain
+        page_sha256: c816c723b0e0bdeee04a0a6f89383ffbd72dda06efcdd25dcf687d0c859cfc0a
+        vendor: mistral
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/development/getting-started/
+        quote: A passbolt user account if you want to access protected data.
+        found_via: plain
+        page_sha256: fac79096dc56d541868a08adfdf77dd698e86e81091c377347044aaceb1c1a65
+        vendor: claude
+      - url: https://www.passbolt.com/docs/development/authentication/
+        quote: The server decrypts the payload and checks that its signature is valid for the user_id provided.
+        found_via: plain
+        page_sha256: 2eec1cb8d986e68ef0af223f75897f06f9d0db1135aa16991a0b6e6ea31691ec
+        vendor: claude
+      - url: https://www.passbolt.com/blog/passbolt-api-jwt
+        quote: You’re officially talking to the passbolt API as an authenticated user.
+        found_via: plain
+        page_sha256: 8da2e01b3975f885d1c42f31e7934d6280163c752e6bae9f1186988d9403f57c
+        vendor: openai
+      - url: https://www.passbolt.com/docs/development/resources/viewing/
+        quote: GET /resources.json returns every resource you have access to.
+        found_via: plain
+        page_sha256: cd1955bb608772734650c0ba00f59b35e45eae97b47fd59b688b38b7e32b109a
+        vendor: openai
+      - url: https://www.passbolt.com/docs/development/authentication/
+        quote: 'Send the access token on every following request, in an Authorization: Bearer <access_token> header.'
+        found_via: plain
+        page_sha256: 2eec1cb8d986e68ef0af223f75897f06f9d0db1135aa16991a0b6e6ea31691ec
+        vendor: mistral
+      - url: https://www.passbolt.com/docs/development/authentication/
+        quote: JWT-based authentication is the preferred way to interact with the Passbolt API.
+        found_via: plain
+        page_sha256: 2eec1cb8d986e68ef0af223f75897f06f9d0db1135aa16991a0b6e6ea31691ec
+        vendor: mistral
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: >-
+          passbolt writes one row per authenticated API call, except for the calls excluded by its logging denylist,
+          which an operator can extend.
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: claude
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: Each entry shows the author's avatar and name, the sentence above, and a relative date
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: claude
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: one row per authenticated API call
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: openai
+      - url: https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/
+        quote: Action logs record which user performed which action and when. They do not record where the request came from.
+        found_via: plain
+        page_sha256: 3919aa048d7fe43c61deaecb8db55a6811fba8013e36b44cce2a9259bd7cb666
+        vendor: openai
+      - url: https://www.passbolt.com/docs/admin/audit-log/
+        quote: >-
+          Each entry shows the author's avatar and name, the sentence above, and a relative date whose tooltip carries
+          the exact timestamp.
+        found_via: plain
+        page_sha256: 9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916
+        vendor: mistral
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Free forever Community Edition
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Free With unlimited users Open source under AGPLV3 license
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: claude
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Free With unlimited users
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: openai
+      - url: https://www.passbolt.com/pricing/pro
+        quote: Free forever Community Edition ... Free With unlimited users Open source under AGPLV3 license
+        found_via: plain
+        page_sha256: fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: LU
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: LU
+        supported: true
+      openai:
+        value: LU
+        supported: true
+      mistral:
+        value: LU
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/about
+        quote: our headquarters are conveniently located in Luxembourg
+        found_via: plain
+        page_sha256: 10bf78a8d4f619ecdbfafd7f427bcb70e67dacdb3e3efd787ec4ceff1a19a2f9
+        vendor: claude
+      - url: https://www.passbolt.com/credits
+        quote: >-
+          Passbolt software and website are owned and distributed by: Passbolt SA 9 Avenue du Blues L-4368 Belvaux
+          Luxembourg Trade registry No.: B211048
+        found_via: plain
+        page_sha256: 597221f6cf16f72627412d978625f2f7ed28ac353a0b8db4df92c702f23192d7
+        vendor: mistral
+      - url: https://www.passbolt.com/about
+        quote: >-
+          Passbolt is a remote-first company and our headquarters are conveniently located in Luxembourg, at the center
+          of Europe
+        found_via: plain
+        page_sha256: 10bf78a8d4f619ecdbfafd7f427bcb70e67dacdb3e3efd787ec4ceff1a19a2f9
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge
+        quote: Our headquarters remain in Luxembourg and all our investors are based in Europe.
+        found_via: plain
+        page_sha256: 5654a8c47a6692e703901b0ff11205ea895dd0842c2e997c5fa29e6aadbeb6eb
+        vendor: claude
+      - url: https://www.passbolt.com/about
+        quote: Passbolt is backed by some of the most prominent funds in western Europe.
+        found_via: plain
+        page_sha256: 10bf78a8d4f619ecdbfafd7f427bcb70e67dacdb3e3efd787ec4ceff1a19a2f9
+        vendor: claude
+      - url: https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge
+        quote: Passbolt is and will remain an independent company.
+        found_via: plain
+        page_sha256: 5654a8c47a6692e703901b0ff11205ea895dd0842c2e997c5fa29e6aadbeb6eb
+        vendor: openai
+      - url: https://www.passbolt.com/about
+        quote: >-
+          Passbolt is backed by some of the most prominent funds in western Europe. They have been supporting the
+          company strategically and financially for several years
+        found_via: plain
+        page_sha256: 10bf78a8d4f619ecdbfafd7f427bcb70e67dacdb3e3efd787ec4ceff1a19a2f9
+        vendor: mistral
+      - url: https://www.passbolt.com/credits
+        quote: 'Passbolt SA 9 Avenue du Blues L-4368 Belvaux Luxembourg Trade registry No.: B211048'
+        found_via: plain
+        page_sha256: 597221f6cf16f72627412d978625f2f7ed28ac353a0b8db4df92c702f23192d7
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-or-later
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: AGPL-3.0-or-later
+        supported: true
+      openai:
+        value: AGPL-3.0-or-later
+        supported: true
+      mistral:
+        value: AGPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/passbolt/passbolt_api/master/composer.json
+        quote: '"type": "application", "license": "AGPL-3.0-or-later"'
+        found_via: plain
+        page_sha256: ae93cb70da31de7694659572398fd004880e4ebfd0f16da69dc73f11c6123d71
+        vendor: claude
+      - url: https://raw.githubusercontent.com/passbolt/passbolt_api/master/src/Application.php
+        quote: Licensed under GNU Affero General Public License version 3 of the or any later version.
+        found_via: rendered
+        page_sha256: eefe68eca8a2fd0831c204da6a7f6e63f9e06a75969a816036c10a6e4b6a5d74
+        vendor: claude
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable
