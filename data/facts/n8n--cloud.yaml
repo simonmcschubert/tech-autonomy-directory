@@ -1418,10 +1418,11 @@ facts:
     value:
       - EU
     status: agreed
-    confidence: medium
+    confidence: high
     agreed_by:
       - claude
       - openai
+      - mistral
     answers:
       claude:
         value:
@@ -1432,7 +1433,8 @@ facts:
           - EU
         supported: true
       mistral:
-        value: '["EU"]'
+        value:
+          - EU
         supported: true
     evidence:
       - url: https://n8n.io/pricing/
@@ -1440,6 +1442,13 @@ facts:
         found_via: plain
         page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
         vendor: claude
+      - url: https://n8n.io/legal/security/
+        quote: >-
+          The physical hardware powering n8n, and the data stored by the platform, is currently hosted in the European
+          Union.
+        found_via: plain
+        page_sha256: 6645c67ddc2285763b440c60701853a8ad41192e010b40e82df91e74216f9fa1
+        vendor: mistral
   info.licence:
     value: SUL-1.0
     status: agreed
@@ -1494,8 +1503,15 @@ facts:
         page_sha256: 3b8a6ab8c2ce06cb0125e6c22774d4a82032c7c04d54a3293bf57add570255da
         vendor: mistral
   info.cheapest_paid_price:
-    value: unknown
-    status: unresolved
+    value:
+      amount: 20
+      currency: EUR
+      plan: Starter
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
     answers:
       claude:
         value:
@@ -1507,8 +1523,36 @@ facts:
         value: none
         supported: true
       mistral:
-        value: '{"amount": 20, "currency": "EUR", "plan": "Starter"}'
+        value:
+          amount: 20
+          currency: EUR
+          plan: Starter
         supported: true
+    evidence:
+      - url: https://n8n.io/pricing/
+        quote: Build and run your first workflows and agents. ... 20€ /mo, billed annually
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: claude
+      - url: https://n8n.io/pricing/
+        quote: All plans include unlimited users and workflows and every integration.
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: claude
+      - url: https://n8n.io/pricing/
+        quote: >-
+          Starter Build and run your first workflows and agents. 20€ ... /mo, billed annually ... 2.5K workflow
+          executions with unlimited steps
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: mistral
+      - url: https://n8n.io/pricing/
+        quote: >-
+          All plans include unlimited users and workflows and every integration. Pricing is based on monthly workflow
+          executions, regardless of complexity.
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: mistral
   info.sso_plan_price:
     value: unknown
     status: no_evidence

@@ -31,7 +31,7 @@ Facts: agreed 32, not_applicable 2, unresolved 4, no_evidence 1. Quotes: found 1
 
 ## n8n (cloud)
 
-Facts: agreed 34, not_applicable 2, unresolved 2, no_evidence 1. Quotes: found 180, not_found 4.
+Facts: agreed 35, not_applicable 2, unresolved 1, no_evidence 1. Quotes: found 180, not_found 4.
 
 | Vendor | Quotes found | Missing | Fetch failed |
 |---|---:|---:|---:|
@@ -51,7 +51,6 @@ Facts: agreed 34, not_applicable 2, unresolved 2, no_evidence 1. Quotes: found 1
 | Field | Status | Answers (✓ = quote found) |
 |---|---|---|
 | `info.ultimate_parent` | unresolved | claude: none ✓; openai: unknown; mistral: none |
-| `info.cheapest_paid_price` | unresolved | claude: {"amount":20,"currency":"EUR","plan":"Starter"} ✓; openai: none ✓; mistral: {"amount": 20, "currency": "EUR", "plan": "Starter"} ✓ |
 | `info.sso_plan_price` | no_evidence | claude: unknown; openai: unknown; mistral: unknown |
 
 ## n8n (self-hosted)
