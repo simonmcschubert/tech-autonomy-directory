@@ -1,0 +1,243 @@
+{
+  "offering": "cryptpad-forms--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:15:14Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.cryptpad.org/en/admin_guide/admin_panel.html",
+          "quote": "Opt-out of daily messages sent from the instance to the development team's server."
+        }
+      ],
+      "note": "Daily server telemetry (instance count and version) is opt-out and documented; additional statistical aggregation is opt-in."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.cryptpad.org/en/user_guide/apps/form.html",
+          "quote": "Form documents themselves can be exported and imported in JSON format."
+        },
+        {
+          "url": "https://docs.cryptpad.org/en/user_guide/apps/form.html",
+          "quote": "as a CSV or JSON file use the  EXPORT button"
+        }
+      ],
+      "note": "Forms and their responses are exported per form by users with access; end-to-end encryption means an instance admin cannot export other users' content in readable form."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/cryptpad/cryptpad/main/readme.md",
+          "quote": "This software is and will always be available under the GNU Affero General Public License"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cryptpad/cryptpad/main/LICENSE",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/cryptpad/sso",
+          "quote": "OIDC and SAML SSO connectors"
+        },
+        {
+          "url": "https://github.com/cryptpad/sso",
+          "quote": "can be manually installed to allow a CryptPad instance to be connected to a single sign-on (SSO) system"
+        }
+      ],
+      "note": "Official plugin under AGPL-3.0, installed separately at no licence cost."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.cryptpad.org/en/admin_guide/admin_panel.html",
+          "quote": "Tick the box so all users on this instance will be asked to set up two-factor authentication to log in to their account."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The admin documentation describes server log files and per-document metadata history but neither documents nor explicitly rules out an audit log of user and admin actions."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.cryptpad.org/en/admin_guide/maintenance.html",
+          "quote": "To back up or migrate a CryptPad instance, check where data is being written as indicated in cryptpad/config/config.js."
+        },
+        {
+          "url": "https://docs.cryptpad.org/en/user_guide/apps/general.html",
+          "quote": "The history of documents is saved and can be restored if needed."
+        }
+      ],
+      "note": "The operator can make its own backups of the data directories; destroyed documents cannot be recovered through the drive history."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/cryptpad/cryptpad/releases",
+          "quote": "Autumn fix release (2026.10.2)"
+        },
+        {
+          "url": "https://github.com/cryptpad/cryptpad/releases",
+          "quote": "This release contains security fixes (highest CVSS 4.0 score: Medium). We advise administrators to update their instance."
+        }
+      ],
+      "note": "Version 2026.10.2 was published on 2026-11-30 according to the GitHub releases API."
+    },
+    "ai.public_api": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/cryptpad/cryptpad/issues/1047",
+          "quote": "We are applying for funding to build a full client API for CryptPad."
+        },
+        {
+          "url": "https://github.com/cryptpad/cryptpad-api-examples",
+          "quote": "CryptPad only provides a collaborative session that multiple users can join to edit the same document. The data is end-to-end encrypted on the CryptPad side but doesn't persist."
+        }
+      ],
+      "note": "The only documented API is a browser-side embedding API for documents held by another service; it gives no access to forms or responses stored in CryptPad."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cryptpad.org/about/",
+          "quote": "CryptPad is free software. Anyone can host the platform in a personal or professional capacity."
+        }
+      ],
+      "note": "The self-hosted software has a free AGPL licence; paid on-premise support is optional."
+    },
+    "exit.api_read_access": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/cryptpad/cryptpad/issues/1047",
+          "quote": "We are applying for funding to build a full client API for CryptPad."
+        },
+        {
+          "url": "https://github.com/cryptpad/cryptpad-api-examples",
+          "quote": "The data is end-to-end encrypted on the CryptPad side but doesn't persist."
+        }
+      ],
+      "note": "No documented API reads stored forms or responses; the embedding API only opens documents supplied by the integrating service."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.cryptpad.org/en/user_guide/apps/form.html",
+          "quote": "Forms have 3 different roles:"
+        },
+        {
+          "url": "https://docs.cryptpad.org/en/user_guide/collaboration.html",
+          "quote": "Manage Members: invite and revoke members, change member roles up to Admin."
+        }
+      ],
+      "note": "Fixed roles only: author, auditor and participant for forms; viewer, member, admin and owner for teams."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cryptpad.org/security/",
+          "quote": "All security issues should be communicated to us via email to security@cryptpad.org."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cryptpad/cryptpad/main/SECURITY.md",
+          "quote": "you can report it using the GitHub Security interface"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/cryptpad/cryptpad/issues/1047",
+          "quote": "the major hurdle is actually the ability for the CryptPad server to send notifications at all"
+        },
+        {
+          "url": "https://docs.cryptpad.org/en/user_guide/apps/form.html",
+          "quote": "Notifications for new responses are sent to the form owner through the integrated notifications."
+        }
+      ],
+      "note": "A project maintainer stated in May 2026 that the server cannot send notifications to external channels."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://lobehub.com/mcp/rcarback-cryptpad-mcp",
+          "quote": "cryptpad-mcp is a native Rust headless client and stdio Model Context Protocol (MCP) server for CryptPad v2."
+        }
+      ],
+      "note": "Only this community server by a third-party author was found; none of the public repositories in the vendor's GitHub organisation is an MCP server."
+    },
+    "ai.scoped_access": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "There is no documented data API with tokens or scopes, so the criterion could not be assessed from evidence."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Neither a data API nor an audit log is documented."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cryptpad.org/about/",
+          "quote": "CryptPad is free software. Anyone can host the platform in a personal or professional capacity."
+        }
+      ],
+      "note": "The self-hosted edition has no documented user or time limit."
+    },
+    "info.hq_country": {
+      "value": "FR",
+      "evidence": [
+        {
+          "url": "https://xwiki.com/en/legal-notice",
+          "quote": "XWiki SAS' administrative headquarters are located at: XWiki SAS, 4 Rue du Faubourg Poissonnière 75010 Paris, France"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://xwiki.com/en/about",
+          "quote": "Fully owned by its employees"
+        },
+        {
+          "url": "https://xwiki.com/en/about",
+          "quote": "No outside investors"
+        }
+      ],
+      "note": "XWiki SAS describes itself as independent and employee-owned; Nextcloud's founder made a small personal investment in December 2023, which gives no company control."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/cryptpad/cryptpad/main/readme.md",
+          "quote": "either version 3 of the License, or (at your option) any later version"
+        }
+      ]
+    }
+  }
+}

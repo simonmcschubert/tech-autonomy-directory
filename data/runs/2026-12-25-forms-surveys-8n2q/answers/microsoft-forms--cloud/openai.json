@@ -1,0 +1,509 @@
+{
+  "offering": "microsoft-forms--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:28:50Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "quote": "Microsoft Products and Services Data Protection Addendum (DPA)"
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "quote": "The current and archived editions of the DPA are available for download."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access",
+          "quote": "The Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data in Microsoft Online Services."
+        }
+      ],
+      "note": "Microsoft links to the list, but I could not verify public access to each supplier’s purpose and location."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-other?view=o365-worldwide",
+          "quote": "Forms Default Data Storage Location Comments Countries or regions in the European Union (EU) or European Free Trade Association (EFTA) Macro Region Geography 4 - European Union/EFTA"
+        }
+      ],
+      "note": "The default storage region follows the tenant’s geography."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.boltrics.com/wp-content/uploads/2019/11/EU_Microsoft-customer-agreement.pdf#page=9",
+          "quote": "“Microsoft” means Microsoft Ireland Operations Limited."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/billing-and-payments/tax-information?view=o365-worldwide",
+          "quote": "You're in a European Union Member State outside Ireland: You can provide your valid local VAT ID. Providing the VAT ID lets Microsoft Ireland Operations Ltd. VAT zero-rate the transaction."
+        }
+      ],
+      "note": "The European Microsoft Customer Agreement names the Irish company, which Microsoft also identifies in EU business billing guidance."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices",
+          "quote": "Microsoft Generative AI Services will not use Customer Data to train any generative AI foundation model, except pursuant to Customer’s documented instructions."
+        }
+      ],
+      "note": "Microsoft’s contractual commitment specifically covers generative AI foundation models."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/forms/check-and-share-your-form-results",
+          "quote": "you can Open results in Excel to capture a snapshot of your current response data in a workbook."
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/forms/check-and-share-your-form-results",
+          "quote": "an offline Excel workbook will open that has no relationship or connection to your form."
+        }
+      ],
+      "note": "Excel exports responses, but Microsoft does not document an export of the complete form definition and branching logic."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-forms-service-description",
+          "quote": "Forms data, such as knowledge check results, can be easily exported to Excel for additional analysis or grading."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-forms-service-description",
+          "quote": "Access form results Yes Yes Yes Yes"
+        },
+        {
+          "url": "https://support.microsoft.com/en-gb/forms/how-do-i-export-my-form-responses",
+          "quote": "Your form responses will open in an Excel workbook."
+        }
+      ],
+      "note": "Microsoft documents response export as a standard Forms feature and lists results access across all plan groups."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-data-retention-deletion-and-destruction-overview",
+          "quote": "No more than 180 days after expiration or termination of a subscription to Microsoft 365, Microsoft disables the account and deletes all customer data from the account."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/All",
+          "quote": "Exchange Online Protection, Exchange Online, Microsoft Bookings, Microsoft Forms, Microsoft Planner"
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices",
+          "quote": "Customer has no right to use an Online Service after the SL for that Online Service ends."
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices",
+          "quote": "to reverse engineer any Online Service or exfiltrate the weights of any AI models or otherwise discover any underlying components, algorithms or systems included in the Online Service"
+        }
+      ],
+      "note": "Microsoft licenses Forms as an Office 365 online service under its commercial subscription terms."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://techcommunity.microsoft.com/discussions/microsoftforms/microsoft-forms-hosting-on-local-web-server-on-premises/1488190",
+          "quote": "there's no downloadable/server version of Microsoft Forms, it's all cloud-based."
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/All",
+          "quote": "Office 365 Services The following services, each as a standalone service or as included in an Office 365 or Microsoft 365-branded plan or suite: Customer Lockbox, Exchange Online Archiving, Exchange Online Protection, Exchange Online, Microsoft Bookings, Microsoft Forms"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+          "quote": "single sign-on (SSO) across Azure, Microsoft 365, and many popular SaaS apps."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+          "quote": "The free edition is included with a subscription of a commercial online service such as Azure, Microsoft 365, Dynamics 365, Intune, or Power Platform."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp",
+          "quote": "integration of a Microsoft cloud service, such as Microsoft 365, with your properly configured SAML 2.0 profile-based IdP."
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "Requiring all users to register for multifactor authentication"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userstates",
+          "quote": "Microsoft Entra multifactor authentication is required at sign-in."
+        }
+      ],
+      "note": "Administrators can enforce MFA per user or enable tenant-wide security defaults with risk-based prompts."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+          "quote": "The following table lists the user and admin activities in Microsoft Forms that the Microsoft 365 audit log records."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+          "quote": "Microsoft 365 Business Basic/Standard/Premium Audit (Standard) Included Included Included"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+          "quote": "A user signed in to their Microsoft 365 user account."
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/services-hub/microsoft-engage-center/health/incident-readiness/ir-m365",
+          "quote": "This public page is a backup notification page."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health",
+          "quote": "The Issue history tab shows all incidents and advisories that have been resolved within the last 7 or 30 days."
+        }
+      ],
+      "note": "Microsoft publishes current disruptions publicly and provides issue history in the signed-in admin center."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/forms/delete-a-form-or-recover-a-deleted-form",
+          "quote": "Once in the recycle bin, a form will remain there indefinitely unless you intentionally delete it from the recycle bin as well."
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/forms/delete-a-form-or-recover-a-deleted-form",
+          "quote": "To see your recovered form, go to your All forms tab."
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-breach-office365",
+          "quote": "Notify customers of a personal data breach within 72 hours of a breach being declared."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/adminforms?view=graph-rest-beta",
+          "quote": "Company-wide configuration for Microsoft Forms."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/adminforms-update?view=graph-rest-beta",
+          "quote": "Application OrgSettings-Forms.ReadWrite.All Not available. HTTP request PATCH /admin/forms"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/connectors/microsoftforms/",
+          "quote": "Get form details This action retrieves the details of a form Get response details This action retrieves a form response"
+        }
+      ],
+      "note": "Graph beta can update organisation settings, while the Forms connector provides read operations for form details and responses."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams) €4.67 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/enterprise/microsoft-365-plans-and-pricing",
+          "quote": "Microsoft 365 E7 ... €91.92 user/month, paid yearly (Annual commitment)"
+        }
+      ],
+      "note": "Microsoft lists prices for its commercial business and enterprise suites, including the highest enterprise tier."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "Corporate Address Microsoft Corporation One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/connectors/microsoftforms/",
+          "quote": "Get form details This action retrieves the details of a form Get response details This action retrieves a form response"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-gb/answers/questions/5810347/extract-microsoft-forms-responses-data-using-api",
+          "quote": "Microsoft Graph API does not provide a supported endpoint to directly retrieve Microsoft Forms responses."
+        }
+      ],
+      "note": "The connector reads individual responses by ID and limited form metadata, without a documented operation to enumerate all responses."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/forms/share-a-form-or-quiz-to-collaborate",
+          "quote": "Only people or groups in your organization that you specify are assigned co-authoring permissions and can view and edit your form."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-forms/set-up-microsoft-forms",
+          "quote": "Control whether external users are allowed to collaborate with users in your organization on a form or quiz."
+        }
+      ],
+      "note": "Admins control sharing and owners assign fixed co-author or respondent rights."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2",
+          "quote": "Office 365 SOC 2 Type 2 reports are relevant to system Security, Availability, Processing Integrity, Confidentiality, and Privacy."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2",
+          "quote": "Applicability In-scope services Commercial Compliance Manager, Customer Lockbox, Delve, Exchange Online, Exchange Online Protection, Forms, Griffin"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/msrc/faqs-report-an-issue",
+          "quote": "please submit the report to MSRC at https://msrc.microsoft.com/create-report"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?lang=1",
+          "quote": "The Service Level Agreements (SLA) describe Microsoft’s commitments for uptime and connectivity for Microsoft Online Services."
+        }
+      ],
+      "note": "Microsoft publishes a suite SLA, but I could not verify an uptime commitment covering Forms in its December 2026 terms."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/connectors/microsoftforms/",
+          "quote": "When a new response is submitted Operation ID: CreateFormWebhook This operation triggers a flow when a new response is submitted."
+        }
+      ],
+      "note": "The connector documents a webhook only for new responses."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not verify a Microsoft-published MCP server that handles Forms content."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/adminforms-get?view=graph-rest-beta",
+          "quote": "Delegated (work or school account) OrgSettings-Forms.Read.All OrgSettings-Forms.ReadWrite.All"
+        }
+      ],
+      "note": "Graph beta distinguishes read and write permissions for organisation-wide Forms settings only."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+          "quote": "Microsoft Graph activity logs provide an audit trail of all HTTP requests that the Microsoft Graph service receives and processes for a tenant."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+          "quote": "AppId string The identifier for the application."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+          "quote": "A Microsoft Entra ID P1 or P2 tenant license."
+        }
+      ],
+      "note": "This covers Graph requests for Forms settings with activity logging enabled on Entra P1 or P2, and does not establish connector attribution."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/forms/form-question-response-and-character-limits-in-microsoft-forms",
+          "quote": "For Microsoft personal account (Hotmail, Live, or Outlook.com), the number of responses a form/quiz can receive is up to 200 for free accounts up to 1,000 for paid accounts."
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/forms/share-a-form-or-quiz-to-collaborate",
+          "quote": "The Share to collaborate feature is only available for Office 365 Education and Microsoft 365 Apps for business customers."
+        }
+      ],
+      "note": "Free personal accounts lack shared form editing for a team."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/nonprofit-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic (Nonprofit Staff Pricing) Lightweight web and mobile apps to kickstart your nonprofit Grant Free up to 300 users"
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/billing-and-payments/change-payment-frequency",
+          "quote": "In the Edit billing frequency pane, choose either Pay monthly or Pay yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Or buy for €5.60 user/month with a monthly subscription"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "Corporate Address Microsoft Corporation One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+          "quote": "Our common stock is traded on the NASDAQ Stock Market under the symbol MSFT."
+        }
+      ],
+      "note": "Microsoft Corporation is itself publicly listed on NASDAQ."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "CH",
+        "AU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-other?view=o365-worldwide",
+          "quote": "Countries or regions in the European Union (EU) or European Free Trade Association (EFTA) Macro Region Geography 4 - European Union/EFTA"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-key-terms-definitions?view=o365-worldwide",
+          "quote": "Macro Region Geography 4 – European Union/EFTA Data centers in Austria, Denmark, Finland, France, Germany, Ireland, Italy, Netherlands, Norway, Poland, Spain, Sweden, and Switzerland."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-other?view=o365-worldwide",
+          "quote": "Australia Australia For new tenants, and tenants provisioning Forms after 2022-10-12 All other locations United States"
+        }
+      ],
+      "note": "Switzerland is part of the European storage region, and Australian tenants provisioned through 12 October 2022 use US storage."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/All",
+          "quote": "Exchange Online Protection, Exchange Online, Microsoft Bookings, Microsoft Forms, Microsoft Planner"
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices",
+          "quote": "Customer has no right to use an Online Service after the SL for that Online Service ends."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 4.67,
+        "currency": "EUR",
+        "plan": "Microsoft 365 Business Basic EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams) €4.67 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Price does not include VAT."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-forms-service-description",
+          "quote": "Microsoft Forms is available in the following plans: Microsoft 365 business basic, standard, and premium"
+        }
+      ],
+      "note": "Irish list price for the entry-level business subscription available to new customers without frontline or education eligibility."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 4.67,
+        "currency": "EUR",
+        "plan": "Microsoft 365 Business Basic EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams) €4.67 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Price does not include VAT."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+          "quote": "single sign-on (SSO) across Azure, Microsoft 365, and many popular SaaS apps."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp",
+          "quote": "integration of a Microsoft cloud service, such as Microsoft 365, with your properly configured SAML 2.0 profile-based IdP."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+          "quote": "The free edition is included with a subscription of a commercial online service such as Azure, Microsoft 365, Dynamics 365, Intune, or Power Platform."
+        }
+      ],
+      "note": "The Irish business price includes Microsoft Entra ID Free for single sign-on."
+    }
+  }
+}

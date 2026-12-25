@@ -1,0 +1,286 @@
+{
+  "offering": "nextcloud-forms--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:30:35Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/survey_client/master/templates/admin.php",
+          "quote": "Sending data is disabled by default, and should you choose to turn it on, it will be anonymized first"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms",
+          "quote": "the survey info and responses are kept private on your instance."
+        }
+      ],
+      "note": "Nextcloud’s usage survey is opt-in."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/user_migration/main/README.md",
+          "quote": "occ user:export [options] [--] [<user> [<folder>]]"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/lib/FormsMigrator.php",
+          "quote": "Forms including questions and submissions"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/lib/FormsMigrator.php",
+          "quote": "private const PATH_MYAPP_FILE = FormsMigrator::PATH_ROOT . 'forms.json';"
+        }
+      ],
+      "note": "Admins can export each owner’s forms, questions and submissions in JSON using Nextcloud User migration."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/openapi.json",
+          "quote": "\"license\": { \"name\": \"AGPL-3.0-or-later\" }"
+        },
+        {
+          "url": "https://opensource.org/license/agpl-3-0",
+          "quote": "GNU Affero General Public License version 3"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/user_saml/master/README.md",
+          "quote": "Using the SSO & SAML app of your Nextcloud you can make it easily possible to integrate your existing Single-Sign-On solution with Nextcloud."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/user_oidc/main/appinfo/info.xml",
+          "quote": "Use an OpenID Connect backend to login to your Nextcloud"
+        }
+      ],
+      "note": "Forms uses the host’s Nextcloud accounts and can use the freely available SAML or OIDC apps."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html",
+          "quote": "Admins may, however, enforce the use of 2FA. Enforcement is possible system-wide (all users) or for selected groups only."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/features/",
+          "quote": "Audit logs provided include user session information, file handling, user management, sharing and other actions."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "By enabling the admin_audit app, additional information about various events can be logged."
+        }
+      ],
+      "note": "The optional server audit log covers account and administrative activity."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "To backup a Nextcloud installation there are five main things you need to retain:"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html",
+          "quote": "You must have the database, data directory, and configuration files."
+        }
+      ],
+      "note": "The operator can back up and restore the whole installation, including the Forms database tables."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/CHANGELOG.md",
+          "quote": "v5.5.2 - 2026-12-23"
+        },
+        {
+          "url": "https://github.com/nextcloud/security-advisories/security/advisories/GHSA-q4fw-6jf8-5vhh",
+          "quote": "It is recommended that the Nextcloud forms app is upgraded to 5.2.7"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/appinfo/info.xml",
+          "quote": "Easily integrate Forms into your service with our full-fledged [REST-API](https://github.com/nextcloud/forms/blob/main/docs/API_v3.md)."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md",
+          "quote": "Create a new Form"
+        }
+      ],
+      "note": "Forms API v3 documents POST and GET endpoints."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/fairusepolicy/",
+          "quote": "Nextcloud is open source and you can host it for free"
+        },
+        {
+          "url": "https://nextcloud.com/blog/nextcloud-forms-to-keep-your-surveys-private/",
+          "quote": "Nextcloud downloads and installs it from the app store automatically."
+        }
+      ],
+      "note": "The self-hosted app has no separate licence charge."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md",
+          "quote": "Request full data of a form"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md",
+          "quote": "Returns the questions and options"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md",
+          "quote": "Get all Submissions to a Form"
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/blog/nextcloud-forms-to-keep-your-surveys-private/",
+          "quote": "Grant results access only to those who actually need to see the answers."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/DataStructure.md",
+          "quote": "User is allowed to edit the form"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/security/policy",
+          "quote": "Report security issues at hackerone.com/nextcloud"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "When the optional forms app is installed: OCA\\Forms\\Events\\FormSubmittedEvent"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/CHANGELOG.md",
+          "quote": "Allow listening to form submissions via events and webhooks"
+        }
+      ],
+      "note": "The Forms event list documents only the submission event."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/ai_assistant.html",
+          "quote": "The Context Agent app exposes your Nextcloud as a Model Context Protocol (MCP) server."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/ai_assistant.html",
+          "quote": "Retrieve all responses of a form"
+        }
+      ],
+      "note": "Nextcloud’s Context Agent exposes Forms tools to MCP clients."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html",
+          "quote": "Nextcloud does not support OAuth scope negotiation."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html",
+          "quote": "broad access to the user’s account"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html",
+          "quote": "Added in version 36: Users can restrict a token’s access"
+        }
+      ],
+      "note": "Stable Nextcloud 35 grants broad account access and documents token restrictions for version 36."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The server audit documentation does not establish whether Forms API actions are logged or attributed to a client."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/home-users/",
+          "quote": "Nextcloud is free and open source software that you can host yourself."
+        },
+        {
+          "url": "https://nextcloud.com/fairusepolicy/",
+          "quote": "Nextcloud recommends using Nextcloud Enterprise for deploying instances with more than 500 users."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/DataStructure.md",
+          "quote": "All logged in users of this instance are allowed to submit to the form"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/contact/",
+          "quote": "Official headquarter Nextcloud GmbH Hauptmannsreute 44A 70192 Stuttgart, Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/blog/armira-growth-teams-up-with-nextcloud-frank-karlitschek-on-what-it-means-for-the-community/",
+          "quote": "The founders keep the majority of the company, while Armira Growth holds a minority share."
+        }
+      ],
+      "note": "Nextcloud’s founders retain majority control."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/package.json",
+          "quote": "\"license\": \"AGPL-3.0-or-later\", \"type\": \"module\""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/openapi.json",
+          "quote": "\"license\": { \"name\": \"AGPL-3.0-or-later\" }"
+        }
+      ],
+      "note": "The released app’s package metadata and OpenAPI specification agree on the licence."
+    }
+  }
+}

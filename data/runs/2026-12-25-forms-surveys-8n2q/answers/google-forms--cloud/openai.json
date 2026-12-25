@@ -1,0 +1,502 @@
+{
+  "offering": "google-forms--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:21:44Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity",
+          "quote": "under Cloud Data Processing Addendum to Google Workspace or Cloud Identity Agreement, click Review and Accept."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/subprocessors/",
+          "quote": "Activity Country where processing is performed"
+        },
+        {
+          "url": "https://workspace.google.com/terms/subprocessors/",
+          "quote": "Cognizant Technology Solutions Ireland Limited All Google Workspace Core Services and Cloud Identity Services Technical Support Ireland"
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "Google Forms Text, embedded images, responses, and draft responses"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "Business Standard and Business Plus"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "European Union (labeled Europe in the Google Admin console)"
+        }
+      ],
+      "note": "Business Standard and Plus cover Forms data at rest, while Business Starter lacks the region setting."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/google-entity",
+          "quote": "EMEA except France, Italy and Poland Google Cloud EMEA Limited"
+        },
+        {
+          "url": "https://cloud.google.com/terms/google-entity",
+          "quote": "Google Cloud EMEA Limited 70 Sir John Rogerson’s Quay, Dublin 2, Ireland"
+        }
+      ],
+      "note": "Google names local Google Cloud entities for France, Italy and Poland."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+          "quote": "None of your content is used for generative AI model training outside of your domain without permission."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "available in compressed files called zip files"
+        },
+        {
+          "url": "https://support.google.com/docs/answer/9759608?hl=en",
+          "quote": "Google Forms Form title Description Questions Question validation settings Question grading settings Embedded images Form responses Quiz score"
+        },
+        {
+          "url": "https://support.google.com/docs/answer/139706?hl=en",
+          "quote": "Download all responses as a CSV file"
+        }
+      ],
+      "note": "The admin archive includes forms and responses, and form owners can also download responses as CSV."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "These steps initiate a full export of your organization's data and are available in all Google Workspace editions."
+        }
+      ]
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum/",
+          "quote": "Return or Deletion When Term Ends ... within a maximum period of 180 days"
+        }
+      ],
+      "note": "Section 6.2 allows up to 30 days for recovery before the 180-day deletion window, subject to legal retention and continuing agreements."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms/",
+          "quote": "Customer will not ... (a) copy, modify, or create a derivative work of the Services"
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/add-ons/editors/forms",
+          "quote": "Google Forms is a cloud-based questionnaire and survey solution"
+        },
+        {
+          "url": "https://developers.google.com/workspace/forms/api/guides",
+          "quote": "Google Forms document, created and stored in Drive."
+        }
+      ],
+      "note": "Google offers Forms as a hosted Workspace service with no self-hosted edition listed."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Single Sign On (SSO) using a 3rd-party IdP"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/apps/about-sso",
+          "quote": "Workspace supports both SAML and OIDC SSO protocols."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus"
+        }
+      ],
+      "note": "Google lists third-party SSO for Business Starter after domain verification."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+          "quote": "Enforce 2-Step Verification (Optional)"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+          "quote": "To apply the setting only to some users"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+          "quote": "For Enforcement, choose an option: ... Turn on enforcement from date"
+        }
+      ],
+      "note": "Admins can apply enforcement across the organization or limit it to selected groups."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "user and administrator activity"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Drive log events"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "User log events"
+        }
+      ],
+      "note": "All three Business editions include these logs with domain verification."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/appsstatus/dashboard/products/3mtqLXm6QxeM6bAVkVez/history",
+          "quote": "Check back here to view the current status of the services listed below."
+        },
+        {
+          "url": "https://www.google.com/appsstatus/dashboard/products/3mtqLXm6QxeM6bAVkVez/history",
+          "quote": "All incidents reported for Google Forms"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.google.com/drive/answer/1716222?hl=en",
+          "quote": "Restore a file from Google Drive Trash"
+        },
+        {
+          "url": "https://support.google.com/drive/answer/1716222?hl=en",
+          "quote": "Files remain in Trash for 30 days"
+        },
+        {
+          "url": "https://support.google.com/docs/answer/2917686?hl=en",
+          "quote": "If you delete any responses in a form, it can't be undone."
+        }
+      ],
+      "note": "Drive can restore whole forms for 30 days, but individual response deletions are permanent."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum/",
+          "quote": "Google will notify Customer promptly and without undue delay"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/forms/api/guides",
+          "quote": "The Google Forms API is a RESTful interface that lets you create and modify forms and quizzes"
+        },
+        {
+          "url": "https://developers.google.com/workspace/forms/api/reference/rest",
+          "quote": "List a form's responses."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing.html",
+          "quote": "Enterprise Let's talk Contact sales"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "product pricing is available through Google sales and resellers."
+        }
+      ],
+      "note": "Business plans have public rates, while Enterprise requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://about.google/company-info/our-story/?hl=en-US",
+          "quote": "current headquarters (a.k.a.“The Googleplex”) in Mountain View, California."
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/forms/api/guides/retrieve-forms-responses",
+          "quote": "The Google Forms API lets you retrieve form content, settings and metadata, and the end-user form responses."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/users/create-edit-and-delete-custom-admin-roles",
+          "quote": "Each custom role can include one or more administrator privileges for specific management tasks in your Google Admin console."
+        }
+      ],
+      "note": "Workspace supports custom admin privileges, while individual forms use sharing permissions."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/security/compliance/iso-27001",
+          "quote": "Google Cloud's ISMS, certified to ISO/IEC 27001, governs these services:"
+        },
+        {
+          "url": "https://cloud.google.com/security/compliance/iso-27001",
+          "quote": "Google Drive* Google Forms* Google Groups*"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://about.google/company-info/appsecurity/",
+          "quote": "If you believe you have discovered a vulnerability in a Google product or have a security incident to report, go to bughunters.google.com/report"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/sla/",
+          "quote": "the Monthly Uptime Percentage will be at least 99.9% in any calendar month"
+        },
+        {
+          "url": "https://workspace.google.com/terms/sla/",
+          "quote": "Google Docs, Google Drive, Google Forms, Google Groups for Business"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/forms/api/guides/push-notifications",
+          "quote": "which notifies about edits to a form's content and settings."
+        },
+        {
+          "url": "https://developers.google.com/workspace/forms/api/guides/push-notifications",
+          "quote": "which notifies when form responses (both new and updated) are submitted."
+        }
+      ],
+      "note": "Renewable Google Forms API watches deliver these events through Cloud Pub/Sub."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/guides/mcp-server-tools",
+          "quote": "nine generally available Google Workspace Model Context Protocol (MCP) servers on a single page"
+        },
+        {
+          "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "quote": "The Google Classroom and Universal Search MCP servers are available through the Google Workspace Developer Preview Program"
+        }
+      ],
+      "note": "Google's complete Workspace server list and separate preview list both omit Forms."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/scopes",
+          "quote": "https://www.googleapis.com/auth/forms.body.readonly See all your Google Forms forms"
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/scopes",
+          "quote": "https://www.googleapis.com/auth/forms.responses.readonly See all responses to your Google Forms forms"
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events",
+          "quote": "Name of the API method that was called using the OAuth token"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events",
+          "quote": "Application ID OAuth client ID of the application"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/drive-log-events",
+          "quote": "OAuth client ID of the third-party app that performed the action"
+        }
+      ],
+      "note": "OAuth API call events require eligible higher editions, and Drive logs also attribute supported file access events to the app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-essentials-editions",
+          "quote": "Essentials Starter—Collaboration and video conferencing at no cost for teams of up to 100 users."
+        },
+        {
+          "url": "https://workspace.google.com/intl/en_id/essentials/",
+          "quote": "Google Workspace Essentials Starter is available at no cost, and there is no trial period or time limit."
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/nonprofits/find-solutions/workspace/",
+          "quote": "get 70% to 75% off of advanced Workspace Business and Enterprise plans."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing.html",
+          "quote": "All plans billed monthly"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://policies.google.com/terms?hl=en-US",
+          "quote": "1600 Amphitheatre Parkway Mountain View, California 94043 USA"
+        },
+        {
+          "url": "https://about.google/company-info/our-story/?hl=en-US",
+          "quote": "current headquarters (a.k.a.“The Googleplex”) in Mountain View, California."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Alphabet (US)",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/secops/subprocessors",
+          "quote": "Google LLC, which is itself a subsidiary of Alphabet Inc."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "1600 Amphitheatre Parkway Mountain View, CA 94043"
+        }
+      ]
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "United States, or Europe (for the EU)"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "the United States or Europe"
+        }
+      ],
+      "note": "These are the selectable regions for covered Forms content on eligible editions."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms/",
+          "quote": "Google retains all Intellectual Property Rights in the Services and Software."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "Business Starter Flexible Plan (per month) Annual Plan (per month)"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "EUR €8.10 €6.80"
+        },
+        {
+          "url": "https://workspace.google.com/pricing.html",
+          "quote": "Price is per user/month and does not include tax"
+        }
+      ],
+      "note": "The second EUR price is the standard annual commitment rate."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "Business Starter Flexible Plan (per month) Annual Plan (per month)"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "EUR €8.10 €6.80"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Single Sign On (SSO) using a 3rd-party IdP"
+        }
+      ],
+      "note": "Business Starter includes third-party SSO with domain verification."
+    }
+  }
+}

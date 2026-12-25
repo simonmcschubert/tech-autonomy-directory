@@ -1,0 +1,977 @@
+offering: nextcloud-forms--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-forms-surveys-8n2q
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/survey_client/master/templates/admin.php
+        quote: Sending data is disabled by default, and should you choose to turn it on, it will be anonymized first
+        found_via: plain
+        page_sha256: 0ecf6606529b0c4887c3ac178a69b8f53def5abd327e98c3b8e109043e6fa89d
+        vendor: openai
+      - url: https://github.com/nextcloud/forms
+        quote: the survey info and responses are kept private on your instance.
+        found_via: plain
+        page_sha256: 7924b07f3ec0e315f7d65ad18122cd963821bfefa00879aa001a481af97fed0c
+        vendor: openai
+      - url: https://github.com/nextcloud/survey_client/blob/master/templates/admin.php
+        quote: >-
+          We take your privacy seriously. Sending data is disabled by default, and should you choose to turn it on, it
+          will be anonymized first, and you are given the option of what things to share.
+        found_via: plain
+        page_sha256: 2ecc2c49534bbc23d1bf98998bfc9f89e6d15f8a4bfbd33488ef8edd31c127a5
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/forms/main/README.md
+        quote: Results are visualized and can also be exported as CSV in the same format used by Google Forms.
+        found_via: plain
+        page_sha256: e07e5c0d58831a17411afb3dbc214fb445e3111ffb61285b037ba17603437593
+        vendor: claude
+      - url: https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md
+        quote: Returns the full-depth object of the requested form (without submissions).
+        found_via: plain
+        page_sha256: 2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+        quote: To backup a Nextcloud installation there are five main things you need to retain
+        found_via: plain
+        page_sha256: 74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/user_migration/main/README.md
+        quote: occ user:export [options] [--] [<user> [<folder>]]
+        found_via: rendered
+        page_sha256: 5abbabb1de9bcfc2ee35919d10dd731937aec7bfe393b2c51fe6cbd7f02ce660
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/lib/FormsMigrator.php
+        quote: Forms including questions and submissions
+        found_via: plain
+        page_sha256: 622ae60ac0a7d310af674f36ce7d0268f53f885d94a2d64ed2fefde4e8a0451d
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/lib/FormsMigrator.php
+        quote: private const PATH_MYAPP_FILE = FormsMigrator::PATH_ROOT . 'forms.json';
+        found_via: rendered
+        page_sha256: 384199bd200c4a535270e1e49ef1301d5c0d4cb8cb9bd823d1aef7a0e022bb87
+        vendor: openai
+      - url: https://github.com/nextcloud/forms/blob/main/README.md
+        quote: Results are visualized and can also be exported as CSV in the same format used by Google Forms.
+        found_via: plain
+        page_sha256: 03f42b190b3a402e5db5ad53f17328bb18adcab1a19acbd1b47a2d50a033ee50
+        vendor: mistral
+      - url: https://github.com/nextcloud/forms/blob/main/docs/API_v3.md
+        quote: Returns all submissions to the form in form of a csv-file.
+        found_via: plain
+        page_sha256: 4425c0fd0062a81115a48904aa4535ef3f2569f5c273f52cfd1a1226632a6219
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/forms/main/COPYING
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 28dcfd4d91948e294f00512530cd53ef32ba4d190682ad34e92dcd32e28722ad
+        vendor: claude
+      - url: https://nextcloud.com/faq/
+        quote: Nextcloud and Nextcloud Enterprise are licensed under the GNU AGPLv3
+        found_via: plain
+        page_sha256: 0b248d28b030b5ea360ada6eee1b698d84b54a57e5c58cbe9d3d50c4605d6f2d
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/openapi.json
+        quote: '"license": { "name": "AGPL-3.0-or-later" }'
+        found_via: plain
+        page_sha256: cda462c40a5f49e2de7203811c3dd4e87046e2e8218905293be7d135b7b8feb4
+        vendor: openai
+      - url: https://opensource.org/license/agpl-3-0
+        quote: GNU Affero General Public License version 3
+        found_via: plain
+        page_sha256: 7dba2226ec61a2c216afb32a66cf01d742dc8488b86777884e729f33f542860c
+        vendor: openai
+      - url: https://github.com/nextcloud/forms/blob/main/LICENSE
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 541364dfec0d1c75de3afa297ecc0eb8f0ca6cb85acc9d4b56b18748b5c859fe
+        vendor: mistral
+      - url: https://github.com/nextcloud/forms/blob/main/appinfo/info.xml
+        quote: <licence>AGPL-3.0-or-later</licence>
+        found_via: plain
+        page_sha256: 4414e2e78f777c8db8e312f0406f50330c5ff038a873633928d1833cd0607121
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html
+        quote: >-
+          The OpenID Connect user backend app makes it possible for users to authenticate using external Oidc identity
+          providers.
+        found_via: plain
+        page_sha256: 73304cbc0e231f3cd29d240c7e308127ab8cf3f04aa9051fc95ad93d993a967e
+        vendor: claude
+      - url: https://github.com/nextcloud/user_saml
+        quote: App for authenticating Nextcloud users using SAML
+        found_via: plain
+        page_sha256: 8f1f69736de733ad3e7ab0256a80164c5a2d59a59359468b9adecf638da49745
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/index.html
+        quote: Both editions include all functionality and source code.
+        found_via: plain
+        page_sha256: f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/user_saml/master/README.md
+        quote: >-
+          Using the SSO & SAML app of your Nextcloud you can make it easily possible to integrate your existing
+          Single-Sign-On solution with Nextcloud.
+        found_via: plain
+        page_sha256: 54b268096991cb1f47a0a6d29210441ea324d7112316fbf5c2c8a045e529d661
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/user_oidc/main/appinfo/info.xml
+        quote: Use an OpenID Connect backend to login to your Nextcloud
+        found_via: plain
+        page_sha256: 7efdc9002c64c66e3b51cb373c9083d262da87f3b2cf7b9dfc77cae518032498
+        vendor: openai
+      - url: https://github.com/nextcloud/user_saml/blob/master/README.md
+        quote: >-
+          Using the SSO & SAML app of your Nextcloud you can make it easily possible to integrate your existing
+          Single-Sign-On solution with Nextcloud.
+        found_via: plain
+        page_sha256: be6535333490f3db673e505759c4531c86c8e78f8ddb5b1d2987c817eff397b7
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html
+        quote: Enforcement is possible system-wide (all users) or for selected groups only.
+        found_via: plain
+        page_sha256: ee8988122b04fb3ecf608facc663cab6a500634b6fb23a7e06a591fa4bdeb992
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html
+        quote: >-
+          Admins may, however, enforce the use of 2FA. Enforcement is possible system-wide (all users) or for selected
+          groups only.
+        found_via: plain
+        page_sha256: ee8988122b04fb3ecf608facc663cab6a500634b6fb23a7e06a591fa4bdeb992
+        vendor: openai
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://nextcloud.com/features/
+        quote: >-
+          Audit logs provided include user session information, file handling, user management, sharing and other
+          actions.
+        found_via: plain
+        page_sha256: 6f362c3207eb1acf655db08a632cfd4d87fbabff4c0e9f964cbf633c71ca4290
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+        quote: By enabling the admin_audit app, additional information about various events can be logged.
+        found_via: plain
+        page_sha256: ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+        quote: >-
+          "user" : "admin" , "app" : "admin_audit" , "method" : "GET" , "url" : "/ocs/v1.php/cloud/users?disabled" ,
+          "message" : "Login successful: \" admin \" "
+        found_via: plain
+        page_sha256: ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad
+        vendor: mistral
+      - url: https://github.com/nextcloud/server/blob/master/apps/admin_audit/appinfo/info.xml
+        quote: Provides logging abilities for Nextcloud such as logging file accesses or otherwise sensitive actions.
+        found_via: plain
+        page_sha256: efd3cf32f699161139798e3b61f03349dc6fc8377e3abe30d30f82e6667dd427
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+        quote: To backup a Nextcloud installation there are five main things you need to retain
+        found_via: plain
+        page_sha256: 74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html
+        quote: To restore a Nextcloud installation there are four main things you need to restore
+        found_via: plain
+        page_sha256: b02e56e47b834c785719cb1511050e3f8e01fe6255c63a46fce51a69c39f9826
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+        quote: 'To backup a Nextcloud installation there are five main things you need to retain:'
+        found_via: plain
+        page_sha256: 74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html
+        quote: You must have the database, data directory, and configuration files.
+        found_via: plain
+        page_sha256: b02e56e47b834c785719cb1511050e3f8e01fe6255c63a46fce51a69c39f9826
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_files/trashbin_configuration.html
+        quote: >-
+          keeps files and folders in the trash bin for 30 days and automatically deletes anytime after that if space is
+          needed
+        found_via: plain
+        page_sha256: 58c65fa799cfbe8b975be93d1bb9b688422057b4996cc6bf9c7e004a9ea33393
+        vendor: mistral
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html
+        quote: From there, you can restore items, download them to your device, or delete them permanently.
+        found_via: plain
+        page_sha256: 269e1ebb657f73ea40d827c5a51ad257cbec0d242eb962182b416857c33598b7
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/nextcloud/forms/releases
+        quote: v5.5.2 - 2026-12-23
+        found_via: plain
+        page_sha256: 66fc295f4d97d0ebb332064a8af2469396bf5136712a236e69519306ff54605b
+        vendor: claude
+      - url: https://github.com/nextcloud/forms/security/policy
+        quote: Published advisories for Nextcloud Server, Clients, and Apps are available at the
+        found_via: plain
+        page_sha256: 211177b1c7290f5afe7f9bfff40efecb741924a97a4fc79167ef3499f8994344
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/CHANGELOG.md
+        quote: v5.5.2 - 2026-12-23
+        found_via: plain
+        page_sha256: daaefd2994d4e5bdc6ef0f4c83256aff45b605f3437d70bd4dcaf3e2a40b05da
+        vendor: openai
+      - url: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-q4fw-6jf8-5vhh
+        quote: It is recommended that the Nextcloud forms app is upgraded to 5.2.7
+        found_via: plain
+        page_sha256: 74b1417ae42d82fd9d1ebf5ce1de7c60b7941e15422a7992efc253cb92fb3cd2
+        vendor: openai
+      - url: https://github.com/nextcloud/forms/releases/tag/v5.5.2
+        quote: v5.5.2 - 2026-12-23 Full Changelog
+        found_via: plain
+        page_sha256: 4eebf5d2164fecc7a12f4f6fbe73d253509aa2b4903322feda6cbe142b1d37d7
+        vendor: mistral
+      - url: https://github.com/nextcloud/forms/releases
+        quote: Chartman123 released this 23 Dec 15:51
+        found_via: plain
+        page_sha256: 66fc295f4d97d0ebb332064a8af2469396bf5136712a236e69519306ff54605b
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md
+        quote: This file contains the API-Documentation.
+        found_via: plain
+        page_sha256: 2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76
+        vendor: claude
+      - url: https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md
+        quote: Returns the full-depth object of the requested form (without submissions).
+        found_via: plain
+        page_sha256: 2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76
+        vendor: claude
+      - url: https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md
+        quote: Update a single or multiple properties of a form-object.
+        found_via: plain
+        page_sha256: 2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/appinfo/info.xml
+        quote: >-
+          Easily integrate Forms into your service with our full-fledged
+          [REST-API](https://github.com/nextcloud/forms/blob/main/docs/API_v3.md).
+        found_via: rendered
+        page_sha256: 660a5122cfe709e06064748893dac7e39b0f135b00b93ed58f2945ed1f595088
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md
+        quote: Create a new Form
+        found_via: plain
+        page_sha256: 390bce2933f21bb01ce3933012d230afdc97a1a32d5904f136a72bc8b0748936
+        vendor: openai
+  cost.public_pricing:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/index.html
+        quote: 'Community: Community-supported (peer-to-peer help), 100% free.'
+        found_via: plain
+        page_sha256: f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b
+        vendor: claude
+      - url: https://nextcloud.com/pricing/
+        quote: Ultimate Starting at 100 users for 204.75€/user/year
+        found_via: plain
+        page_sha256: 5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa
+        vendor: claude
+      - url: https://nextcloud.com/fairusepolicy/
+        quote: Nextcloud is open source and you can host it for free
+        found_via: plain
+        page_sha256: c3fb9651f4a032b8b765ce0465873bbcbae6cde55810e73d4b70f32a185094f4
+        vendor: openai
+      - url: https://nextcloud.com/blog/nextcloud-forms-to-keep-your-surveys-private/
+        quote: Nextcloud downloads and installs it from the app store automatically.
+        found_via: plain
+        page_sha256: b6fd7d56386f8b47156cd50b4b98f57063302238593f3885fbf5e25d3a64c77e
+        vendor: openai
+      - url: https://apps.nextcloud.com/apps/forms/releases
+        quote: Licenses GNU Affero General Public License v3.0 or later
+        found_via: plain
+        page_sha256: 01732b5eb0592bfb0ff965121b7bc70d22f90d4ad0c0cc08fe8793b92312724e
+        vendor: mistral
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/index.html
+        quote: Community-supported (peer-to-peer help), 100% free.
+        found_via: plain
+        page_sha256: f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md
+        quote: Returns the full-depth object of the requested form (without submissions).
+        found_via: plain
+        page_sha256: 2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76
+        vendor: claude
+      - url: https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md
+        quote: Get all Submissions to a Form
+        found_via: plain
+        page_sha256: 2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md
+        quote: Request full data of a form
+        found_via: plain
+        page_sha256: 390bce2933f21bb01ce3933012d230afdc97a1a32d5904f136a72bc8b0748936
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md
+        quote: Returns the questions and options
+        found_via: plain
+        page_sha256: 390bce2933f21bb01ce3933012d230afdc97a1a32d5904f136a72bc8b0748936
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/API_v3.md
+        quote: Get all Submissions to a Form
+        found_via: plain
+        page_sha256: 390bce2933f21bb01ce3933012d230afdc97a1a32d5904f136a72bc8b0748936
+        vendor: openai
+      - url: https://github.com/nextcloud/forms/blob/main/docs/API_v3.md
+        quote: Get all Submissions to a Form
+        found_via: plain
+        page_sha256: 4425c0fd0062a81115a48904aa4535ef3f2569f5c273f52cfd1a1226632a6219
+        vendor: mistral
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/src/FormsSettings.vue
+        quote: Restrict form creation to selected groups
+        found_via: rendered
+        page_sha256: 09103f32785f0c9fce3dc61e426622a0792520f4940bb0569845e45626c9b798
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/DataStructure.md
+        quote: User is allowed to access the form results
+        found_via: plain
+        page_sha256: 79a4bf914cc238fb53e408c7c4b825710beb34b9e6b3480be73a1f77ee244041
+        vendor: claude
+      - url: https://nextcloud.com/blog/nextcloud-forms-to-keep-your-surveys-private/
+        quote: Grant results access only to those who actually need to see the answers.
+        found_via: plain
+        page_sha256: b6fd7d56386f8b47156cd50b4b98f57063302238593f3885fbf5e25d3a64c77e
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/DataStructure.md
+        quote: User is allowed to edit the form
+        found_via: plain
+        page_sha256: 79a4bf914cc238fb53e408c7c4b825710beb34b9e6b3480be73a1f77ee244041
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_configuration.html
+        quote: >-
+          Group administrators have the rights to create, edit, and delete users in their assigned groups. Group
+          administrators cannot access system settings or add or modify users in groups for which they are not Group
+          Administrators.
+        found_via: plain
+        page_sha256: c5eb049f8732934aca061e62777e03ee3dbd23640ddcfbd11d9d9b65f0f4b039
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/nextcloud/forms/security/policy
+        quote: Report security issues at hackerone.com/nextcloud
+        found_via: plain
+        page_sha256: 211177b1c7290f5afe7f9bfff40efecb741924a97a4fc79167ef3499f8994344
+        vendor: claude
+      - url: https://github.com/nextcloud/server/blob/master/SECURITY.md
+        quote: You should receive an initial acknowledgement within 24 hours in most cases.
+        found_via: plain
+        page_sha256: 0da9aeb5e34edd71ff39c6daad81bb19591d0371eac7c3028dbe67773a3de942
+        vendor: mistral
+      - url: https://nextcloud.com/security/
+        quote: >-
+          If you have discovered a security issue with Nextcloud, please read our responsible disclosure guidelines and
+          contact us at
+        found_via: plain
+        page_sha256: a2723e8f15d4439b06c0d33b10e0c64b3d9b927b176570bd4cc52d607e2f3047
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html
+        quote: OCA\Forms\Events\FormSubmittedEvent
+        found_via: plain
+        page_sha256: 99d68a8db581622279d1be423df02a15384e4e44763f86ee0d56a1b9e90dfe1d
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html
+        quote: administrators can set up custom HTTP notifications (webhooks) that are triggered by specific internal events
+        found_via: plain
+        page_sha256: 99d68a8db581622279d1be423df02a15384e4e44763f86ee0d56a1b9e90dfe1d
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/forms/main/README.md
+        quote: to find information on which Forms events are available to be used with webhooks
+        found_via: plain
+        page_sha256: e07e5c0d58831a17411afb3dbc214fb445e3111ffb61285b037ba17603437593
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html
+        quote: 'When the optional forms app is installed: OCA\Forms\Events\FormSubmittedEvent'
+        found_via: plain
+        page_sha256: 99d68a8db581622279d1be423df02a15384e4e44763f86ee0d56a1b9e90dfe1d
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/CHANGELOG.md
+        quote: Allow listening to form submissions via events and webhooks
+        found_via: plain
+        page_sha256: daaefd2994d4e5bdc6ef0f4c83256aff45b605f3437d70bd4dcaf3e2a40b05da
+        vendor: openai
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html
+        quote: >-
+          Context Agent exposes an MCP server that can be used by other large language models or applications to access
+          the tools provided by Context Agent.
+        found_via: plain
+        page_sha256: b9a451a4599b793b5c832176e4f350a0fcdf650ca6ad2a9a262970b80e12dc5b
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html
+        quote: Retrieve all responses of a form
+        found_via: plain
+        page_sha256: b9a451a4599b793b5c832176e4f350a0fcdf650ca6ad2a9a262970b80e12dc5b
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/ai_assistant.html
+        quote: The Context Agent app exposes your Nextcloud as a Model Context Protocol (MCP) server.
+        found_via: plain
+        page_sha256: 8263619b1247de73653813ff428592649094cd31fe69309a03b9ab2525ec71bc
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/ai_assistant.html
+        quote: Retrieve all responses of a form
+        found_via: plain
+        page_sha256: 8263619b1247de73653813ff428592649094cd31fe69309a03b9ab2525ec71bc
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html
+        quote: >-
+          The server will be available at
+          https://your-nextcloud-domain.com/index.php/apps/app_api/proxy/context_agent/mcp/
+        found_via: plain
+        page_sha256: b9a451a4599b793b5c832176e4f350a0fcdf650ca6ad2a9a262970b80e12dc5b
+        vendor: mistral
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html
+        quote: >-
+          Nextcloud does not support OAuth scope negotiation. A newly authorized client initially receives broad access
+          to the user’s account
+        found_via: plain
+        page_sha256: 31f452ed0c9f0de6921595f795df6b428896edd428c590091435033a5b6a2e5f
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html
+        quote: Nextcloud does not support OAuth scope negotiation.
+        found_via: plain
+        page_sha256: 31f452ed0c9f0de6921595f795df6b428896edd428c590091435033a5b6a2e5f
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html
+        quote: broad access to the user’s account
+        found_via: plain
+        page_sha256: 31f452ed0c9f0de6921595f795df6b428896edd428c590091435033a5b6a2e5f
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html
+        quote: 'Added in version 36: Users can restrict a token’s access'
+        found_via: plain
+        page_sha256: 31f452ed0c9f0de6921595f795df6b428896edd428c590091435033a5b6a2e5f
+        vendor: openai
+  ai.api_actions_audited:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: partial
+        supported: true
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/index.html
+        quote: 'Community: Community-supported (peer-to-peer help), 100% free.'
+        found_via: plain
+        page_sha256: f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b
+        vendor: claude
+      - url: https://nextcloud.com/home-users/
+        quote: Nextcloud is free and open source software that you can host yourself.
+        found_via: plain
+        page_sha256: 4d547e3b77982b53c872c94ae939989a569971041f3f2cede9b852b4bcbc9e65
+        vendor: openai
+      - url: https://nextcloud.com/fairusepolicy/
+        quote: Nextcloud recommends using Nextcloud Enterprise for deploying instances with more than 500 users.
+        found_via: plain
+        page_sha256: c3fb9651f4a032b8b765ce0465873bbcbae6cde55810e73d4b70f32a185094f4
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/DataStructure.md
+        quote: All logged in users of this instance are allowed to submit to the form
+        found_via: plain
+        page_sha256: 79a4bf914cc238fb53e408c7c4b825710beb34b9e6b3480be73a1f77ee244041
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/index.html
+        quote: 'Nextcloud Server is available in two editions: Community: Community-supported (peer-to-peer help), 100% free.'
+        found_via: plain
+        page_sha256: f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b
+        vendor: mistral
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/index.html
+        quote: Both editions include all functionality and source code.
+        found_via: plain
+        page_sha256: f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: DE
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: DE
+        supported: true
+      openai:
+        value: DE
+        supported: true
+      mistral:
+        value: DE
+        supported: true
+    evidence:
+      - url: https://nextcloud.com/impressum/
+        quote: Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany
+        found_via: plain
+        page_sha256: 4255384a8bbb8fedcac515cd55dac1129a74f1ccc2875eed9c761441c8222ce5
+        vendor: claude
+      - url: https://nextcloud.com/contact/
+        quote: Official headquarter Nextcloud GmbH Hauptmannsreute 44A 70192 Stuttgart, Germany
+        found_via: plain
+        page_sha256: 8af81f0a66077fd763069da60e62a11259e5cc5cadf24aac6877932fce4b803a
+        vendor: openai
+      - url: https://nextcloud.com/impressum/
+        quote: Legal address Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany
+        found_via: plain
+        page_sha256: 4255384a8bbb8fedcac515cd55dac1129a74f1ccc2875eed9c761441c8222ce5
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: >-
+          https://webhosting.today/2026/10/14/nextcloud-takes-its-first-outside-investor-armira-growth-joins-as-a-minority-shareholder/
+        quote: The founders keep the majority.
+        found_via: plain
+        page_sha256: ecfca8cd499f6609a78c66bef528ae3ab85bb3edf93a9b0ec2b1c2dce17550a2
+        vendor: claude
+      - url: >-
+          https://nextcloud.com/blog/press_releases/nextcloud-and-armira-growth-team-up-to-build-digital-sovereignty-champion/
+        quote: with Armira Growth joining as a minority shareholder
+        found_via: plain
+        page_sha256: 777457209df92a4091ccde369a69346ba2c70537520256820a6cde519f3d77a3
+        vendor: claude
+      - url: >-
+          https://nextcloud.com/blog/armira-growth-teams-up-with-nextcloud-frank-karlitschek-on-what-it-means-for-the-community/
+        quote: The founders keep the majority of the company, while Armira Growth holds a minority share.
+        found_via: plain
+        page_sha256: ed47ef52eaa9f66d6c358f1a1905aa3254c14fc234e2b9b3fbe29385435d6a19
+        vendor: openai
+      - url: https://nextcloud.com/impressum/
+        quote: Managing director Frank Karlitschek Legal address Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany
+        found_via: plain
+        page_sha256: 4255384a8bbb8fedcac515cd55dac1129a74f1ccc2875eed9c761441c8222ce5
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-or-later
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-or-later
+        supported: true
+      openai:
+        value: AGPL-3.0-or-later
+        supported: true
+      mistral:
+        value: AGPL-3.0-or-later
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/package.json
+        quote: '"license": "AGPL-3.0-or-later", "type": "module"'
+        found_via: plain
+        page_sha256: 256293aae039b5df19269918ec516220dc57a71e6eaa5b254b0577fa4afb56bc
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/openapi.json
+        quote: '"license": { "name": "AGPL-3.0-or-later" }'
+        found_via: plain
+        page_sha256: cda462c40a5f49e2de7203811c3dd4e87046e2e8218905293be7d135b7b8feb4
+        vendor: openai
+      - url: https://github.com/nextcloud/forms/blob/main/appinfo/info.xml
+        quote: <licence>AGPL-3.0-or-later</licence>
+        found_via: plain
+        page_sha256: 4414e2e78f777c8db8e312f0406f50330c5ff038a873633928d1833cd0607121
+        vendor: mistral
+      - url: https://apps.nextcloud.com/apps/forms/releases
+        quote: Licenses GNU Affero General Public License v3.0 or later
+        found_via: plain
+        page_sha256: 01732b5eb0592bfb0ff965121b7bc70d22f90d4ad0c0cc08fe8793b92312724e
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable
