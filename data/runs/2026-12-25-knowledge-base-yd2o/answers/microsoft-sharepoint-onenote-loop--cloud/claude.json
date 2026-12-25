@@ -1,0 +1,490 @@
+{
+  "offering": "microsoft-sharepoint-onenote-loop--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:09:48+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA?lang=1",
+          "quote": "When you subscribe to a Product under the terms of the Product Terms site, the data processing and security terms are defined in Microsoft Online Services Data Protection Addendum (DPA)."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access",
+          "quote": "The Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data in Microsoft Online Services."
+        },
+        {
+          "url": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/f2cc90fe-471f-4f07-a9ae-af71ebce8486/7b1d8c02-6105-4be4-9995-ff01f87443bc",
+          "quote": "Operating Content Delivery Network (CDN) infrastructure to efficiently deliver content"
+        }
+      ],
+      "note": "The list names each subprocessor with activity and processing locations; the edition retrieved is dated February 28, 2025, and newer editions may exist on the Service Trust Portal."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn",
+          "quote": "Customer Data and pseudonymized personal data are stored and processed, and Professional Services Data is stored at rest, in datacenters located in countries in the EU or EFTA"
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all",
+          "quote": "Microsoft will store the following Customer Data at rest only within that Geo"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/loop/loop-compliance-summary?view=o365-worldwide",
+          "quote": "EUDB: Compliance is supported."
+        }
+      ],
+      "note": "Applies to tenants provisioned in the EU/EFTA; limited transfers remain documented, and OneNote can create caches outside the storage geography."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/MCASample_Germany_March2023_en-us.docx",
+          "quote": "“Microsoft” means Microsoft Ireland Operations Limited."
+        }
+      ],
+      "note": "Taken from the published Microsoft Customer Agreement sample for Germany (March 2023), the edition linked from Microsoft's samples page."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-artificial-intelligence",
+          "quote": "Microsoft processes Customer Data only to provide the services and never uses it to train foundation models without explicit permission."
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all",
+          "quote": "Microsoft Generative AI Services will not use Customer Data to train any generative AI foundation model, except pursuant to Customer’s documented instructions."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/onedrive/download-files-and-folders-from-onedrive-or-sharepoint",
+          "quote": "your browser will start downloading a .zip file containing all the files and folders you selected"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/onedrive/download-files-and-folders-from-onedrive-or-sharepoint",
+          "quote": "You can't download OneNote notebooks."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/loop/loop-compliance-summary?view=o365-worldwide",
+          "quote": "export as HTML (Premium license required) or original format"
+        }
+      ],
+      "note": "Files can be downloaded self-service, but OneNote notebooks are excluded and Loop bulk export relies on Purview eDiscovery or Graph."
+    },
+    "exit.export_on_all_plans": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/loop/loop-compliance-summary?view=o365-worldwide",
+          "quote": "export as HTML (Premium license required) or original format"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/onedrive/download-files-and-folders-from-onedrive-or-sharepoint",
+          "quote": "You can download files and folders from Microsoft OneDrive, or from SharePoint in Microsoft 365"
+        }
+      ],
+      "note": "File download is not tied to a plan in the documentation, but Purview export of Loop content as HTML needs a premium licence."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-data-retention-deletion-and-destruction-overview",
+          "quote": "No more than 180 days after expiration or termination of a subscription to Microsoft 365, Microsoft disables the account and deletes all customer data from the account."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all",
+          "quote": "Customer may use the Online Services and related software as expressly permitted in Customer’s licensing agreement. Microsoft reserves all other rights."
+        }
+      ],
+      "note": "Proprietary cloud service."
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/sharepoint/hybrid/hybrid",
+          "quote": "productivity services in SharePoint in Microsoft 365 can be integrated with on-premises SharePoint Server"
+        }
+      ],
+      "note": "SharePoint Server can be run on-premises, but it is a separate edition; no self-hosted edition of Loop was found."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/networking/azure-integration?view=o365-worldwide",
+          "quote": "With the free subscription you can synchronize with on-premises directories, set up single sign-on"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp",
+          "quote": "This existing user directory can be used for sign-on to Microsoft 365 and other Microsoft Entra ID-secured resources."
+        }
+      ],
+      "note": "Entra ID Free is included with paid Microsoft 365 subscriptions, and sign-on can be federated to a SAML 2.0 identity provider."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "Requiring all users to register for multifactor authentication"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "Organizations using the free tier of Microsoft Entra ID licensing."
+        }
+      ],
+      "note": "Security defaults work with the free Entra tier; granular Conditional Access policies need Entra ID P1."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+          "quote": "Audit (Standard) is enabled by default for all organizations with the appropriate subscription."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+          "quote": "When a user or admin performs an audited activity, the system generates an audit record"
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide",
+          "quote": "If you're unable to sign in to the admin center, you can use the service status page to check for known issues"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide",
+          "quote": "The Issue history tab shows all incidents and advisories that have been resolved within the last 7 or 30 days."
+        }
+      ],
+      "note": "The public page status.cloud.microsoft shows current status only as far as could be seen; the documented incident history is in the admin center after login."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/sharepoint/admin/restore-items-in-the-recycle-bin-that-were-deleted-from-sharepoint-or-teams",
+          "quote": "For SharePoint, the retention time is 93 days. It begins when you delete the item from its original location."
+        }
+      ],
+      "note": "Loop pages have a recycle bin too, but deleted Loop workspaces have no end-user recycle bin."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-breach-office365",
+          "quote": "Notify customers of a personal data breach within 72 hours of a breach being declared."
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/MicrosoftProductandServicesDPA(WW)(English)(November_2026)(CR).docx",
+          "quote": "Microsoft shall notify Customer without undue delay after becoming aware of a Personal Data breach."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0",
+          "quote": "Read-write support for lists, listItems, and driveItems"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/onenote-api-overview?view=graph-rest-1.0",
+          "quote": "Microsoft Graph lets your app get authorized access to a user's OneNote notebooks, sections, and pages in a personal or organization account."
+        }
+      ],
+      "note": "Covers SharePoint and OneNote; no dedicated API for editing Loop page content was found."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/sharepoint/sharepoint-business-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams)"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/enterprise/microsoft-365-plans-and-pricing",
+          "quote": "user/month, paid yearly"
+        }
+      ],
+      "note": "Prices are shown for Business, Frontline and Enterprise plans, including the highest Enterprise tier."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/sharepoint?view=graph-rest-1.0",
+          "quote": "Access to SharePoint sites, lists, and drives (document libraries)"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/onenote-api-overview?view=graph-rest-1.0",
+          "quote": "your app can access the OneNote data of the signed-in user or any user in a tenant"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/loop/loop-compliance-summary?view=o365-worldwide",
+          "quote": "Graph API export: Supported for third-party tools."
+        }
+      ],
+      "note": "Loop files are read through Graph as files or converted to HTML, with a 2 MB limit for conversion."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+          "quote": "But, if you need to, you can set more fine-grained permissions beyond the default levels."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001",
+          "quote": "Microsoft 365 and Office 365 certificate: Microsoft 365 - ISO 27001:2022 Certificate (2024-2027)"
+        }
+      ],
+      "note": "SharePoint Online is listed among the in-scope commercial services; OneNote and Loop are not named there."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/.well-known/security.txt",
+          "quote": "# Our Coordinated Vulnerability Disclosure Policy"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/OnlineSvcsConsolidatedSLA(WW)(English)(December_2026)(CR).docx",
+          "quote": "Any period of time when users are unable to read or write any portion of a SharePoint Online site collection for which they have appropriate permissions."
+        }
+      ],
+      "note": "Service credits start below 99.9% uptime; the SLA names SharePoint Online but not OneNote or Loop."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/sharepoint/dev/apis/webhooks/overview-sharepoint-webhooks",
+          "quote": "SharePoint list item webhooks cover the events corresponding to list item changes for a given SharePoint list or a document library."
+        }
+      ],
+      "note": "Covers items in SharePoint lists and libraries; no OneNote-specific or Loop-specific events were found."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
+          "quote": "The Work IQ MCP server exposes Microsoft 365 intelligence capabilities and connected enterprise sources to AI agents through the Model Context Protocol (MCP)."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli",
+          "quote": "After the General Availability of Work IQ on June 16, 2026"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/",
+          "quote": "direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites)"
+        }
+      ],
+      "note": "The general Work IQ MCP server covers files and sites and is billed by usage; the more specialised SharePoint MCP tools were still in preview in November 2026."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+          "quote": "Initially, Sites.Selected existed to restrict an application's access to a single site collection. Now, lists, list items, folders, and files are also supported"
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+          "quote": "The ID of the application performing the operation."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+          "quote": "The Id of the Microsoft Entra app that performed the access on behalf of the user."
+        }
+      ],
+      "note": "These are optional fields in the audit log schema."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/try-or-buy-microsoft-365?view=o365-worldwide",
+          "quote": "This article shows you how to sign up for a free 30-day trial or buy a Microsoft 365 for business subscription"
+        }
+      ],
+      "note": "Only a time-limited trial for organisations; OneNote and Loop also work with free personal accounts, but SharePoint does not."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/nonprofits",
+          "quote": "Eligible nonprofits get grants and discounts across Microsoft’s cloud solutions including Azure, Dynamics 365, and Microsoft 365."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Or buy for €5.60 user/month with a monthly subscription"
+        }
+      ],
+      "note": "Shown for Business plans at a higher price than the yearly subscription; Enterprise and Frontline list prices carry an annual commitment."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/investor/faq",
+          "quote": "Microsoft common shares are traded on The Nasdaq Stock Market."
+        }
+      ],
+      "note": "Microsoft Corporation is itself publicly listed."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "UK",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "JP",
+        "IN",
+        "SG",
+        "BR",
+        "AE",
+        "CL",
+        "HK",
+        "ID",
+        "IL",
+        "KR",
+        "MX",
+        "MY",
+        "NZ",
+        "QA",
+        "TW",
+        "ZA"
+      ],
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/microsoft-365-multi-geo?view=o365-worldwide",
+          "quote": "France, Netherlands, Ireland, Norway, Switzerland, Austria, Finland, Sweden, Germany"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/microsoft-365-multi-geo?view=o365-worldwide",
+          "quote": "South Korea, Japan, Singapore, Malaysia, Hong Kong Special Administrative Region"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-services-data-location?view=o365-worldwide",
+          "quote": "Local Region Geographies are Australia, Austria, Brazil, Canada, Chile, Denmark, France, Germany, India, Indonesia, Israel, Italy, Japan, Malaysia, Mexico, New Zealand, Norway, Poland, Qatar, South Africa, South Korea, Spain, Sweden, Switzerland, Taiwan, United Arab Emirates, and United Kingdom."
+        }
+      ],
+      "note": "The region follows the tenant sign-up country; some countries need the Advanced Data Residency or Multi-Geo add-on, and Singapore and Hong Kong are only part of the Asia-Pacific geography."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all",
+          "quote": "Microsoft reserves all other rights."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 4.67,
+        "currency": "EUR",
+        "plan": "Microsoft 365 Business Basic EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/sharepoint/sharepoint-business-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams) Lightweight web and mobile apps to kickstart your business €4.67 user/month, paid yearly"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/loop/loop-access-via-microsoft-365-subscriptions",
+          "quote": "anyone with access to the Loop app that meets the storage requirements described above can create Loop workspaces"
+        }
+      ],
+      "note": "Excludes VAT; with Teams it costs €6.07. Microsoft 365 F1 (€2.16 without Teams) is cheaper but aimed at frontline workers only."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 4.67,
+        "currency": "EUR",
+        "plan": "Microsoft 365 Business Basic EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/sharepoint/sharepoint-business-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams) Lightweight web and mobile apps to kickstart your business €4.67 user/month, paid yearly"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/networking/azure-integration?view=o365-worldwide",
+          "quote": "Your Microsoft 365 subscription includes a free Microsoft Entra subscription."
+        }
+      ],
+      "note": "Single sign-on comes with the included Entra ID Free; Microsoft 365 F1 is cheaper but aimed at frontline workers only."
+    }
+  }
+}
