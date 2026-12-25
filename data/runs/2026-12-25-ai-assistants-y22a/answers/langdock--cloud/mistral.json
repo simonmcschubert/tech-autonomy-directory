@@ -1,0 +1,472 @@
+{
+  "offering": "langdock--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:34:02Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/dpa",
+          "quote": "The Processor shall process Controller Data on behalf of and in accordance with the instructions of the Controller within the meaning of Art. 28 GDPR."
+        },
+        {
+          "url": "https://docs.langdock.com/en/admin/compliance-and-governance/legal-compliance",
+          "quote": "The Data Processing Agreement (DPA) is part of our Terms of Use and applies automatically once you start using Langdock."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/dpa",
+          "quote": "The sub-processors engaged at the time of the conclusion of the Agreement are set out in Appendix 2."
+        },
+        {
+          "url": "https://langdock.com/dpa",
+          "quote": "Notification shall be made by publication at https://trust.langdock.com/subprocessors"
+        },
+        {
+          "url": "https://langdock.com/dpa",
+          "quote": "List of authorized Sub-Processors ... Location of data processing"
+        }
+      ],
+      "note": "Appendix 2 of the public DPA lists each sub-processor with purpose, data type and location (EU); trust.langdock.com/subprocessors publishes changes."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/security",
+          "quote": "The application and most models (configurable) are hosted entirely in the EU."
+        },
+        {
+          "url": "https://langdock.com/security",
+          "quote": "Hosted via Microsoft Azure on servers inside the EU."
+        },
+        {
+          "url": "https://langdock.com/terms",
+          "quote": "Customer Data at rest (data-at-rest) is stored exclusively in Langdock’s selected data centers within the EU."
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/terms",
+          "quote": "Langdock GmbH, Greifswalder Str. 212, 10405 Berlin"
+        }
+      ],
+      "note": "Terms of Use name Langdock GmbH, Berlin, Germany as the contracting provider."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/terms",
+          "quote": "Langdock does not use Customer Content to develop, train or improve AI Models."
+        },
+        {
+          "url": "https://langdock.com/security",
+          "quote": "Customer data is never used to train or improve AI models."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/admin/compliance-and-governance/usage-exports",
+          "quote": "Usage exports are available to workspace administrators and to people with the View analytics permission. They provide up to 12 months of historical data across users, Agents, Apps, API keys, projects, Workflows, models, and (for BYOK workspaces) cost summaries."
+        },
+        {
+          "url": "https://docs.langdock.com/en/admin/compliance-and-governance/api-usage-export",
+          "quote": "Exports reflect API calls made through your workspace and do not include prompt or response content."
+        }
+      ],
+      "note": "Documented self-service exports cover usage analytics (CSV/JSON), workflow runs and meeting transcripts, but no self-service export of full chat conversation content is documented."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/admin/compliance-and-governance/usage-exports",
+          "quote": "Usage exports are available to workspace administrators and to people with the View analytics permission."
+        },
+        {
+          "url": "https://docs.langdock.com/en/developer/overview/api-keys",
+          "quote": "Both key types require an active paid workspace subscription (Core, Work, or Enterprise)."
+        }
+      ],
+      "note": "No plan restriction is documented; exports are open to admins on every paid plan (Core, Work, Enterprise)."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/dpa",
+          "quote": "The Processor shall delete the Controller Data no later than 30 days after termination of the Main Contract, unless the Processor is subject to a legal obligation to retain the Controller Data for a longer period."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://langdock.com/terms",
+          "quote": "modify, translate, reproduce, reverse engineer, decompile, or otherwise examine the source code of the Platform"
+        }
+      ],
+      "note": "The core product is proprietary; github.com/Langdock publishes only a cookbook and examples (e.g. langdock-cookbook under MIT), not the platform source."
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://langdock.com/enterprise",
+          "quote": "From 5,000 seats, Langdock can be deployed in your own cloud or on-premise on custom Kubernetes setups via Helm charts."
+        },
+        {
+          "url": "https://langdock.com/enterprise",
+          "quote": "Enterprise pricing is custom and volume-based, for rollouts with 2,000+ users."
+        }
+      ],
+      "note": "Self-hosting / own-cloud is only offered to large enterprise rollouts (dedicated managed from 2,000 seats, own cloud / on-prem from 5,000 seats)."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Both plans include chat with leading AI models, custom agents, skills, integrations and SSO / SCIM / SAML."
+        },
+        {
+          "url": "https://docs.langdock.com/en/admin/security/saml/saml",
+          "quote": "Security Assertion Markup Language (SAML) 2.0 is the standard protocol Langdock uses for Single Sign-On (SSO) authentication."
+        }
+      ],
+      "note": "SAML SSO (plus SCIM) is included in Core, the cheapest paid plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/admin/security/saml/saml",
+          "quote": "Langdock does not offer standalone MFA. When you use SAML SSO, MFA is enforced at the identity provider level as part of the login flow."
+        }
+      ],
+      "note": "No native 2FA; admins can only enforce MFA indirectly by requiring SAML for all verified domains."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/developer/audit-logs-api/intro-to-audit-logs-api",
+          "quote": "Retrieve a record of actions performed in your workspace: who did what, when, and from where."
+        },
+        {
+          "url": "https://docs.langdock.com/en/developer/audit-logs-api/intro-to-audit-logs-api",
+          "quote": "Track changes across your organization, from workspace settings and model configuration to workflows, skill and action access, role changes, failed login attempts, and more"
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.langdock.com/",
+          "quote": "We’re fully operational"
+        },
+        {
+          "url": "https://status.langdock.com/history",
+          "quote": "We’ve resolved the issue and are continuing to monitor for any further impact."
+        }
+      ],
+      "note": "Public status page shows current status, uptime and a history of past incidents and maintenance."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/using-langdock/troubleshooting/faq/data-retention-for-files",
+          "quote": "Deleting a chat removes its messages, tool calls, integration results, and any files that exist only in that chat."
+        },
+        {
+          "url": "https://docs.langdock.com/en/using-langdock/agents/archive",
+          "quote": "Archive unused agents so they leave the active list without being deleted. Restore them when you need them again."
+        }
+      ],
+      "note": "Agents can be archived/restored and workflows/apps keep versions, but deleted chats are permanently removed; no 30-day trash/backup is documented."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/dpa",
+          "quote": "In the event of a personal data breach affecting Controller Data, the Processor shall notify the Controller thereof without undue delay after becoming aware of the breach."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/developer/overview/api-introduction",
+          "quote": "The Langdock API provides programmatic access to state-of-the-art AI models while maintaining enterprise-grade security and compliance."
+        },
+        {
+          "url": "https://docs.langdock.com/en/developer/overview/api-keys",
+          "quote": "Both key types require an active paid workspace subscription (Core, Work, or Enterprise)."
+        }
+      ],
+      "note": "Documented REST APIs with read and write endpoints (agents, workflows, knowledge, prompts, skills, integrations, meetings, users, billing, audit logs) on all paid plans."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Langdock Core costs €23.20 and Langdock Work €31.20 per user per month with annual billing (€29 and €39 with monthly billing), excluding VAT, with AI models included."
+        },
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "For rollouts with 2,000+ users, we offer Enterprise with custom pricing, custom support and the option of a dedicated deployment."
+        }
+      ],
+      "note": "Core, Work and the workflow add-ons have public prices; the Enterprise tier requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/imprint",
+          "quote": "Registered in the Commercial Register of the Local Court Berlin (Charlottenburg) under HRB 254499"
+        },
+        {
+          "url": "https://europe.langdock.com/",
+          "quote": "We have put that conviction into action, restructuring from a US entity into a Societas Europaea, registered in Germany."
+        }
+      ],
+      "note": "Vendor Langdock GmbH is headquartered in Berlin, Germany; the ultimate parent (Langdock SE) is also registered in Germany, not the US."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/developer/overview/api-introduction",
+          "quote": "The Langdock API provides programmatic access to state-of-the-art AI models while maintaining enterprise-grade security and compliance."
+        }
+      ],
+      "note": "Read APIs are documented for agents, workflows, knowledge bases, prompts, skills, integrations, meetings, users/groups, audit logs and usage, but no read API for chat conversation history is documented."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/admin/workspace/roles",
+          "quote": "Compose workspace access from system roles, custom roles, and extra permissions so people can use products without becoming admins."
+        },
+        {
+          "url": "https://docs.langdock.com/en/admin/workspace/roles",
+          "quote": "A workspace can have up to 5 custom roles."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/security",
+          "quote": "Langdock is ISO 27001 certified and SOC 2 Type II audited, with independent third-party validation of its security and operational controls."
+        },
+        {
+          "url": "https://docs.langdock.com/en/admin/compliance-and-governance/legal-compliance",
+          "quote": "Trust Center (including SOC 2 Type II and ISO 27001 certificates)"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/vulnerability-disclosure-policy",
+          "quote": "Langdock is committed to building a secure platform for our users. We value the contributions of the security research community and encourage responsible disclosure of vulnerabilities."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/terms",
+          "quote": "The Platform has an average monthly availability of at least 99 %."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/using-langdock/workflows/nodes/triggers/webhook-trigger",
+          "quote": "The Webhook Trigger provides a unique HTTP endpoint that external systems can call with GET or POST requests to start your workflow."
+        },
+        {
+          "url": "https://docs.langdock.com/en/using-langdock/workflows/nodes/http-request-node",
+          "quote": "The HTTP Request node lets you call any external API: fetch data, send updates, trigger actions, or integrate with services that don't have native integrations."
+        }
+      ],
+      "note": "Configurable webhook triggers plus HTTP Request / webhook calls in workflows let Langdock receive and notify external systems."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/langdock-agent-mcp-server",
+          "quote": "Access your Langdock agents from any MCP-compatible AI client. The Langdock MCP Server exposes your workspace agents as MCP tools."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/using-langdock/guides/integrations/mcp/langdock-agent-mcp-server",
+          "quote": "The server's tools/list response returns only the tools allowed by your key's scopes."
+        },
+        {
+          "url": "https://docs.langdock.com/en/developer/audit-logs-api/intro-to-audit-logs-api",
+          "quote": "API Key with `AUDIT_LOG_API` Scope"
+        }
+      ],
+      "note": "API keys carry configurable scopes (e.g. AGENT_READ_API, AUDIT_LOG_API, USAGE_EXPORT_API) for least-privilege access."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.langdock.com/en/developer/audit-logs-api/intro-to-audit-logs-api",
+          "quote": "`actor_id`, `actor_type`, `actor_name` | Who performed the action. Actor types: `USER`, `API_KEY`, `SYSTEM`, `SCIM`"
+        }
+      ],
+      "note": "Audit log entries attribute actions to actor type API_KEY, identifying the token that acted."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Try it free for 7 days. No credit card required."
+        },
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Yes. You can try Langdock free for 7 days, and no credit card is required."
+        }
+      ],
+      "note": "Only a time-limited 7-day trial exists; there is no permanent free plan for a team."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "For rollouts with 2,000+ users, we offer Enterprise with custom pricing, custom support and the option of a dedicated deployment."
+        }
+      ],
+      "note": "No nonprofit discount or programme is published anywhere on langdock.com (pricing page and site search checked); only volume/enterprise pricing is mentioned."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Langdock Core costs €23.20 and Langdock Work €31.20 per user per month with annual billing (€29 and €39 with monthly billing), excluding VAT, with AI models included."
+        },
+        {
+          "url": "https://docs.langdock.com/en/admin/billing/subscription",
+          "quote": "Use the Monthly / Annual toggle to select your billing period."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://langdock.com/imprint",
+          "quote": "Registered in the Commercial Register of the Local Court Berlin (Charlottenburg) under HRB 254499"
+        }
+      ],
+      "note": "Imprint: Langdock GmbH, Greifswalder Str. 212, 10405 Berlin, Germany."
+    },
+    "info.ultimate_parent": {
+      "value": "Langdock (DE)",
+      "evidence": [
+        {
+          "url": "https://europe.langdock.com/",
+          "quote": "We have put that conviction into action, restructuring from a US entity into a Societas Europaea, registered in Germany. It is 80% held by founders and employees resident in Europe."
+        }
+      ],
+      "note": "Ultimate parent is Langdock Societas Europaea (Langdock SE), registered in Germany; the group restructured from a US holding into the German SE in 2026."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://langdock.com/security",
+          "quote": "Hosted via Microsoft Azure on servers inside the EU."
+        },
+        {
+          "url": "https://langdock.com/terms",
+          "quote": "Customer Data at rest (data-at-rest) is stored exclusively in Langdock’s selected data centers within the EU."
+        }
+      ],
+      "note": "Data at rest is stored in the EU (Azure, EU data centers, Frankfurt region); only opt-in 'global deployment' model inference may process prompts worldwide."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://langdock.com/terms",
+          "quote": "modify, translate, reproduce, reverse engineer, decompile, or otherwise examine the source code of the Platform"
+        }
+      ],
+      "note": "No core product source is published; the GitHub org only hosts a MIT-licensed cookbook and examples."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 23.2,
+        "currency": "EUR",
+        "plan": "Core"
+      },
+      "evidence": [
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Langdock Core costs €23.20 and Langdock Work €31.20 per user per month with annual billing (€29 and €39 with monthly billing), excluding VAT, with AI models included."
+        }
+      ]
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 23.2,
+        "currency": "EUR",
+        "plan": "Core"
+      },
+      "evidence": [
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Both plans include chat with leading AI models, custom agents, skills, integrations and SSO / SCIM / SAML."
+        },
+        {
+          "url": "https://langdock.com/pricing",
+          "quote": "Langdock Core costs €23.20 ... per user per month with annual billing"
+        }
+      ],
+      "note": "SAML/SCIM SSO is included in Core, the cheapest paid plan, at €23.20 per user per month billed annually, excl. VAT."
+    }
+  }
+}

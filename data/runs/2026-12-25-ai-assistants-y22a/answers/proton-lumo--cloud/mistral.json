@@ -1,0 +1,453 @@
+{
+  "offering": "proton-lumo--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:38:22.541Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "forms part of the Contract for Services under Proton AG's Terms and Conditions between Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Switzerland"
+        }
+      ],
+      "note": "A GDPR Art. 28 Data Processing Agreement is published and downloadable self-service at proton.me/legal/dpa; the Terms of Service also state that the company's data processing agreement applies to GDPR personal data."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "4. Data processors To provide the Services, we rely on different data processors, which process different categories of data."
+        },
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "Zendesk, Inc. Purpose: Provide services in relation with the processing of customer support data (section 2.6) Data processing location: United States"
+        }
+      ],
+      "note": "The privacy policy section 4 publicly lists every subprocessor with its purpose and data processing location; the DPA incorporates this list as the approved subprocessor list."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dsa",
+          "quote": "our infrastructure and data are physically and legally located exclusively in Switzerland"
+        },
+        {
+          "url": "https://proton.me/lumo/security",
+          "quote": "Lumo runs on servers controlled entirely by Proton in Europe, meaning your data is protected by strong European privacy laws"
+        }
+      ],
+      "note": "Customer content is stored by default on Proton-controlled servers in Switzerland (CH), which the criterion counts as EU/EEA/CH storage; no other region is offered."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "a Swiss company located at Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva, Switzerland"
+        }
+      ],
+      "note": "The Terms state the Services are operated by Proton AG, a Swiss company in Geneva; Switzerland counts as EU/EEA/CH for this criterion."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/lumo-privacy",
+          "quote": "Lumo never keeps your data or uses it to train LLMs, except with your express permission in giving anonymized feedback for Apertus 1.5."
+        },
+        {
+          "url": "https://proton.me/business/lumo",
+          "quote": "Lumo never trains AI models on your chats, eliminating any risk of data breaches or your business data surfacing in someone else's response."
+        }
+      ],
+      "note": "Training only happens with explicit opt-in anonymized feedback; the business page comparison table states 'Never uses your data to train AI: Yes'."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/lumo-export-conversations",
+          "quote": "You can export any Lumo conversation to save a copy of it on your device. Conversations can be exported in any of the following formats: JSON"
+        }
+      ],
+      "note": "Self-service export of conversations in documented JSON and Markdown formats; the article notes images and attachments may not be included in exported files."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/lumo-export-conversations",
+          "quote": "You can export any Lumo conversation to save a copy of it on your device."
+        }
+      ],
+      "note": "The export help article describes exporting 'any Lumo conversation' in the app with no plan restriction, so it is available on every paid plan (and free)."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/delete-account",
+          "quote": "Your account and all its data will be permanently deleted from our systems."
+        },
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "In case of cessation of any Service involving the Processing of Company Personal Data, the Processor shall delete all Company Personal Data"
+        }
+      ],
+      "note": "Account deletion permanently deletes all data immediately; DPA section 9 requires deletion on cessation of the service, and the Terms state data of delinquent restricted accounts may be deleted after 12 months."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/ProtonLumo/lumo-desktop",
+          "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
+        }
+      ],
+      "note": "The Lumo client apps (lumo-desktop, lumo-code, android-lumo, ios-lumo in the ProtonLumo GitHub org) are published under GPL-3.0, an OSI-approved licence; the hosted backend is not published."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Private AI for Business: Plans and pricing"
+        }
+      ],
+      "note": "Only Proton-hosted cloud plans (Lumo Professional, Workspace Premium) are offered; no self-hosted or on-premise edition of Lumo is published anywhere on the site."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/lumo-set-up-sso",
+          "quote": "Lumo Professional supports single sign-on (SSO), which allows you to securely log in to your Proton account and other accounts using a single password."
+        },
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Lumo Code API access Administrative tools and SSO"
+        }
+      ],
+      "note": "SAML SSO is included in Lumo Professional, the cheapest paid business plan (support article also describes 'Configure SAML')."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/two-factor-authentication-organization",
+          "quote": "we allow organization administrators (admins) to monitor and enforce 2FA in their organization."
+        },
+        {
+          "url": "https://proton.me/support/two-factor-authentication-organization",
+          "quote": "Switch on either Require 2FA for administrators or Require 2FA for all"
+        }
+      ],
+      "note": "Admins of a Proton for Business organization can enforce 2FA for all organization members via 'Require 2FA for all'."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/business-activity-monitor",
+          "quote": "Activity monitor provides insight into user and administrator activity across an organization. Admins can audit and review important events through a central dashboard."
+        },
+        {
+          "url": "https://proton.me/support/organization-monitor",
+          "quote": "With organization monitor, administrators can audit changes to organization settings made by themselves or other admins."
+        }
+      ],
+      "note": "Activity monitor (account monitor for sign-in events, organization monitor for admin changes) is available on Proton for Business plans at the Professional tier, which includes Lumo Professional."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.proton.me",
+          "quote": "All Systems Operational"
+        },
+        {
+          "url": "https://status.proton.me",
+          "quote": "Past Incidents No incidents reported today. Lumo by Proton Operational"
+        }
+      ],
+      "note": "status.proton.me shows current status including a 'Lumo by Proton' component and a public past-incident history."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/lumo-export-conversations",
+          "quote": "You can export any Lumo conversation to save a copy of it on your device. Conversations can be exported in any of the following formats: JSON"
+        }
+      ],
+      "note": "No trash/restore exists for deleted chats, but the criterion is met via documented self-service backups: every conversation can be exported in JSON or Markdown."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "In the event of a Personal Data Breach affecting company Personal Data, the Processor shall notify the Company without delay"
+        }
+      ],
+      "note": "DPA section 7 commits Proton to notify the customer 'without delay' in case of a personal data breach."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://lumo.proton.me/guest/docs/api",
+          "quote": "Send a list of messages and get a completion. Supports streaming, tool calls, vision and multi-turn conversations."
+        },
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Lumo Code API access Administrative tools and SSO"
+        }
+      ],
+      "note": "A documented OpenAI-compatible REST API (base https://lumo-api.proton.me/v1, POST /chat/completions and GET /models) is included in the business plan Lumo Professional."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Lumo Professional Private AI for your team $14.99 $11.99 /user per month Buy now"
+        },
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Workspace Premium Private AI and a complete workspace for your business $24.99 $19.99 /user per month Buy now Billed at $239.88 every 12 months. Taxes may apply."
+        }
+      ],
+      "note": "Both cloud plans of the offering have public per-user prices, monthly and billed-annually."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/about",
+          "quote": "a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland"
+        }
+      ],
+      "note": "Vendor Proton AG and its ultimate parent, the Proton Foundation, are both headquartered in Switzerland, outside the US."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://lumo.proton.me/guest/docs/api",
+          "quote": "Lists the models available in the API, with task affinities and context window sizes. No parameters."
+        }
+      ],
+      "note": "The documented API covers chat completions (POST /chat/completions) and model listing (GET /models) only; there is no documented endpoint to read stored conversations, the core user data."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/admin-roles",
+          "quote": "Proton supports three types of admin roles: Organization Admins have full access and can perform all administrative actions in the organization"
+        },
+        {
+          "url": "https://proton.me/support/admin-roles",
+          "quote": "If you have a subscription for any Proton Professional or Workspace plan, you can assign admin roles to members of your organization."
+        }
+      ],
+      "note": "Organization Admin, User Admin and Security Admin permission sets with a per-feature permission matrix are assignable on Professional plans such as Lumo Professional."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/trust",
+          "quote": "Proton is ISO 27001 certified"
+        },
+        {
+          "url": "https://proton.me/business/trust",
+          "quote": "SOC 2 Type II verified Proton has completed a SOC 2 Type II audit, demonstrating that our infrastructure, processes, and controls are independently verified"
+        }
+      ],
+      "note": "The trust center states Proton holds ISO/IEC 27001 certification and a SOC 2 Type II attestation; the Lumo business page cites the same certifications for Lumo."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/.well-known/security.txt",
+          "quote": "Contact: mailto:security@proton.me Expires: 2026-12-31T23:59:59.999Z"
+        },
+        {
+          "url": "https://proton.me/.well-known/security.txt",
+          "quote": "Canonical: https://proton.me/.well-known/security.txt Policy: https://proton.me/security/bug-bounty"
+        }
+      ],
+      "note": "security.txt is published with a security contact and points to Proton's public bug bounty policy."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "Service level agreement (SLA) The Company aims to provide Service availability of 99.95% or better. If downtime in any month exceeds 0.05% of that month, the Company will credit the user's Account."
+        }
+      ],
+      "note": "A 99.95% monthly availability commitment with service credits is published in the Terms of Service for the services."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://lumo.proton.me/guest/docs/api",
+          "quote": "API endpoints overview Every endpoint works with OpenAI client libraries."
+        }
+      ],
+      "note": "The documented Lumo API exposes only chat completions (with SSE streaming) and model listing; no webhook or event-subscription endpoints exist."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://developer.proton.me/",
+          "quote": "Products Lumo API Lumo Code Pass CLI Drive CLI Drive SDK Translate API Resources Use cases GitHub Status"
+        }
+      ],
+      "note": "Proton's developer portal and ProtonLumo GitHub org publish no official MCP server; Lumo Desktop can connect third-party MCP servers, but those are not Proton's."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://lumo.proton.me/guest/docs/api",
+          "quote": "Every request needs your API key in the Authorization header. Keys belong to your account. Manage keys after you sign in."
+        }
+      ],
+      "note": "API keys are account-bound with no OAuth scopes or per-key permission sets documented; keys carry the full rights of the account (expiry and revocation are possible)."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/business-activity-monitor",
+          "quote": "Account monitor : Shows authentication, sign-in, and account management events. Organization monitor : Shows organization-level changes made by administrators."
+        }
+      ],
+      "note": "The admin audit monitors document sign-in/account events and admin changes; no documentation found that Lumo API actions are recorded in an audit log or attributed to a token, and Lumo keeps no server-side chat logs."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/lumo/pricing",
+          "quote": "Yes. You can start chatting without creating a Proton account. The Free plan includes limited usage and image generation, with access to skills, projects, and scheduled tasks."
+        }
+      ],
+      "note": "A free Lumo plan ($0.00) exists with no time limit, but it is individual-only; team use with admin tools and SSO requires the paid Lumo Professional plan, so it is limited to fewer than 3 users as a team."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/nonprofit-discount",
+          "quote": "Special discounts for nonprofit organizations Help your organization operate securely and affordably with reduced pricing tailored to your team's goals and needs."
+        },
+        {
+          "url": "https://proton.me/business/nonprofit-discount",
+          "quote": "The Proton nonprofit discount is available to registered nonprofit organizations with proper documentation."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Monthly Yearly 20% off Lumo Professional Private AI for your team $14.99 $11.99 /user per month"
+        }
+      ],
+      "note": "The pricing page offers a Monthly/Yearly toggle; both paid plans can be billed monthly ($14.99 and $24.99 per user per month) or annually at 20% off."
+    },
+    "info.hq_country": {
+      "value": "CH",
+      "evidence": [
+        {
+          "url": "https://proton.me/about",
+          "quote": "a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland"
+        },
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Proton AG Route de la Galaise 32 1228 Plan-les-Ouates Geneva, Switzerland"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Proton Foundation (CH)",
+      "evidence": [
+        {
+          "url": "https://proton.me/blog/proton-non-profit-foundation",
+          "quote": "make the Proton Foundation the primary shareholder of Proton and make irrevocable our wish that Proton remains in perpetuity an organization that places people ahead of profits."
+        },
+        {
+          "url": "https://proton.me/about",
+          "quote": "a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland"
+        }
+      ],
+      "note": "The non-profit Proton Foundation (a Swiss foundation, which has no shareholders itself) is the primary shareholder of Proton AG and controls it."
+    },
+    "info.data_regions": {
+      "value": ["CH"],
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dsa",
+          "quote": "our infrastructure and data are physically and legally located exclusively in Switzerland"
+        },
+        {
+          "url": "https://proton.me/lumo/security",
+          "quote": "Lumo runs on servers controlled entirely by Proton in Europe"
+        }
+      ],
+      "note": "Proton's data centers are in Switzerland (e.g. Zurich); no other storage region is offered for Lumo content."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/ProtonLumo/lumo-desktop",
+          "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
+        }
+      ],
+      "note": "Lumo's client apps in the ProtonLumo GitHub org are licensed GPL-3.0 (GitHub API reports spdx GPL-3.0); the hosted server backend is not published."
+    },
+    "info.cheapest_paid_price": {
+      "value": { "amount": 11.99, "currency": "USD", "plan": "Lumo Professional" },
+      "evidence": [
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Lumo Professional Private AI for your team $14.99 $11.99 /user per month Buy now Includes:"
+        },
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Billed at $143.88 every 12 months. Taxes may apply."
+        }
+      ],
+      "note": "Cheapest paid plan is Lumo Professional at $11.99 per user per month billed annually (the page shows USD in this locale; EU visitors see the EUR price)."
+    },
+    "info.sso_plan_price": {
+      "value": { "amount": 11.99, "currency": "USD", "plan": "Lumo Professional" },
+      "evidence": [
+        {
+          "url": "https://proton.me/business/lumo/pricing",
+          "quote": "Lumo Code API access Administrative tools and SSO Billed at $143.88 every 12 months. Taxes may apply."
+        },
+        {
+          "url": "https://proton.me/support/lumo-set-up-sso",
+          "quote": "Lumo Professional supports single sign-on (SSO)"
+        }
+      ],
+      "note": "SAML SSO is already included in Lumo Professional, the cheapest paid plan, at $11.99 per user per month billed annually (page shows USD in this locale)."
+    }
+  }
+}

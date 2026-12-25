@@ -1,0 +1,428 @@
+{
+  "offering": "chatgpt-business--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:23:23Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "This OpenAI Data Processing Addendum (“DPA”) supplements, and is incorporated into, the OpenAI Services Agreement"
+        },
+        {
+          "url": "https://openai.com/enterprise-privacy/",
+          "quote": "we are able to execute a Data Processing Addendum (DPA) with customers for their use of ChatGPT Business"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/sub-processor-list/",
+          "quote": "Entity Name OpenAI Product or Service Location of Processing Purpose of Processing"
+        },
+        {
+          "url": "https://openai.com/policies/sub-processor-list/",
+          "quote": "Amazon Web Services, Inc. API ChatGPT Enterprise ChatGPT Edu ChatGPT Business United States Cloud infrastructure"
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "OpenAI’s Business help page describes regional storage at checkout without naming EU regions, while its pricing table excludes Business from EU residency."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI Ireland Ltd. for Customers located in the EEA or Switzerland"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business",
+          "quote": "OpenAI won’t train on your workspace’s data unless your organization opts in."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business",
+          "quote": "Workspace owners can export a member’s data when the Export data option is available"
+        },
+        {
+          "url": "https://openai.com/enterprise-privacy/",
+          "quote": "Workspace admins have control over workspaces and can view, access, export, and delete end user conversations in the workspace."
+        }
+      ],
+      "note": "OpenAI documents individual member exports without specifying a format or coverage of all workspace objects."
+    },
+    "exit.export_on_all_plans": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "OpenAI does not specify which paid plans show the owner export option."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+          "quote": "A ChatGPT Business workspace may be deactivated after its subscription is canceled. Deactivation itself does not delete workspace data, but members lose access."
+        },
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "Following expiry or termination of the Agreement, OpenAI will, at Customer’s instruction, return or delete Customer Data"
+        },
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "If this Agreement terminates: (a) the rights granted by OpenAI to Customer will cease immediately; and (b) OpenAI will delete all Customer Content from its systems within thirty days"
+        }
+      ],
+      "note": "The 30-day deadline applies to agreement termination, while ordinary cancellation can leave workspace data available for reactivation."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Customer will not, and will not permit End Users to: ... Reverse Engineer any aspect of the Services or the systems used to provide the Services"
+        },
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Customer obtains only a limited right to use the Services"
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://cgt.octabyte.io/compare/odysseus-vs-chatgpt/",
+          "quote": "ChatGPT Business runs only in OpenAI's cloud."
+        },
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI grants Customer a non-exclusive right to access and use the Services during the Term."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/11489188-setting-up-single-sign-on-sso-for-chatgpt-business",
+          "quote": "SSO and domain verification are included with ChatGPT Business. Business supports Security Assertion Markup Language (SAML) and OpenID Connect (OIDC)."
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
+          "quote": "MFA cannot currently be enforced at the ChatGPT workspace or API Platform organization level."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers",
+          "quote": "The Compliance Platform is available to ChatGPT Enterprise and Edu workspaces."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers",
+          "quote": "A workspace owner or admin can grant access to supported individual log categories, such as audit, authentication, or app logs."
+        }
+      ],
+      "note": "OpenAI documents the full compliance log service for Enterprise and Edu."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.openai.com/",
+          "quote": "We’re fully operational"
+        },
+        {
+          "url": "https://status.openai.com/history",
+          "quote": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business",
+          "quote": "You can review earlier versions of an agent, preview a previous version, and republish an earlier version."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt",
+          "quote": "You cannot restore a deleted chat in ChatGPT or through OpenAI Support."
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "OpenAI will notify Customer without undue delay after becoming aware of any Personal Data Breach."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/workspace-agents/trigger-runs",
+          "quote": "Use the Workspace Agents API to programmatically trigger a published ChatGPT workspace agent through API."
+        },
+        {
+          "url": "https://developers.openai.com/workspace-agents/trigger-runs",
+          "quote": "Run status polling is in beta."
+        },
+        {
+          "url": "https://developers.openai.com/workspace-agents/trigger-runs",
+          "quote": "The agent’s response cannot currently be retrieved through the API."
+        }
+      ],
+      "note": "The workspace API supports agent triggers and status checks with limited access to results."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://openai.com/de-DE/business/pricing/",
+          "quote": "21 €/Monat bei jährlicher Abrechnung. 26 €/Monat bei monatlicher Abrechnung."
+        },
+        {
+          "url": "https://openai.com/business/pricing/",
+          "quote": "Contact our sales team to discuss enterprise pricing."
+        }
+      ],
+      "note": "OpenAI publishes Business seat prices and quotes Enterprise individually."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/expanding-ai-access-california-government/",
+          "quote": "California is where OpenAI was founded and where we’re headquartered today."
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers",
+          "quote": "The Compliance Platform is available to ChatGPT Enterprise and Edu workspaces."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers",
+          "quote": "Messages from locked chats in ChatGPT Enterprise and Edu workspaces are included in conversation message logs available through the Compliance Platform."
+        },
+        {
+          "url": "https://developers.openai.com/workspace-agents/trigger-runs",
+          "quote": "The agent’s response cannot currently be retrieved through the API."
+        }
+      ],
+      "note": "Reading workspace conversations through the Compliance Platform requires a higher plan."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/8542216-managing-members-seat-types-and-roles-in-chatgpt-business",
+          "quote": "There are four built-in roles in a ChatGPT Business workspace"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8542216-managing-members-seat-types-and-roles-in-chatgpt-business",
+          "quote": "Members can fully use ChatGPT and create GPTs but have no admin privileges."
+        }
+      ],
+      "note": "Business offers Owner, Admin, Analytics Viewer and Member roles."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/enterprise-privacy/",
+          "quote": "ChatGPT Business successfully completed a SOC 2 Type 2 audit."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/security-and-privacy/",
+          "quote": "Our Bug Bounty Program provides safe harbor for good-faith testing and offers cash rewards based on the severity and impact of reported issues."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://openai.com/business/pricing/",
+          "quote": "24/7 priority support, SLAs, custom legal terms, and access to AI advisors (eligible customers)"
+        },
+        {
+          "url": "https://jazz.security/dlp-explained/dlp-basics/grok-vs-chatgpt-enterprise-vs-claude-enterprise-company-data/",
+          "quote": "Uptime commitments for all three are negotiated in the order form."
+        }
+      ],
+      "note": "Enterprise SLAs are negotiated, with no public Business uptime target."
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "OpenAI documents polling for Workspace Agent runs and separate API Platform webhooks, but I could not verify outbound Business workspace event subscriptions."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could verify connections to external MCP servers but could not confirm an official server exposing ChatGPT Business workspace data to agents."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/workspace-agents/authentication",
+          "quote": "Create an access token and select the Workspace Agents scope."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business",
+          "quote": "Workspace Agent access tokens are scoped to Workspace Agents API operations only."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not verify whether Business audit logs record Workspace Agent API calls or identify the calling token."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business",
+          "quote": "If you started a ChatGPT Business trial, the offer covers up to five Standard seats for one month from the day you started."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business",
+          "quote": "1 paid Standard or Premium seat to start a new ChatGPT Business workspace."
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/business/pricing/",
+          "quote": "Through OpenAI for Nonprofits, nonprofits can now access up to a 75% discount on ChatGPT Business or ChatGPT Enterprise."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://openai.com/business/pricing/",
+          "quote": "We offer monthly plans for Go, Plus and Business and annual plans for Business and Enterprise."
+        }
+      ],
+      "note": "Business offers monthly billing and Enterprise is listed as annual."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/expanding-ai-access-california-government/",
+          "quote": "California is where OpenAI was founded and where we’re headquartered today."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "OpenAI Foundation (US)",
+      "evidence": [
+        {
+          "url": "https://openai.com/our-structure/",
+          "quote": "The OpenAI Foundation continues to control the OpenAI Group."
+        },
+        {
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/complaint-oai-cyber.pdf",
+          "quote": "OpenAI Foundation (the Foundation), headquartered in San Francisco, CA"
+        }
+      ]
+    },
+    "info.data_regions": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "OpenAI confirms temporary US copies and a regional choice for some new Business workspaces but does not list the available primary storage regions for Business."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Customer obtains only a limited right to use the Services, and no ownership rights are transferred to Customer or its End Users under this Agreement."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 21,
+        "currency": "EUR",
+        "plan": "ChatGPT Business (Standard)"
+      },
+      "evidence": [
+        {
+          "url": "https://openai.com/de-DE/business/pricing/",
+          "quote": "21 €/Monat bei jährlicher Abrechnung. 26 €/Monat bei monatlicher Abrechnung."
+        },
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Fees are exclusive of taxes"
+        }
+      ],
+      "note": "The German pricing page lists the annual rate for a Standard seat."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 21,
+        "currency": "EUR",
+        "plan": "ChatGPT Business (Standard)"
+      },
+      "evidence": [
+        {
+          "url": "https://openai.com/de-DE/business/pricing/",
+          "quote": "21 €/Monat bei jährlicher Abrechnung. 26 €/Monat bei monatlicher Abrechnung."
+        },
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Fees are exclusive of taxes"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/11489188-setting-up-single-sign-on-sso-for-chatgpt-business",
+          "quote": "SSO and domain verification are included with ChatGPT Business."
+        }
+      ]
+    }
+  }
+}

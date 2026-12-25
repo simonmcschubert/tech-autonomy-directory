@@ -1,0 +1,457 @@
+{
+  "offering": "google-gemini--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:28:14Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity",
+          "quote": "Google Workspace and Cloud Identity offer the Cloud Data Processing Addendum (CDPA) (previously called the Data Processing Amendment or DPA) to address Google's data processor obligations under data protection laws globally."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity",
+          "quote": "In Security and Privacy Additional Terms, under Cloud Data Processing Addendum to Google Workspace or Cloud Identity Agreement, click Review and Accept. ... Click I Accept."
+        },
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "quote": "Cloud Data Processing Addendum ... Google is a processor and Customer is a controller or processor, as applicable, of Customer Personal Data."
+        }
+      ],
+      "note": "The CDPA (GDPR Art. 28 DPA) is published and can be accepted self-service in the Admin console under Legal & compliance."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/subprocessors",
+          "quote": "The table shows what activity each entity performs and indicates if an entity is only relevant to a specific Service or Region."
+        },
+        {
+          "url": "https://cloud.google.com/terms/subprocessors",
+          "quote": "Entity name Relevant Google Cloud Platform Service(s) Applicable Cloud Region(s) Activity Country where processing is performed Registered address Country of registration Company number Ultimate parent company"
+        }
+      ],
+      "note": "Public subprocessor list names each entity with its activity (purpose) and country/region where processing is performed."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "Your location options are the United States, European Union (labeled Europe in the Google Admin console), or No preference."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "Supported editions for this feature: Frontline Starter, Frontline Standard, and Frontline Plus; Business Standard and Business Plus; Enterprise Standard and Enterprise Plus; Education Standard and Education Plus; Enterprise Essentials Plus."
+        }
+      ],
+      "note": "EU storage can be chosen, but not on every paid plan (e.g. Business Starter and Enterprise Starter/Essentials Starter are not covered by data region policies)."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "(a) Google Ireland Limited, a company incorporated under the laws of Ireland with offices at Gordon House, Barrow Street, Dublin 4, Ireland"
+        }
+      ],
+      "note": "The EEA/Switzerland version of the Google Workspace Agreement names Google Ireland Limited (IE) as the contracting Google entity."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/15706919?hl=en",
+          "quote": "Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission."
+        },
+        {
+          "url": "https://support.google.com/a/answer/15706919?hl=en",
+          "quote": "Your chats and uploaded files in Gemini app won't be reviewed by human reviewers or otherwise used to train generative AI models without your permission."
+        }
+      ],
+      "note": "Official Workspace admin help for Gemini: Workspace customer content is not used to train generative AI models without permission."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "With the Data Export tool, you can export your organization's data to a Google Cloud Storage archive and download it."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "These steps initiate a full export of your organization's data and are available in all Google Workspace editions."
+        }
+      ],
+      "note": "Super admins can self-service export the whole organization's data (Gmail mbox, Drive files, etc.) via the Admin console Data Export tool; users can use Google Takeout."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "These steps initiate a full export of your organization's data and are available in all Google Workspace editions."
+        }
+      ],
+      "note": "The full data export is documented as available in all Google Workspace editions, including Business Starter."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "quote": "Google will comply with this Instruction as soon as reasonably practicable and within a maximum period of 180 days, unless European Law requires storage, where European Data Protection Law applies, or applicable law requires storage, where any other Applicable Privacy Law applies."
+        }
+      ],
+      "note": "CDPA section 6 (Data Deletion): after the Term ends, deletion is complied with within a maximum of 180 days (30-day recovery period first)."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "reverse engineer, decompile, translate, disassemble or otherwise attempt to extract any of the source code of the Services (except to the extent such restriction is expressly prohibited by applicable law)"
+        },
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "Google retains all Intellectual Property Rights in the Services"
+        }
+      ],
+      "note": "Google Workspace is a proprietary cloud service; no source code is published under an OSI-approved licence."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "Business Starter, Business Standard, and Business Plus plans can be purchased for a maximum of 300 users. There is no minimum or maximum user limit for Enterprise plans."
+        }
+      ],
+      "note": "Only vendor-cloud subscription plans are published; no self-hosted or customer-hosted edition of Google Workspace exists."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus Single Sign On (SSO) using a 3rd-party IdP ✔* ✔* ✔*"
+        },
+        {
+          "url": "https://support.google.com/a/answer/60224?hl=en",
+          "quote": "Workspace supports both SAML and OIDC SSO protocols."
+        }
+      ],
+      "note": "SAML/OIDC SSO with a third-party IdP is listed for Business Starter (the cheapest paid plan); footnote only requires verifying your domain."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/175197?hl=en",
+          "quote": "You can make 2SV optional or required for your users."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus 2-Step Verification ✔* ✔* ✔*"
+        }
+      ],
+      "note": "Admins can enforce 2-Step Verification as required for users on all Business plans."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/4580120?hl=en",
+          "quote": "As your organization's administrator, you can run searches and take action on User log events."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus Audit and investigation tool Log event reporting ( See specific log events ) ✔* ✔* ✔*"
+        }
+      ],
+      "note": "Admin console audit/investigation log reporting (login, admin, Drive, OAuth, SAML log events) is available on all Business plans."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/appsstatus/",
+          "quote": "This page provides status information on the services that are part of Google Workspace."
+        },
+        {
+          "url": "https://www.google.com/appsstatus/",
+          "quote": "View incident history Available Service information Service disruption Service outage"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/drive/answer/1716222?hl=en",
+          "quote": "To restore a file: Right-click the file. Click Restore. Tip: Files remain in Trash for 30 days, then they're deleted forever."
+        }
+      ],
+      "note": "Users can self-service restore trashed Drive files for 30 days; admins have an additional recovery window after Trash is emptied."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "quote": "Google will notify Customer promptly and without undue delay after becoming aware of a Data Incident, and promptly take reasonable steps to minimize harm and secure Customer Data."
+        }
+      ],
+      "note": "CDPA section 7.2.1 commits to incident notification promptly and without undue delay."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/guides",
+          "quote": "The Gmail API is a RESTful API that lets you access Gmail mailboxes and send mail."
+        }
+      ],
+      "note": "Documented public REST APIs exist for Gmail, Drive, Calendar, Chat, Admin SDK etc. with read and write access on standard paid plans."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing?hl=en&gl=de",
+          "quote": "For all users €6.80 • Price is per user/month and does not include tax €3.40 €6.80 ** / user per month"
+        },
+        {
+          "url": "https://workspace.google.com/pricing?hl=en&gl=de",
+          "quote": "Enterprise Let's talk Contact sales All features mentioned, and: 5 TB or upgrade for more*"
+        }
+      ],
+      "note": "Business Starter/Standard/Plus prices are public, but Enterprise plans require contacting sales (no public price)."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+          "quote": "\"street1\": \"1600 AMPHITHEATRE PARKWAY\", \"city\": \"MOUNTAIN VIEW\", \"stateOrCountry\": \"CA\", \"zipCode\": \"94043\""
+        },
+        {
+          "url": "https://abc.xyz",
+          "quote": "Google will become a wholly-owned subsidiary of Alphabet."
+        }
+      ],
+      "note": "Vendor Google LLC and its ultimate parent Alphabet Inc. are headquartered in Mountain View, California, USA."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/guides",
+          "quote": "The Gmail API is a RESTful API that lets you access Gmail mailboxes and send mail. For most web applications, the Gmail API is the best choice for authorized access to a user's Gmail data and is suitable for various applications, such as: Read-only mail extraction, indexing"
+        }
+      ],
+      "note": "Workspace API reference (Gmail, Drive, Calendar, Contacts, Admin SDK Reports) documents read access to all core objects."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/users/create-edit-and-delete-custom-admin-roles",
+          "quote": "If the pre-built administrator roles don't grant the privileges that you want to assign to a user, create a custom role that does. Each custom role can include one or more administrator privileges for specific management tasks in your Google Admin console."
+        }
+      ],
+      "note": "Configurable custom admin roles (plus per-app sharing/permission controls in Drive, Calendar, Chat) restrict what users can see and do."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/security/compliance/iso-27001",
+          "quote": "Google Cloud, Google Workspace, and Apigee ISO/IEC 27001 certificates may be requested using the Compliance Reports Manager."
+        },
+        {
+          "url": "https://cloud.google.com/security/compliance/soc-2",
+          "quote": "The core Google Cloud and Google Workspace SOC 2 Type II reports are issued quarterly and can be downloaded via the Compliance Reports Manager."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/.well-known/security.txt",
+          "quote": "Contact: https://g.co/vulnz Contact: mailto:security@google.com Encryption: https://services.google.com/corporate/publickey.txt Acknowledgments: https://bughunters.google.com/ Policy: https://g.co/vrp"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/sla/",
+          "quote": "the Monthly Uptime Percentage will be at least 99.9% in any calendar month (the \"Google Workspace SLA\")"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus ... 99.9% uptime guarantee ✔ ✔ ✔"
+        }
+      ],
+      "note": "Published 99.9% monthly uptime SLA applies to all paid Business plans (and Enterprise)."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/drive/api/guides/push",
+          "quote": "Set up your receiving URL or \"webhook\" callback receiver. This is an HTTPS server that handles the API notification messages that are triggered when a resource changes."
+        },
+        {
+          "url": "https://developers.google.com/workspace/drive/api/guides/push",
+          "quote": "Whenever a channel's resource changes, the Google Drive API sends a notification message as a POST request to that URL."
+        }
+      ],
+      "note": "Drive/Gmail push notifications (webhook callbacks or Cloud Pub/Sub) and the Workspace Events API cover core objects."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "quote": "This guide covers setup for generally available Google Workspace MCP servers."
+        },
+        {
+          "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "quote": "Each Google Workspace product has its own dedicated MCP server."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/scopes",
+          "quote": "https://www.googleapis.com/auth/drive.file See, edit, create, and delete only the specific Google Drive files you use with this app"
+        }
+      ],
+      "note": "OAuth 2.0 authorization scopes (e.g. drive.file, calendar.readonly) grant least-privilege API access."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events",
+          "quote": "API method Name of the API method that was called using the OAuth token API name Name of the API that was called using the OAuth token Application ID OAuth client ID of the application for which access was authorized or revoked"
+        }
+      ],
+      "note": "OAuth log events in the audit log record the API method called via OAuth token and identify the application (OAuth client ID)."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing?hl=en&gl=de",
+          "quote": "Try now No cost for 14 days"
+        }
+      ],
+      "note": "Google Workspace offers only a time-limited 14-day trial, no free plan for a team of 3+ (free tiers exist only for nonprofits/education, not a general free option)."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/nonprofits/answer/18865828?hl=en",
+          "quote": "Eligible organizations can activate the core Google Workspace for Nonprofits edition at $0 cost for up to 2,000 user accounts."
+        },
+        {
+          "url": "https://support.google.com/nonprofits/answer/18865828?hl=en",
+          "quote": "Google provides discounted upgrades to Business and Enterprise editions at 70% to 75% off standard commercial rates."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "Flexible Plan You're billed monthly for each user account. You can add or remove user accounts at any time. You pay only for the accounts that you have during a month. You cancel your subscription at any time without penalty."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+          "quote": "\"name\": \"Alphabet Inc.\" ... \"street1\": \"1600 AMPHITHEATRE PARKWAY\", \"city\": \"MOUNTAIN VIEW\", \"stateOrCountry\": \"CA\", \"zipCode\": \"94043\""
+        },
+        {
+          "url": "https://abc.xyz",
+          "quote": "Google will become a wholly-owned subsidiary of Alphabet."
+        }
+      ],
+      "note": "Vendor Google LLC and parent Alphabet Inc. are headquartered in Mountain View, California, United States."
+    },
+    "info.ultimate_parent": {
+      "value": "Alphabet (US)",
+      "evidence": [
+        {
+          "url": "https://abc.xyz",
+          "quote": "Google will become a wholly-owned subsidiary of Alphabet."
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+          "quote": "\"name\": \"Alphabet Inc.\" ... \"city\": \"MOUNTAIN VIEW\", \"stateOrCountry\": \"CA\", \"zipCode\": \"94043\""
+        }
+      ],
+      "note": "Alphabet Inc., headquartered in Mountain View, CA, USA, is the ultimate parent of Google LLC."
+    },
+    "info.data_regions": {
+      "value": ["EU", "US"],
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "Your location options are the United States, European Union (labeled Europe in the Google Admin console), or No preference."
+        }
+      ],
+      "note": "Selectable data-at-rest regions are the EU (\"Europe\") and the US; \"No preference\" leaves data globally distributed. Available only on the editions listed for data regions."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "reverse engineer, decompile, translate, disassemble or otherwise attempt to extract any of the source code of the Services (except to the extent such restriction is expressly prohibited by applicable law)"
+        }
+      ],
+      "note": "Google Workspace is a proprietary SaaS; the terms reserve all IP in the Services to Google and prohibit extracting source code."
+    },
+    "info.cheapest_paid_price": {
+      "value": { "amount": 6.80, "currency": "EUR", "plan": "Business Starter" },
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing?hl=en&gl=de",
+          "quote": "Annual ( Save 16% with 1 year commitment) Starter ... For all users €6.80 • Price is per user/month and does not include tax €6.80 ** / user per month"
+        }
+      ],
+      "note": "Germany pricing page, annual (1-year commitment) billing, excl. VAT: Business Starter €6.80 per user/month (after intro promo)."
+    },
+    "info.sso_plan_price": {
+      "value": { "amount": 6.80, "currency": "EUR", "plan": "Business Starter" },
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus Single Sign On (SSO) using a 3rd-party IdP ✔* ✔* ✔*"
+        },
+        {
+          "url": "https://workspace.google.com/pricing?hl=en&gl=de",
+          "quote": "For all users €6.80 • Price is per user/month and does not include tax"
+        }
+      ],
+      "note": "SAML/OIDC SSO with a 3rd-party IdP is included already on Business Starter, the cheapest paid plan, at €6.80/user/month billed annually excl. VAT."
+    }
+  }
+}
