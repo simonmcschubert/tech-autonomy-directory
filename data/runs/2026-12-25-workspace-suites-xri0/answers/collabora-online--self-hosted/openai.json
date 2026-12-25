@@ -1,0 +1,249 @@
+{
+  "offering": "collabora-online--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:14:04Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/blog/wopi-is-open-your-office-stack-should-be-too/",
+          "quote": "3. No Telemetry Collabora Online does not require telemetry, analytics callbacks, or external service connectivity."
+        }
+      ],
+      "note": "The server checks for product version updates by default, which is separate from collecting usage data."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/security/",
+          "quote": "No persistent document storage on Collabora Online servers"
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/faq.html",
+          "quote": "We save back to the core Microsoft file formats, as well as OpenDocument equivalents."
+        }
+      ],
+      "note": "The core data are the documents themselves, which the operator already holds in the connected storage system."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/CollaboraOnline/online.mirror",
+          "quote": "Open Source – primarily under the MPLv2 license."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/security/",
+          "quote": "Authentication is handled through the WOPI protocol integration."
+        }
+      ],
+      "note": "The host handles sign-in and I could not verify SAML or OIDC availability on the base licence."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "authentication etc. is the responsibility of the those who integrate Collabora Online"
+        }
+      ],
+      "note": "Whether all users must use a second factor depends on the integrating application."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in",
+          "quote": "log when an admin logged into the console"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in",
+          "quote": "log when admin does some action for example killing a process"
+        }
+      ],
+      "note": "The server records admin logins and selected actions, with no documented comprehensive history of user edits."
+    },
+    "res.restore": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/postmessage_api.html",
+          "quote": "It means that host can go ahead with restoring the document to an earlier revision."
+        }
+      ],
+      "note": "The storage host restores revisions and determines retention and backup options."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/collabora-online-26-04-release-notes/",
+          "quote": "Collabora Online 26.04.6.4 Released 11 December 2026"
+        },
+        {
+          "url": "https://github.com/CollaboraOnline/online/security/advisories/GHSA-m33r-gr95-hh9m",
+          "quote": "Users should upgrade to Collabora Online 24.04.19.3, 25.04.13.3 or 26.04.3.3, or a later version on the same line."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html",
+          "quote": "extract the structure of a Writer or an Impress document, and transform it."
+        }
+      ],
+      "note": "The HTTP endpoints work on selected structures in uploaded files."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/subscriptions/",
+          "quote": "Home, testing & Start Ups € FREE On premise"
+        },
+        {
+          "url": "https://www.collaboraoffice.com/subscriptions/",
+          "quote": "Collabora Office for Enterprise Personalised Volume Discounts On premise 100+ users"
+        }
+      ],
+      "note": "The on-premise Business rate is published and Enterprise uses individual quotes."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html",
+          "quote": "Currently Collabora Online supports those features only in:"
+        }
+      ],
+      "note": "The structure API covers selected Writer and Impress data and does not list Calc workbooks."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/security/",
+          "quote": "Granular document permissions through WOPI integration"
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html",
+          "quote": "A boolean flag, indicating whether the user has permission to edit and/or over-write the file."
+        }
+      ],
+      "note": "The WOPI host supplies per-user document permissions for the editor to enforce."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/CollaboraOnline/online/security/policy",
+          "quote": "Share the details of the vulnerability privately with our security team by emailing officesecurity@lists.freedesktop.org"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/installation/Configuration.html",
+          "quote": "It is simple to subscribe to receive client notifications, query the open documents and change server settings."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/wsd/protocol.txt",
+          "quote": "getting notified when a new document is opened or closed."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/postmessage_api.html",
+          "quote": "Notification to update the modified status of the document."
+        }
+      ],
+      "note": "Admin WebSocket subscriptions cover document sessions and the embedded editor sends change notifications to its host."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found no release or documentation confirming a vendor-maintained MCP server."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "generates a token for a given file and user"
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "UserCanWrite – It has to be set to true if the file is opened for editing."
+        }
+      ],
+      "note": "The WOPI host issues file-specific user tokens and controls write access."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/wsd/Admin.cpp",
+          "quote": "Shutdown requested by admin with source IPAddress"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/wsd/Admin.cpp",
+          "quote": "Metrics endpoint has been accessed by source IPAddress"
+        }
+      ],
+      "note": "Selected admin API requests are logged with a source IP address without identifying the app or token."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "we offer Collabora Online Development Edition (CODE) entirely for free."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/code/",
+          "quote": "It is perfect for testing, home use or small teams, but not recommended for production environments."
+        }
+      ],
+      "note": "CODE is a rolling development edition for small teams."
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/privacy-notice/",
+          "quote": "The headquarter of Collabora Productivity is in the Platinum Building St. John’s Innovation Park, Cambridge, United Kingdom."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/08644931/filing-history/MzU0Nzc4NjQwN2FkaXF6a2N4/document#page=12",
+          "quote": "As at 31 December 2025 and the date of approval of these financial statements, there is no controlling party of the Company."
+        }
+      ],
+      "note": "The accounts classify Collabora Productivity as an associate of Collabora Limited with no controlling party."
+    },
+    "info.licence": {
+      "value": "MPL-2.0",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/COPYING",
+          "quote": "This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0."
+        }
+      ]
+    }
+  }
+}

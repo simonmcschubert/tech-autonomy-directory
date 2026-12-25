@@ -1,0 +1,773 @@
+offering: collabora-online--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-workspace-suites-xri0
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/blog/wopi-is-open-your-office-stack-should-be-too/
+        quote: >-
+          3. No Telemetry Collabora Online does not require telemetry, analytics callbacks, or external service
+          connectivity.
+        found_via: plain
+        page_sha256: 21d24f217f4962318a4ba6661235e03a433b3a072d01a812baade92cad43992f
+        vendor: openai
+      - url: https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in
+        quote: >-
+          <userstats desc="Enable user stats. i.e: logs the details of a file and user" type="bool"
+          default="false">false</userstats>
+        found_via: rendered
+        page_sha256: f115aeb1d76f2c17bfe29ba39dd3c6d8a8517c98db8f25d57a33de73f28717ba
+        vendor: mistral
+      - url: https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in
+        quote: >-
+          <docstats type="bool" desc="Enable to see document handling information in logs."
+          default="false">false</docstats>
+        found_via: rendered
+        page_sha256: f115aeb1d76f2c17bfe29ba39dd3c6d8a8517c98db8f25d57a33de73f28717ba
+        vendor: mistral
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/personal_data_flow.html
+        quote: via the anonymize feature, and the user interface is transient (no storage).
+        found_via: plain
+        page_sha256: 05488da3f88a9c4193146c5563da81a5cb4e572a76968672d3a0e16ce9b95617
+        vendor: mistral
+      - url: https://www.collaboraonline.com/security/
+        quote: Unlike other cloud-based solutions, Collabora Office prevents your documents from leaving your infrastructure.
+        found_via: plain
+        page_sha256: 2c78b33afb3b4a35180e0f03f679e3614f54b8beb0d6c752e7e2f9dfbe64f288
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/faqs/
+        quote: >-
+          We save back to the core Microsoft file formats, as well as OpenDocument equivalents. We provide PDF download
+          as well.
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: claude
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/faq.html
+        quote: Collabora Online regularly saves documents to your existing storage.
+        found_via: plain
+        page_sha256: a33c93d497cac96b026a01eaf377b1aff4f123e980a2ed595b5ba3f8190f46a2
+        vendor: claude
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html
+        quote: Collabora Online allows you to convert between various file formats easily.
+        found_via: plain
+        page_sha256: c2e6146c2178b1212254c469393a9adc23feae8fa39f18652ccde926c54ee095
+        vendor: claude
+      - url: https://www.collaboraoffice.com/security/
+        quote: No persistent document storage on Collabora Online servers
+        found_via: plain
+        page_sha256: 2c78b33afb3b4a35180e0f03f679e3614f54b8beb0d6c752e7e2f9dfbe64f288
+        vendor: openai
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/faq.html
+        quote: We save back to the core Microsoft file formats, as well as OpenDocument equivalents.
+        found_via: plain
+        page_sha256: a33c93d497cac96b026a01eaf377b1aff4f123e980a2ed595b5ba3f8190f46a2
+        vendor: openai
+      - url: https://www.collaboraonline.com/faqs/
+        quote: >-
+          We save back to the core Microsoft file formats, as well as OpenDocument equivalents. We provide PDF download
+          as well.
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: mistral
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html
+        quote: 'API: HTTP POST to /cool/convert-to/<format>'
+        found_via: plain
+        page_sha256: c2e6146c2178b1212254c469393a9adc23feae8fa39f18652ccde926c54ee095
+        vendor: mistral
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/faq.html
+        quote: Collabora keeps your document data on the server, and can send only tiled images to the client.
+        found_via: plain
+        page_sha256: a33c93d497cac96b026a01eaf377b1aff4f123e980a2ed595b5ba3f8190f46a2
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/faqs/
+        quote: All of the code in Collabora Online is Open Source
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: claude
+      - url: https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/COPYING
+        quote: This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+        found_via: plain
+        page_sha256: cd9f8d7655a5faa01770a9c901f7afedb0733ccae8a79dadc9750097f353523a
+        vendor: claude
+      - url: https://github.com/CollaboraOnline/online.mirror
+        quote: Open Source – primarily under the MPLv2 license.
+        found_via: plain
+        page_sha256: a47fa73698955d863fd28fc10d2d23f5d86332fb115dde0c5f1e7aeafe8044e6
+        vendor: openai
+      - url: https://www.collaboraonline.com/terms/collabora-online-mplv2/
+        quote: >-
+          Collabora Online MPLv2 Source Code Form is licensed primarily pursuant to the Mozilla Public License v2.0
+          licence
+        found_via: plain
+        page_sha256: 6723d42f8bc50bc266dbf7ebebefdf0747429f1aa5cc0446161fbf50fed0ede0
+        vendor: mistral
+      - url: https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/COPYING
+        quote: This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+        found_via: plain
+        page_sha256: cd9f8d7655a5faa01770a9c901f7afedb0733ccae8a79dadc9750097f353523a
+        vendor: mistral
+      - url: https://www.collaboraonline.com/faqs/
+        quote: As such, our code is mostly licensed under the MPLv2.
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'yes'
+        supported: true
+  sec.mfa_enforcement:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'no'
+        supported: true
+  sec.audit_log:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'yes'
+        supported: true
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/collabora-online-26-04-release-notes/
+        quote: Collabora Online 26.04.6.4 Released 11 December 2026
+        found_via: plain
+        page_sha256: 79229b0233de2f3588c4a8aa72d5ea839227c64d47d0f0f81cc5bba5fdd54415
+        vendor: claude
+      - url: https://github.com/CollaboraOnline/online/security/advisories
+        quote: CVE-2026-130163 Reflected cross-site scripting in the admin console
+        found_via: plain
+        page_sha256: a7d7cea911688e589b8be755aaa796bf8014390fc839b679c577c90f6450c8d4
+        vendor: claude
+      - url: https://github.com/CollaboraOnline/online/security/advisories/GHSA-m33r-gr95-hh9m
+        quote: >-
+          Users should upgrade to Collabora Online 24.04.19.3, 25.04.13.3 or 26.04.3.3, or a later version on the same
+          line.
+        found_via: plain
+        page_sha256: b79abcac4a4238fa3613d4a5c7aab377741321bf807c0a6191e3ee852c29b73d
+        vendor: openai
+      - url: https://www.collaboraonline.com/faqs/
+        quote: We release a minor upgrade roughly every month. We have major releases every six months or so.
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: mistral
+      - url: https://github.com/CollaboraOnline/online/blob/main/SECURITY.md
+        quote: Currently the following Collabora Online versions are supported with security updates.
+        found_via: plain
+        page_sha256: decd3ef5815f69da0e69f5ffd31eef9e1b0584c74ee10ad54603a6c1ad94b6e8
+        vendor: mistral
+      - url: https://www.collaboraonline.com/release-notes/
+        quote: Collabora Online 26.04
+        found_via: plain
+        page_sha256: d7c14bed33075cdad94cb05e46fc12a9d1ffabdb8e872ecb7cd0de3bed63686c
+        vendor: mistral
+      - url: https://github.com/CollaboraOnline/online/releases
+        quote: Releases · CollaboraOnline/online · GitHub
+        found_via: plain
+        page_sha256: 569f7c0365e2bf9d8d074090dd0eac862485c32aa4af18e5bfdf313d9d12f65e
+        vendor: mistral
+  ai.public_api:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html
+        quote: all you need to do is to HTTP POST the content of the file to the specific endpoint
+        found_via: plain
+        page_sha256: c2e6146c2178b1212254c469393a9adc23feae8fa39f18652ccde926c54ee095
+        vendor: claude
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html
+        quote: Collabora Online allows you to extract the structure of a Writer or an Impress document, and transform it.
+        found_via: plain
+        page_sha256: 2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3
+        vendor: claude
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html
+        quote: Currently Collabora Online supports those features only in
+        found_via: plain
+        page_sha256: 2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3
+        vendor: claude
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html
+        quote: extract the structure of a Writer or an Impress document, and transform it.
+        found_via: plain
+        page_sha256: 2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3
+        vendor: openai
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/subscriptions/
+        quote: Per User Per Month On premise Up to 99 users Long Term Support
+        found_via: plain
+        page_sha256: ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81
+        vendor: claude
+      - url: https://www.collaboraoffice.com/subscriptions/
+        quote: for Enterprise Personalised Volume Discounts On premise 100+ users
+        found_via: plain
+        page_sha256: ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81
+        vendor: claude
+      - url: https://www.collaboraoffice.com/subscriptions/
+        quote: Home, testing & Start Ups € FREE On premise
+        found_via: rendered
+        page_sha256: d9fa27a21eda470b441f247a9a499d1dd00e7a87d858741b4b73fb5900e630d1
+        vendor: openai
+      - url: https://www.collaboraoffice.com/subscriptions/
+        quote: Collabora Office for Enterprise Personalised Volume Discounts On premise 100+ users
+        found_via: plain
+        page_sha256: ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81
+        vendor: openai
+      - url: https://www.collaboraonline.com/subscriptions/
+        quote: Per User Per Month
+        found_via: plain
+        page_sha256: ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81
+        vendor: mistral
+      - url: https://www.collaboraonline.com/subscriptions/
+        quote: Up to 99 users
+        found_via: plain
+        page_sha256: ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81
+        vendor: mistral
+      - url: https://www.collaboraonline.com/subscriptions/
+        quote: Personalised Volume Discounts
+        found_via: plain
+        page_sha256: ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81
+        vendor: mistral
+      - url: https://www.collaboraonline.com/subscriptions/
+        quote: For testing and home use
+        found_via: plain
+        page_sha256: ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html
+        quote: The structure is extracted as a JSON document for easy parsing with JavaScript and other languages.
+        found_via: plain
+        page_sha256: 2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3
+        vendor: claude
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html
+        quote: Currently Collabora Online supports those features only in
+        found_via: plain
+        page_sha256: 2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3
+        vendor: claude
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html
+        quote: 'Currently Collabora Online supports those features only in:'
+        found_via: plain
+        page_sha256: 2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3
+        vendor: openai
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/security/
+        quote: Granular document permissions through WOPI integration
+        found_via: plain
+        page_sha256: 2c78b33afb3b4a35180e0f03f679e3614f54b8beb0d6c752e7e2f9dfbe64f288
+        vendor: openai
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html
+        quote: A boolean flag, indicating whether the user has permission to edit and/or over-write the file.
+        found_via: plain
+        page_sha256: 8b18a8c30639dbd105c5c60c0fe5c4a39238a8c9fa8e05f7c25b673b2e1151ad
+        vendor: openai
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html
+        quote: When false, PutFile will fail, and the user interface will be in a read-only mode.
+        found_via: plain
+        page_sha256: 8b18a8c30639dbd105c5c60c0fe5c4a39238a8c9fa8e05f7c25b673b2e1151ad
+        vendor: mistral
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html
+        quote: >-
+          The flag is per file and per access token, so a host can lock the marking for some users while allowing it for
+          others.
+        found_via: plain
+        page_sha256: 8b18a8c30639dbd105c5c60c0fe5c4a39238a8c9fa8e05f7c25b673b2e1151ad
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/CollaboraOnline/online/security
+        quote: Share the details of the vulnerability privately with our security team by emailing
+        found_via: plain
+        page_sha256: a693bb8df37f4fb7d986848fd2f5dc270f18d423db982fdd18f50f343b94bf54
+        vendor: claude
+      - url: https://github.com/CollaboraOnline/online/security/policy
+        quote: >-
+          Share the details of the vulnerability privately with our security team by emailing
+          officesecurity@lists.freedesktop.org
+        found_via: plain
+        page_sha256: a51e512a9e4b82a8fb3768eedca04cdc43a53218c91bbcc72cdb7ec2f8eb9497
+        vendor: openai
+      - url: https://github.com/CollaboraOnline/online/blob/main/SECURITY.md
+        quote: >-
+          Share the details of the vulnerability privately with our security team by emailing
+          officesecurity@lists.freedesktop.org.
+        found_via: plain
+        page_sha256: decd3ef5815f69da0e69f5ffd31eef9e1b0584c74ee10ad54603a6c1ad94b6e8
+        vendor: mistral
+      - url: https://www.collaboraonline.com/security/
+        quote: >-
+          We participate in LibreOffice’s security process, however customers can also file security concerns through
+          Collabora’s normal support channels.
+        found_via: plain
+        page_sha256: 2c78b33afb3b4a35180e0f03f679e3614f54b8beb0d6c752e7e2f9dfbe64f288
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+  ai.official_mcp_server:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'no'
+        supported: true
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html
+        quote: generates a token for a given file and user
+        found_via: plain
+        page_sha256: 3ededb4eb127959a3e3208e5fc563284248848a8c6ff800a2fea3ed5217d081f
+        vendor: openai
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html
+        quote: UserCanWrite – It has to be set to true if the file is opened for editing.
+        found_via: plain
+        page_sha256: 3ededb4eb127959a3e3208e5fc563284248848a8c6ff800a2fea3ed5217d081f
+        vendor: openai
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html
+        quote: >-
+          To be able to access files securely, your application has to pass an authentication token to Collabora Online
+          access_token.
+        found_via: plain
+        page_sha256: 3ededb4eb127959a3e3208e5fc563284248848a8c6ff800a2fea3ed5217d081f
+        vendor: mistral
+      - url: https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html
+        quote: >-
+          The flag is per file and per access token, so a host can lock the marking for some users while allowing it for
+          others.
+        found_via: plain
+        page_sha256: 8b18a8c30639dbd105c5c60c0fe5c4a39238a8c9fa8e05f7c25b673b2e1151ad
+        vendor: mistral
+  ai.api_actions_audited:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.collaboraoffice.com/faqs/
+        quote: we offer Collabora Online Development Edition (CODE) entirely for free
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: claude
+      - url: https://www.collaboraoffice.com/code/
+        quote: It is perfect for testing, home use or small teams, but not recommended for production environments.
+        found_via: plain
+        page_sha256: 418522c24bb03787e11042ae4da79a656fc14b4d25be096885c3928d771b5594
+        vendor: claude
+      - url: https://www.collaboraoffice.com/faqs/
+        quote: we offer Collabora Online Development Edition (CODE) entirely for free.
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: openai
+      - url: https://www.collaboraonline.com/code/
+        quote: It is perfect for testing, home use or small teams, but not recommended for production environments.
+        found_via: plain
+        page_sha256: 418522c24bb03787e11042ae4da79a656fc14b4d25be096885c3928d771b5594
+        vendor: mistral
+      - url: https://www.collaboraonline.com/code/
+        quote: Supports collaboration within small teams or individual users
+        found_via: plain
+        page_sha256: 418522c24bb03787e11042ae4da79a656fc14b4d25be096885c3928d771b5594
+        vendor: mistral
+      - url: https://www.collaboraonline.com/faqs/
+        quote: we offer Collabora Online Development Edition (CODE) entirely for free
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: GB
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: GB
+        supported: true
+      openai:
+        value: GB
+        supported: true
+      mistral:
+        value: GB
+        supported: true
+    evidence:
+      - url: https://find-and-update.company-information.service.gov.uk/company/08644931
+        quote: St John's Innovation Centre, Cowley Road, Cambridge, Cambridgeshire, United Kingdom, CB4 0WS
+        found_via: plain
+        page_sha256: bcf8871d468da7187d2b8208ce3fd9d86a4e08d966551d3bb19966ff41f8063c
+        vendor: claude
+      - url: https://www.collaboraoffice.com/privacy-notice/
+        quote: >-
+          The headquarter of Collabora Productivity is in the Platinum Building St. John’s Innovation Park, Cambridge,
+          United Kingdom.
+        found_via: plain
+        page_sha256: 5222260e9e95f6cf8b1b51f5e37c29c1707b317b69eb7ee600244fa87dea6562
+        vendor: openai
+  info.ultimate_parent:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: false
+      mistral:
+        value: Philippe Kalaf Holdings (CA)
+        supported: true
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: MPL-2.0
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: MPL-2.0
+        supported: true
+      openai:
+        value: MPL-2.0
+        supported: true
+      mistral:
+        value: MPL-2.0
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/COPYING
+        quote: This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+        found_via: plain
+        page_sha256: cd9f8d7655a5faa01770a9c901f7afedb0733ccae8a79dadc9750097f353523a
+        vendor: claude
+      - url: https://www.collaboraoffice.com/faqs/
+        quote: our code is mostly licensed under the MPLv2
+        found_via: plain
+        page_sha256: f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa
+        vendor: claude
+      - url: https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/COPYING
+        quote: This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+        found_via: plain
+        page_sha256: cd9f8d7655a5faa01770a9c901f7afedb0733ccae8a79dadc9750097f353523a
+        vendor: openai
+      - url: https://www.collaboraonline.com/terms/collabora-online-mplv2/
+        quote: >-
+          Collabora Online MPLv2 Source Code Form is licensed primarily pursuant to the Mozilla Public License v2.0
+          licence
+        found_via: plain
+        page_sha256: 6723d42f8bc50bc266dbf7ebebefdf0747429f1aa5cc0446161fbf50fed0ede0
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

@@ -1,0 +1,314 @@
+{
+  "offering": "nextcloud--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:24:55Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html",
+          "quote": "updates.nextcloud.com to check for available Nextcloud server updates submitted data: server version, subscription key, install time, instance id, instance size"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/config/config.sample.php",
+          "quote": "Defaults to ``true`` */ 'updatechecker' => true,"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/lib/private/Updater/VersionCheck.php",
+          "quote": "$nbUsers = $this->userManager->countSeenUsers(); foreach ($categoryBoundaries as $categoryId => $boundary)"
+        },
+        {
+          "url": "https://github.com/nextcloud/survey_client",
+          "quote": "You always have full control over the content sent to Nextcloud and can disable it again at any time."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/config_sample_php_parameters.html",
+          "quote": "Check if Nextcloud is up-to-date and shows a notification if a new version is available."
+        }
+      ],
+      "note": "The separate usage survey is optional, but the default update checker sends an instance size category based on the number of users and can be disabled."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "Alternatively, copy your entire Nextcloud installation directory (including the data directory)."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "To backup MySQL: mysqldump --single-transaction -h [server] -u [username] -p[password] [db_name]"
+        }
+      ],
+      "note": "An operator can export the whole installation as files and a database dump, including application data stored in the database."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/faq/",
+          "quote": "Nextcloud and Nextcloud Enterprise are licensed under the GNU AGPLv3, one of the most widely used Open Source license."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/user_saml",
+          "quote": "Using the SSO & SAML app of your Nextcloud you can make it easily possible to integrate your existing Single-Sign-On solution with Nextcloud."
+        },
+        {
+          "url": "https://apps.nextcloud.com/apps/user_saml/releases?platform=35",
+          "quote": "Licenses GNU Affero General Public License v3.0 or later"
+        },
+        {
+          "url": "https://nextcloud.com/pricing/",
+          "quote": "Powerful enterprise features like SAML authentication, Windows Network Drive support, password policies, audit-ready logging, workflow handling and more. Included Included Included"
+        }
+      ],
+      "note": "The SAML app is publicly available, and the Basic subscription also includes SAML."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html",
+          "quote": "Admins may, however, enforce the use of 2FA. Enforcement is possible system-wide (all users) or for selected groups only."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "By enabling the admin_audit app, additional information about various events can be logged."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/apps/admin_audit/appinfo/info.xml",
+          "quote": "Provides logging abilities for Nextcloud such as logging file accesses or otherwise sensitive actions."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/apps/admin_audit/lib/Listener/UserManagementEventListener.php",
+          "quote": "private function userCreated(UserCreatedEvent $event): void { $this->log( 'User created: \"%s\"',"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/apps/admin_audit/lib/Listener/AuthEventListener.php",
+          "quote": "Login successful: \"%s\""
+        }
+      ],
+      "note": "The operator must enable and configure the bundled admin_audit app."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html",
+          "quote": "To restore a Nextcloud installation there are four main things you need to restore: The configuration directory The data directory The database The theme directory"
+        }
+      ],
+      "note": "The operator can restore a self-managed backup, including the database."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/blog/october-updates-for-nextcloud-hub-26-winter-spring-summer/",
+          "quote": "Post date October 16, 2026"
+        },
+        {
+          "url": "https://nextcloud.com/blog/october-updates-for-nextcloud-hub-26-winter-spring-summer/",
+          "quote": "Nextcloud Hub 26 Summer (version 35.0.2)"
+        },
+        {
+          "url": "https://nextcloud.com/blog/october-updates-for-nextcloud-hub-26-winter-spring-summer/",
+          "quote": "Maintenance updates include important bug fixes, stability and security upgrades."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-share-api.html",
+          "quote": "Get all shares from the user. Syntax: /shares Method: GET"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-share-api.html",
+          "quote": "Share a file/folder with a user/group or as public link. Syntax: /shares Method: POST"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
+          "quote": "A file can be uploaded by sending a PUT request to the file"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/fairusepolicy/",
+          "quote": "Nextcloud is open source and you can host it for free on your own server or at a provider."
+        }
+      ],
+      "note": "The self-hosted software licence is free, with optional Enterprise support subscriptions excluded."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
+          "quote": "A file can be downloaded by sending a GET request"
+        },
+        {
+          "url": "https://nextcloud-talk.readthedocs.io/en/stable/chat/",
+          "quote": "Receive chat messages of a conversation"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/groupware/index.html",
+          "quote": "a Calendar and Contacts server (CalDAV/CardDAV) with the respective web interfaces."
+        },
+        {
+          "url": "https://deck.readthedocs.io/en/latest/API/",
+          "quote": "The REST API provides access for authenticated users to their data inside the Deck app."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/instruction_set_for_users.html",
+          "quote": "Retrieves a list of users from the Nextcloud server."
+        },
+        {
+          "url": "https://nextcloud.com/hub/",
+          "quote": "Modern email client with support for external mail servers"
+        }
+      ],
+      "note": "Files and Office documents use WebDAV, groupware uses CalDAV and CardDAV, and Talk and Deck provide APIs, while mail remains on the external mail server."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/groupfolders",
+          "quote": "Permissions to the content of a group folder can be configured on a per-group/team/user basis."
+        },
+        {
+          "url": "https://github.com/nextcloud/groupfolders",
+          "quote": "\"Read\", \"Write\", \"Create\", \"Delete\" or \"Share\" permissions"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/security/",
+          "quote": "If you have discovered a security issue with Nextcloud, please read our responsible disclosure guidelines and contact us at hackerone.com/nextcloud"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "The Webhook Listeners app enables your Nextcloud server to automatically notify external services whenever important events - such as file changes, uploads, or deletions"
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/ai_assistant.html",
+          "quote": "The Context Agent app exposes your Nextcloud as a Model Context Protocol (MCP) server."
+        },
+        {
+          "url": "https://apps.nextcloud.com/apps/context_agent/releases?platform=35",
+          "quote": "feat(mcp_server): Expose mcp tool hints"
+        }
+      ],
+      "note": "The official server is provided through the optional Context Agent app."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/apps/settings/src/components/AuthToken.vue",
+          "quote": "Allow filesystem access"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-api-overview.html",
+          "quote": "Authentication can happen either via username / password (or app token) or with OIDC tokens"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html",
+          "quote": "Nextcloud does not support OAuth scope negotiation."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/apps/settings/src/components/AuthToken.vue",
+          "quote": "this.authTokenStore.setTokenScope(this.token, 'filesystem', state)"
+        }
+      ],
+      "note": "Nextcloud 35 lets users turn off filesystem access per app password, but does not support negotiated OAuth scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/documentation/stable35/admin_manual/configuration_server/logging_configuration.rst",
+          "quote": "\"user\":\"admin\", \"app\":\"admin_audit\", \"method\":\"GET\", \"url\":\"/ocs/v1.php/cloud/users?disabled\", \"message\":\"Login successful: \\\"admin\\\"\", \"userAgent\":\"curl/7.68.0\""
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "affected app (always admin_audit in audit.log)"
+        }
+      ],
+      "note": "The audit entry includes the user, request and user agent, but the app field identifies the audit logger and no token ID is shown."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/all-in-one/",
+          "quote": "For very small installations (<100 users) this is 100% free, though without any service or guarantees."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/contact/",
+          "quote": "Official headquarter Nextcloud GmbH Hauptmannsreute 44A 70192 Stuttgart, Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/blog/armira-growth-teams-up-with-nextcloud-frank-karlitschek-on-what-it-means-for-the-community/",
+          "quote": "The founders keep the majority of the company, while Armira Growth holds a minority share."
+        }
+      ],
+      "note": "The founders retain majority control following Armira Growth’s minority investment."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/package.json",
+          "quote": "\"license\": \"AGPL-3.0-or-later\", \"author\": \"Nextcloud GmbH and Nextcloud contributors\""
+        },
+        {
+          "url": "https://github.com/nextcloud/server",
+          "quote": "All contributions to this repository from June 16, 2016, and onward are considered to be licensed under the AGPLv3 or any later version."
+        }
+      ],
+      "note": "This is the server package’s declared licence, although some individual source files specify AGPL-3.0-only."
+    }
+  }
+}

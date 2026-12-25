@@ -1,0 +1,346 @@
+{
+  "offering": "collabora-online--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:16:19Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in",
+          "quote": "<userstats desc=\"Enable user stats. i.e: logs the details of a file and user\" type=\"bool\" default=\"false\">false</userstats>"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in",
+          "quote": "<docstats type=\"bool\" desc=\"Enable to see document handling information in logs.\" default=\"false\">false</docstats>"
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/personal_data_flow.html",
+          "quote": "via the anonymize feature, and the user interface is transient (no storage)."
+        },
+        {
+          "url": "https://www.collaboraonline.com/security/",
+          "quote": "Unlike other cloud-based solutions, Collabora Office prevents your documents from leaving your infrastructure."
+        }
+      ],
+      "note": "No usage data is sent to the vendor; the only statistics logging (userstats/docstats) writes to local logs and is off by default, and document data never leaves the operator's infrastructure."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraonline.com/faqs/",
+          "quote": "We save back to the core Microsoft file formats, as well as OpenDocument equivalents. We provide PDF download as well."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html",
+          "quote": "API: HTTP POST to /cool/convert-to/<format>"
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/faq.html",
+          "quote": "Collabora keeps your document data on the server, and can send only tiled images to the client."
+        }
+      ],
+      "note": "All documents stay on the operator's own WOPI storage, and export/download in standard formats (OOXML, ODF, PDF) plus the documented /cool/convert-to REST endpoint is self-service."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraonline.com/terms/collabora-online-mplv2/",
+          "quote": "Collabora Online MPLv2 Source Code Form is licensed primarily pursuant to the Mozilla Public License v2.0 licence"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/COPYING",
+          "quote": "This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0."
+        },
+        {
+          "url": "https://www.collaboraonline.com/faqs/",
+          "quote": "As such, our code is mostly licensed under the MPLv2."
+        }
+      ],
+      "note": "Core source code is published under MPL-2.0 (OSI-approved); only branded executable forms carry additional conditions."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "This is done for compatibility reasons if you use OAuth as part of your authentication stack."
+        },
+        {
+          "url": "https://www.collaboraonline.com/faqs/",
+          "quote": "the rest, like the document storage, authentication etc. is the responsibility of the those who integrate Collabora Online into their product."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/partners/univention/",
+          "quote": "thanks to single sign-on, enables the use of all services with just one user account"
+        }
+      ],
+      "note": "Collabora Online delegates authentication to the WOPI host, so SAML/OIDC SSO at the host/IdP works at no extra charge on every self-hosted edition including the free CODE; the server only accepts host-issued access tokens."
+    },
+    "sec.mfa_enforcement": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "Currently this is the only supported way of authentication (access_header has been deprecated)."
+        },
+        {
+          "url": "https://www.collaboraonline.com/faqs/",
+          "quote": "the rest, like the document storage, authentication etc. is the responsibility of the those who integrate Collabora Online into their product."
+        }
+      ],
+      "note": "The product has no user accounts and no 2FA/MFA of its own; MFA can only be enforced by the external WOPI host/IdP, not by a Collabora Online admin."
+    },
+    "sec.audit_log": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/installation/Configuration.html",
+          "quote": "You can do live monitoring of all the user sessions running on Collabora Online instance."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in",
+          "quote": "<userstats desc=\"Enable user stats. i.e: logs the details of a file and user\" type=\"bool\" default=\"false\">false</userstats>"
+        }
+      ],
+      "note": "No audit log of user/admin actions is documented; the admin console offers only live session monitoring and coolwsd's local logs (userstats/docstats) are off by default."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/faq.html",
+          "quote": "Collabora keeps your document data on the server, and can send only tiled images to the client."
+        },
+        {
+          "url": "https://www.collaboraonline.com/faqs/",
+          "quote": "we can protect all of your data, processing, documents and keep them all on-premise, ideally on your own hardware"
+        }
+      ],
+      "note": "The software stores no documents itself; all data remains on the operator's own WOPI storage, so backup and restore of deleted items/versions is fully self-service by the operator."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraonline.com/faqs/",
+          "quote": "We release a minor upgrade roughly every month. We have major releases every six months or so."
+        },
+        {
+          "url": "https://github.com/CollaboraOnline/online/blob/main/SECURITY.md",
+          "quote": "Currently the following Collabora Online versions are supported with security updates."
+        },
+        {
+          "url": "https://www.collaboraonline.com/release-notes/",
+          "quote": "Collabora Online 26.04"
+        },
+        {
+          "url": "https://github.com/CollaboraOnline/online/releases",
+          "quote": "Releases · CollaboraOnline/online · GitHub"
+        }
+      ],
+      "note": "The GitHub releases page shows releases as recent as 2026-12-18, the 26.04 line is current, and SECURITY.md lists versions still receiving security updates."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "Currently, Collabora Online only depends on WOPI File Operation functions (GetFile/PutFile/CheckFileInfo)."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "PutFile that replaces the file with the body of the POST verb when invoked with the"
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html",
+          "quote": "API: HTTP POST to /cool/convert-to/<format>"
+        }
+      ],
+      "note": "Documented WOPI-like REST protocol (GetFile/PutFile/CheckFileInfo) with read and write access plus the /cool/convert-to endpoint, available on all editions."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraonline.com/subscriptions/",
+          "quote": "Per User Per Month"
+        },
+        {
+          "url": "https://www.collaboraonline.com/subscriptions/",
+          "quote": "Up to 99 users"
+        },
+        {
+          "url": "https://www.collaboraonline.com/subscriptions/",
+          "quote": "Personalised Volume Discounts"
+        },
+        {
+          "url": "https://www.collaboraonline.com/subscriptions/",
+          "quote": "For testing and home use"
+        }
+      ],
+      "note": "The self-hosted Development edition is FREE and the Business licence is priced publicly (per user per month, up to 99 users, on premise), but the highest Enterprise tier (100+ users) shows only 'Personalised Volume Discounts' with a quote request, so not every licence price is public."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "GetFile that sends back the content of the file when the"
+        }
+      ],
+      "note": "The documented WOPI GetFile endpoint (GET .../wopi/files/<id>/contents) returns the full content of every document, i.e. read access to all core objects."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html",
+          "quote": "A boolean flag, indicating whether the user has permission to edit and/or over-write the file."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html",
+          "quote": "When false, PutFile will fail, and the user interface will be in a read-only mode."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html",
+          "quote": "The flag is per file and per access token, so a host can lock the marking for some users while allowing it for others."
+        }
+      ],
+      "note": "Per-user, per-file, per-token permission flags (UserCanWrite read-only, DisablePrint, UserCanNotWriteRelative/Save-As, rename, security labels) are set by the host and enforced server-side by Collabora."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/CollaboraOnline/online/blob/main/SECURITY.md",
+          "quote": "Share the details of the vulnerability privately with our security team by emailing officesecurity@lists.freedesktop.org."
+        },
+        {
+          "url": "https://www.collaboraonline.com/security/",
+          "quote": "We participate in LibreOffice’s security process, however customers can also file security concerns through Collabora’s normal support channels."
+        }
+      ],
+      "note": "SECURITY.md in the official repository defines a private reporting channel and public CVE advisories are published on GitHub."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html",
+          "quote": "Collabora Online uses a WOPI-like protocol to interact with hosts who want to integrate Collabora Online in them."
+        }
+      ],
+      "note": "No webhook or event-subscription feature is documented anywhere in the SDK docs; change notifications go only to the configured WOPI host via WOPI calls (e.g. PutFile) and to the embedding page via the PostMessage API."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://sdk.collaboraonline.com/",
+          "quote": "Collabora Online SDK describes the main methods that allow you to interact with different Collabora Online components."
+        }
+      ],
+      "note": "No MCP server is listed in the vendor's SDK documentation, and a repository search for 'mcp' in the CollaboraOnline GitHub organisation returns no such repo."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/How_to_integrate.html",
+          "quote": "To be able to access files securely, your application has to pass an authentication token to Collabora Online access_token."
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/advanced_integration.html",
+          "quote": "The flag is per file and per access token, so a host can lock the marking for some users while allowing it for others."
+        }
+      ],
+      "note": "Access tokens are issued per user and per file with a configurable TTL and carry per-token permission flags (e.g. UserCanWrite), enabling least-privilege scoping."
+    },
+    "ai.api_actions_audited": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/installation/Configuration.html",
+          "quote": "You can do live monitoring of all the user sessions running on Collabora Online instance."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/coolwsd.xml.in",
+          "quote": "<userstats desc=\"Enable user stats. i.e: logs the details of a file and user\" type=\"bool\" default=\"false\">false</userstats>"
+        }
+      ],
+      "note": "There is no audit log in the product, so API/WOPI actions are not recorded in one; they only appear in optional local debug logs (off by default), not attributed to a token or app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraonline.com/code/",
+          "quote": "It is perfect for testing, home use or small teams, but not recommended for production environments."
+        },
+        {
+          "url": "https://www.collaboraonline.com/code/",
+          "quote": "Supports collaboration within small teams or individual users"
+        },
+        {
+          "url": "https://www.collaboraonline.com/faqs/",
+          "quote": "we offer Collabora Online Development Edition (CODE) entirely for free"
+        }
+      ],
+      "note": "CODE is a free self-hosted edition with no time limit that supports collaboration within small teams, so a team of at least 3 can use it indefinitely (production use is discouraged)."
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/08644931",
+          "quote": "St John's Innovation Centre, Cowley Road, Cambridge, Cambridgeshire, United Kingdom, CB4 0WS"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Philippe Kalaf Holdings (CA)",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/08644931/persons-with-significant-control",
+          "quote": "Cloudblue It Limited"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/08644931/persons-with-significant-control",
+          "quote": "Ownership of shares – More than 25% but not more than 50%"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05513718/persons-with-significant-control",
+          "quote": "Philippe Kalaf Holdings Inc"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05513718/persons-with-significant-control",
+          "quote": "Ownership of shares – 75% or more"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05513718/persons-with-significant-control",
+          "quote": "Suite 500, 368 Notre-Dame Street West, Suite 500, Montreal, Quebec, Canada"
+        }
+      ],
+      "note": "Companies House lists Collabora Productivity Ltd's corporate PSCs as Collabora Limited and Cloudblue It Limited (25-50% each); Collabora Limited is >=75% owned by Philippe Kalaf Holdings Inc. of Montreal, Canada, while Cloudblue It Limited is held by the Meeks family persons, so the top parent company is Philippe Kalaf Holdings (CA)."
+    },
+    "info.licence": {
+      "value": "MPL-2.0",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/main/COPYING",
+          "quote": "This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0."
+        },
+        {
+          "url": "https://www.collaboraonline.com/terms/collabora-online-mplv2/",
+          "quote": "Collabora Online MPLv2 Source Code Form is licensed primarily pursuant to the Mozilla Public License v2.0 licence"
+        }
+      ],
+      "note": "The core product's source code (COPYING in the official repository) is under the Mozilla Public License 2.0."
+    }
+  }
+}

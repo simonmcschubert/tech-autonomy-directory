@@ -1,0 +1,440 @@
+{
+  "offering": "mailbox-org--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:19:52Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/de/presse/dsgvo-auskunftsportal/",
+          "quote": "Business-Kunden können DSGVO-konforme AV-Verträge online abschließen"
+        },
+        {
+          "url": "https://kb.mailbox.org/en/business/faq/mailbox-for-business/",
+          "quote": "You can also conclude a data processing agreement (DPA) with us."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The public DPA information does not identify a list of subprocessors, their functions or their locations."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/business/",
+          "quote": "Your data is stored securely on our own servers in Germany."
+        },
+        {
+          "url": "https://mailbox.org/en/business/",
+          "quote": "We operate our services exclusively in redundant data centres in Berlin, and these meet the highest security standards."
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/t-cs-cancellation-policy/",
+          "quote": "The provider of the services offered at the address mailbox.org/en/business (hereinafter 'Service') is Heinlein Support GmbH, Schwedter Str. 8-9b, 10119 Berlin"
+        },
+        {
+          "url": "https://mailbox.org/en/news/spin-out-mailboxorg-separate-limited-liability-company-gmbh/",
+          "quote": "The new \"Heinlein Hosting GmbH\" enters into all existing supplier or service contracts as well as commissioned data processing contracts as part of the legal succession."
+        },
+        {
+          "url": "https://mailbox.org/de/impressum/",
+          "quote": "Heinlein Hosting GmbH Schwedter Straße 8/9A 10119 Berlin"
+        }
+      ],
+      "note": "The business terms name Heinlein Support and the succession notice names Heinlein Hosting, both based in Berlin."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No explicit policy on using customer content to train AI models was found."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://kb.mailbox.org/en/en/business/account/backing-up-and-restoring-data-backup-and-restore/",
+          "quote": "This is done by exporting one or more emails in the .eml format."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/en/business/account/backing-up-and-restoring-data-backup-and-restore/",
+          "quote": "After clicking it, the respective content is downloaded in .ics format (for calendars and tasks) or as a vCard file (for contacts) and saved on your computer."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/business/account/data-synchronisation-overview/",
+          "quote": "Files via the Drive Client, WebDAV, or the web interface"
+        }
+      ],
+      "note": "The documented exports work per user and folder, with separate file retrieval and no documented administrator export of all users’ content."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://kb.mailbox.org/en/en/business/account/backing-up-and-restoring-data-backup-and-restore/",
+          "quote": "An automatic email backup service is exclusively available free of charge for customers with Premium and Standard plans. In addition, you can also manually export all content."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/en/business/account/backing-up-and-restoring-data-backup-and-restore/",
+          "quote": "In addition to the automatic backup, you can manually back up your emails at any time."
+        }
+      ],
+      "note": "The plan restriction applies to automatic email backups, while manual export covers the content available in each mailbox."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/t-cs-cancellation-policy/",
+          "quote": "The Provider is entitled and has an obligation to the User to irretrievably erase all data of the user account following a retention period of 30 days after the termination of the contractual relationship."
+        }
+      ],
+      "note": "Business terms specify 30 days, subject to statutory retention obligations."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/about-us/",
+          "quote": "We rely on Linux and open-source software and actively contribute to its development and distribution."
+        },
+        {
+          "url": "https://userforum-en.mailbox.org/topic/is-everything-at-mailbox-org-open-source",
+          "quote": "Internal backend infrastructure (\"Glue\", internal API-Server, backup scripts, maintenance scripts, anti abuse detection systems, process logic) are developed by us and not open source."
+        }
+      ],
+      "note": "The founder describes a mix of open-source software and closed backend services."
+    },
+    "exit.self_host_option": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The vendor describes its German cloud infrastructure but does not explicitly address running the entire suite elsewhere."
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/security/",
+          "quote": "With Single Sign-On (SSO), you only need to log in once to access all mailbox services."
+        }
+      ],
+      "note": "The documented sign-on covers mailbox services without confirming customer-managed SAML or OIDC integration."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://kb.mailbox.org/en/business/account/set-up-console-two-factor-authentication/",
+          "quote": "Once setup is complete, you will need both your password and the current code from your authenticator app to sign in to the console."
+        }
+      ],
+      "note": "The vendor documents individual setup without confirming whether administrators can require MFA for everyone."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://kb.mailbox.org/de/business/mail-archive/audit-log/",
+          "quote": "Der Auditor sieht im Audit-Log alle relevanten Vorgänge zu allen E-Mails eines Mandanten."
+        },
+        {
+          "url": "https://mailbox.org/en/business/",
+          "quote": "Mail Archive is a paid add-on feature for Business customers."
+        }
+      ],
+      "note": "The documented audit log covers the paid Mail Archive add-on."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.mailbox.org/",
+          "quote": "All Systems Operational"
+        },
+        {
+          "url": "https://status.mailbox.org/",
+          "quote": "Events No events to show"
+        }
+      ],
+      "note": "The public Events section is configured to show up to five resolved incidents from the past seven days and was empty when checked."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://kb.mailbox.org/en/en/business/account/backing-up-and-restoring-data-backup-and-restore/",
+          "quote": "As a user of a Premium or Standard plan, you benefit from an automatic backup service for emails. A backup of your email data is created daily and stored for up to seven days."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/en/business/account/backing-up-and-restoring-data-backup-and-restore/",
+          "quote": "The Light plan does not include an automatic email backup."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/en/business/account/backing-up-and-restoring-data-backup-and-restore/",
+          "quote": "Emails in .eml format can be dragged and dropped directly into a folder in your mailbox (e.g., the inbox)."
+        }
+      ],
+      "note": "The built-in backup covers email for up to seven days on Standard and Premium."
+    },
+    "res.breach_notification": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The public terms and DPA overview did not establish a deadline for notifying business customers of breaches."
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://api.mailbox.org/v1/doc/welcome/Grundlegende-Informationen.html",
+          "quote": "Requests and API responses are compliant with the JSON-RPC 2.0 specification"
+        },
+        {
+          "url": "https://api.mailbox.org/v1/doc/methods/index.html",
+          "quote": "Returns a list of email addresses + configuration information"
+        },
+        {
+          "url": "https://api.mailbox.org/v1/doc/methods/index.html",
+          "quote": "Adds a new email address which can have a dedicated inbox, be used as a forwarding address, or both."
+        }
+      ],
+      "note": "The documented JSON-RPC API reads and changes mailbox configuration."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Light € 1 per user / month net"
+        },
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Standard € 4 per user / month net"
+        },
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Premium € 12 per user / month net"
+        },
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Silver € 25 per month net"
+        },
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Gold € 75 per month net"
+        },
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Platinum € 250 per month net"
+        }
+      ]
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/de/impressum/",
+          "quote": "Heinlein Hosting GmbH Schwedter Straße 8/9A 10119 Berlin"
+        },
+        {
+          "url": "https://mailbox.org/en/news/spin-out-mailboxorg-separate-limited-liability-company-gmbh/",
+          "quote": "\"Heinlein Hosting GmbH\", which is 100% subsidiary to its parent \"Heinlein Support GmbH\""
+        },
+        {
+          "url": "https://www.heinlein.group/en/imprint/",
+          "quote": "Heinlein Support GmbH Peer Heinlein Schwedter Str. 8/9B 10119 Berlin"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://api.mailbox.org/v1/doc/methods/index.html",
+          "quote": "Returns a list of email addresses + configuration information"
+        },
+        {
+          "url": "https://api.mailbox.org/v1/doc/methods/index.html",
+          "quote": "Returns a list of all domains and associated email addresses that exist for this account."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/business/account/data-synchronisation-overview/",
+          "quote": "Calendar and tasks via CalDAV"
+        }
+      ],
+      "note": "The management API exposes account configuration, while content synchronisation uses separate protocols."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/business/",
+          "quote": "Specify if you want your users to be able to change their individual settings for spam filter, blacklist and backup."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/business/account/mailbox-business-getting-started/",
+          "quote": "You can enable these functions either globally for a domain or for individual email accounts."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/business/faq/mailbox-for-business/",
+          "quote": "Employee accounts can be assigned to different contexts. This allows you to easily group or separate individual clients, departments or business locations."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/news/bsi-c5-certification-mailbox-full-compliance-bsi-criteria-cloud-security-confirmed/",
+          "quote": "We are delighted with the new BSI C5 certification, which complements mailbox's ISO/IEC 27001 certification."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/.well-known/security.txt",
+          "quote": "Hash: SHA256 Contact: mailto:ciso@heinlein-support.de"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/t-cs-cancellation-policy/",
+          "quote": "The Provider shall make its Service available for an average of 99.9% of the duration of any given calendar month."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No vendor documentation establishing support for webhooks or event subscriptions was found."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The vendor documents a CLI skill and support points to a community MCP server, but an official MCP offering could not be verified."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://kb.mailbox.org/en/business/account/api/",
+          "quote": "An API key grants full access to manage your account through the API."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The API documentation does not establish whether actions are recorded and attributed to specific API keys."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Everyone can try our products free of charge for 30 days and then decide which price plan is right for them."
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No published nonprofit programme or explicit statement excluding nonprofit discounts was found."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "You will receive a monthly VAT bulk invoice."
+        }
+      ],
+      "note": "Business accounts receive a monthly invoice."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/de/impressum/",
+          "quote": "Heinlein Hosting GmbH Schwedter Straße 8/9A 10119 Berlin"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Heinlein Support (DE)",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/news/spin-out-mailboxorg-separate-limited-liability-company-gmbh/",
+          "quote": "\"Heinlein Hosting GmbH\", which is 100% subsidiary to its parent \"Heinlein Support GmbH\""
+        },
+        {
+          "url": "https://www.heinlein.group/en/imprint/",
+          "quote": "Heinlein Support GmbH Peer Heinlein Schwedter Str. 8/9B 10119 Berlin"
+        }
+      ],
+      "note": "The group imprint lists Heinlein Support in Berlin and the vendor identifies it as the sole parent of Heinlein Hosting."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/business/",
+          "quote": "Your data is stored securely on our own servers in Germany."
+        },
+        {
+          "url": "https://kb.mailbox.org/en/business/faq/where-are-the-servers-located/",
+          "quote": "The mailbox servers are located at two separate locations in Berlin, Germany."
+        }
+      ],
+      "note": "Customer data is stored in Berlin, Germany."
+    },
+    "info.licence": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The suite combines multiple open-source components and closed backend services without one documented licence for the whole product."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "No annual contracts: Our customers tend to be with us because they want to be with us."
+        },
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Light € 1 per user / month net"
+        },
+        {
+          "url": "https://mailbox.org/en/prices/",
+          "quote": "Silver € 25 per month net"
+        },
+        {
+          "url": "https://kb.mailbox.org/en/business/faq/mailbox-for-business/",
+          "quote": "The cost of a Business account comprises the monthly basic fee for the service and support package, as well as the fees for the individual accounts created – depending on the selected features or plan."
+        }
+      ],
+      "note": "Business plans have no annual contracts, and Light costs €1 net per user monthly plus a service package starting at €25 net monthly."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No plan with documented SAML or OIDC federation and a corresponding price was identified."
+    }
+  }
+}
