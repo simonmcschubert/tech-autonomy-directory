@@ -1,0 +1,893 @@
+offering: owncloud--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-file-storage-cx12
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'yes'
+        supported: false
+  exit.full_export:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/backup.html
+        quote: Making a backup of the Infinite Scale instance is an important task that should be done on a regular basis.
+        found_via: plain
+        page_sha256: 7470a6c6344acf17a85ea0ed21d94771a0ec1435f9f8c9bbd4f9d0cc732f35be
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/gdpr/gdpr.html
+        quote: A GDPR report is json-based and contains all GDPR-relevant information about a user in Infinite Scale.
+        found_via: plain
+        page_sha256: 08404d8b376ba92d396095a64cb57bf0e7f8be1a7a8fabd44321d848ecc56fe3
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/next/maintenance/b-r/backup_considerations.html
+        quote: Note, as a prerequisite for backing up Infinite Scale, the instance has to be fully shut down.
+        found_via: rendered
+        page_sha256: 9ae10994e7077049bc40a6a12efa4bfc61f1cff521c0285d85502870e52308c2
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/
+        quote: Infinite Scale releases now ship under Apache 2.0 only.
+        found_via: plain
+        page_sha256: 1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719
+        vendor: claude
+      - url: https://github.com/owncloud/ocis/blob/v9.0.0/LICENSE
+        quote: Licensed under the Apache License, Version 2.0
+        found_via: plain
+        page_sha256: b708d9c59202a3bfbe6ba939b85578505df5aa3896306ed10923bf835a0fac46
+        vendor: claude
+      - url: https://www.kiteworks.com/open-source/owncloud-kiteworks-open-source-manifesto/
+        quote: >-
+          All primary components of ownCloud are released under open source licenses, with public repositories, issue
+          trackers, and roadmaps.
+        found_via: plain
+        page_sha256: 66c0904ed90afe155666313d1ae802344bdacb9737f7076fd71857b2a37660aa
+        vendor: openai
+      - url: https://owncloud.dev/ocis/license/
+        quote: The source code of the project is licensed under the Apache 2.0 license.
+        found_via: plain
+        page_sha256: f1835c2724cddd90bcb6e8701bae962c5ed2fe8ec92b65b21c0122c2f92f27e5
+        vendor: mistral
+      - url: https://github.com/owncloud/ocis/blob/master/LICENSE
+        quote: Apache License Version 2.0, January 2004 http://www.apache.org/licenses/
+        found_via: plain
+        page_sha256: 7237f0ac0ef7674d72081bb9ef9650f78589ec58f4927161eafa5e1d7ac91e2f
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/external-iam.html
+        quote: >-
+          Requirements and configuration guidance for replacing the built-in IDM and IDP services with an external LDAP
+          directory and an external OpenID Connect provider.
+        found_via: plain
+        page_sha256: b5e2c870ecb786df0b50406323f5f0b519b73ea1a50cfcf55937a3d80ebc7838
+        vendor: claude
+      - url: https://owncloud.com/pricing/
+        quote: 100 % open source
+        found_via: plain
+        page_sha256: a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26
+        vendor: claude
+      - url: https://www.kiteworks.com/open-source/owncloud-kiteworks-open-source-manifesto/
+        quote: Federation capabilities and open standard implementations (OCM, WebDAV, OIDC).
+        found_via: plain
+        page_sha256: 66c0904ed90afe155666313d1ae802344bdacb9737f7076fd71857b2a37660aa
+        vendor: openai
+      - url: https://owncloud.dev/ocis/identity-provider/oidc/
+        quote: Infinite Scale has implemented OpenID Connect (OIDC) for authentication.
+        found_via: plain
+        page_sha256: 960466a9fbea6ffa763c5d30bce2614e269f2f5d87a293331bd1743021febdaf
+        vendor: mistral
+      - url: https://doc.owncloud.com/ocis/9.0/admin/additional-information/knowledge-base.html
+        quote: the linked guide shows how to set up Infinite Scale to either work with Authelia or authentik
+        found_via: plain
+        page_sha256: 41841f336c57e08083d5fa8f9958b962ef9d864f5530301a223e51ab8b11f1f0
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/proxy.html
+        quote: >-
+          This feature is disabled by default and requires an external Identity Provider (IDP) that supports step-up
+          authentication and the ACR claim.
+        found_via: plain
+        page_sha256: 52d9e29451b4164a346589168d634251a88a7531c9b462ff6dc14a821fa5efe4
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/proxy.html
+        quote: Enable MFA enforcement. If enabled users need to complete MFA before they can access specific paths
+        found_via: plain
+        page_sha256: 52d9e29451b4164a346589168d634251a88a7531c9b462ff6dc14a821fa5efe4
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/index.html
+        quote: No support for 2FA or device management.
+        found_via: plain
+        page_sha256: 2498128e6a540ba358dc327637bac0b5b52da11922d75235aecbc84c35a163f9
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/next/deployment/services/s-list/proxy.html
+        quote: >-
+          This feature is disabled by default and requires an external Identity Provider (IDP) that supports step-up
+          authentication and the ACR claim.
+        found_via: rendered
+        page_sha256: 32753ef5fca68f70613e153135a40313aaba3567ad50caa5d8ffd9592a24671b
+        vendor: mistral
+  sec.audit_log:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html
+        quote: The audit service takes note of actions conducted by users and administrators.
+        found_via: plain
+        page_sha256: 30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html
+        quote: The audit service does not start automatically and must be started manually.
+        found_via: plain
+        page_sha256: 30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html
+        quote: >-
+          File system operations (create/delete/move; including actions on the trash bin and versioning) User management
+          operations (creation/deletion of users) Sharing operations
+        found_via: plain
+        page_sha256: 30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32
+        vendor: openai
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/webui/owncloud_web/web_for_users.html
+        quote: Here you can either really delete the file for good or restore it if deletion was a mistake.
+        found_via: plain
+        page_sha256: bd283c6ee9100df9b2cedc29bdb03ba2c6fef1d4a67cf7da14d190641eb39b2c
+        vendor: claude
+      - url: https://doc.owncloud.com/webui/owncloud_web/web_for_users.html
+        quote: If you modified a document stored in Infinite Scale, you can always restore older versions.
+        found_via: plain
+        page_sha256: bd283c6ee9100df9b2cedc29bdb03ba2c6fef1d4a67cf7da14d190641eb39b2c
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/storage-users.html
+        quote: This means, the command will delete all files older than 30 days
+        found_via: plain
+        page_sha256: b13f7183bd6c755356f0d06f54cfac5740554b672c8d03c92f8c37b362a49e7c
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/backup.html
+        quote: Making a backup of the Infinite Scale instance is an important task that should be done on a regular basis.
+        found_via: plain
+        page_sha256: 7470a6c6344acf17a85ea0ed21d94771a0ec1435f9f8c9bbd4f9d0cc732f35be
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/restore.html
+        quote: When it comes to restoring data, keep in mind that you always have to restore all data sets consistently
+        found_via: plain
+        page_sha256: 9e344317c4b2b62b9716a45a3c27c0bae540faaf085f82131e05611f14870a54
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/next/deployment/services/s-list/storage-users.html
+        quote: restore-all Restore all trash-bin items for a space ... restore Restore a trash-bin item by ID
+        found_via: rendered
+        page_sha256: d36ab1921c6b4b5ac11ece7fd6df2a9b289e103c8ccd3cdbd49beee4b4b57ad2
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/
+        quote: is out, with a release date of 9 December 2026
+        found_via: plain
+        page_sha256: 1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719
+        vendor: claude
+      - url: https://github.com/owncloud/ocis/releases/tag/v9.0.0
+        quote: Security - Harden public link brute force protection
+        found_via: plain
+        page_sha256: 53f3def96d7955fab86cfa686427aa48a3d5bae1e022fcde7ff93c6185ff5b75
+        vendor: claude
+      - url: https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/
+        quote: ownCloud Infinite Scale (oCIS) 9.0, codename Frances, is out, with a release date of 9 December 2026.
+        found_via: plain
+        page_sha256: 1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis_release_notes.html
+        quote: Public link brute force protection has been hardened.
+        found_via: plain
+        page_sha256: cb70cbffc8d2fb1642b1e26dc00eb7e2de7fff50bb893f83c6ab7f0f8a6fb0e6
+        vendor: openai
+      - url: https://github.com/owncloud/ocis/releases/tag/v9.0.0
+        quote: 'Security - Bump go-jose and golang.org/x/net dependencies: #13256'
+        found_via: plain
+        page_sha256: 53f3def96d7955fab86cfa686427aa48a3d5bae1e022fcde7ff93c6185ff5b75
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://owncloud.dev/apis/http/graph/
+        quote: The LibreGraph API is a REST Api which is inspired by the Microsoft Graph API
+        found_via: plain
+        page_sha256: db3d9f2c5f8e58ee43310485dfd0a34fb0a2268baabce4985ae0bd7ae41ab317
+        vendor: claude
+      - url: https://owncloud.dev/apis/http/graph/
+        quote: The methods POST , PATCH and PUT require a request body, normally in JSON format to provide the needed values.
+        found_via: plain
+        page_sha256: db3d9f2c5f8e58ee43310485dfd0a34fb0a2268baabce4985ae0bd7ae41ab317
+        vendor: claude
+      - url: https://owncloud.dev/apis/http/webdav/
+        quote: WebDAV is one of the central APIs that ownCloud uses for handling file resources, metadata and locks.
+        found_via: plain
+        page_sha256: 8af70243de40edeb93cd8c9fd11c829bb68eb4892210dc7337390e54457e1c65
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/developer/apis/http/graph/index.html
+        quote: The LibreGraph API is a REST Api which is inspired by the Microsoft Graph API
+        found_via: plain
+        page_sha256: 8d8c3bfd8f6d857a3f788771f99319319b57f33df6229c5e2bc11b23af818d83
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html
+        quote: Retrieve a WebDAV resource.
+        found_via: plain
+        page_sha256: a2121e6025ef35daf2c7308409007e88002763a76e12ba393cac1568b835b8a5
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html
+        quote: >-
+          To upload files to the remote server, clients can use the PUT method to create or fully replace the content of
+          the remote file.
+        found_via: plain
+        page_sha256: a2121e6025ef35daf2c7308409007e88002763a76e12ba393cac1568b835b8a5
+        vendor: openai
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://owncloud.com/pricing/
+        quote: 100 % open source
+        found_via: plain
+        page_sha256: a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26
+        vendor: claude
+      - url: https://owncloud.com/pricing/
+        quote: Get in touch for an individual pricing, starting at €1,85/user/year
+        found_via: plain
+        page_sha256: a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26
+        vendor: claude
+      - url: https://owncloud.com/faq/
+        quote: The community edition can be deployed everywhere free of charge
+        found_via: plain
+        page_sha256: 39d54b860a5783a8323115689209db9cd00ce7d6200d5315bf4ef97463d0c007
+        vendor: claude
+      - url: https://owncloud.com/pricing/
+        quote: Basic & free Community Unlimited users Self-managed, on-premises File sync and share 100 % open source
+        found_via: plain
+        page_sha256: a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26
+        vendor: mistral
+      - url: https://owncloud.com/pricing/
+        quote: Commercial license for core and Enterprise modules Contact sales
+        found_via: plain
+        page_sha256: a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://owncloud.dev/apis/http/webdav/
+        quote: >-
+          Retrieve properties as XML from a web resource. It is also overloaded to retrieve the collection structure
+          (a.k.a. directory hierarchy) of a remote system.
+        found_via: plain
+        page_sha256: 8af70243de40edeb93cd8c9fd11c829bb68eb4892210dc7337390e54457e1c65
+        vendor: claude
+      - url: https://owncloud.dev/apis/http/graph/
+        quote: >-
+          aims to be the Next Generation Api in Infinite Scale where we want to support most of the features of the
+          platform
+        found_via: plain
+        page_sha256: db3d9f2c5f8e58ee43310485dfd0a34fb0a2268baabce4985ae0bd7ae41ab317
+        vendor: claude
+      - url: https://owncloud.dev/apis/http/graph/spaces/
+        quote: The Spaces API is implementing a subset of the functionality of the
+        found_via: plain
+        page_sha256: 540207c876f059c2ea8e28792e8eaf946bd2d5056b73ee74bfc7b650caae10c5
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/developer/apis/http/graph/spaces.html
+        quote: Returns a list of all available spaces, even ones where the acting user is not a regular member of.
+        found_via: plain
+        page_sha256: 6beca18fe4d411a2c0dd226d4ffa385ff0bf69af51411b8d08d5fa88d176f09f
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html
+        quote: It is also overloaded to retrieve the collection structure (a.k.a. directory hierarchy) of a remote system.
+        found_via: plain
+        page_sha256: a2121e6025ef35daf2c7308409007e88002763a76e12ba393cac1568b835b8a5
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html
+        quote: Retrieve a WebDAV resource.
+        found_via: plain
+        page_sha256: a2121e6025ef35daf2c7308409007e88002763a76e12ba393cac1568b835b8a5
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/9.0/developer/apis/http/graph/permissions.html
+        quote: List the effective sharing permissions on a driveitem
+        found_via: plain
+        page_sha256: b6b1a59954f4929ba94a40b21e0276fb4b54e940559610724bdcc5aca1e6cdc6
+        vendor: openai
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/settings.html
+        quote: >-
+          with custom roles that contain custom permissions. One can set SETTINGS_BUNDLES_PATH to the path of a json
+          file containing the new role definition.
+        found_via: plain
+        page_sha256: b718348fb9cad7490e35d079f45933bec90975e3de7a9cc6cb2c7f08e487794d
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/architecture/architecture.html
+        quote: Access to a space is granted via roles assigned to users, groups and guests like member, manager etc.
+        found_via: plain
+        page_sha256: 5b4f706f1f5512aa6c11a670a7136befdcb6d3a4821d0e64e32ebc8f0f8225ab
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/settings.html
+        quote: with custom roles that contain custom permissions.
+        found_via: plain
+        page_sha256: b718348fb9cad7490e35d079f45933bec90975e3de7a9cc6cb2c7f08e487794d
+        vendor: openai
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/owncloud/ocis/blob/v9.0.0/SECURITY.md
+        quote: You can also report vulnerabilities through our YesWeHack bug bounty program
+        found_via: plain
+        page_sha256: 1ee0b8a32425960108dc3e582672e6895900ffa964fb663c33e9487fc35ed217
+        vendor: claude
+      - url: https://owncloud.com/.well-known/security.txt
+        quote: This is our policy on responsible disclosure
+        found_via: plain
+        page_sha256: 35a5809435bde5e128e22f65bcef8c5a744dfb59e83446ca2e8145b212542edf
+        vendor: claude
+      - url: https://owncloud.com/security/
+        quote: >-
+          If you’ve discovered a security issue with ownCloud, please read our responsible disclosure guidelines and
+          contact us at YesWeHack
+        found_via: plain
+        page_sha256: d0823a6d61a6a5561f2d75a923c26cf246ac52c40e749d73e9775e7b30b500ba
+        vendor: openai
+      - url: https://owncloud.com/.well-known/security.txt
+        quote: >-
+          Contact: https://security.owncloud.com Contact: mailto:security@owncloud.com ... Policy:
+          https://security.owncloud.com/p/Policy
+        found_via: plain
+        page_sha256: 35a5809435bde5e128e22f65bcef8c5a744dfb59e83446ca2e8145b212542edf
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://owncloud.com/blogs/ocis-mcp-server-v1-0-0-your-ai-assistant-just-got-a-key-to-owncloud/
+        quote: >-
+          This is the first stable release of an open source Model Context Protocol server that exposes ownCloud
+          Infinite Scale as 80 tools
+        found_via: plain
+        page_sha256: abcf71d86751a36013de61f0965e36eb21a9df41f5d895aca3b43d68d2c5b34c
+        vendor: claude
+      - url: https://owncloud.com/blogs/ocis-mcp-server-v1-0-0-your-ai-assistant-just-got-a-key-to-owncloud/
+        quote: >-
+          The oCIS MCP Server v1.0.0 is out. An open source bridge between ownCloud Infinite Scale and any
+          MCP-compatible AI assistant: 80 tools across users, spaces, files, shares, federated OCM, and multi-step
+          workflows.
+        found_via: plain
+        page_sha256: abcf71d86751a36013de61f0965e36eb21a9df41f5d895aca3b43d68d2c5b34c
+        vendor: mistral
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/auth-app.html
+        quote: >-
+          The active bearer token authenticates the user the token was issued for. Which means that any action taken and
+          any output printed is only valid for the user authenticated.
+        found_via: plain
+        page_sha256: c36c169098601a0e09311fbc100a6cda39db8156ca4b84b744d096fba0c2c1d2
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/auth-app.html
+        quote: The active bearer token authenticates the user the token was issued for.
+        found_via: plain
+        page_sha256: c36c169098601a0e09311fbc100a6cda39db8156ca4b84b744d096fba0c2c1d2
+        vendor: openai
+      - url: https://github.com/owncloud/ocis/issues/10292
+        quote: the current implementation cannot scope the token
+        found_via: plain
+        page_sha256: 080368f2d9894df592eb6aa221378d167900cc15f69d0036917f7a5993cb8ff2
+        vendor: openai
+      - url: https://owncloud.dev/ocis/identity-provider/oidc/
+        quote: >-
+          "scopes_supported": [ "openid", "offline_access", "profile", "email", "LibgreGraph.UUID", "LibreGraph.RawSub"
+          ]
+        found_via: plain
+        page_sha256: 960466a9fbea6ffa763c5d30bce2614e269f2f5d87a293331bd1743021febdaf
+        vendor: mistral
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html
+        quote: (user/group sharing, sharing via link, changing permissions, calls to sharing API from clients)
+        found_via: plain
+        page_sha256: 30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html
+        quote: '"UserAgent":"","Time":"","App":"admin_audit","Message":"user ''user_id'' trashed file ''item_id''"'
+        found_via: plain
+        page_sha256: 30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html
+        quote: calls to sharing API from clients
+        found_via: plain
+        page_sha256: 30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32
+        vendor: openai
+      - url: https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html
+        quote: user 'user_id' trashed file 'item_id'
+        found_via: plain
+        page_sha256: 30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32
+        vendor: openai
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://owncloud.com/pricing/
+        quote: Community Unlimited users Self-managed, on-premises
+        found_via: plain
+        page_sha256: a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26
+        vendor: claude
+      - url: https://owncloud.com/faq/
+        quote: The community edition can be deployed everywhere free of charge
+        found_via: plain
+        page_sha256: 39d54b860a5783a8323115689209db9cd00ce7d6200d5315bf4ef97463d0c007
+        vendor: claude
+      - url: https://www.kiteworks.com/open-source/owncloud-kiteworks-open-source-manifesto/
+        quote: ownCloud remains free for anyone to use, modify, host, and extend.
+        found_via: plain
+        page_sha256: 66c0904ed90afe155666313d1ae802344bdacb9737f7076fd71857b2a37660aa
+        vendor: openai
+      - url: https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/
+        quote: Infinite Scale releases now ship under Apache 2.0 only.
+        found_via: plain
+        page_sha256: 1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719
+        vendor: openai
+      - url: https://owncloud.com/pricing/
+        quote: Basic & free Community Unlimited users Self-managed, on-premises File sync and share 100 % open source
+        found_via: plain
+        page_sha256: a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: DE
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: DE
+        supported: true
+      openai:
+        value: DE
+        supported: true
+      mistral:
+        value: DE
+        supported: true
+    evidence:
+      - url: https://owncloud.com/imprint/
+        quote: 93053 Regensburg Germany
+        found_via: plain
+        page_sha256: a55de9fac88d2569f0e5096efd5878e41373aea3a0c207c480dceb0bf715591f
+        vendor: claude
+      - url: https://owncloud.com/imprint/
+        quote: ownCloud GmbH Galgenbergstraße 2a 93053 Regensburg Germany
+        found_via: plain
+        page_sha256: a55de9fac88d2569f0e5096efd5878e41373aea3a0c207c480dceb0bf715591f
+        vendor: openai
+  info.ultimate_parent:
+    value: Kiteworks (US)
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: Kiteworks (US)
+        supported: true
+      openai:
+        value: Kiteworks (US)
+        supported: true
+      mistral:
+        value: Kiteworks (US)
+        supported: false
+    evidence:
+      - url: https://www.kiteworks.com/company/press-releases/kiteworks-ospo-owncloud-digital-sovereignty/
+        quote: ownCloud is a Kiteworks company.
+        found_via: plain
+        page_sha256: 684f41d56d9ee54f1f2ab8287609b8421dbbbb668d8dd805fffa9dcb27122e54
+        vendor: claude
+      - url: https://www.kiteworks.com/company/press-releases/kiteworks-ospo-owncloud-digital-sovereignty/
+        quote: San Mateo, California
+        found_via: plain
+        page_sha256: 684f41d56d9ee54f1f2ab8287609b8421dbbbb668d8dd805fffa9dcb27122e54
+        vendor: claude
+      - url: https://techcrunch.com/2024/08/14/kiteworks-captures-456m-at-a-1b-valuation-to-help-secure-sensitive-data/
+        quote: notable development for the San Mateo-based startup
+        found_via: plain
+        page_sha256: ba4cb48c254d1e914dde173532fd1da265bda1cdd0f32aa55edfe498ae41cab2
+        vendor: claude
+      - url: >-
+          https://www.kiteworks.com/company/press-releases/kiteworks-makes-three-strategic-acquisitions-in-as-many-weeks-further-elevating-its-vision-for-a-private-content-network-pcn-market/
+        quote: has closed on acquiring ownCloud and Maytech
+        found_via: plain
+        page_sha256: e263926dea1bf3185c6dadcab048951c3296690de59b73b7b032e9564304556e
+        vendor: openai
+      - url: https://www.kiteworks.com/contact-us/
+        quote: Corporate Headquarters Kiteworks USA, LLC 1510 Fashion Island Blvd. Suite 100 San Mateo, CA 94404, USA
+        found_via: plain
+        page_sha256: 60ea12d210aed2392e37ee92dfc5fab819d2cdac05e7148ac2499deaa2166bd4
+        vendor: openai
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: Apache-2.0
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: Apache-2.0
+        supported: true
+      openai:
+        value: Apache-2.0
+        supported: true
+      mistral:
+        value: Apache-2.0
+        supported: true
+    evidence:
+      - url: https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/
+        quote: Infinite Scale releases now ship under Apache 2.0 only.
+        found_via: plain
+        page_sha256: 1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719
+        vendor: claude
+      - url: https://doc.owncloud.com/ocis_release_notes.html
+        quote: Infinite Scale is now distributed exclusively under the Apache 2.0 license.
+        found_via: plain
+        page_sha256: cb70cbffc8d2fb1642b1e26dc00eb7e2de7fff50bb893f83c6ab7f0f8a6fb0e6
+        vendor: openai
+      - url: https://owncloud.dev/ocis/license/
+        quote: The source code of the project is licensed under the Apache 2.0 license.
+        found_via: plain
+        page_sha256: f1835c2724cddd90bcb6e8701bae962c5ed2fe8ec92b65b21c0122c2f92f27e5
+        vendor: mistral
+      - url: https://raw.githubusercontent.com/owncloud/ocis/master/LICENSE
+        quote: Apache License Version 2.0, January 2004
+        found_via: plain
+        page_sha256: d6d3f643458d89518d947e10ae2c0c5e5c1745ee9761572de9216bedf8cfc56a
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

@@ -1,0 +1,523 @@
+{
+  "offering": "seafile--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:19:42Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found no statement about whether a self-hosted server sends usage data to Seafile by default."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/seafile_fsck/",
+          "quote": "You can use seaf-fsck to export all the files in libraries to external file system (such as Ext4).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d22d52eb498b53035ebc54ed1fe6c44f820efadb67822a51bea82a004c0e7d27",
+            "final_url": "https://manual.seafile.com/latest/administration/seafile_fsck/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/seafile_fsck/",
+          "quote": "Encrypted libraries will be skipped.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d22d52eb498b53035ebc54ed1fe6c44f820efadb67822a51bea82a004c0e7d27",
+            "final_url": "https://manual.seafile.com/latest/administration/seafile_fsck/"
+          }
+        }
+      ],
+      "note": "The filesystem export excludes encrypted libraries."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile-server",
+          "quote": "The Seafile server core is published under AGPLv3.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4589a3e4efe54e912625c25bdea8779c1e691410701435ba7c34021658fad1c5",
+            "final_url": "https://github.com/haiwen/seafile-server"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/introduction/seafile_professional_sdition_software_license_agreement/",
+          "quote": "You may not create or distribute derivative works based on the Software or any part thereof.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "85e90859636e2e231adf04dd7d20790ed60e2cfcb75e40f179062ca142c6d7a3",
+            "final_url": "https://manual.seafile.com/latest/introduction/seafile_professional_sdition_software_license_agreement/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/features/",
+          "quote": "Professional Edition supports audit logs for logins, file access, file updates, and permission changes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28acda77d3552c3062c5677b573a6cc3defbe6500c92be2afaa0324bdc3dd597",
+            "final_url": "https://www.seafile.com/en/features/"
+          }
+        }
+      ],
+      "note": "The server core is open source, while features such as audit logs require the proprietary Professional Edition."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/single_sign_on/",
+          "quote": "In Pro Edition: ADFS or SAML 2.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd2179fbfe3dd72b20ae3c43ced548e973701c1061f91d4f558351da9f39bde7",
+            "final_url": "https://manual.seafile.com/latest/config/single_sign_on/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "You don't need a license file to run the pro edition for 3 users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "Professional Edition includes SAML and is free for three users."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/seahub_settings_py/",
+          "quote": "Since version 7.0.9, you can force a full user to log in with a two factor authentication.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "65c359bdc4ceabb9c4558315f704b0300ea7f02832dfda4fa6d282786dcb5c37",
+            "final_url": "https://manual.seafile.com/latest/config/seahub_settings_py/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/seahub_settings_py/",
+          "quote": "Then you can add the following configuration information to the configuration file. ENABLE_FORCE_2FA_TO_ALL_USERS = True",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "65c359bdc4ceabb9c4558315f704b0300ea7f02832dfda4fa6d282786dcb5c37",
+            "final_url": "https://manual.seafile.com/latest/config/seahub_settings_py/"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/features/",
+          "quote": "Professional Edition supports audit logs for logins, file access, file updates, and permission changes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28acda77d3552c3062c5677b573a6cc3defbe6500c92be2afaa0324bdc3dd597",
+            "final_url": "https://www.seafile.com/en/features/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/admin_roles_permissions/",
+          "quote": "audit_admin, can only view system info and admin log.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ab952616dbcd8ce6e17517bd7e1464ce4872d156c1c2c4c761b26259775e9328",
+            "final_url": "https://manual.seafile.com/latest/config/admin_roles_permissions/"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py",
+          "quote": "admin_operation.send(sender=None, admin_name=request.user.username, operation=USER_ADD, detail=admin_op_detail)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f608fe8fa3c3d1141f59d6fa334e4a4436a702930b95861eb11b84c424adf1e8",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py"
+          }
+        }
+      ],
+      "note": "Professional Edition is the standard paid licence and includes activity logs alongside the admin operation log."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/backup_recovery/",
+          "quote": "The backup is a two step procedure: Backup the databases; Backup the seafile data directory;",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2",
+            "final_url": "https://manual.seafile.com/latest/administration/backup_recovery/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/backup_recovery/",
+          "quote": "Using the backup data to restore your Seafile instance:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2",
+            "final_url": "https://manual.seafile.com/latest/administration/backup_recovery/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/features/",
+          "quote": "Browse previous versions and restore an earlier copy when needed. Administrators can configure version-history retention.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28acda77d3552c3062c5677b573a6cc3defbe6500c92be2afaa0324bdc3dd597",
+            "final_url": "https://www.seafile.com/en/features/"
+          }
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "13.0.31 (2026-12-02) Fixed multiple security vulnerabilities including privilege escalation in share-link",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4",
+            "final_url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file",
+          "quote": "Return a download link for this file",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a90782fe833be216b5a6de179078435db85b43bcadb87e001e3304182dbcfae1",
+            "final_url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/post_seafhttp-upload-api-upload-token-ret-json-1",
+          "quote": "After getting the upload link, POST to this link for uploading files.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "aec93717d49ec7ba2468e9b3b03cf845ca3f5c64b87340ca77331048ff9f385e",
+            "final_url": "https://seafile-api.readme.io/reference/post_seafhttp-upload-api-upload-token-ret-json-1"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "9 users $100 in Total",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "1000+ Contact us Contact us",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "The Pro licence requires a quote for 1,000 or more users."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos",
+          "quote": "Returns all eligible library information.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "248b4ed0a5c3f50c75fab1d2e6915c8003bb55df72f3d4a9709df77f4131f2cd",
+            "final_url": "https://seafile-api.readme.io/reference/get_api2-repos"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-dir",
+          "quote": "Lists all the items information in the directory",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b11c07adc5d1f1c3f9bde95ee07c4e610afee97d24dd755ce4bc5ce58c1a985c",
+            "final_url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-dir"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file",
+          "quote": "Return a download link for this file",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a90782fe833be216b5a6de179078435db85b43bcadb87e001e3304182dbcfae1",
+            "final_url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api-v2-1-repos-repo-id-file-history",
+          "quote": "Gets the history of the specified file",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "196a1743990f36d0349838e92f33069eb76c1fc30ec47092cebf545f380b67f5",
+            "final_url": "https://seafile-api.readme.io/reference/get_api-v2-1-repos-repo-id-file-history"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api-v2-1-share-links",
+          "quote": "This api will list all folder/file download share links in all libraries created by user.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "14f567922a96aa7ca882c82c9fe30999670c5c1780640ccefd491edfdfdb7f6b",
+            "final_url": "https://seafile-api.readme.io/reference/get_api-v2-1-share-links"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/roles_permissions/",
+          "quote": "You can add/edit roles and permission for users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a89598057944349f6a815e71692d8730a168d45d2a7b71558473ccfa7f7b5f7",
+            "final_url": "https://manual.seafile.com/latest/config/roles_permissions/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/roles_permissions/",
+          "quote": "If you want to add a new role and assign some users with this role, e.g. new role employee can invite guest and can create public library",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a89598057944349f6a815e71692d8730a168d45d2a7b71558473ccfa7f7b5f7",
+            "final_url": "https://manual.seafile.com/latest/config/roles_permissions/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/responsible_disclosure_policy/",
+          "quote": "Please send email to info@seafile.com report any security vulnerabilities found in our community server, any of the open source code bases maintained by Seafile Ltd., or any of our commercial offerings.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4ffd7535ae91e0adc5a30ee375e2ea22e3546dcbb3f72def2144eb2a51297059",
+            "final_url": "https://www.seafile.com/en/responsible_disclosure_policy/"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "Support Webhook, when a library has been changed, a webhook can be configured to receive notification.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4",
+            "final_url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/"
+          }
+        },
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "14.0.9 beta (2026-10-14)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4",
+            "final_url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v14.0.12-server/seahub/api2/endpoints/webhook.py",
+          "quote": "Webhooks are not supported for wikis.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d133e5f341151fb159707e4d9b452d9936eb897b8c66fce471f2e046d0c87a4d",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seahub/v14.0.12-server/seahub/api2/endpoints/webhook.py"
+          }
+        }
+      ],
+      "note": "Seafile 14 beta documents a library-change event and excludes wikis."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found community implementations but no vendor announcement or repository confirming an official MCP server."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication",
+          "quote": "A Repo-Token is like a password to use the APIs of a single library. You can create as many Repo-Token per library as you want. Every Repo-Token can have read or write permissions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d763ee9f51245222ae9c8230fd712290f75a488092d44af0406a40142c8ab6a0",
+            "final_url": "https://seafile-api.readme.io/reference/authentication"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py",
+          "quote": "admin_operation.send(sender=None, admin_name=request.user.username, operation=USER_ADD, detail=admin_op_detail)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f608fe8fa3c3d1141f59d6fa334e4a4436a702930b95861eb11b84c424adf1e8",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/admin_log/models.py",
+          "quote": "AdminLog.objects.add_admin_log(admin_name, operation, detail_json)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9d5a0dbe1fa978eb62fbfb70d56a566ffaf2182914022992b10a1f2ea078507a",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/admin_log/models.py"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/logs/",
+          "quote": "logs for recording HTTP/API access to the Seafile web interface for troubleshooting, auditing, and usage analysis.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7c1a2e7852fef2297f3d144a36015dd1d640b29d8ebb2b0a8f1c42f9a03b0464",
+            "final_url": "https://manual.seafile.com/latest/administration/logs/"
+          }
+        }
+      ],
+      "note": "The user creation API records the administrator and action without identifying the calling app or token."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "You don't need a license file to run the pro edition for 3 users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/product/seafile_on_premise/",
+          "quote": "Seafile Community Edition is a free, open-source file synchronization and collaboration platform designed for individuals, developers, and small teams.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "73c97b9511fa60612576d06a1000d70ba1bcaacf7e2334e870006676cde2ca60",
+            "final_url": "https://www.seafile.com/en/product/seafile_on_premise/"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "CN",
+      "evidence": [
+        {
+          "url": "https://seatable.com/about-us/",
+          "quote": "Seafile Ltd. is a software company from Beijing, China.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "126349c78fe9e9d09d9699b12ce37771bc81f2de1530889da80b54aa2c7706e5",
+            "final_url": "https://seatable.com/about-us/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "A Singaporean entity, SeaCloud Labs Pte. Ltd., was established to operate this SaaS for the global market.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae",
+            "final_url": "https://www.seafile.com/en/about/"
+          }
+        }
+      ],
+      "note": "Seafile Ltd. is based in Beijing, while SeaCloud Labs operates the cloud service."
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The vendor names its founders but I could not verify current controlling ownership."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile-server",
+          "quote": "The Seafile server core is published under AGPLv3.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4589a3e4efe54e912625c25bdea8779c1e691410701435ba7c34021658fad1c5",
+            "final_url": "https://github.com/haiwen/seafile-server"
+          }
+        }
+      ],
+      "note": "The server core specifies AGPLv3 without an express option to use later versions."
+    }
+  }
+}

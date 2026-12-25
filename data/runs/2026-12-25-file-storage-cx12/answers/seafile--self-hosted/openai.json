@@ -1,0 +1,283 @@
+{
+  "offering": "seafile--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:19:42Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found no statement about whether a self-hosted server sends usage data to Seafile by default."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/seafile_fsck/",
+          "quote": "You can use seaf-fsck to export all the files in libraries to external file system (such as Ext4)."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/seafile_fsck/",
+          "quote": "Encrypted libraries will be skipped."
+        }
+      ],
+      "note": "The filesystem export excludes encrypted libraries."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile-server",
+          "quote": "The Seafile server core is published under AGPLv3."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/introduction/seafile_professional_sdition_software_license_agreement/",
+          "quote": "You may not create or distribute derivative works based on the Software or any part thereof."
+        },
+        {
+          "url": "https://www.seafile.com/en/features/",
+          "quote": "Professional Edition supports audit logs for logins, file access, file updates, and permission changes."
+        }
+      ],
+      "note": "The server core is open source, while features such as audit logs require the proprietary Professional Edition."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/single_sign_on/",
+          "quote": "In Pro Edition: ADFS or SAML 2.0"
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "You don't need a license file to run the pro edition for 3 users."
+        }
+      ],
+      "note": "Professional Edition includes SAML and is free for three users."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/seahub_settings_py/",
+          "quote": "Since version 7.0.9, you can force a full user to log in with a two factor authentication."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/seahub_settings_py/",
+          "quote": "Then you can add the following configuration information to the configuration file. ENABLE_FORCE_2FA_TO_ALL_USERS = True"
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/features/",
+          "quote": "Professional Edition supports audit logs for logins, file access, file updates, and permission changes."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/admin_roles_permissions/",
+          "quote": "audit_admin, can only view system info and admin log."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py",
+          "quote": "admin_operation.send(sender=None, admin_name=request.user.username, operation=USER_ADD, detail=admin_op_detail)"
+        }
+      ],
+      "note": "Professional Edition is the standard paid licence and includes activity logs alongside the admin operation log."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/backup_recovery/",
+          "quote": "The backup is a two step procedure: Backup the databases; Backup the seafile data directory;"
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/backup_recovery/",
+          "quote": "Using the backup data to restore your Seafile instance:"
+        },
+        {
+          "url": "https://www.seafile.com/en/features/",
+          "quote": "Browse previous versions and restore an earlier copy when needed. Administrators can configure version-history retention."
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "13.0.31 (2026-12-02) Fixed multiple security vulnerabilities including privilege escalation in share-link"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file",
+          "quote": "Return a download link for this file"
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/post_seafhttp-upload-api-upload-token-ret-json-1",
+          "quote": "After getting the upload link, POST to this link for uploading files."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "9 users $100 in Total"
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "1000+ Contact us Contact us"
+        }
+      ],
+      "note": "The Pro licence requires a quote for 1,000 or more users."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos",
+          "quote": "Returns all eligible library information."
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-dir",
+          "quote": "Lists all the items information in the directory"
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file",
+          "quote": "Return a download link for this file"
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api-v2-1-repos-repo-id-file-history",
+          "quote": "Gets the history of the specified file"
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api-v2-1-share-links",
+          "quote": "This api will list all folder/file download share links in all libraries created by user."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/roles_permissions/",
+          "quote": "You can add/edit roles and permission for users."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/roles_permissions/",
+          "quote": "If you want to add a new role and assign some users with this role, e.g. new role employee can invite guest and can create public library"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/responsible_disclosure_policy/",
+          "quote": "Please send email to info@seafile.com report any security vulnerabilities found in our community server, any of the open source code bases maintained by Seafile Ltd., or any of our commercial offerings."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "Support Webhook, when a library has been changed, a webhook can be configured to receive notification."
+        },
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "14.0.9 beta (2026-10-14)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v14.0.12-server/seahub/api2/endpoints/webhook.py",
+          "quote": "Webhooks are not supported for wikis."
+        }
+      ],
+      "note": "Seafile 14 beta documents a library-change event and excludes wikis."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found community implementations but no vendor announcement or repository confirming an official MCP server."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication",
+          "quote": "A Repo-Token is like a password to use the APIs of a single library. You can create as many Repo-Token per library as you want. Every Repo-Token can have read or write permissions."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py",
+          "quote": "admin_operation.send(sender=None, admin_name=request.user.username, operation=USER_ADD, detail=admin_op_detail)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/admin_log/models.py",
+          "quote": "AdminLog.objects.add_admin_log(admin_name, operation, detail_json)"
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/logs/",
+          "quote": "logs for recording HTTP/API access to the Seafile web interface for troubleshooting, auditing, and usage analysis."
+        }
+      ],
+      "note": "The user creation API records the administrator and action without identifying the calling app or token."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "You don't need a license file to run the pro edition for 3 users."
+        },
+        {
+          "url": "https://www.seafile.com/en/product/seafile_on_premise/",
+          "quote": "Seafile Community Edition is a free, open-source file synchronization and collaboration platform designed for individuals, developers, and small teams."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "CN",
+      "evidence": [
+        {
+          "url": "https://seatable.com/about-us/",
+          "quote": "Seafile Ltd. is a software company from Beijing, China."
+        },
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "A Singaporean entity, SeaCloud Labs Pte. Ltd., was established to operate this SaaS for the global market."
+        }
+      ],
+      "note": "Seafile Ltd. is based in Beijing, while SeaCloud Labs operates the cloud service."
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The vendor names its founders but I could not verify current controlling ownership."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile-server",
+          "quote": "The Seafile server core is published under AGPLv3."
+        }
+      ],
+      "note": "The server core specifies AGPLv3 without an express option to use later versions."
+    }
+  }
+}

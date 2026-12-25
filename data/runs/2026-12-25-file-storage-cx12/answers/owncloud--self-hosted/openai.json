@@ -1,0 +1,287 @@
+{
+  "offering": "owncloud--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:12:24Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The documented daily telemetry reports concern ownCloud Server, and I found no equivalent default for Infinite Scale."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/backup.html",
+          "quote": "If all data - configuration, blobs and metadata - are stored on POSIX-compliant filesystems, create a consistent state and back up the data sets."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/ocis/guides/backup.html",
+          "quote": "Inside this folder, Infinite Scale will store all its data in separate subdirectories."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html",
+          "quote": "Retrieve properties as XML from a web resource."
+        }
+      ],
+      "note": "The operator can back up the documented storage layout and retrieve files and properties through WebDAV."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+          "quote": "Infinite Scale releases now ship under Apache 2.0 only."
+        },
+        {
+          "url": "https://www.kiteworks.com/open-source/owncloud-kiteworks-open-source-manifesto/",
+          "quote": "All primary components of ownCloud are released under open source licenses, with public repositories, issue trackers, and roadmaps."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/external-iam.html",
+          "quote": "Requirements and configuration guidance for replacing the built-in IDM and IDP services with an external LDAP directory and an external OpenID Connect provider."
+        },
+        {
+          "url": "https://www.kiteworks.com/open-source/owncloud-kiteworks-open-source-manifesto/",
+          "quote": "Federation capabilities and open standard implementations (OCM, WebDAV, OIDC)."
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/external-iam.html",
+          "quote": "Replace IDP with an external OIDC provider first (e.g. Keycloak) while keeping the built-in IDM."
+        },
+        {
+          "url": "https://www.keycloak.org/docs/latest/server_development/index.html",
+          "quote": "the user will never see the OTP login page, unless the Conditional 2FA subflow is set to Required."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/proxy.html",
+          "quote": "Enable MFA enforcement. If enabled users need to complete MFA before they can access specific paths"
+        }
+      ],
+      "note": "Require MFA for all sign-ins at the external identity provider, as the built-in proxy controls individual routes."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "The audit service takes note of actions conducted by users and administrators."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "File system operations (create/delete/move; including actions on the trash bin and versioning) User management operations (creation/deletion of users) Sharing operations"
+        }
+      ],
+      "note": "The audit service covers file, sharing and user management operations but its event list omits sign-ins."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/backup.html",
+          "quote": "Making a backup of the Infinite Scale instance is an important task that should be done on a regular basis."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/restore.html",
+          "quote": "When it comes to restoring data, keep in mind that you always have to restore all data sets consistently"
+        }
+      ],
+      "note": "Self-hosted operators control backup retention and can restore the instance themselves."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+          "quote": "ownCloud Infinite Scale (oCIS) 9.0, codename Frances, is out, with a release date of 9 December 2026."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis_release_notes.html",
+          "quote": "Public link brute force protection has been hardened."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/graph/index.html",
+          "quote": "The LibreGraph API is a REST Api which is inspired by the Microsoft Graph API"
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html",
+          "quote": "Retrieve a WebDAV resource."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html",
+          "quote": "To upload files to the remote server, clients can use the PUT method to create or fully replace the content of the remote file."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+          "quote": "Infinite Scale releases now ship under Apache 2.0 only."
+        },
+        {
+          "url": "https://www.kiteworks.com/open-source/owncloud-kiteworks-open-source-manifesto/",
+          "quote": "ownCloud remains free for anyone to use, modify, host, and extend."
+        }
+      ],
+      "note": "Since version 9.0 the only distribution licence is Apache 2.0, with no licence fee."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/graph/spaces.html",
+          "quote": "Returns a list of all available spaces, even ones where the acting user is not a regular member of."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html",
+          "quote": "It is also overloaded to retrieve the collection structure (a.k.a. directory hierarchy) of a remote system."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/webdav/index.html",
+          "quote": "Retrieve a WebDAV resource."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/developer/apis/http/graph/permissions.html",
+          "quote": "List the effective sharing permissions on a driveitem"
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/settings.html",
+          "quote": "with custom roles that contain custom permissions."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/security/",
+          "quote": "If you’ve discovered a security issue with ownCloud, please read our responsible disclosure guidelines and contact us at YesWeHack"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/sse.html",
+          "quote": "Clients can subscribe to the /sse endpoint to be informed by the server when an event happens."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/nats.html",
+          "quote": "Services can Consume events from the nats service by registering to a ConsumerGroup"
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/clientlog.html",
+          "quote": "The client might for example be informed that a file has finished post-processing."
+        }
+      ],
+      "note": "Integrations can subscribe through server-sent events or the NATS event broker."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/ocis-mcp-server-v1-0-0-your-ai-assistant-just-got-a-key-to-owncloud/",
+          "quote": "This is the first stable release of an open source Model Context Protocol server that exposes ownCloud Infinite Scale as 80 tools"
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/auth-app.html",
+          "quote": "The active bearer token authenticates the user the token was issued for."
+        },
+        {
+          "url": "https://github.com/owncloud/ocis/issues/10292",
+          "quote": "the current implementation cannot scope the token"
+        }
+      ],
+      "note": "The 9.0 app token creation API documents user identity and expiry without narrower permissions."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "calls to sharing API from clients"
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "user 'user_id' trashed file 'item_id'"
+        }
+      ],
+      "note": "The audit examples identify the user and name the audit service as the app, without identifying the calling app or token."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.kiteworks.com/open-source/owncloud-kiteworks-open-source-manifesto/",
+          "quote": "ownCloud remains free for anyone to use, modify, host, and extend."
+        },
+        {
+          "url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+          "quote": "Infinite Scale releases now ship under Apache 2.0 only."
+        }
+      ],
+      "note": "The Apache 2.0 release has no team size or time limit."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/imprint/",
+          "quote": "ownCloud GmbH Galgenbergstraße 2a 93053 Regensburg Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Kiteworks (US)",
+      "evidence": [
+        {
+          "url": "https://www.kiteworks.com/company/press-releases/kiteworks-makes-three-strategic-acquisitions-in-as-many-weeks-further-elevating-its-vision-for-a-private-content-network-pcn-market/",
+          "quote": "has closed on acquiring ownCloud and Maytech"
+        },
+        {
+          "url": "https://www.kiteworks.com/contact-us/",
+          "quote": "Corporate Headquarters Kiteworks USA, LLC 1510 Fashion Island Blvd. Suite 100 San Mateo, CA 94404, USA"
+        }
+      ]
+    },
+    "info.licence": {
+      "value": "Apache-2.0",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis_release_notes.html",
+          "quote": "Infinite Scale is now distributed exclusively under the Apache 2.0 license."
+        }
+      ]
+    }
+  }
+}

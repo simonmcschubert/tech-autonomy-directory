@@ -1,0 +1,275 @@
+{
+  "offering": "owncloud--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:07:54Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/owncloud/ocis/pull/13781",
+          "quote": "Adds an optional `telemetry` service (PoC). It sends anonymous usage statistics (number of events by type per day) to `TELEMETRY_ENDPOINT`."
+        }
+      ],
+      "note": "Released oCIS has no phone-home/telemetry in its admin docs; the only telemetry is an optional, opt-in service, so no usage data is sent to the vendor unless the operator enables it."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/next/maintenance/b-r/backup_considerations.html",
+          "quote": "Note, as a prerequisite for backing up Infinite Scale, the instance has to be fully shut down."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/next/maintenance/b-r/backup_considerations.html",
+          "quote": "BACKUP REQUIRED. This is the boltdb database that stores user data. Use `IDM_DATABASE_PATH` to specify its path."
+        }
+      ],
+      "note": "A documented self-service backup of all data (blobs plus metadata/user DB) exists, but no export of all core objects in a portable format (CSV/JSON) is documented for oCIS."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/ocis/license/",
+          "quote": "The source code of the project is licensed under the Apache 2.0 license."
+        },
+        {
+          "url": "https://github.com/owncloud/ocis/blob/master/LICENSE",
+          "quote": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/"
+        }
+      ],
+      "note": "Apache-2.0 is an OSI-approved licence and the full source is published on GitHub; only the vendor-distributed stable binaries are under a separate freemium EULA."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/ocis/identity-provider/oidc/",
+          "quote": "Infinite Scale has implemented OpenID Connect (OIDC) for authentication."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/additional-information/knowledge-base.html",
+          "quote": "the linked guide shows how to set up Infinite Scale to either work with Authelia or authentik"
+        }
+      ],
+      "note": "OIDC SSO with an external identity provider is documented for Infinite Scale itself (no enterprise-plan gating found in the docs or knowledge base)."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/proxy.html",
+          "quote": "This feature is disabled by default and requires an external Identity Provider (IDP) that supports step-up authentication and the ACR claim."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/proxy.html",
+          "quote": "If an authenticated user attempts to access a protected route without two-factor authentication (2FA), the server will respond with a 403 Forbidden error and an `X-OCIS-MFA-Required` header."
+        }
+      ],
+      "note": "2FA is available via an external IdP (e.g. Keycloak) or route-level step-up, but oCIS itself offers no admin setting to enforce 2FA for all users."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/audit.html",
+          "quote": "The audit service logs all events of the system as an audit log. With audit logs, you are able to prove compliance with corporate and legal guidelines as well as enable reporting and auditing of operations."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/audit.html",
+          "quote": "The audit service takes note of actions conducted by users and administrators."
+        }
+      ],
+      "note": "The audit service logs file system operations, user management operations and sharing operations; no plan restriction is documented."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/storage-users.html",
+          "quote": "Has a default value of `720h` which equals `30 days`. This means, the command will delete all files older than `30 days`."
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/storage-users.html",
+          "quote": "restore-all Restore all trash-bin items for a space ... restore Restore a trash-bin item by ID"
+        }
+      ],
+      "note": "Deleted items stay in the trash bin for 30 days by default and can be restored self-service (web UI 'Deleted files') or via the documented trash-bin restore commands; earlier versions are kept as well."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/owncloud/ocis/releases/tag/v9.0.0",
+          "quote": "# v9.0.0 Latest ... kobergj released this 22 Dec 15:17"
+        },
+        {
+          "url": "https://github.com/owncloud/ocis/releases/tag/v9.0.0",
+          "quote": "Security - Bump go-jose and golang.org/x/net dependencies: #13256"
+        }
+      ],
+      "note": "v9.0.0 was released on 2026-12-22, three days before today (2026-12-25), and the release contains published security fixes."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/apis/http/graph/",
+          "quote": "The LibreGraph API is a REST Api which is inspired by the Microsoft Graph API. It tries to stay compliant with the Microsoft Graph API and aims to be the Next Generation Api in Infinite Scale where we want to support most of the features of the platform. The API specification is available in the OpenApi 3 standard"
+        }
+      ],
+      "note": "Documented read/write REST API (LibreGraph/OpenAPI 3, plus OCS and WebDAV) is available on standard plans with no licence gating in the docs."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "Basic & free Community Unlimited users Self-managed, on-premises File sync and share 100 % open source"
+        },
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "Get in touch for an individual pricing, starting at €1,85/user/year"
+        },
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "Commercial license for core and Enterprise modules Contact sales"
+        }
+      ],
+      "note": "The Community licence is published as free (price zero), but the Standard and Enterprise self-hosted licences only show 'Contact sales'/'Get quote'; only a 'starting at €1,85/user/year' entry point is public."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/apis/http/graph/",
+          "quote": "## Resources Spaces Users Groups Permissions Role"
+        },
+        {
+          "url": "https://owncloud.dev/apis/http/graph/",
+          "quote": "aims to be the Next Generation Api in Infinite Scale where we want to support most of the features of the platform"
+        }
+      ],
+      "note": "The documented LibreGraph API covers spaces/drives (files), users, groups, permissions and roles; files are also readable via WebDAV."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/features/custom-roles-infinite-scale/",
+          "quote": "Infinite Scale comes with pre-defined user roles including “admin,” “space admin,” “user,” and “guest,” each with distinct permissions."
+        }
+      ],
+      "note": "Only fixed pre-defined roles exist in the standard offering (plus space-level manager/editor/viewer grants); 'Custom User Roles' is listed as an Enterprise Edition feature."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/.well-known/security.txt",
+          "quote": "Contact: https://security.owncloud.com Contact: mailto:security@owncloud.com ... Policy: https://security.owncloud.com/p/Policy"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/owncloud/ocis/master/SECURITY.md",
+          "quote": "Please report security issues responsibly via: https://security.owncloud.com ... YesWeHack bug bounty program: https://yeswehack.com/programs/owncloud-bug-bounty-program"
+        }
+      ],
+      "note": "Both a security.txt (valid until 2026-12-31) and a SECURITY.md with a bug bounty programme are published."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/sse.html",
+          "quote": "The Infinite Scale sse service is responsible for sending sse (server-sent events) to a user."
+        }
+      ],
+      "note": "No configurable outbound webhooks were found in the oCIS docs, the service list or the release notes; events are distributed internally via the event bus and SSE is sent to end users only."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/ocis-mcp-server-v1-0-0-your-ai-assistant-just-got-a-key-to-owncloud/",
+          "quote": "The oCIS MCP Server v1.0.0 is out. An open source bridge between ownCloud Infinite Scale and any MCP-compatible AI assistant: 80 tools across users, spaces, files, shares, federated OCM, and multi-step workflows."
+        }
+      ],
+      "note": "ownCloud ships an official, generally available MCP server (v1.0.0, June 2026) in its own GitHub organisation (owncloud/ocis-mcp-server)."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/auth-app.html",
+          "quote": "The `auth-app` service issues tokens that let third-party apps authenticate against Infinite Scale without a user session."
+        },
+        {
+          "url": "https://owncloud.dev/ocis/identity-provider/oidc/",
+          "quote": "\"scopes_supported\": [ \"openid\", \"offline_access\", \"profile\", \"email\", \"LibgreGraph.UUID\", \"LibreGraph.RawSub\" ]"
+        }
+      ],
+      "note": "App/bearer tokens act with the full rights of the user they are issued for; only identity scopes are documented, no narrower per-permission API scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/audit.html",
+          "quote": "Sharing operations (user/group sharing, sharing via link, changing permissions, calls to sharing API from clients)"
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/next/deployment/services/s-list/audit.html",
+          "quote": "\"User\":\"user_id\",\"URL\":\"\",\"Method\":\"\",\"UserAgent\":\"\",\"Time\":\"\",\"App\":\"admin_audit\",\"Message\":\"user 'user_id' trashed file 'item_id'\",\"Action\":\"file_delete\""
+        }
+      ],
+      "note": "The audit log records API/client calls and includes an App field identifying the acting app, alongside User, Method and URL."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "Basic & free Community Unlimited users Self-managed, on-premises File sync and share 100 % open source"
+        }
+      ],
+      "note": "The self-hosted Community edition is free with unlimited users, so a team of any size can use it without a time limit."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/imprint/",
+          "quote": "ownCloud GmbH Galgenbergstraße 2a 93053 Regensburg Germany"
+        }
+      ],
+      "note": "ownCloud GmbH is registered in Regensburg, Germany (Commercial Register HRB 21960, Amtsgericht Regensburg)."
+    },
+    "info.ultimate_parent": {
+      "value": "Kiteworks (US)",
+      "evidence": [
+        {
+          "url": "https://www.kiteworks.com/company/press-releases/kiteworks-makes-three-strategic-acquisitions-in-as-many-weeks-further-elevating-its-vision-for-a-private-content-network-pcn-market/",
+          "quote": "San Mateo, Calif. December 7, 2023 ... has closed on acquiring ownCloud and Maytech, three European leaders in secure and compliant file sharing"
+        }
+      ],
+      "note": "ownCloud GmbH is a subsidiary of Kiteworks, headquartered in San Mateo, California, USA; Kiteworks is privately held (PE-backed), with no single corporate parent above it."
+    },
+    "info.licence": {
+      "value": "Apache-2.0",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/ocis/license/",
+          "quote": "The source code of the project is licensed under the Apache 2.0 license."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/owncloud/ocis/master/LICENSE",
+          "quote": "Apache License Version 2.0, January 2004"
+        }
+      ],
+      "note": "Core product source is Apache-2.0 (SPDX Apache-2.0); vendor-distributed stable binaries are covered by a separate non-OSS freemium EULA."
+    }
+  }
+}

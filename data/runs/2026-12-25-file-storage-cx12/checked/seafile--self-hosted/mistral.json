@@ -1,0 +1,442 @@
+{
+  "offering": "seafile--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:18:46.331Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/12.0/config/seafevents-conf/",
+          "quote": "[STATISTICS] ## must be \"true\" to enable statistics enabled = false",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a056ff723ffb11dc6647a63d01191d7e09c163559c0a07aae01dc5218c71effa",
+            "final_url": "https://manual.seafile.com/12.0/config/seafevents-conf/"
+          }
+        }
+      ],
+      "note": "The only usage-statistics feature is a local Pro reporting option that is off by default (opt-in), and no telemetry sent to the vendor is documented for the self-hosted server."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/export_report/",
+          "quote": "Since version 7.0.8 pro, Seafile provides commands to export reports via command line.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "39caa055f42aa32451d43eed38feb1703c3a629d7e195d8c13ef73b3379c8580",
+            "final_url": "https://manual.seafile.com/latest/administration/export_report/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/backup_recovery/",
+          "quote": "There are generally two parts of data to backup Seafile library data Databases",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2",
+            "final_url": "https://manual.seafile.com/latest/administration/backup_recovery/"
+          }
+        }
+      ],
+      "note": "Documented self-service exports cover usage/audit reports (CSV via CLI) and full backups (database dump plus data directory), but there is no documented self-service export of all core objects (file/library contents) in a portable format."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt",
+          "quote": "This program is released under Affero GPLv3, with the following additional permission to link with OpenSSL library.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f49993ece5af5e4491b5a98389eba2a1ae60aada582646447926e64862cb22f",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt"
+          }
+        }
+      ],
+      "note": "The core server source is published under AGPL-3.0, an OSI-approved licence; the Professional Edition is closed-source."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/single_sign_on/",
+          "quote": "In Pro Edition: ADFS or SAML 2.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd2179fbfe3dd72b20ae3c43ced548e973701c1061f91d4f558351da9f39bde7",
+            "final_url": "https://manual.seafile.com/latest/config/single_sign_on/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/single_sign_on/",
+          "quote": "In the Community Edition: Shibboleth OAuth Remote User (Proxy Server)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd2179fbfe3dd72b20ae3c43ced548e973701c1061f91d4f558351da9f39bde7",
+            "final_url": "https://manual.seafile.com/latest/config/single_sign_on/"
+          }
+        }
+      ],
+      "note": "SAML 2.0/ADFS SSO is included in the Professional Edition, the only paid self-hosted licence (the cheapest paid plan); OAuth (OIDC-capable) login is available in the free Community Edition at no extra charge."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/seahub_settings_py/",
+          "quote": "Since version 7.0.9, you can force a full user to log in with a two factor authentication. ... ENABLE_FORCE_2FA_TO_ALL_USERS = True",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "65c359bdc4ceabb9c4558315f704b0300ea7f02832dfda4fa6d282786dcb5c37",
+            "final_url": "https://manual.seafile.com/latest/config/seahub_settings_py/"
+          }
+        }
+      ],
+      "note": "Admins can enable 2FA instance-wide and set ENABLE_FORCE_2FA_TO_ALL_USERS to require two-factor authentication for all users."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/auditing/",
+          "quote": "In the Pro Edition, Seafile offers four audit logs in system admin panel: Login log File access log (including access to shared files) File update log Permission change log",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ac9b24ba718c54d686268e6385c2cf4c1f90e81adaef4121467dea953efd8cf2",
+            "final_url": "https://manual.seafile.com/latest/administration/auditing/"
+          }
+        }
+      ],
+      "note": "The audit log is included in the paid Professional Edition licence (the standard paid self-hosted licence); it is off by default and enabled via [AUDIT] in seafevents.conf."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.seafile.com/file_folder_managing/restoring_deleted_files/",
+          "quote": "In the deleted files list, you can restore file and folders.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d5cfe673a6588034b993e79c11168528d263da22876dff81c369acd49234744a",
+            "final_url": "https://help.seafile.com/file_folder_managing/restoring_deleted_files/"
+          }
+        },
+        {
+          "url": "https://help.seafile.com/file_folder_managing/finding_older_version_files/",
+          "quote": "You can download, restore, view any version of the file.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4836e640c4e60acb6c0efabe3c7d4a43e0289232a4777dc4241d4ed6a614aa5d",
+            "final_url": "https://help.seafile.com/file_folder_managing/finding_older_version_files/"
+          }
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/backup_recovery/",
+          "quote": "There are generally two parts of data to backup Seafile library data Databases",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2",
+            "final_url": "https://manual.seafile.com/latest/administration/backup_recovery/"
+          }
+        }
+      ],
+      "note": "Self-service restore from the per-library trash and from file version history (retention configurable per library), plus documented self-service backups."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Seafile",
+          "quote": "Stable release 13.0.32 (4 December 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "33a634198c73e1ddee1540a94e528d270b1723147ce20d8e3d2b3347153fc6fd",
+            "final_url": "https://en.wikipedia.org/wiki/Seafile"
+          }
+        },
+        {
+          "url": "https://github.com/haiwen/seafile-server/tags",
+          "quote": "v14.0.12-server Toggle v14.0.12-server's commit message Verified",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c4e6e672f19569c01f0f51714714eb0c61f9432ae0f39d9e4bbd830ea37ed383",
+            "final_url": "https://github.com/haiwen/seafile-server/tags"
+          }
+        }
+      ],
+      "note": "Server tag v14.0.12-server is dated 2026-12-07 on the tags page and community release 13.0.32 was published 2026-12-04, both within the last 6 months."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/develop/web_api_v2.1/",
+          "quote": "The API document can be accessed in the following location: https://seafile-api.readme.io/ (New)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f081c755e67dcbdcabb5ff3ac8b5c5963e6751fc6519201c9708cf7f2e20627f",
+            "final_url": "https://manual.seafile.com/latest/develop/web_api_v2.1/"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/llms.txt",
+          "quote": "- [Operation file](https://seafile-api.readme.io/reference/post_api-v2-1-via-repo-token-file.md): Rename or revert or create or move a file",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "695d855dc493b13dcf97dc9e6da09d976a330d8118c78cc26ba91e709ae835dd",
+            "final_url": "https://seafile-api.readme.io/llms.txt"
+          }
+        }
+      ],
+      "note": "A documented REST API with read (get) and write (post/put/delete) endpoints is available, including an admin API."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "From 750 to 999 $35 /User (€30) $16 /User (€14) 1000+ Contact us Contact us",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "Pro Edition licence prices are public for 3 up to 999 users (3 users free), but the 1000+ users tier requires contacting sales for a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/llms.txt",
+          "quote": "- [List items in directory](https://seafile-api.readme.io/reference/get_api-v2-1-via-repo-token-dir.md): List all files and folders in a directory",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "695d855dc493b13dcf97dc9e6da09d976a330d8118c78cc26ba91e709ae835dd",
+            "final_url": "https://seafile-api.readme.io/llms.txt"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/llms.txt",
+          "quote": "- [Get login log](https://seafile-api.readme.io/reference/get_api-v2-1-admin-logs-login.md): Return login log information. - [Get file access log](https://seafile-api.readme.io/reference/get_api-v2-1-admin-logs-file-audit.md): Return file access log information.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "695d855dc493b13dcf97dc9e6da09d976a330d8118c78cc26ba91e709ae835dd",
+            "final_url": "https://seafile-api.readme.io/llms.txt"
+          }
+        }
+      ],
+      "note": "The documented API covers read access to libraries, files/directories, share links, users/groups, file history, metadata, tags, search, devices and admin/audit logs."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/roles_permissions/",
+          "quote": "You can add/edit roles and permission for users. A role is just a group of users with some pre-defined permissions, you can toggle user roles in user list page at admin panel.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a89598057944349f6a815e71692d8730a168d45d2a7b71558473ccfa7f7b5f7",
+            "final_url": "https://manual.seafile.com/latest/config/roles_permissions/"
+          }
+        }
+      ],
+      "note": "Admins can create custom roles and edit their permission sets (quota, sharing, repo creation, etc.) and assign them to users."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/.well-known/security.txt",
+          "quote": "Contact: mailto:support@seafile.com Expires: 2030-04-01T00:00:00Z Preferred-Languages: en Canonical: https://www.seafile.com/.well-known/security.txt",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "62e0ec1ce8ecc3649b041ef9c7a071d1fd24139ae4371c57a76fa963fdd54a6c",
+            "final_url": "https://www.seafile.com/.well-known/security.txt"
+          }
+        }
+      ],
+      "note": "A security.txt is published with a contact address and policy link; the site also links a Responsible Disclosure Policy."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/13.0/config/seafevents-conf/",
+          "quote": "[EVENTS PUBLISH] ## must be \"true\" to enable publish events messages enabled = false ## message format: repo-update\\t{{repo_id}}}\\t{{commit_id}} ## Currently only support redis message queue mq_type = redis",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b357591c8c5543d14ca8f028a441bb8df7d94bab9a4c08c21ad591f94ca636a4",
+            "final_url": "https://manual.seafile.com/13.0/config/seafevents-conf/"
+          }
+        }
+      ],
+      "note": "No HTTP webhooks exist; only repo-update events can be published to a Redis message queue (off by default) for other systems to consume."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/develop/web_api_v2.1/",
+          "quote": "The API document can be accessed in the following location: https://seafile-api.readme.io/ (New) https://download.seafile.com/published/web-api/home.md (Old) Admin Only",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f081c755e67dcbdcabb5ff3ac8b5c5963e6751fc6519201c9708cf7f2e20627f",
+            "final_url": "https://manual.seafile.com/latest/develop/web_api_v2.1/"
+          }
+        }
+      ],
+      "note": "The vendor's documented developer surface is the REST Web API (plus PHP API and data model); a GitHub search of the haiwen org for MCP returns 0 repositories and only community-built MCP servers were found."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication.md",
+          "quote": "A Repo-Token is like a password to use the APIs of a single library. You can create as many Repo-Token per library as you want. Every Repo-Token can have read or write permissions.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"a repo-token is like a password to use the apis of a single library. you can cre\""
+          }
+        }
+      ],
+      "note": "Repo-Tokens are scoped to a single library with selectable read or write permission, in addition to account-level tokens."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/get_api-v2-1-admin-logs-file-audit.md",
+          "quote": "\"file_path\": \"/readme.md\", \"etype\": \"file-download-api\", \"user_email\": \"0005926c7d894c7e91e163fd399529a5@auth.local\"",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "457e9d28a76953a7b389d20b4f3d372c1c1c554e2c7bfa416d0671fffc45fb38",
+            "final_url": "https://seafile-api.readme.io/reference/get_api-v2-1-admin-logs-file-audit.md"
+          }
+        }
+      ],
+      "note": "The audit log records API actions (event types such as file-download-api) attributed to the user, but the documented log schema has no field identifying the specific API token or app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "3 users Free Free 9 users $100 in Total",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "You don't need a license file to run the pro edition for 3 users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "The Pro edition runs free for 3 users with no licence file and no time limit, and the Community Edition is free and open source for any team size."
+    },
+    "info.hq_country": {
+      "value": "CN",
+      "evidence": [
+        {
+          "url": "https://de.seafile.com/impressum/",
+          "quote": "Anschrift Seafile Ltd. GuiGuLiangCheng, Block 2B, #310 HaiDian District Beijing, 100085 Volksrepublik China",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "293405cf64f2356d984c6ea2bc7669ca1e9cc5d5a6549e37ea6bf6dc193c1a0d",
+            "final_url": "https://de.seafile.com/impressum/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "Seafile is developed by a team of seasoned professionals specializing in software, storage and collaborative technologies from Seafile Ltd. and SeaCloud Labs Pte. Ltd.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae",
+            "final_url": "https://www.seafile.com/en/about/"
+          }
+        },
+        {
+          "url": "https://de.seafile.com/impressum/",
+          "quote": "Registernummer 91110108592395244C",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "293405cf64f2356d984c6ea2bc7669ca1e9cc5d5a6549e37ea6bf6dc193c1a0d",
+            "final_url": "https://de.seafile.com/impressum/"
+          }
+        }
+      ],
+      "note": "Seafile Ltd. (Beijing) is the independent, privately held vendor; SeaCloud Labs Pte. Ltd. (Singapore) only operates the separate SeafilePlus cloud SaaS and no other company controls Seafile Ltd."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt",
+          "quote": "This program is released under Affero GPLv3, with the following additional permission to link with OpenSSL library.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f49993ece5af5e4491b5a98389eba2a1ae60aada582646447926e64862cb22f",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f49993ece5af5e4491b5a98389eba2a1ae60aada582646447926e64862cb22f",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt"
+          }
+        }
+      ],
+      "note": "Core server is AGPL v3 with an OpenSSL linking exception (files under the 'python' directory are Apache-2.0); the Professional Edition is proprietary."
+    }
+  }
+}

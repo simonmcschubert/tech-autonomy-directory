@@ -1,0 +1,308 @@
+{
+  "offering": "seafile--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:19:34+00:00",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No vendor statement on telemetry was found; the Community Edition source and admin manual show no usage reporting to the vendor, but the Pro Edition is closed and could not be checked."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/seafile_fsck/",
+          "quote": "You can use seaf-fsck to export all the files in libraries to external file system (such as Ext4)."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/seafile_fsck/",
+          "quote": "Currently only un-encrypted libraries can be exported. Encrypted libraries will be skipped."
+        }
+      ],
+      "note": "Admins can export all files of unencrypted libraries as ordinary files, but encrypted libraries are skipped."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile",
+          "quote": "Seafile Server core: AGPLv3"
+        },
+        {
+          "url": "https://manual.seafile.com/latest/introduction/seafile_professional_sdition_software_license_agreement/",
+          "quote": "READ THE FOLLOWING TERMS AND CONDITIONS CAREFULLY BEFORE YOU DOWNLOAD, INSTALL OR USE Seafile Ltd.'S PROPRIETARY SOFTWARE."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/auditing/",
+          "quote": "In the Pro Edition, Seafile offers four audit logs in system admin panel"
+        }
+      ],
+      "note": "Open core: the Community Edition is open source, but features such as audit logs, SAML, roles and full-text search are only in the proprietary Pro Edition."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/single_sign_on/",
+          "quote": "Seafile supports most of the popular single-sign-on authentication protocols. Some are included in Community Edition, some are only in Pro Edition."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/single_sign_on/",
+          "quote": "ADFS or SAML 2.0"
+        }
+      ],
+      "note": "SAML 2.0 is part of the Pro Edition, the only paid edition; the free Community Edition supports OAuth, including providers with the openid scope."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/seahub_settings_py/",
+          "quote": "Since version 7.0.9, you can force a full user to log in with a two factor authentication."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/seahub_settings_py/",
+          "quote": "ENABLE_FORCE_2FA_TO_ALL_USERS = True"
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/administration/auditing/",
+          "quote": "In the Pro Edition, Seafile offers four audit logs in system admin panel"
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/auditing/",
+          "quote": "File access log (including access to shared files)"
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/admin_roles_permissions/",
+          "quote": "audit_admin, can only view system info and admin log."
+        }
+      ],
+      "note": "Included in the Pro Edition, the only paid edition; the free Community Edition has no audit log."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/seafile-conf/",
+          "quote": "The default time for automatic cleanup of the libraries trash is 30 days."
+        },
+        {
+          "url": "https://help.seafile.com/file_folder_managing/restoring_deleted_files/",
+          "quote": "You can find back your deleted files in the trash bin of each library."
+        },
+        {
+          "url": "https://manual.seafile.com/latest/config/seafile-conf/",
+          "quote": "If you don't want to keep all file revision history, you may set a default history length limit for all libraries."
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "13.0.32 (2026-12-04) Upgrade the Django version."
+        },
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "Fixed multiple security vulnerabilities including privilege escalation in share-link"
+        },
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/Y2si/",
+          "quote": "For each supported version, when there is a high security issue discovered or reported, we will create a new release within 3 weeks."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "The Seafile API is organized around REST."
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication",
+          "quote": "Every Repo-Token can have read or write permissions."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "$100 in total for 9 users is a special offer for small businesses."
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "1000+ Contact us"
+        }
+      ],
+      "note": "Pro Edition licence prices are public up to 999 users; from 1000 users a quote is needed."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "On this page you will find everything you need to use the Seafile API."
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "List items in directory"
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "Get all libraries/Search library by owner"
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "List all users' info"
+        }
+      ],
+      "note": "The reference documents read endpoints for libraries, files, history, users, groups, shares, metadata and logs."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://manual.seafile.com/latest/config/roles_permissions/",
+          "quote": "You can add/edit roles and permission for users. A role is just a group of users with some pre-defined permissions, you can toggle user roles in user list page at admin panel."
+        },
+        {
+          "url": "https://www.seafile.com/en/product/seafile_on_premise/",
+          "quote": "Set detailed access rights for folders and subfolders"
+        }
+      ],
+      "note": "Role-based account management and fine-grained folder permissions are Pro Edition features."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/responsible_disclosure_policy/",
+          "quote": "If you are a security researcher and have discovered a security vulnerability in our code base"
+        },
+        {
+          "url": "https://www.seafile.com/.well-known/security.txt",
+          "quote": "Contact: mailto:support@seafile.com Expires: 2030-04-01T00:00:00Z"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/",
+          "quote": "Support Webhook, when a library has been changed, a webhook can be configured to receive notification."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seafevents/master/webhook/models.py",
+          "quote": "if event.get('event') == 'repo-update':"
+        }
+      ],
+      "note": "Added in version 14.0, which the changelog still labels beta, and limited to a single library-update event."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile-skill",
+          "quote": "seafile-skill is built on the open Agent Skills protocol and can run in any skills-compatible AI agent runtime."
+        }
+      ],
+      "note": "The vendor's GitHub organisation, changelogs and docs show no MCP server, only an agent skill; the MCP servers found are community projects."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication",
+          "quote": "A Repo-Token is like a password to use the APIs of a single library."
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication",
+          "quote": "Every Repo-Token can have read or write permissions."
+        }
+      ],
+      "note": "Library tokens are limited to one library and to read or read-write; account tokens carry the user's full rights."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seahub/master/seahub/utils/__init__.py",
+          "quote": "'file-download-api': ('API', e.device),"
+        },
+        {
+          "url": "https://manual.seafile.com/latest/administration/auditing/",
+          "quote": "In the Pro Edition, Seafile offers four audit logs in system admin panel"
+        }
+      ],
+      "note": "Based on source code: API downloads are logged as type API with the user and client, not consistently with the token; the manual does not document this."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/product/seafile_on_premise/",
+          "quote": "Seafile Community Edition is a free, open-source file synchronization and collaboration platform designed for individuals, developers, and small teams."
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "You don't need a license file to run the pro edition for 3 users."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "CN",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "GuiGuLiangCheng, Block 2B, #401,"
+        },
+        {
+          "url": "https://www.cbinsights.com/company/seafile",
+          "quote": "Seafile's headquarters is located at GuiGuLiangCheng, Block 2B, HaiDian District, Beijing."
+        }
+      ],
+      "note": "Seafile Ltd. is based in Beijing; a Singapore entity, SeaCloud Labs, operates the separate cloud service."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "Seafile was established in 2012 by CEO Daniel Pan and CTO Jonathan Xu."
+        },
+        {
+          "url": "https://techyorker.com/products/seafile/",
+          "quote": "LinkedIn lists Seafile Ltd as a privately held Beijing software company founded in 2012"
+        }
+      ],
+      "note": "Founder-led private company with no controlling company found; the company register was not accessible to confirm shareholders."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile",
+          "quote": "Seafile Server core: AGPLv3"
+        },
+        {
+          "url": "https://github.com/haiwen/seafile-server/blob/master/LICENSE.txt",
+          "quote": "This program is released under Affero GPLv3, with the following additional"
+        }
+      ],
+      "note": "Applies to the Community Edition server core, with an OpenSSL linking exception; the web UI is Apache-2.0 and the Pro Edition is proprietary."
+    }
+  }
+}
