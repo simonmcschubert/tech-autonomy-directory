@@ -1,0 +1,501 @@
+{
+  "offering": "openai-platform--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:45:08+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "supplements, and is incorporated into, the OpenAI Services Agreement"
+        },
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "OpenAI acts as a Data Processor on the Customer’s behalf"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/sub-processor-list/",
+          "quote": "Location of Processing Purpose of Processing"
+        },
+        {
+          "url": "https://openai.com/policies/sub-processor-list/",
+          "quote": "Third Party Sub-processors"
+        }
+      ],
+      "note": "The table lists entity, product (including API), processing location and purpose."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Eligible organizations can enable data residency when creating a project in the API Platform."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Contact sales to discuss your data residency needs and become eligible."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Europe (EEA + Switzerland)"
+        }
+      ],
+      "note": "EU storage is limited to eligible organizations and supported endpoints, and carries a 10% uplift for newer models."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI Ireland Ltd. for Customers located in the EEA or Switzerland"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/your-data",
+          "quote": "data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us)"
+        },
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI will not use Customer Content to develop or improve the Services, unless Customer explicitly agrees to such use."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/reference/cli",
+          "quote": "Export stored Chat Completions to JSONL"
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/resources/files/methods/content",
+          "quote": "Returns a response containing the contents of the specified file."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/agents-api/tracing",
+          "quote": "Trace export must be enabled for your organization."
+        }
+      ],
+      "note": "Data can be exported object by object through the API or CLI; no documented export of all core objects of an organization was found."
+    },
+    "exit.export_on_all_plans": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "API and CLI exports show no plan restriction, but no page states that they are available on all paid plans."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI will delete all Customer Content from its systems within thirty days"
+        }
+      ],
+      "note": "Applies on termination, unless retention is legally required or agreed otherwise in writing."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Customer obtains only a limited right to use the Services, and no ownership rights are transferred"
+        }
+      ],
+      "note": "The hosted platform is proprietary; the separately published SDKs and open-weight models are not the platform."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
+          "quote": "The Agents API gives your application access to the Codex harness through an OpenAI-managed API."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted",
+          "quote": "OpenAI runs the agent harness."
+        }
+      ],
+      "note": "Only the agent's execution sandbox can be self-hosted, not the platform."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9534785-single-sign-on-sso-setup-for-openai-products",
+          "quote": "Check that your subscription or API billing plan includes the relevant SSO capability."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9534785-single-sign-on-sso-setup-for-openai-products",
+          "quote": "A ChatGPT subscription does not automatically include API organization access or API SSO."
+        }
+      ],
+      "note": "SAML SSO exists for eligible API organizations and depends on the billing plan; the current page does not name the exact plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
+          "quote": "MFA cannot currently be enforced at the ChatGPT workspace or API Platform organization level."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
+          "quote": "it applies across OpenAI services, including ChatGPT and the API Platform"
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "API Platform organization owners can enable audit logging in API Platform organization settings"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "such as changes to users, projects, API keys, service accounts, and organization settings"
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs",
+          "quote": "\"login.succeeded\" \"login.failed\" \"logout.succeeded\""
+        }
+      ],
+      "note": "Must be switched on by an organization owner; no plan restriction is documented, and API request content is not part of the log."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.openai.com/history",
+          "quote": "Issues with Codex reviews, ChatGPT Automations, and API webhooks"
+        },
+        {
+          "url": "https://status.openai.com/history",
+          "quote": "Elevated errors and latency across several APIs"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "Deleted data is not recoverable."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform",
+          "quote": "Archiving is permanent: an archived project can’t be restored."
+        }
+      ],
+      "note": "The first quote concerns deletions through the Admin API; no restore function for other API objects was found."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "OpenAI will notify Customer without undue delay after becoming aware of any Personal Data Breach."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/reference/overview",
+          "quote": "Use this reference to look up OpenAI API endpoints, request and response"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform",
+          "quote": "make API requests that read or modify data"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "quote": "Prices per 1M tokens"
+        },
+        {
+          "url": "https://openai.com/api-reserved-tier/",
+          "quote": "This offering is available to Enterprise customers. Please contact our sales team to learn more."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/10011769-scim-provisioning-and-management",
+          "quote": "Eligible API organizations with a supported Custom or Unlimited billing plan."
+        }
+      ],
+      "note": "Pay-as-you-go token prices are public, but custom enterprise billing plans have no published price."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/OpenAI",
+          "quote": "public benefit corporation (PBC) headquartered in San Francisco, California"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs",
+          "quote": "Retrieve a vector store"
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs",
+          "quote": "Retrieve file content"
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs",
+          "quote": "List chat completions"
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/list",
+          "quote": "List chat completions stored with store: true or by default"
+        }
+      ],
+      "note": "The API reference navigation lists retrieve or list endpoints for files, vector stores, conversations, agents, sessions, batches, evals, projects and users."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "quote": "Create custom roles with the exact permissions you need"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "quote": "Scope access at the organization or project level"
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/security-and-privacy/",
+          "quote": "OpenAI has undergone an independent SOC 2 Type 2 examination of controls relevant to Security, Availability, Confidentiality, and Privacy for its API"
+        },
+        {
+          "url": "https://openai.com/security-and-privacy/",
+          "quote": "OpenAI maintains ISO/IEC 27001:2022 and ISO/IEC 27701:2019 certifications"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/coordinated-vulnerability-disclosure-policy/",
+          "quote": "We invite you to report vulnerabilities, bugs, safety and abuse issues, or security flaws you discover in our systems."
+        },
+        {
+          "url": "https://openai.com/.well-known/security.txt",
+          "quote": "Policy: https://openai.com/policies/coordinated-vulnerability-disclosure-policy"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://openai.com/api-scale-tier/",
+          "quote": "Scale Tier traffic offers a 99.9% uptime SLA and prioritized compute."
+        },
+        {
+          "url": "https://openai.com/api-scale-tier/",
+          "quote": "This offering is available to Enterprise customers."
+        },
+        {
+          "url": "https://openai.com/api-fast-mode/",
+          "quote": "This is applicable to Enterprise customers only"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/webhooks",
+          "quote": "OpenAI webhooks allow you to receive real-time notifications about events in the API, such as when a batch completes, a background response is generated, or a fine-tuning job finishes."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks",
+          "quote": "Use webhooks to respond to session state changes without keeping an event stream open."
+        }
+      ],
+      "note": "Events cover responses, batches, evals, fine-tuning jobs, agent sessions and alerts, but not files or vector stores."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/learn/docs-mcp",
+          "quote": "OpenAI hosts a public Model Context Protocol (MCP) server for documentation"
+        },
+        {
+          "url": "https://developers.openai.com/learn/docs-mcp",
+          "quote": "It does not call the OpenAI API on your behalf."
+        }
+      ],
+      "note": "The official server is read-only and covers documentation only; no official MCP server for platform data was found."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform",
+          "quote": "Restricted: Choose scopes for specific resources or endpoints."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform",
+          "quote": "to let a key read files without uploading or deleting them, select Restricted and set Files to Read"
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs",
+          "quote": "The API Key used to perform the audit logged action."
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs",
+          "quote": "The service account that performed the audit logged action."
+        }
+      ],
+      "note": "Covers administrative and configuration actions; ordinary model requests are not in the audit log."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+          "quote": "You need a positive account balance to use OpenAI models and the free tokens."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing",
+          "quote": "Prepaid billing lets you purchase credits before using the API."
+        }
+      ],
+      "note": "The rate limit guide still lists a Free usage tier, but its model rate limits start at the paid Build tier; only the moderation endpoint is free."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9359041-openai-for-nonprofits",
+          "quote": "At this time, nonprofit discounts are only available for ChatGPT Business Standard seats and ChatGPT Enterprise."
+        }
+      ],
+      "note": "This is the vendor's answer to whether nonprofit discounts are offered on the API."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing",
+          "quote": "New API accounts use prepaid billing. If you already use monthly billing, you can also purchase credits in advance."
+        },
+        {
+          "url": "https://openai.com/api-fast-mode/",
+          "quote": "can be accessed on a flexible, pay-as-you-go basis instead of requiring advance provisioning"
+        }
+      ],
+      "note": "Usage is pay-as-you-go from prepaid credits, so no annual contract is needed; some existing accounts are invoiced monthly."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/OpenAI",
+          "quote": "public benefit corporation (PBC) headquartered in San Francisco, California"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "OpenAI Foundation (US)",
+      "evidence": [
+        {
+          "url": "https://openai.com/our-structure/",
+          "quote": "The OpenAI Foundation continues to control the OpenAI Group."
+        },
+        {
+          "url": "https://openai.com/our-structure/",
+          "quote": "the OpenAI Foundation appoints all members of the board of directors of OpenAI Group"
+        }
+      ],
+      "note": "The nonprofit foundation controls OpenAI Group PBC through special governance rights while holding a minority equity stake."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US",
+        "UK",
+        "JP",
+        "CA",
+        "KR",
+        "SG",
+        "AU",
+        "IN",
+        "AE"
+      ],
+      "evidence": [
+        {
+          "url": "https://openai.com/business-data/",
+          "quote": "can store sensitive customer content at rest in the U.S., Europe, UK, Japan, Canada, South Korea, Singapore, Australia, India, and the UAE"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Europe (EEA + Switzerland)"
+        }
+      ],
+      "note": "Regional storage is for eligible customers; the Europe region covers the EEA and Switzerland together."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Customer obtains only a limited right to use the Services, and no ownership rights are transferred"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "quote": "Prices per 1M tokens"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing",
+          "quote": "The minimum purchase is $5, and the default amount is $10."
+        }
+      ],
+      "note": "The API Platform is billed by usage in USD; there is no per-user plan."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "API SSO depends on the billing plan, and no price for a plan that includes it is published."
+    }
+  }
+}
