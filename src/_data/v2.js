@@ -1,6 +1,6 @@
 // Eleventy data for v2: the dataset from data/ with computed area scores.
 // Templates and the JSON API read only this, so the site and the API agree.
-const { loadDataset } = require("../../lib/v2/method");
+const { loadDataset, toolCategories } = require("../../lib/v2/method");
 const { areaScores } = require("../../lib/v2/scoring");
 
 module.exports = function () {
@@ -43,7 +43,7 @@ module.exports = function () {
 
   const categoriesOut = categories.map((category) => ({
     ...category,
-    tools: toolsOut.filter((t) => t.category === category.id)
+    tools: toolsOut.filter((t) => toolCategories(t).includes(category.id))
   }));
 
   // Totals for the accuracy page and the home page.
@@ -69,6 +69,7 @@ module.exports = function () {
     name: o.tool_name,
     label: o.label,
     category: o.category,
+    categories: o.categories,
     category_label: o.category_label,
     deployment: o.deployment,
     deployment_label: o.deployment_label,
@@ -91,6 +92,7 @@ module.exports = function () {
     homepage: tools.find((t) => t.id === o.tool_id)?.homepage || null,
     label: o.label,
     category: o.category,
+    categories: o.categories,
     deployment: o.deployment,
     url: `/tools/${o.tool_id}/#${o.id}`,
     checked_at: o.checked_at,

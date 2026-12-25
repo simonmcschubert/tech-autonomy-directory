@@ -45,7 +45,7 @@ export function fit(offering, weights) {
 // Compare the unrounded fit before applying a result limit or formatting percentages.
 export function findOfferings(offerings, fields, args, weights) {
   return offerings
-    .filter((o) => !args.category || o.category === args.category)
+    .filter((o) => !args.category || (o.categories || [o.category]).includes(args.category))
     .filter((o) => !args.deployment || o.deployment === args.deployment)
     .filter((o) => !args.eu_headquarters || EUROPE.has(String(o.facts["info.hq_country"] || "").toUpperCase()))
     .filter((o) => (args.must_have || []).every((id) => o.facts[id] === "yes"))

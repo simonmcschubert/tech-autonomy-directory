@@ -43,6 +43,9 @@ const offeringIds = new Set();
 for (const tool of tools) {
   if (!tool.id || !tool.name) err(`${tool.__file}: missing id or name`);
   if (!categoryIds.has(tool.category)) err(`tool ${tool.id}: unknown category ${tool.category}`);
+  for (const id of tool.also_in || []) {
+    if (!categoryIds.has(id) || id === tool.category) err(`tool ${tool.id}: invalid also_in category ${id}`);
+  }
   if (!tool.vendor) err(`tool ${tool.id}: missing vendor`);
   if (!/^https?:\/\//.test(tool.homepage || "")) err(`tool ${tool.id}: homepage must be a URL`);
   if (!(tool.offerings || []).length) err(`tool ${tool.id}: no offerings`);

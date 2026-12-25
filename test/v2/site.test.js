@@ -27,7 +27,7 @@ test("planned categories show the selection without advertising verified ratings
   for (const category of categories) {
     const url = `/categories/${category.id}/`;
     const html = read(url + "index.html");
-    const published = tools.filter((t) => t.category === category.id);
+    const published = tools.filter((t) => t.category === category.id || t.also_in?.includes(category.id));
     assert.equal(sitemap.includes(url), published.length > 0, url);
     assert.equal(html.includes('name="robots" content="noindex"'), !published.length, url);
     if (!published.length) {
