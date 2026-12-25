@@ -5,7 +5,7 @@ description: Business software categories for small European organisations.
 ---
 <div class="wrap">
   <h1>Categories</h1>
-  <p class="lead">The selection spans {{ v2.categories.length }} categories for small organisations. Ratings start with CRM. Planned categories list the tools selected for research.</p>
+  <p class="lead">{{ v2.categories.length }} categories of business software for small organisations. A tool that fits two categories is listed in both.</p>
   <ul class="cards">
     {% for c in v2.categories %}
     <li class="card{% if not c.tools.length %} card--muted{% endif %}"><a href="/categories/{{ c.id }}/"><strong>{{ c.label }}</strong></a> <span class="muted">{% if c.tools.length %}{{ c.tools.length }} tools{% elif c.status == "pilot" %}In research{% else %}Planned{% endif %}</span></li>

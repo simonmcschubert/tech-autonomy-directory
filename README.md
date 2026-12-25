@@ -8,7 +8,7 @@ Tech Autonomy rates business tools in six areas: data protection & jurisdiction,
 
 Method 2.0.0 has 20 scored criteria and 19 additional filters. Only the scored criteria affect coverage and fit. Self-hosted cost transparency measures public licence prices, including explicitly free licences. Hosting and staff costs are excluded.
 
-The [CRM pilot](data/runs/2026-12-12-crm-sger/report.md) covers 10 tools and 15 offerings. The [selection](data/categories.yaml) includes 13 more categories for later research.
+The directory rates 93 tools with 107 offerings (cloud or self-hosted) in [14 categories](data/categories.yaml). [CRM](data/runs/2026-12-12-crm-sger/report.md) came first on 2026-12-12; the other 13 categories followed on 2026-12-25. Each run has a report in `data/runs/`.
 
 Claude and GPT research each offering independently, joined by Mistral Large when available. At least two vendors must agree, each with a quote found on its source page. Everything else stays unknown. The quote check verifies the wording. The interpretation can still be wrong. Each agreed fact includes evidence and links to the Internet Archive when available.
 
