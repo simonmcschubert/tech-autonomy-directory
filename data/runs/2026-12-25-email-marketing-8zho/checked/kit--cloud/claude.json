@@ -1,0 +1,770 @@
+{
+  "offering": "kit--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:49:05+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://kit.com/dpa",
+          "quote": "This DPA applies to You whether You use the Services as an individual creator or on behalf of a business or other organization.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28b848342ee18b6730799095e69c05de9ff578eb9527c3faf7757993031659ca",
+            "final_url": "https://kit.com/dpa"
+          }
+        },
+        {
+          "url": "https://kit.com/terms",
+          "quote": "The DPA is incorporated into these Terms.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://kit.com/dpa",
+          "quote": "Countries where Subprocessor will Process Subscriber Personal Data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28b848342ee18b6730799095e69c05de9ff578eb9527c3faf7757993031659ca",
+            "final_url": "https://kit.com/dpa"
+          }
+        }
+      ],
+      "note": "Attachment 3 of the public DPA lists each subprocessor with services performed and country."
+    },
+    "dp.eu_data_residency": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://kit.com/dpa",
+          "quote": "Kit hosts Subscriber Personal Data in the United States and uses data centers in the United States for backup and disaster recovery.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28b848342ee18b6730799095e69c05de9ff578eb9527c3faf7757993031659ca",
+            "final_url": "https://kit.com/dpa"
+          }
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://kit.com/terms",
+          "quote": "provided by Kit Inc., an Idaho corporation",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        }
+      ],
+      "note": "The terms name only the US entity and no EU entity for EU customers."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools",
+          "quote": "Kit itself does not train any AI/LLM on Kit data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7a14de068917e456009cd3ac4b06e0fb8c7d6f4b1f8b1b6e29ef44413bb63a13",
+            "final_url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools",
+          "quote": "Kit doesn't train on any subscriber data, de-identified or otherwise.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7a14de068917e456009cd3ac4b06e0fb8c7d6f4b1f8b1b6e29ef44413bb63a13",
+            "final_url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools"
+          }
+        }
+      ],
+      "note": "Stated in the official help center security FAQ; the terms and DPA do not mention AI training explicitly."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/2502489-how-to-export-subscribers-in-kit",
+          "quote": "How to download your email list (or a subset of it) as a CSV to back it up",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8402fa9973dafe941c62846b5aef416f217c432c186340ddf06410bb5e858592",
+            "final_url": "https://help.kit.com/en/articles/2502489-how-to-export-subscribers-in-kit"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/2502512-kit-data-backups",
+          "quote": "our backups are more like snapshots of the entire system at any given time and may not include things like a deleted Tag or email",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03aafb763ddd1a5be80a8d2525975b8389bcd04ce70a1c9bc7f8837b13b2033e",
+            "final_url": "https://help.kit.com/en/articles/2502512-kit-data-backups"
+          }
+        }
+      ],
+      "note": "Self-service CSV export is documented for subscribers with tags and custom fields; no full export of sequences, automations, forms or templates was found."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/2502527-compliance-with-gdpr",
+          "quote": "you can export your subscribers anytime, as long as you are compliant with our Terms of Service Agreement and Acceptable Use Policy",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "529779063fb899d884680a75c81f7b5278e1ff2a7e0a0b08ab8504c763977a88",
+            "final_url": "https://help.kit.com/en/articles/2502527-compliance-with-gdpr"
+          }
+        }
+      ],
+      "note": "No plan restriction on the subscriber export is documented."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://kit.com/privacy",
+          "quote": "If you close your account, we will delete personal information related to your account within 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "344f098ca1bb47bfd1822fff183fb3aba9be61819ff230707d95b306de7f3ba2",
+            "final_url": "https://kit.com/privacy"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/11621148-how-to-delete-your-kit-account",
+          "quote": "We'll then delete your Kit account within 24 to 48 hours.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "34fb1b3acd9d72c6703ae86410b1e68c3eb2fe3775e2ec04e4d7573edd5b57e6",
+            "final_url": "https://help.kit.com/en/articles/11621148-how-to-delete-your-kit-account"
+          }
+        }
+      ],
+      "note": "Applies when the account is closed; merely cancelling a paid plan moves the account to the free plan and keeps the data."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://kit.com/terms",
+          "quote": "all rights in and to the Services, including all intellectual property rights therein and thereto are reserved by us or our licensors",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        },
+        {
+          "url": "https://kit.com/terms",
+          "quote": "Reverse engineer any aspect of our Services or do anything that might discover source code",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://kit.com/security",
+          "quote": "Kit outsources hosting of its infrastructure to Amazon Web Services (AWS).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ed2710c3e03428401aaf054d8ffd2c6d94ce1ae9eb0e08b54328a82d1eb4615b",
+            "final_url": "https://kit.com/security"
+          }
+        },
+        {
+          "url": "https://kit.com/terms",
+          "quote": "Reverse engineer any aspect of our Services or do anything that might discover source code",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        }
+      ],
+      "note": "Kit is offered only as a hosted service; no self-hosted edition is documented."
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.stitchflow.com/scim/convertkit",
+          "quote": "ConvertKit (now Kit) does not support SCIM provisioning or SSO on any plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "53f97d6bc4ef05c9338ffad3295993e6c12b848a46e266279ffe491721183373",
+            "final_url": "https://www.stitchflow.com/scim/convertkit"
+          }
+        }
+      ],
+      "note": "Third-party source; the pricing comparison and help center do not mention SAML or OIDC SSO."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/3925724-how-to-enable-multi-factor-authentication-for-your-kit-account",
+          "quote": "Using multi-factor authentication is optional.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "417b0d8a963fc4e755eae38a4e46c6b34e6d04449f26d17fb272b5b31e38b406",
+            "final_url": "https://help.kit.com/en/articles/3925724-how-to-enable-multi-factor-authentication-for-your-kit-account"
+          }
+        }
+      ],
+      "note": "Each user can enable MFA by app or SMS; no admin enforcement is documented."
+    },
+    "sec.audit_log": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.stitchflow.com/scim/convertkit",
+          "quote": "No centralized logging of user access or actions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "53f97d6bc4ef05c9338ffad3295993e6c12b848a46e266279ffe491721183373",
+            "final_url": "https://www.stitchflow.com/scim/convertkit"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools",
+          "quote": "No, Kit doesn't currently expose audit logging for MCP actions specifically.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7a14de068917e456009cd3ac4b06e0fb8c7d6f4b1f8b1b6e29ef44413bb63a13",
+            "final_url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools"
+          }
+        }
+      ],
+      "note": "The general statement comes from a third party; no account audit log appears in the help center or pricing comparison."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.kit.com/history",
+          "quote": "Bad actors mass submitting credentials on login",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "66170491a3047048d1c145d7d7f22635f9e1b2f91917fa27941cc8e906807d9f",
+            "final_url": "https://status.kit.com/history"
+          }
+        },
+        {
+          "url": "https://status.kit.com/history",
+          "quote": "All Incidents Maintenance Notices",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "66170491a3047048d1c145d7d7f22635f9e1b2f91917fa27941cc8e906807d9f",
+            "final_url": "https://status.kit.com/history"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/12913662-broadcast-version-history",
+          "quote": "we'll save versions of your draft Broadcast's contents roughly every five minutes. You can then restore your draft to a previous version",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5649e5e225777292fa3883e78beae8e480d49bfdddfbbd49b24fd98d667a27c9",
+            "final_url": "https://help.kit.com/en/articles/12913662-broadcast-version-history"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/2502512-kit-data-backups",
+          "quote": "our backups are more like snapshots of the entire system at any given time and may not include things like a deleted Tag or email",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03aafb763ddd1a5be80a8d2525975b8389bcd04ce70a1c9bc7f8837b13b2033e",
+            "final_url": "https://help.kit.com/en/articles/2502512-kit-data-backups"
+          }
+        }
+      ],
+      "note": "Self-service restore covers draft broadcast versions and archived broadcasts only, not deleted subscribers, tags or emails."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://kit.com/dpa",
+          "quote": "Kit will notify You without undue delay after becoming aware of a Security Incident.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28b848342ee18b6730799095e69c05de9ff578eb9527c3faf7757993031659ca",
+            "final_url": "https://kit.com/dpa"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.kit.com/api-reference/overview",
+          "quote": "you will be able to create and send broadcasts to your subscribers, manage your email list through tags and custom fields",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "394e5f8f4b9534a792416b07fe0fc538fb87c1109686278f41f5024d620712ad",
+            "final_url": "https://developers.kit.com/api-reference/overview"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/9902901-kit-api-overview",
+          "quote": "creators on any plan can generate API keys",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b9f09c9dc9de13613f44cd7ad6ccbbd58ecb346cb84654fad72656b7c58df0e9",
+            "final_url": "https://help.kit.com/en/articles/9902901-kit-api-overview"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://saascrmreview.com/kit-pricing/",
+          "quote": "Kit does not publish a price above 500,000 subscribers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "38d8bae1854319fe3b3600173ef00df0b59d73a78583492b1250e6d275946fd9",
+            "final_url": "https://saascrmreview.com/kit-pricing/"
+          }
+        },
+        {
+          "url": "https://kit.com/pricing",
+          "quote": "390 billed annually — Save",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f921ec4dc2af8c5683999292414710e53ae3e35125fce88833d2acc5bb5d3f8d",
+            "final_url": "https://kit.com/pricing"
+          }
+        }
+      ],
+      "note": "Free, Creator and Pro prices are public by subscriber tier; lists above 500,000 subscribers need a custom plan."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://kit.com/terms",
+          "quote": "provided by Kit Inc., an Idaho corporation",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        },
+        {
+          "url": "https://kit.com/imprint",
+          "quote": "750 West Bannock Street #761 Boise, Idaho 83701-0761",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "67156a2d142bcb542e9253cdd2c7ed445ee4f497e268f953cd820186e4c7cf8b",
+            "final_url": "https://kit.com/imprint"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.kit.com/mcp/kit-mcp",
+          "quote": "Read account data — subscribers, sequences, broadcasts, tags, segments, custom fields, and account-level info.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b807faf939152fdb5ba77da1ff27ece826911d0a217ccfc2c19e58f82e2c76bd",
+            "final_url": "https://developers.kit.com/mcp/kit-mcp"
+          }
+        },
+        {
+          "url": "https://developers.kit.com/mcp/kit-mcp",
+          "quote": "The Kit MCP closely follows Kit’s v4 API surface.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b807faf939152fdb5ba77da1ff27ece826911d0a217ccfc2c19e58f82e2c76bd",
+            "final_url": "https://developers.kit.com/mcp/kit-mcp"
+          }
+        }
+      ],
+      "note": "The v4 API reference covers reading subscribers, tags, segments, forms, sequences and broadcasts, but lists no endpoint to read visual automations."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/2502649-how-to-add-a-team-member-to-your-kit-account",
+          "quote": "Team members can have one of two roles",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e96ba805e417800b1d712d2c48fddeb6a03cc4794aa25d4de77baf0a8e3c384e",
+            "final_url": "https://help.kit.com/en/articles/2502649-how-to-add-a-team-member-to-your-kit-account"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/2502649-how-to-add-a-team-member-to-your-kit-account",
+          "quote": "An Editor cannot change the settings of the account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e96ba805e417800b1d712d2c48fddeb6a03cc4794aa25d4de77baf0a8e3c384e",
+            "final_url": "https://help.kit.com/en/articles/2502649-how-to-add-a-team-member-to-your-kit-account"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://kit.com/security",
+          "quote": "AWS’s infrastructure security protections have been independently validated as part of its SOC 2 Type II and ISO 27001 certifications",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ed2710c3e03428401aaf054d8ffd2c6d94ce1ae9eb0e08b54328a82d1eb4615b",
+            "final_url": "https://kit.com/security"
+          }
+        }
+      ],
+      "note": "Certifications cover the hosting provider and CDN; Kit names no certification of its own."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://kit.com/security",
+          "quote": "Kit operates a bug bounty program and Vulnerability Disclosure Program (VDP) through BugCrowd",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ed2710c3e03428401aaf054d8ffd2c6d94ce1ae9eb0e08b54328a82d1eb4615b",
+            "final_url": "https://kit.com/security"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://kit.com/terms",
+          "quote": "WE DO NOT REPRESENT OR WARRANT THAT OUR SERVICES ARE ACCURATE, COMPLETE, RELIABLE, CURRENT OR ERROR-FREE...WILL BE UNINTERRUPTED",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        }
+      ],
+      "note": "The terms provide the service as available, and no SLA was found."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.kit.com/webhooks/overview",
+          "quote": "Webhooks let your integration react to activity in a Kit account the moment it happens",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6c6f75e0deee596b9e97fc81ab257d723861a6ff73eee64e53283f17cb8f6371",
+            "final_url": "https://developers.kit.com/webhooks/overview"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/16639499-create-and-manage-webhooks-in-kit",
+          "quote": "Only paid plan users can create webhooks.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3e468e9895972ac70c313c7c1b29725596d361de87d0ba5e6660dad7a0a5f9ae",
+            "final_url": "https://help.kit.com/en/articles/16639499-create-and-manage-webhooks-in-kit"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.kit.com/mcp/kit-mcp",
+          "quote": "The Kit MCP is available on all paid Kit plans (Creator and Creator Pro).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b807faf939152fdb5ba77da1ff27ece826911d0a217ccfc2c19e58f82e2c76bd",
+            "final_url": "https://developers.kit.com/mcp/kit-mcp"
+          }
+        },
+        {
+          "url": "https://developers.kit.com/mcp/kit-mcp",
+          "quote": "The Kit MCP is a remote MCP server that exposes a creator’s Kit account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b807faf939152fdb5ba77da1ff27ece826911d0a217ccfc2c19e58f82e2c76bd",
+            "final_url": "https://developers.kit.com/mcp/kit-mcp"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.kit.com/api-reference/authentication",
+          "quote": "When you create a key you choose what it can do: full access, or a set of permissions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0bb3ff1946411a4da429c01c7c49d68c22ed9bab3b72c8bc460ca588b8e7e123",
+            "final_url": "https://developers.kit.com/api-reference/authentication"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools",
+          "quote": "No, Kit doesn't currently expose audit logging for MCP actions specifically.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7a14de068917e456009cd3ac4b06e0fb8c7d6f4b1f8b1b6e29ef44413bb63a13",
+            "final_url": "https://help.kit.com/en/articles/14827557-how-to-connect-the-ai-connectors-to-your-ai-tools"
+          }
+        }
+      ],
+      "note": "The statement covers MCP actions, which run on the public API; no audit log for other API actions is documented."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
+          "quote": "The Free plan costs $0 per month for as long as you stay under 10,000 subscribers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "23ce0e61de02d823111b3d22c531fc962b2a5002f36b307dbe06da9690e5668b",
+            "final_url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/2502649-how-to-add-a-team-member-to-your-kit-account",
+          "quote": "Adding a single team member is available for paid plan users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e96ba805e417800b1d712d2c48fddeb6a03cc4794aa25d4de77baf0a8e3c384e",
+            "final_url": "https://help.kit.com/en/articles/2502649-how-to-add-a-team-member-to-your-kit-account"
+          }
+        }
+      ],
+      "note": "The free plan has no time limit but includes only 1 user."
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The billing help page says existing nonprofit discounts carry over to new prices, but no page publishes a discount rate, eligibility or application process."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://kit.com/pricing",
+          "quote": "Whether you’re on a monthly or an annual plan, we can give you a refund",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f921ec4dc2af8c5683999292414710e53ae3e35125fce88833d2acc5bb5d3f8d",
+            "final_url": "https://kit.com/pricing"
+          }
+        },
+        {
+          "url": "https://help.kit.com/en/articles/2502679-billing-at-kit",
+          "quote": "annual billing is available for all plans and offers savings compared to monthly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "90ae05c0561aad0692368d13dc59dbf8d03b3166a2f317c33df3b77bcef3f68c",
+            "final_url": "https://help.kit.com/en/articles/2502679-billing-at-kit"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://kit.com/imprint",
+          "quote": "750 West Bannock Street #761 Boise, Idaho 83701-0761",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "67156a2d142bcb542e9253cdd2c7ed445ee4f497e268f953cd820186e4c7cf8b",
+            "final_url": "https://kit.com/imprint"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://nathanbarry.com/investment/",
+          "quote": "We’re proud to be independent and customer funded.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0960cad594b372b061a28bb5a3f8dc93187a1656b04c722a027fa4550e7f39ff",
+            "final_url": "https://nathanbarry.com/investment/"
+          }
+        },
+        {
+          "url": "https://brandsownedby.com/profiles/nathan-barry/",
+          "quote": "Barry has not sold Kit and has repeatedly described a long-term independent strategy.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "79b1b2a7799d5d38c054f6c420d2e45d9a2a146f46499b8bf285fb532e3049e0",
+            "final_url": "https://brandsownedby.com/profiles/nathan-barry/"
+          }
+        }
+      ],
+      "note": "Kit Inc. is independent and founder-led; founder Nathan Barry disclosed majority ownership in 2019, and no parent company was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://kit.com/dpa",
+          "quote": "Kit hosts Subscriber Personal Data in the United States and uses data centers in the United States for backup and disaster recovery.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28b848342ee18b6730799095e69c05de9ff578eb9527c3faf7757993031659ca",
+            "final_url": "https://kit.com/dpa"
+          }
+        }
+      ]
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://kit.com/terms",
+          "quote": "all rights in and to the Services, including all intellectual property rights therein and thereto are reserved by us or our licensors",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e0829e3bd762b5ee6b78b44027e71a788787765ab2d269464a99c606b04f8e9d",
+            "final_url": "https://kit.com/terms"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 33,
+        "currency": "USD",
+        "plan": "Creator"
+      },
+      "evidence": [
+        {
+          "url": "https://kit.com/pricing",
+          "quote": "Creator For growing creators $ 33 /mo $ 390 billed annually",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f921ec4dc2af8c5683999292414710e53ae3e35125fce88833d2acc5bb5d3f8d",
+            "final_url": "https://kit.com/pricing"
+          }
+        }
+      ],
+      "note": "Flat price per account for up to 1,000 subscribers with 2 users included, not per user; it rises with subscriber count."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.stitchflow.com/scim/convertkit",
+          "quote": "ConvertKit (now Kit) does not support SCIM provisioning or SSO on any plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "53f97d6bc4ef05c9338ffad3295993e6c12b848a46e266279ffe491721183373",
+            "final_url": "https://www.stitchflow.com/scim/convertkit"
+          }
+        }
+      ],
+      "note": "Third-party source; no Kit plan lists SAML or OIDC SSO."
+    }
+  }
+}

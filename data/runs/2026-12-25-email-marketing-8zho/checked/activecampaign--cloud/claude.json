@@ -1,0 +1,881 @@
+{
+  "offering": "activecampaign--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:35:09+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/dpa",
+          "quote": "You can then access an executable version of the DPA in the settings of your ActiveCampaign account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47d40c3446a4f9f719e8d2ca407a48d86eaafe4a05a8dbc6d1ecbc52bea9f162",
+            "final_url": "https://www.activecampaign.com/legal/dpa"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/subprocessors",
+          "quote": "This page provides information about the Sub-processors that are authorized to process Personal Information for ActiveCampaign’s Services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c796b7cef8de7d18bf3b1dcc2f93e0279e2f9341cc6f9e04226429c09b1f8d51",
+            "final_url": "https://www.activecampaign.com/legal/subprocessors"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/subprocessors",
+          "quote": "Data Storage Service United States, European Union, Australia",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c796b7cef8de7d18bf3b1dcc2f93e0279e2f9341cc6f9e04226429c09b1f8d51",
+            "final_url": "https://www.activecampaign.com/legal/subprocessors"
+          }
+        }
+      ],
+      "note": "The table gives entity name, applicable service (purpose) and location."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/data-centers",
+          "quote": "customers in the EU can ensure that their private customer data is stored securely in an EU data center",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "45c0227b2767bd071aff2fa5ae464cb4abe8bae169e1218edf8f540154cd1ed6",
+            "final_url": "https://www.activecampaign.com/data-centers"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/data-centers",
+          "quote": "There is no additional cost associated with your data residing in the EU or APAC data center.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "45c0227b2767bd071aff2fa5ae464cb4abe8bae169e1218edf8f540154cd1ed6",
+            "final_url": "https://www.activecampaign.com/data-centers"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/mrdc-policy",
+          "quote": "the Region can be the European Union",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3f7aca4dd9b7613128fb0fb5e3afa0c6e3edd18ec9cbd8f2e9eaf06d7d9341fe",
+            "final_url": "https://www.activecampaign.com/legal/mrdc-policy"
+          }
+        }
+      ],
+      "note": "The region is assigned from the account's location, not chosen, with no plan limit stated; some processing, such as support and AI sub-processors, still happens in the US."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/terms-of-service",
+          "quote": "provided by ActiveCampaign, LLC. (“ ActiveCampaign ”, “ we ”, or “ us ”)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07904b3b92dbdea592ca5554522257af0b05f3e2c7c82f4768fe1df63bfe7f2",
+            "final_url": "https://www.activecampaign.com/legal/terms-of-service"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/terms-of-service",
+          "quote": "governed by and construed and enforced in accordance with the laws of State of Illinois",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07904b3b92dbdea592ca5554522257af0b05f3e2c7c82f4768fe1df63bfe7f2",
+            "final_url": "https://www.activecampaign.com/legal/terms-of-service"
+          }
+        }
+      ],
+      "note": "The terms name only the US LLC and no separate entity for EU customers."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/terms-of-service",
+          "quote": "we may view, copy, and internally use Marketing Content to help us train and improve the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07904b3b92dbdea592ca5554522257af0b05f3e2c7c82f4768fe1df63bfe7f2",
+            "final_url": "https://www.activecampaign.com/legal/terms-of-service"
+          }
+        }
+      ],
+      "note": "Sources conflict: the terms allow use of content to train the Services, while search results show a help center statement that customer data is not used to train AI models at this time (that page returned HTTP 403 and could not be read)."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/release-notes",
+          "quote": "A Lists column can be added to any contact export — all contacts, a search, or a selection — not just exports filtered to a single list.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58e2181b0d93f93b791bc1bcf11b220acae823f0bdd8bccaadddf59d7734e65e",
+            "final_url": "https://www.activecampaign.com/release-notes"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/release-notes",
+          "quote": "The Export button in the folder options menu writes one CSV row per Campaign in the folder",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58e2181b0d93f93b791bc1bcf11b220acae823f0bdd8bccaadddf59d7734e65e",
+            "final_url": "https://www.activecampaign.com/release-notes"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/release-notes",
+          "quote": "Deal exports have two new selectable columns",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58e2181b0d93f93b791bc1bcf11b220acae823f0bdd8bccaadddf59d7734e65e",
+            "final_url": "https://www.activecampaign.com/release-notes"
+          }
+        }
+      ],
+      "note": "CSV exports of contacts, deals and campaign metrics are documented; no self-service export of automations or email content was found, and the help center could not be read directly."
+    },
+    "exit.export_on_all_plans": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No readable page states which plans include data export; the help center refuses automated access."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/dpa",
+          "quote": "Upon termination of the Agreement and written request by Client, Company will return all Personal Information to Client or destroy all Personal Information",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47d40c3446a4f9f719e8d2ca407a48d86eaafe4a05a8dbc6d1ecbc52bea9f162",
+            "final_url": "https://www.activecampaign.com/legal/dpa"
+          }
+        }
+      ],
+      "note": "Deletion is on written request and no concrete time frame is given; backups follow an unpublished retention schedule."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/terms-of-service",
+          "quote": "ActiveCampaign and our licensors reserve all rights in and to our Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07904b3b92dbdea592ca5554522257af0b05f3e2c7c82f4768fe1df63bfe7f2",
+            "final_url": "https://www.activecampaign.com/legal/terms-of-service"
+          }
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/about",
+          "quote": "We no longer offer a self-hosted, installable solution and are now a cloud-based platform.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "355cf313a600bd694180bba23a3c39026c40234ec47385f0241f044e927a923d",
+            "final_url": "https://www.activecampaign.com/about"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "Single sign-on (SSO) and HIPAA support",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        },
+        {
+          "url": "https://help.prospect2.com/article/782-login-verification-process-for-activecampaign-accounts",
+          "quote": "This feature is only available within ActiveCampaign accounts on the Enterprise plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bdb1b91ea58b13b677d42e01737e4bec901f99bff071ef08a8077121ce8ece54",
+            "final_url": "https://help.prospect2.com/article/782-login-verification-process-for-activecampaign-accounts"
+          }
+        }
+      ],
+      "note": "The pricing table lists SSO as included in Enterprise only."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.prospect2.com/article/743-account-settings",
+          "quote": "users in the Admin group can manage it for individual users or the entire account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "70f288e75623c5735f9ae2fb0eea2ec7b89ff2ba3b876c4e56eef587347e854b",
+            "final_url": "https://help.prospect2.com/article/743-account-settings"
+          }
+        },
+        {
+          "url": "https://help.prospect2.com/article/782-login-verification-process-for-activecampaign-accounts",
+          "quote": "MFA in each dashboard can be enabled individually per user, or globally by your primary account admin/owner. MFA is available to all users and plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bdb1b91ea58b13b677d42e01737e4bec901f99bff071ef08a8077121ce8ece54",
+            "final_url": "https://help.prospect2.com/article/782-login-verification-process-for-activecampaign-accounts"
+          }
+        }
+      ],
+      "note": "The source is an ActiveCampaign partner's help center, because the vendor's own help article could not be read (HTTP 403)."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/release-notes",
+          "quote": "The Activity Log identifies how every action was performed — by a logged-in user, an API key, Active Intelligence, ActiveCampaign staff, or an Automation",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58e2181b0d93f93b791bc1bcf11b220acae823f0bdd8bccaadddf59d7734e65e",
+            "final_url": "https://www.activecampaign.com/release-notes"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/release-notes",
+          "quote": "Accounts on the standard database path will see the new filter options in the picker but won't receive matching rows.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58e2181b0d93f93b791bc1bcf11b220acae823f0bdd8bccaadddf59d7734e65e",
+            "final_url": "https://www.activecampaign.com/release-notes"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/marketing/api/v1/pricing-catalog?c=ac2024&currency=EUR",
+          "quote": "\"name\":\"Account Activity Logs\"",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "775c70823718cb402fe8248fc293d5a0db0be884150896ec5a5bdc899c55aab3",
+            "final_url": "https://www.activecampaign.com/marketing/api/v1/pricing-catalog?c=ac2024&currency=EUR"
+          }
+        }
+      ],
+      "note": "The vendor's pricing catalog lists the Account Activity Logs entitlement only for Enterprise, and login and security events are not recorded for every account."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.activecampaign.com/",
+          "quote": "Unresolved incident: Issue with Google Sheets and Google Contacts integrations.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "aaeb8f76ad55806dc6a2239900147655eabc7cc7fdf2bbfb4755dac0298e147d",
+            "final_url": "https://status.activecampaign.com/"
+          }
+        },
+        {
+          "url": "https://status.activecampaign.com/",
+          "quote": "WhatsApp message delivery outage Resolved - This incident has been resolved.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "aaeb8f76ad55806dc6a2239900147655eabc7cc7fdf2bbfb4755dac0298e147d",
+            "final_url": "https://status.activecampaign.com/"
+          }
+        }
+      ],
+      "note": "The page shows current status and past incidents and links to an incident history."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.activecampaign.com/reference/restore-all-archived-contacts",
+          "quote": "send {} to restore every archived contact inside the restore window",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "857cb0eb39570d073f583b43f76676f752d8dd2bbf516cd378dbf65e4bb745fa",
+            "final_url": "https://developers.activecampaign.com/reference/restore-all-archived-contacts"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/terms-of-service",
+          "quote": "it may be temporarily available for you to restore from ActiveCampaign’s most recent available data backup for a period of up to one (1) year",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07904b3b92dbdea592ca5554522257af0b05f3e2c7c82f4768fe1df63bfe7f2",
+            "final_url": "https://www.activecampaign.com/legal/terms-of-service"
+          }
+        }
+      ],
+      "note": "Documented for archived contacts only, and by default only once they have been archived for 30 days."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/dpa",
+          "quote": "Company will take commercially reasonable efforts to, without undue delay: (a) notify Client of the Security Breach",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47d40c3446a4f9f719e8d2ca407a48d86eaafe4a05a8dbc6d1ecbc52bea9f162",
+            "final_url": "https://www.activecampaign.com/legal/dpa"
+          }
+        }
+      ],
+      "note": "The commitment is qualified as commercially reasonable efforts."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.activecampaign.com/",
+          "quote": "Read and write contacts, deals, campaigns and automations. JSON over HTTPS, one key per user.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d8ba5693f24c58afd0b35a788be0edf3f922ace87f5170fab1aa8e0bbf99bd19",
+            "final_url": "https://developers.activecampaign.com/"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "API & webhooks Included Included Included Included",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aistackguides.com/blog/activecampaign-pricing-2026",
+          "quote": "With EUR chosen in the currency menu, the German pricing page shows Starter at €15, Plus €49, Pro €79 and Enterprise €145 a month at 1.000 contacts, billed yearly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2c02948930e4ff03476e91d10488aef1e0c833afc6683a590569cf87b45086ab",
+            "final_url": "https://aistackguides.com/blog/activecampaign-pricing-2026"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "Billed yearly for 1,000 contacts Choose Enterprise",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        }
+      ],
+      "note": "The pricing page loads the amounts live from a public catalog that has prices for all four plans; very large contact lists are sent to sales."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/about",
+          "quote": "With our headquarters in Chicago and offices across Latin America, Europe, and APAC",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "355cf313a600bd694180bba23a3c39026c40234ec47385f0241f044e927a923d",
+            "final_url": "https://www.activecampaign.com/about"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/mrdc-policy",
+          "quote": "ActiveCampaign is located in the United States",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3f7aca4dd9b7613128fb0fb5e3afa0c6e3edd18ec9cbd8f2e9eaf06d7d9341fe",
+            "final_url": "https://www.activecampaign.com/legal/mrdc-policy"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.activecampaign.com/",
+          "quote": "Read and write contacts, deals, campaigns and automations.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d8ba5693f24c58afd0b35a788be0edf3f922ace87f5170fab1aa8e0bbf99bd19",
+            "final_url": "https://developers.activecampaign.com/"
+          }
+        },
+        {
+          "url": "https://developers.activecampaign.com/reference/list-all-campaigns",
+          "quote": "List all campaigns",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7dc3bd85465c46cab142be8b48272e3edc1c4caeaadad8ec86112c2ad6fddc41",
+            "final_url": "https://developers.activecampaign.com/reference/list-all-campaigns"
+          }
+        },
+        {
+          "url": "https://developers.activecampaign.com/reference/list-all-automations",
+          "quote": "List all automations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ed751a5c5f118ee10bac5507544f78cad0438017929e34474e17c2cd1b8ede1f",
+            "final_url": "https://developers.activecampaign.com/reference/list-all-automations"
+          }
+        },
+        {
+          "url": "https://developers.activecampaign.com/reference/list-all-deals",
+          "quote": "List all deals",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3fc65c1e8e67963afe08b0790a7df63bd5773b63302b9e59790b0f7f8a928463",
+            "final_url": "https://developers.activecampaign.com/reference/list-all-deals"
+          }
+        }
+      ],
+      "note": "The API reference also has read endpoints for lists, tags, messages, forms, notes and users."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "Custom user permissions Included Included Included — Not included",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        }
+      ],
+      "note": "Custom user permissions are included from Plus upwards; Starter has a single user seat."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/security",
+          "quote": "Our Trust Center provides self-service access to our latest SOC 2 report, penetration test attestation, legal and privacy policies, compliance certifications, and more.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f957ac8a84fdd9ddb41faa26f245d869724965da5511637bd473696c39cd9971",
+            "final_url": "https://www.activecampaign.com/security"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/dpa",
+          "quote": "which will include a copy of Company’s SOC 2 Type 2 report",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47d40c3446a4f9f719e8d2ca407a48d86eaafe4a05a8dbc6d1ecbc52bea9f162",
+            "final_url": "https://www.activecampaign.com/legal/dpa"
+          }
+        }
+      ],
+      "note": "The trust center itself needs JavaScript, so the report period could not be read."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://postmarkapp.com/support/article/779-responsible-disclosure-policy",
+          "quote": "Reports for www.activecampaign.com should be reported to ActiveCampaign VDP and are not eligible for reward in this program.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de57e642b61e8043d6fbc972c8e657c4e7a56bcbbb503a172c3c48f62cac0dad",
+            "final_url": "https://postmarkapp.com/support/article/779-responsible-disclosure-policy"
+          }
+        }
+      ],
+      "note": "The policy of its Postmark product mentions an ActiveCampaign VDP, but no published policy, reporting form or security.txt for ActiveCampaign itself was found."
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/service-level-agreement",
+          "quote": "customers with active enterprise level subscriptions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b3601c6861a8d4b09a624ee5e7409e8b4a7f5eeb6ab1cfd33bda7d38fa8910fb",
+            "final_url": "https://www.activecampaign.com/legal/service-level-agreement"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/service-level-agreement",
+          "quote": "make the Services available at least 99.5% of the time in a Reporting Period",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b3601c6861a8d4b09a624ee5e7409e8b4a7f5eeb6ab1cfd33bda7d38fa8910fb",
+            "final_url": "https://www.activecampaign.com/legal/service-level-agreement"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.activecampaign.com/reference/webhooks",
+          "quote": "Webhooks provide the ability to receive real-time data updates about your various ActiveCampaign events.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1503a5c44f60ffa2bdadcf2b406db4d69db92a1a7a51b085b6171b561646c65d",
+            "final_url": "https://developers.activecampaign.com/reference/webhooks"
+          }
+        },
+        {
+          "url": "https://developers.activecampaign.com/reference/webhooks",
+          "quote": "With every webhook you create, you can choose when it should actually fire.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1503a5c44f60ffa2bdadcf2b406db4d69db92a1a7a51b085b6171b561646c65d",
+            "final_url": "https://developers.activecampaign.com/reference/webhooks"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "API & webhooks Included Included Included Included",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.activecampaign.com/page/mcp",
+          "quote": "Your ActiveCampaign account, inside Claude, ChatGPT and any MCP client.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5bb88cfcc7c26a7f596bdd688b9ea74dcab0aa5d6ca4353e0ab4e8548811f225",
+            "final_url": "https://developers.activecampaign.com/page/mcp"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "Claude & ChatGPT (via MCP) Included Included Included Included",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.activecampaign.com/reference/authentication",
+          "quote": "Each user in your ActiveCampaign account has their own unique API key.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ca964bb193f6a51baa22ccccf44a0ea0452192f60f3305d252b01c2f8c2ceb24",
+            "final_url": "https://developers.activecampaign.com/reference/authentication"
+          }
+        },
+        {
+          "url": "https://developers.activecampaign.com/page/mcp",
+          "quote": "A connection can only do what its user can do in ActiveCampaign",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5bb88cfcc7c26a7f596bdd688b9ea74dcab0aa5d6ca4353e0ab4e8548811f225",
+            "final_url": "https://developers.activecampaign.com/page/mcp"
+          }
+        }
+      ],
+      "note": "Keys inherit the user's rights and no narrower scopes for API keys are documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/release-notes",
+          "quote": "The Activity Log identifies how every action was performed — by a logged-in user, an API key, Active Intelligence, ActiveCampaign staff, or an Automation",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58e2181b0d93f93b791bc1bcf11b220acae823f0bdd8bccaadddf59d7734e65e",
+            "final_url": "https://www.activecampaign.com/release-notes"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/release-notes",
+          "quote": "correctly identifies the channel and actor for actions taken by your team, API integrations, staff, and resellers",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58e2181b0d93f93b791bc1bcf11b220acae823f0bdd8bccaadddf59d7734e65e",
+            "final_url": "https://www.activecampaign.com/release-notes"
+          }
+        }
+      ],
+      "note": "Rows carry an API key label plus the actor, and each user has one key; the log appears to be an Enterprise entitlement."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/about",
+          "quote": "Our 14-day free trial allows you to test the platform with up to 100 contacts and up to 100 emails sent.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "355cf313a600bd694180bba23a3c39026c40234ec47385f0241f044e927a923d",
+            "final_url": "https://www.activecampaign.com/about"
+          }
+        }
+      ],
+      "note": "Only a time-limited trial; the pricing page lists no free plan."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/industry/non-profit",
+          "quote": "Nonprofits get 20% off ActiveCampaign. Send proof of your nonprofit status to claim it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ae210cf479c74ba3b129190ce1634abc8e3d1fe5c749f0c39c872e58dffa4ab8",
+            "final_url": "https://www.activecampaign.com/industry/non-profit"
+          }
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/about",
+          "quote": "Monthly plans are billed every month on the date of your signup.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "355cf313a600bd694180bba23a3c39026c40234ec47385f0241f044e927a923d",
+            "final_url": "https://www.activecampaign.com/about"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/terms-of-service",
+          "quote": "on a monthly, quarterly, annual, or other temporal basis that you select when signing up for the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07904b3b92dbdea592ca5554522257af0b05f3e2c7c82f4768fe1df63bfe7f2",
+            "final_url": "https://www.activecampaign.com/legal/terms-of-service"
+          }
+        }
+      ],
+      "note": "The public pricing catalog lists one-month prices for all four plans, though the pricing page displays yearly billing."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/about",
+          "quote": "With our headquarters in Chicago and offices across Latin America, Europe, and APAC",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "355cf313a600bd694180bba23a3c39026c40234ec47385f0241f044e927a923d",
+            "final_url": "https://www.activecampaign.com/about"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/about",
+          "quote": "ActiveCampaign is a privately-held email marketing, marketing automation, sales automation, and CRM software platform",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "355cf313a600bd694180bba23a3c39026c40234ec47385f0241f044e927a923d",
+            "final_url": "https://www.activecampaign.com/about"
+          }
+        }
+      ],
+      "note": "Independent, privately held and venture-backed; no controlling parent company was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US",
+        "AU"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/data-centers",
+          "quote": "Regional data centers in the EU, US, & APAC",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "45c0227b2767bd071aff2fa5ae464cb4abe8bae169e1218edf8f540154cd1ed6",
+            "final_url": "https://www.activecampaign.com/data-centers"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/legal/subprocessors",
+          "quote": "Data Storage Service United States, European Union, Australia",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c796b7cef8de7d18bf3b1dcc2f93e0279e2f9341cc6f9e04226429c09b1f8d51",
+            "final_url": "https://www.activecampaign.com/legal/subprocessors"
+          }
+        }
+      ],
+      "note": "The APAC region is Australia."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.activecampaign.com/legal/terms-of-service",
+          "quote": "ActiveCampaign and our licensors reserve all rights in and to our Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07904b3b92dbdea592ca5554522257af0b05f3e2c7c82f4768fe1df63bfe7f2",
+            "final_url": "https://www.activecampaign.com/legal/terms-of-service"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 15,
+        "currency": "EUR",
+        "plan": "Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://aistackguides.com/blog/activecampaign-pricing-2026",
+          "quote": "In euros, ActiveCampaign Starter is €15, Plus €49, Pro €79 and Enterprise €145 a month at 1.000 contacts",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2c02948930e4ff03476e91d10488aef1e0c833afc6683a590569cf87b45086ab",
+            "final_url": "https://aistackguides.com/blog/activecampaign-pricing-2026"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "1,000 contacts 10,000 email sends / month 1 user seat included Includes",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        }
+      ],
+      "note": "Flat plan price for 1,000 contacts with 1 user seat, billed yearly (EUR 180 per year in the vendor's catalog); the VAT treatment is not stated."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 29,
+        "currency": "EUR",
+        "plan": "Enterprise"
+      },
+      "evidence": [
+        {
+          "url": "https://aistackguides.com/blog/activecampaign-pricing-2026",
+          "quote": "In euros, ActiveCampaign Starter is €15, Plus €49, Pro €79 and Enterprise €145 a month at 1.000 contacts",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2c02948930e4ff03476e91d10488aef1e0c833afc6683a590569cf87b45086ab",
+            "final_url": "https://aistackguides.com/blog/activecampaign-pricing-2026"
+          }
+        },
+        {
+          "url": "https://www.activecampaign.com/pricing",
+          "quote": "5 user seats included Everything in Pro, and Single sign-on (SSO) and HIPAA support",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d880bf40db3dfeddd8f7c623941ccf9e231ddcde4d6e5f851a5e7e4f8446842",
+            "final_url": "https://www.activecampaign.com/pricing"
+          }
+        }
+      ],
+      "note": "Calculated: Enterprise is a flat EUR 145 per month for 1,000 contacts, billed yearly, divided by its 5 included seats; the VAT treatment is not stated."
+    }
+  }
+}

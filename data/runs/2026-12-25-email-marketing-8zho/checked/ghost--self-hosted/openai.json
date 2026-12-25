@@ -1,0 +1,539 @@
+{
+  "offering": "ghost--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:39:49Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/services/update-check/update-check-service.js",
+          "quote": "The request only sends the Ghost version",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1ce1682d7d909c642ef3fb72411c04972f43b60d5deec241b297d4f0099ed104",
+            "final_url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/services/update-check/update-check-service.js"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/services/update-check/update-check-service.js",
+          "quote": "no site data is collected.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1ce1682d7d909c642ef3fb72411c04972f43b60d5deec241b297d4f0099ed104",
+            "final_url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/services/update-check/update-check-service.js"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/config",
+          "quote": "Update check is enabled by default.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e34eb106af5f80eaff65c12874ebc1bf361b2f55519278295fdb3fd3fc3c1155",
+            "final_url": "https://docs.ghost.org/config"
+          }
+        }
+      ],
+      "note": "Ghost sends its version for update checks without sending site usage statistics."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/ghost-cli",
+          "quote": "full backup of your site data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1",
+            "final_url": "https://docs.ghost.org/ghost-cli"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/ghost-cli",
+          "quote": "Your content in JSON format",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1",
+            "final_url": "https://docs.ghost.org/ghost-cli"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/ghost-cli",
+          "quote": "A full member CSV export",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1",
+            "final_url": "https://docs.ghost.org/ghost-cli"
+          }
+        }
+      ],
+      "note": "The operator can export content, members, themes and media with ghost backup."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost",
+          "quote": "Released under the MIT license",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "02cec831d45e8a586dec346bca54da254a768424fcc08633a49e16245a257f11",
+            "final_url": "https://github.com/TryGhost/Ghost"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://forum.ghost.org/t/ghost-keycloak-oidc-integration-member-staff/61532",
+          "quote": "Native SSO is only available on Ghost(Pro) hosted plans",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0a42721489dee8d5ea77b33bad7d67d271147d4f234121b5a5f6e5fc87a801e5",
+            "final_url": "https://forum.ghost.org/t/ghost-keycloak-oidc-integration-member-staff/61532"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/packages/adapters/sso-base/README.md",
+          "quote": "Extend `SSOBase` and implement every method listed in `requiredFns`:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a3fc7d321e82f9a4df83ca7a059c326de640dcb39119af6c7edfa83cccec88f",
+            "final_url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/packages/adapters/sso-base/README.md"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/adapters/sso/DefaultSSOAdapter.ts",
+          "quote": "async getIdentityFromCredentials() { return null; }",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4f02fcddc6760ee05ca12f6f78fb1a3af2137fc20f5adfe88d5ef177c858917b",
+            "final_url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/adapters/sso/DefaultSSOAdapter.ts"
+          }
+        }
+      ],
+      "note": "The self-hosted release ships a stub adapter and requires a separate implementation for SAML or OIDC."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/does-ghost-use-2fa/",
+          "quote": "Site administrators can also configure Ghost to send email 2FA codes to staff users, as part of every staff user login, regardless of device.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3760923353803154f6a1723186b8b978b9bd9f7c4fc76ed6ee30754a3165f99d",
+            "final_url": "https://ghost.org/help/does-ghost-use-2fa/"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/history/",
+          "quote": "The history log allows you to view staff user events",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8345e0d8f1f25f9ae43e2b0b6227726b365d7b4b8090e14a770ae0a50f3d6e55",
+            "final_url": "https://ghost.org/help/history/"
+          }
+        },
+        {
+          "url": "https://ghost.org/help/history/",
+          "quote": "changes are made to posts, pages, tags, integrations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8345e0d8f1f25f9ae43e2b0b6227726b365d7b4b8090e14a770ae0a50f3d6e55",
+            "final_url": "https://ghost.org/help/history/"
+          }
+        }
+      ],
+      "note": "History tracks staff changes, but the documented events do not include a login history."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/ghost-cli",
+          "quote": "a zip file backup of your site data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1",
+            "final_url": "https://docs.ghost.org/ghost-cli"
+          }
+        }
+      ],
+      "note": "The self-hosted operator can run ghost backup to create a site archive."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/releases/tag/v6.85.1",
+          "quote": "This release contains fixes for minor bugs and issues reported by Ghost users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bc27e2b1ae2d9ea0553da47166bfe589f8e2e97c7797b9323b3dc3b82e78985a",
+            "final_url": "https://github.com/TryGhost/Ghost/releases/tag/v6.85.1"
+          }
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/security/advisories/GHSA-rcx7-6m7p-xw5c",
+          "quote": "published GHSA-rcx7-6m7p-xw5c Sep 11, 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3343cafe0277a3fa39036ff9c4c9af6887ca4085f892b5e6f45660ac790e34ba",
+            "final_url": "https://github.com/TryGhost/Ghost/security/advisories/GHSA-rcx7-6m7p-xw5c"
+          }
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/security/advisories/GHSA-rcx7-6m7p-xw5c",
+          "quote": "v6.63.0 contains a fix for this issue.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3343cafe0277a3fa39036ff9c4c9af6887ca4085f892b5e6f45660ac790e34ba",
+            "final_url": "https://github.com/TryGhost/Ghost/security/advisories/GHSA-rcx7-6m7p-xw5c"
+          }
+        }
+      ],
+      "note": "Ghost released v6.85.1 on 22 December 2026 and published a security fix in v6.63.0."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/introduction",
+          "quote": "Ghost is a self-consuming, RESTful JSON API",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ad7135bd6bd36d936c1fd07a8569f0b3285de412ca83b33eeaf33b912ba93748",
+            "final_url": "https://docs.ghost.org/introduction"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api/members/overview",
+          "quote": "endpoints for fetching, creating, and updating member data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "15d30bb8ce6251f5dad13270408035e6c07ed829917ed381b1d5dfdbed577053",
+            "final_url": "https://docs.ghost.org/admin-api/members/overview"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/license",
+          "quote": "Ghost is free software released under the MIT License",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5",
+            "final_url": "https://docs.ghost.org/license"
+          }
+        }
+      ],
+      "note": "The software licence is free, with hosting and delivery costs separate."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api/members/overview",
+          "quote": "The Admin API members resource provides endpoints for fetching, creating, and updating member data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "15d30bb8ce6251f5dad13270408035e6c07ed829917ed381b1d5dfdbed577053",
+            "final_url": "https://docs.ghost.org/admin-api/members/overview"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api/posts/overview",
+          "quote": "the parameters available when retrieving posts from a Ghost site.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "959f2a8284e06dcc72a0525f5cb440c84a5ad4035f6dec82b1c9b34b733da350",
+            "final_url": "https://docs.ghost.org/admin-api/posts/overview"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api/newsletters/overview",
+          "quote": "The newsletter object ... // GET admin/newsletters/?limit=50",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d2ecd6724173dbef8c13e0c68a5ac8aad2ce0be083bd2be2ca8bcf5e3c0651d6",
+            "final_url": "https://docs.ghost.org/admin-api/newsletters/overview"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api/segments/overview",
+          "quote": "The Admin API segments resource manages saved member filters",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e5112b5eeba4656487d1a69505c639e40527386aded27e1689104a294d3ba21f",
+            "final_url": "https://docs.ghost.org/admin-api/segments/overview"
+          }
+        }
+      ],
+      "note": "The documented read endpoints cover members, newsletters, posts, segments and labels."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/staff",
+          "quote": "There are five different staff user roles within Ghost",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "facc1a41469563b97f2b48f821578aef1797449911f961cb36e5d6691b79c045",
+            "final_url": "https://docs.ghost.org/staff"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/staff",
+          "quote": "Contributors: Can log in and write posts, but cannot publish",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "facc1a41469563b97f2b48f821578aef1797449911f961cb36e5d6691b79c045",
+            "final_url": "https://docs.ghost.org/staff"
+          }
+        }
+      ],
+      "note": "Administrators assign predefined staff roles."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/security/policy",
+          "quote": "Potential security vulnerabilities can be reported directly us at security@ghost.org",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3018f12ffcf62a31c5be7ea2f22461bcd812b245b1a24ae16c58dec8872950db",
+            "final_url": "https://github.com/TryGhost/Ghost/security/policy"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/webhooks",
+          "quote": "when something happens in Ghost, like publishing a new post or receiving a new member",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c",
+            "final_url": "https://docs.ghost.org/webhooks"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/webhooks",
+          "quote": "send POST requests to user-configured URLs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c",
+            "final_url": "https://docs.ghost.org/webhooks"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/ghst",
+          "quote": "Built-in MCP server mode for editor/agent integration",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b8abb366b8fc25987055537b1456717e3a8bb1b7dfe947c9abf95b004616712b",
+            "final_url": "https://github.com/TryGhost/ghst"
+          }
+        },
+        {
+          "url": "https://github.com/TryGhost/ghst",
+          "quote": "This tool is pre-1.0 and not yet stable.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b8abb366b8fc25987055537b1456717e3a8bb1b7dfe947c9abf95b004616712b",
+            "final_url": "https://github.com/TryGhost/ghst"
+          }
+        }
+      ],
+      "note": "Ghost includes an MCP server in its pre-1.0 ghst command-line tool."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "Integrations have a restricted set of fixed permissions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e",
+            "final_url": "https://docs.ghost.org/admin-api"
+          }
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "User permissions (whether using staff tokens or user authentication) are dependent entirely on their role.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e",
+            "final_url": "https://docs.ghost.org/admin-api"
+          }
+        }
+      ],
+      "note": "Standard integrations have fixed permissions and staff tokens inherit the user's role."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/lib/actor.ts",
+          "quote": "Who made a change: a staff user, or an integration through its API key.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bfd5e6f823943ec2ea2e347689e1cf8b241ef6b4418bede9809cb6cc25004378",
+            "final_url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/lib/actor.ts"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/lib/action-log/action-log.ts",
+          "quote": "Logs staff actions to the `actions` table, which Admin's History page reads.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5329fcbe52cf5df942becf0d655748c981ba64cd97710a62120c2a50ca986056",
+            "final_url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/lib/action-log/action-log.ts"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/test/e2e-api/admin/actions.test.js",
+          "quote": "assert.equal(res5.body.actions[0].actor_type, 'integration'); assert.equal(res5.body.actions[0].event, 'edited'); assert.equal(Object.keys(res5.body.actions[0].actor).length, 4); assert.equal(res5.body.actions[0].actor.id, testUtils.DataGenerator.Content.integrations[0].id);",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0919d6185e18bd9b3e80710b1673a587829c5c70da1e4f1ce901cdcdbedcbcf6",
+            "final_url": "https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/test/e2e-api/admin/actions.test.js"
+          }
+        }
+      ],
+      "note": "The action record identifies the integration that made the API change."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/license",
+          "quote": "Ghost is free software",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5",
+            "final_url": "https://docs.ghost.org/license"
+          }
+        },
+        {
+          "url": "https://forum.ghost.org/t/staff-member-limit-when-self-hosting-ghost/26189",
+          "quote": "There are no limits to self-hosted Ghost instances",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd913b559f871e693a9b32b67954126811b223fea599b10f4dfa593a484030d4",
+            "final_url": "https://forum.ghost.org/t/staff-member-limit-when-self-hosting-ghost/26189"
+          }
+        }
+      ],
+      "note": "Self-hosting has no staff licence limit."
+    },
+    "info.hq_country": {
+      "value": "SG",
+      "evidence": [
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "Ghost is a fully distributed non-profit organisation registered in Singapore",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6d95a468ad616e93d393165284f796b09712d9176938f549b884de6fd5b81a46",
+            "final_url": "https://ghost.org/contact/"
+          }
+        }
+      ],
+      "note": "The distributed foundation lists its registered address in Singapore."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/introduction",
+          "quote": "it can legally never be sold and will always remain independent",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ad7135bd6bd36d936c1fd07a8569f0b3285de412ca83b33eeaf33b912ba93748",
+            "final_url": "https://docs.ghost.org/introduction"
+          }
+        }
+      ],
+      "note": "Ghost is an independent non-profit foundation."
+    },
+    "info.licence": {
+      "value": "MIT",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/license",
+          "quote": "Ghost is free software released under the MIT License",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5",
+            "final_url": "https://docs.ghost.org/license"
+          }
+        }
+      ]
+    }
+  }
+}

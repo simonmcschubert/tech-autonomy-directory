@@ -1,0 +1,262 @@
+{
+  "offering": "ghost--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:33:16Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/docs/config/",
+          "quote": "Ghost regularly contacts https://updates.ghost.org to check for new releases and security notices. Ghost shows these notices in Ghost Admin and can email important alerts to Owner and Administrator users. Update check is enabled by default."
+        },
+        {
+          "url": "https://ghost.org/docs/config/",
+          "quote": "To turn off update check, set enabled to false"
+        }
+      ],
+      "note": "The self-hosted software contacts the vendor's update service (updates.ghost.org) by default, but this is documented and can be switched off via the updateCheck config; several other external-service features (privacy config) are also on by default but individually disableable."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/exports/",
+          "quote": "Publishing with Ghost gives you full ownership of your content and data, with JSON and CSV exports available at any time from Ghost Admin."
+        },
+        {
+          "url": "https://ghost.org/help/exports/",
+          "quote": "Content & settings — posts, pages, tags, tiers, and settings (JSON) ... Members — all members with their labels, custom field data, and subscription status (CSV)"
+        }
+      ],
+      "note": "Self-service 'All data' export from Settings → Advanced → Import/Export covers content, settings, members, analytics, themes, redirects/routes and media in documented JSON/CSV/zip formats."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/blob/main/LICENSE",
+          "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction"
+        },
+        {
+          "url": "https://docs.ghost.org/license/",
+          "quote": "Ghost is free software released under the MIT License, which pretty much means you can do anything you want with it."
+        }
+      ],
+      "note": "The core product's source code (TryGhost/Ghost) is published under the MIT license, which is OSI-approved."
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "SSO (Single Sign-On) Single Sign-On Enable enterprise-grade authentication with SSO support for SAML, OAuth, and other identity providers."
+        }
+      ],
+      "note": "SAML/OIDC SSO appears only as a feature of the managed Ghost(Pro) Custom plan on the vendor's pricing page; the self-hosted software ships no SAML/OIDC support (vendor docs/config offer no SSO option, and the vendor's forum confirms native SSO is not available for self-hosted instances)."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/does-ghost-use-2fa/",
+          "quote": "Site administrators can also configure Ghost to send email 2FA codes to staff users, as part of every staff user login, regardless of device."
+        }
+      ],
+      "note": "Admins can require a 2FA code on every staff login for all staff users (Settings → Staff users → Security), i.e. 2FA can be enforced account-wide."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/history/",
+          "quote": "The history log allows you to view staff user events that take place on your site, so you can keep track of when changes are made to posts, pages, tags, integrations, tiers & offers, as well as settings and staff member profiles."
+        }
+      ],
+      "note": "An admin-visible history/audit log of user and admin actions exists in all editions (Administrator role and higher), but the documented event set covers content and settings changes, not login events."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/faq/manual-backup",
+          "quote": "The fastest way to perform a backup is to use Ghost CLI to automatically generate a zip file containing all of your site data using the ghost backup command."
+        },
+        {
+          "url": "https://docs.ghost.org/faq/manual-backup",
+          "quote": "Restoring your data from a manual backup ... If you backed up your MySQL database and content folder, follow these steps to restore them"
+        }
+      ],
+      "note": "Self-service backups (ghost backup, database dump, content folder) and documented restore procedures are available to the self-hosted operator without vendor support."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/releases",
+          "quote": "Releases · TryGhost/Ghost v6.85.1 v6.85.1 Latest"
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/releases/tag/v6.85.1",
+          "quote": "This release contains fixes for minor bugs and issues reported by Ghost users."
+        }
+      ],
+      "note": "v6.85.1 was published 2026-12-22 (3 days ago), the latest of many releases in December 2026, and Ghost publishes security updates through its release and security-notice process (docs.ghost.org/security)."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "It’s possible to create and manage your content using the Ghost Admin API. Our content management interface, Ghost Admin, uses the admin API - which means that everything Ghost Admin can do is also possible with the API, and a whole lot more!"
+        }
+      ],
+      "note": "A documented REST Admin API with read and write access (plus a read-only Content API) is available in the self-hosted software at no extra charge."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/license/",
+          "quote": "Ghost is free software released under the MIT License, which pretty much means you can do anything you want with it."
+        }
+      ],
+      "note": "The self-hosted software licence is published as free (MIT, price of zero) on the vendor's license page; no licence tier requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "everything Ghost Admin can do is also possible with the API, and a whole lot more!"
+        }
+      ],
+      "note": "The Admin API reference documents read endpoints for all core objects (posts, pages, tags, authors, members, users, roles, newsletters, tiers, offers, settings, site, webhooks), and the key-based Content API covers published content."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/managing-your-team/",
+          "quote": "Ghost has a number of different user roles that you can assign to staff user profiles: Contributors — This is the base user level in Ghost. ... Authors — Trusted staff users who can write, edit, and publish their own posts. Editors — Editors can do everything that an Author can do, but they can also edit and publish the posts of others. ... Administrators — Administrators can do everything that Authors and Editors can do, but they can also edit all site settings and data, not just content."
+        }
+      ],
+      "note": "Configurable staff roles (Owner, Administrator, Editor, Author, Contributor) control what each user can see and do."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/security/",
+          "quote": "Potential security vulnerabilities can be reported directly to us at security@ghost.org."
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/blob/main/SECURITY.md",
+          "quote": "Reporting Security Vulnerabilities ... Potential security vulnerabilities can be reported directly us at security@ghost.org."
+        }
+      ],
+      "note": "The vendor publishes a vulnerability disclosure policy (SECURITY.md in the repo and docs.ghost.org/security) with a dedicated reporting channel."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/docs/webhooks/",
+          "quote": "Webhooks are specific events triggered when something happens in Ghost, like publishing a new post or receiving a new member"
+        },
+        {
+          "url": "https://ghost.org/docs/webhooks/",
+          "quote": "Webhooks allows Ghost to send POST requests to user-configured URLs in order to send them a notification about it."
+        }
+      ],
+      "note": "Configurable webhooks exist for core objects and events (e.g. post.published, post.deleted, member.added, member.edited, site.changed) via custom integrations or the Admin API."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://forum.ghost.org/t/proposal-first-party-mcp-model-context-protocol-server-for-the-admin-api/62774",
+          "quote": "Proposal: First-party MCP (Model Context Protocol) server for the Admin API"
+        }
+      ],
+      "note": "As of 2026-12-25 the vendor (TryGhost/Ghost Foundation) has no generally available MCP server; only community proposals and community-built servers exist, which do not count."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "Secure authentication is available either as a user with role-based permissions, or as an integration with a single standard set of permissions designed to support common publishing workflows."
+        }
+      ],
+      "note": "Integration Admin API keys carry one fixed standard permission set (the Content API key is read-only); there are no configurable OAuth-style scopes or narrower token permissions."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/history/",
+          "quote": "You can also view events tied to specific staff users by entering the staff user name in the search bar."
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/pull/33323",
+          "quote": "Fixed the shared action log dropping which app made a change"
+        }
+      ],
+      "note": "Ghost's action log (exposed as the History log) records API-driven changes and attributes them to the acting user or integration/app, as confirmed by the vendor's own fix for app attribution in the action log."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/license/",
+          "quote": "Ghost is free software released under the MIT License, which pretty much means you can do anything you want with it."
+        },
+        {
+          "url": "https://forum.ghost.org/t/how-many-staff-users-does-ghost-support-in-theory-if-self-hosting/4168",
+          "quote": "There are no limits on the number of users (theoretical or otherwise) that you can have."
+        }
+      ],
+      "note": "The self-hosted edition is free with no time limit and no limit on staff users (Ghost staff answer on the official forum), so a team of 3+ can use it for free."
+    },
+    "info.hq_country": {
+      "value": "SG",
+      "evidence": [
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "Ghost is a fully distributed non-profit organisation registered in Singapore, with team members spread all over the world."
+        },
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "Ghost Foundation 160 Robinson Road #14-04 SBF Center Singapore, 068914"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://ghost.org/about/",
+          "quote": "We set Ghost up as non-profit foundation so that it would always be true to its users, rather than shareholders or investors. Our legal constitution ensures that the company can never be bought or sold, and one hundred percent of our revenue is reinvested into the product and the community."
+        }
+      ],
+      "note": "Ghost Foundation is an independent non-profit foundation registered in Singapore; no other company controls it, so there is no ultimate parent."
+    },
+    "info.licence": {
+      "value": "MIT",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/blob/main/LICENSE",
+          "quote": "Copyright (c) 2013-2026 Ghost Foundation ... Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
+        },
+        {
+          "url": "https://docs.ghost.org/license/",
+          "quote": "Ghost is free software released under the MIT License"
+        }
+      ],
+      "note": "The core product is the MIT-licensed open-source software in TryGhost/Ghost."
+    }
+  }
+}

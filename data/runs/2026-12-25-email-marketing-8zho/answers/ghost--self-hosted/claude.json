@@ -1,0 +1,294 @@
+{
+  "offering": "ghost--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:46:17+00:00",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/config",
+          "quote": "Update check is enabled by default."
+        },
+        {
+          "url": "https://docs.ghost.org/config",
+          "quote": "schedule the check and doesn’t contact the update service."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/services/explore-ping/index.ts",
+          "quote": "The explore ping is a background \"phone home\" request."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/services/explore-ping/explore-ping-service.ts",
+          "quote": "this.logging.info('Explore ping disabled');"
+        }
+      ],
+      "note": "The documented update check (sends only the Ghost version) and the Ghost Explore ping (site URL, theme, post counts) are both on by default in production and can both be switched off."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/exports/",
+          "quote": "Publishing with Ghost gives you full ownership of your content and data, with JSON and CSV exports available at any time from Ghost Admin."
+        },
+        {
+          "url": "https://ghost.org/help/exports/",
+          "quote": "all members with their labels, custom field data, and subscription status (CSV)"
+        }
+      ],
+      "note": "Media files on self-hosted sites are copied from the operator's own server."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/blob/main/LICENSE",
+          "quote": "Permission is hereby granted, free of charge, to any person"
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost",
+          "quote": "Released under the MIT license"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://forum.ghost.org/t/lets-do-it-sso-for-ghost/28976?page=2",
+          "quote": "Currently, self-hosted Ghost only supports email+password (+ 2FA) for staff/admin login."
+        },
+        {
+          "url": "https://forum.ghost.org/t/oidc-for-staff-members/58334",
+          "quote": "Ghost does password-based login backed up with 2FA."
+        }
+      ],
+      "note": "No built-in SAML or OIDC when self-hosted; Ghost only offers an adapter interface for custom or community SSO code, and native SSO is listed for the Ghost(Pro) Custom plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/changelog/2fa/",
+          "quote": "site administrators can now also configure Ghost to send email 2FA codes as part of every staff user login, regardless of device."
+        },
+        {
+          "url": "https://docs.ghost.org/security",
+          "quote": "Ghost can be configured to send two-factor authentication codes by email on all staff user logins."
+        }
+      ],
+      "note": "The second factor is an emailed code."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/history/",
+          "quote": "The history log allows you to view staff user events that take place on your site, so you can keep track of when changes are made to posts, pages, tags, integrations, tiers & offers, as well as settings and staff member profiles."
+        }
+      ],
+      "note": "The history log is included at no extra cost and covers content, settings and staff changes, but logins are not documented as recorded and no login events were found in the source code."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/faq/manual-backup",
+          "quote": "The fastest way to perform a backup is to use Ghost CLI to automatically generate a zip file containing all of your site data"
+        },
+        {
+          "url": "https://docs.ghost.org/faq/manual-backup",
+          "quote": "If you backed up your MySQL database and content folder, follow these steps to restore them:"
+        },
+        {
+          "url": "https://ghost.org/changelog/post-history/",
+          "quote": "restore any version with a single click"
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/releases",
+          "quote": "This release contains fixes for minor bugs and issues reported by Ghost users."
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/security/advisories",
+          "quote": "Owner Account Takeover via Staff Profile Update"
+        }
+      ],
+      "note": "Latest release v6.85.1 is dated 22 December 2026; the newest security advisories were published on 10 December 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "The API is RESTful with predictable resource URLs, standard HTTP verbs, response codes and authentication used throughout."
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "everything Ghost Admin can do is also possible with the API"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/blob/main/LICENSE",
+          "quote": "Permission is hereby granted, free of charge, to any person"
+        },
+        {
+          "url": "https://docs.ghost.org/hosting",
+          "quote": "Self-hosting on your own server"
+        }
+      ],
+      "note": "The self-hosted software has a single free MIT licence, with no paid licence tiers found."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "everything Ghost Admin can do is also possible with the API"
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api/members/overview",
+          "quote": "endpoints for fetching, creating, and updating member data"
+        }
+      ],
+      "note": "Documented read endpoints cover posts, pages, tags, tiers, newsletters, offers, members, custom fields, segments, labels and users."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/staff",
+          "quote": "There are five different staff user roles within Ghost"
+        }
+      ],
+      "note": "The roles are fixed: Contributor, Author, Editor, Administrator and Owner; no custom roles are documented."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/security",
+          "quote": "Potential security vulnerabilities can be reported directly to us at"
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/security",
+          "quote": "The Ghost Security Team communicates privately and works in a secured, isolated repository for tracking, testing, and resolving security-related issues."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/webhooks",
+          "quote": "Webhooks allows Ghost to send POST requests to user-configured URLs in order to send them a notification about it."
+        },
+        {
+          "url": "https://docs.ghost.org/webhooks",
+          "quote": "Triggered whenever a member is added to Ghost"
+        }
+      ],
+      "note": "Events cover posts, pages, tags and members."
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/ghst",
+          "quote": "Built-in MCP server mode for editor/agent integration"
+        },
+        {
+          "url": "https://github.com/TryGhost/ghst",
+          "quote": "This tool is pre-1.0 and not yet stable."
+        }
+      ],
+      "note": "Ghost's official ghst command-line tool, labelled beta, includes an MCP server for managing a Ghost site; the separate docs.ghost.org MCP server only searches documentation."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "Integrations have a restricted set of fixed permissions allowing access to certain endpoints"
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "User permissions (whether using staff tokens or user authentication) are dependent entirely on their role."
+        }
+      ],
+      "note": "Permissions per token cannot be configured."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/lib/actor.ts",
+          "quote": "Who made a change: a staff user, or an integration through its API key."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/models/base/plugins/actions.js",
+          "quote": "This plugin is used to add actions to the database. It backs the \"audit log\" feature we have in Ghost."
+        }
+      ],
+      "note": "Taken from source code: changes made with an integration's API key are logged with that integration as actor, while staff access tokens are logged as the staff user."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost/blob/main/LICENSE",
+          "quote": "Permission is hereby granted, free of charge, to any person"
+        },
+        {
+          "url": "https://forum.ghost.org/t/staff-member-limit-when-self-hosting-ghost/26189",
+          "quote": "There are no limits to self-hosted Ghost instances"
+        }
+      ],
+      "note": "Hosting and bulk email delivery cost extra."
+    },
+    "info.hq_country": {
+      "value": "SG",
+      "evidence": [
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "Ghost is a fully distributed non-profit organisation registered in Singapore, with team members spread all over the world."
+        }
+      ],
+      "note": "The team is fully remote, so this is the country of registration and postal address."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://ghost.org/about/",
+          "quote": "Our legal constitution ensures that the company can never be bought or sold, and one hundred percent of our revenue is reinvested into the product and the community."
+        }
+      ],
+      "note": "Independent non-profit foundation without shareholders or investors."
+    },
+    "info.licence": {
+      "value": "MIT",
+      "evidence": [
+        {
+          "url": "https://github.com/TryGhost/Ghost",
+          "quote": "Released under the MIT license"
+        },
+        {
+          "url": "https://github.com/TryGhost/Ghost/blob/main/LICENSE",
+          "quote": "Permission is hereby granted, free of charge, to any person"
+        }
+      ]
+    }
+  }
+}
