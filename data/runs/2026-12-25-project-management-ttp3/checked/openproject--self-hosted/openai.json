@@ -1,0 +1,421 @@
+{
+  "offering": "openproject--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:06:55Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not verify whether self-hosted installations send usage data to OpenProject by default."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "The DEB/RPM packages provide a backup tool which can be used to take a snapshot of the current OpenProject installation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/misc/packaged-docker-migration/",
+          "quote": "You will need this plain SQL dump and the attachments-<timestamp>.tar.gz archive from the packaged backup available for the steps below.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "20ca471a9428f2c624ad6c202bb2774522c301765ab7cc9d49a8fda5b3ff9b7a",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/misc/packaged-docker-migration/"
+          }
+        }
+      ],
+      "note": "The operator can export the database and uploaded files, with configuration and repositories included in the packaged backup."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/development/application-architecture/",
+          "quote": "OpenProject is developed as a GPLv3 licensed, open-source software.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "efb5bb47f53e582c9582b1517a76d8d18691ffc08da2b468c26ec8cc965de8e4",
+            "final_url": "https://www.openproject.org/docs/development/application-architecture/"
+          }
+        },
+        {
+          "url": "https://github.com/opf/openproject",
+          "quote": "OpenProject is licensed under the terms of the GNU General Public License version 3.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "42f66070e1db564bf6d617e7e36a21b79a5d8c78bc2266c23e44af891017e80e",
+            "final_url": "https://github.com/opf/openproject"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/",
+          "quote": "Professional Enterprise add-ons:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2545ef7c6f38b9e2ab924d57876d894ed517ce9eb03c000fe15cb8987036314",
+            "final_url": "https://www.openproject.org/docs/enterprise-guide/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/",
+          "quote": "Single sign-on (OIDC & SAML)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2545ef7c6f38b9e2ab924d57876d894ed517ce9eb03c000fe15cb8987036314",
+            "final_url": "https://www.openproject.org/docs/enterprise-guide/"
+          }
+        }
+      ],
+      "note": "The plan comparison lists SSO under Professional, one tier above Basic."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/",
+          "quote": "Enforce 2FA (two-factor authentication) for every user. All users will be forced to register a 2FA device on their next login.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25424e46d51c660972141837ce93a0deee9fb4e6dc697bb3ff8b72a9beaa04d5",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Creation/modification of OpenProject users, groups and permissions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Successful/failed logins and logouts",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        }
+      ],
+      "note": "Self-hosted administrators can audit user and permission changes, internal logins and user actions through the application logs."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/",
+          "quote": "This document describes how to restore a complete backup of OpenProject.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "57973a876573f300b003192e5b7919ab98693613b7dabea6b9f0388b572d0249",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "sudo openproject run backup",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/"
+          }
+        }
+      ],
+      "note": "The operator manages backup retention and restoration."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/release-notes/17/17-5-2/",
+          "quote": "OpenProject 17.5.2 Release date: 2026-11-09",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ef2cadd38633a2546614915b372cdf4a07fa5ec6c366bfd28c74660a5ea8b5fa",
+            "final_url": "https://www.openproject.org/docs/release-notes/17/17-5-2/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/release-notes/17/17-5-2/",
+          "quote": "This release fixes a critical vulnerability",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ef2cadd38633a2546614915b372cdf4a07fa5ec6c366bfd28c74660a5ea8b5fa",
+            "final_url": "https://www.openproject.org/docs/release-notes/17/17-5-2/"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/introduction/",
+          "quote": "The APIv3 is a hypermedia REST API",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "614f93bd733b12889ae6cecbbf4678eff16580b176411d13212ebde2f1247485",
+            "final_url": "https://www.openproject.org/docs/api/introduction/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Full read and write access to the standard OpenProject API",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Community Free No minimum users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Basic €5.95 per user per month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Corporate On request 250 minimum users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        }
+      ],
+      "note": "Corporate pricing requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/",
+          "quote": "not all resources and actions in OpenProject are yet accessible through the APIs.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bcb8c638c6c04c657e7b42d382c907126500287840641ef32feb665a4f91f17f",
+            "final_url": "https://www.openproject.org/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/",
+          "quote": "Examples for this include managing work packages, projects and users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bcb8c638c6c04c657e7b42d382c907126500287840641ef32feb665a4f91f17f",
+            "final_url": "https://www.openproject.org/docs/api/"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "you can grant permissions which define what the user with the respective role can see and do in the project scope.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "quote": "You can also report a vulnerability directly in GitHub, if you prefer.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a6e6748b90a23f89e6371a8f284d4257267f709380342a216fcf0e3c36750a0",
+            "final_url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/",
+          "quote": "webhook for updating or creating projects, work packages, work package comments, time entries and attachments.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/blog/openproject-18-0-release/",
+          "quote": "the OpenProject MCP Server, first introduced with OpenProject 17.2 in March 2026, is now available in the free Community edition.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5cfd256000b27fae0d440b42e28b81194a5d6c930f04f097a478d5c51a4f8d91",
+            "final_url": "https://www.openproject.org/blog/openproject-18-0-release/"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Under Scopes, select what the OAuth client application will be able to access.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/ai/mcp-server/",
+          "quote": "The MCP endpoints require access with a token that includes the mcp scope.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b0085631f79427454f3aa585e9727ecb37dfe37f5537c3226ed3f21db07673d3",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/ai/mcp-server/"
+          }
+        }
+      ],
+      "note": "OAuth scopes can restrict access to particular APIs such as MCP or SCIM, while the general api_v3 scope grants the user's full API rights."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Every request is logged with the acting user, HTTP method, route and performed action.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        }
+      ],
+      "note": "The documented request log identifies the acting user but shows no token or application identifier."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/community-edition/",
+          "quote": "The Community version is free of charge with unlimited users and projects.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c7531c583dcd2fa207169b58aaec5c148d77da17b0dc42e18be06e4c963fe285",
+            "final_url": "https://www.openproject.org/community-edition/"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/imprint/",
+          "quote": "OpenProject GmbH Zimmerstraße 78 10117 Berlin Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74350455127113f4149902606a5e87f8cfe0c71d02bcc65787f2b1a48e636047",
+            "final_url": "https://www.openproject.org/legal/imprint/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Public company records identified the managing directors but did not establish who ultimately controls OpenProject GmbH."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT",
+          "quote": "modify it under the terms of the GNU General Public License version 3.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e881db168fb2279c21aa9c0aca8c6bb93029bd84eaf2ee2fc88dfd5c213795f5",
+            "final_url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT"
+          }
+        }
+      ]
+    }
+  }
+}

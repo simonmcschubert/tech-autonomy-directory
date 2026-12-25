@@ -1,0 +1,535 @@
+{
+  "offering": "openproject--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:10:11+00:00",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/information/",
+          "quote": "the check will include your installation type, current version, database type, enterprise status and an anonymous unique ID of the instance",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a7b0de039061ceeda6d109728c06ab82a58d784f1e516e9e9a30f40b12916029",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/information/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/information/",
+          "quote": "To disable rendering the badge, uncheck the setting at Administration > System settings > General",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a7b0de039061ceeda6d109728c06ab82a58d784f1e516e9e9a30f40b12916029",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/information/"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/config/constants/settings/definition.rb",
+          "quote": "Display update / security badge, enabled by default",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f0caa9181a221f44bbfe2152cee0d61184614ab3a0e82b8fe0ae5d166f4b42fa",
+            "final_url": "https://raw.githubusercontent.com/opf/openproject/dev/config/constants/settings/definition.rb"
+          }
+        }
+      ],
+      "note": "The security badge update check sends basic instance data to the vendor by default; it is documented and can be switched off."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/backup/",
+          "quote": "You can yourself create backups of your OpenProject installation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2f5826d57dbf47d7e89a348419fb08d8c0110e41dd4bbb2d213eb7263782f1f1",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/backup/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "This tool will create a backup of all parts mentioned above.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "If you need a regular dump of the database you can get one using pg_dump",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/"
+          }
+        }
+      ],
+      "note": "The full export is a PostgreSQL dump plus attachments; work packages can also be exported as CSV or XLS."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-on-premises-guide/enterprise-on-premises-faq/",
+          "quote": "Yes, all features, also the Enterprise add-ons, are developed under the GPL v3.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c064b1806f00710b4dbd24cdf02312b5c4ece13deda54a9e61b9a99dbf35c486",
+            "final_url": "https://www.openproject.org/docs/enterprise-guide/enterprise-on-premises-guide/enterprise-on-premises-faq/"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT",
+          "quote": "This program is free software; you can redistribute it",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e881db168fb2279c21aa9c0aca8c6bb93029bd84eaf2ee2fc88dfd5c213795f5",
+            "final_url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT"
+          }
+        }
+      ],
+      "note": "Enterprise add-ons need a paid token but their code is also GPLv3."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/authentication-faq/",
+          "quote": "Please note that single sign-on is an Enterprise add-on and can only be activated for Enterprise cloud and Enterprise on-premises.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fa603f6880aa39bc6ab1beffce2ad18b86e48c75a81e36526b0f9928eeeaef2c",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/authentication-faq/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/saml/",
+          "quote": "Single sign-on with SAML is an Enterprise add-on.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c9b05d0930994eb641761bc057ed9fae871771ff7fd7a134899e1708d2ae3b22",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/saml/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Control and secure access to your projects by supporting the main authentication providers, such as CAS, SAML, OpenID Connect",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        }
+      ],
+      "note": "The plan table on the pricing and description-of-services pages shows SSO as not included in Basic, only from Professional upwards."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/",
+          "quote": "Enforce 2FA (two-factor authentication) for every user. All users will be forced to register a 2FA device on their next login.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25424e46d51c660972141837ce93a0deee9fb4e6dc697bb3ff8b72a9beaa04d5",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "OpenProject covers application-level logging, including request logs, authentication-related events, application errors and security-relevant application behavior.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Creation/modification of OpenProject users, groups and permissions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Covered by application logging for all internal login requests.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        }
+      ],
+      "note": "Logins and user or permission changes are written to technical application logs; no dedicated audit log for admins was found in the documentation."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/backup/",
+          "quote": "You can yourself create backups of your OpenProject installation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2f5826d57dbf47d7e89a348419fb08d8c0110e41dd4bbb2d213eb7263782f1f1",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/backup/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/",
+          "quote": "This document describes how to restore a complete backup of OpenProject.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "57973a876573f300b003192e5b7919ab98693613b7dabea6b9f0388b572d0249",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/"
+          }
+        }
+      ],
+      "note": "Self-service backups; there is no trash for single deleted work packages."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/opf/openproject/releases",
+          "quote": "Release date: 2026-12-21",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6356c729cdba4db39a28b3c2210fe359c6487ef24b19d0b60d8950f99d39ac68",
+            "final_url": "https://github.com/opf/openproject/releases"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/release-notes/18-0-3/",
+          "quote": "We released OpenProject 18.0.3. The release contains several bug fixes and we recommend updating to the newest version.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c53f4cf8c1e3696f443cdea0d92225263ee9e0c3fc5a727ab54839e8b84b4ce4",
+            "final_url": "https://www.openproject.org/docs/release-notes/18-0-3/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/release-notes/18-0-3/",
+          "quote": "RCE via a Git \"gitfile\" Attachment used as a Local Repository Path",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c53f4cf8c1e3696f443cdea0d92225263ee9e0c3fc5a727ab54839e8b84b4ce4",
+            "final_url": "https://www.openproject.org/docs/release-notes/18-0-3/"
+          }
+        }
+      ],
+      "note": "The release notes for 18.0.3 list the security advisories fixed."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/introduction/",
+          "quote": "The APIv3 is a hypermedia REST API",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "614f93bd733b12889ae6cecbbf4678eff16580b176411d13212ebde2f1247485",
+            "final_url": "https://www.openproject.org/docs/api/introduction/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/work-packages/",
+          "quote": "Create work package in project",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2f441c6c8af4d757a424bac8fccb7e9be5b61e47a6f3b755ad04e82ae206e021",
+            "final_url": "https://www.openproject.org/docs/api/endpoints/work-packages/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Our REST API lets you integrate with any system",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "per user per month 25 minimum users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Our recommendation for at least 250 users Corporate On request",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        }
+      ],
+      "note": "Community, Basic, Professional and Premium prices are public; Corporate is on request."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/work-packages/",
+          "quote": "Returns a collection of work packages.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2f441c6c8af4d757a424bac8fccb7e9be5b61e47a6f3b755ad04e82ae206e021",
+            "final_url": "https://www.openproject.org/docs/api/endpoints/work-packages/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/projects/",
+          "quote": "Returns a collection of projects.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8c1d840a62b7d0e7fc52203435b1c50c046d39f4cdd1dc28899445744dc4bdc7",
+            "final_url": "https://www.openproject.org/docs/api/endpoints/projects/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/wiki-pages/",
+          "quote": "This resource is currently a stub",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "066529e1c51d200477a96406eafbc8928e2abda2f6fdb77916490930d070e5c5",
+            "final_url": "https://www.openproject.org/docs/api/endpoints/wiki-pages/"
+          }
+        }
+      ],
+      "note": "Projects, work packages, time entries, meetings and more are readable, but the wiki page endpoint returns only title and links, not the page text."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "Permissions control what users can see and do within OpenProject.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "Administrators can add new roles with custom permissions or configure existing ones",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "quote": "If you want to report a security concern, have remarks, or contributions regarding security at OpenProject, please reach out to us at security@openproject.com.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a6e6748b90a23f89e6371a8f284d4257267f709380342a216fcf0e3c36750a0",
+            "final_url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "quote": "You can also report a vulnerability directly in GitHub, if you prefer.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a6e6748b90a23f89e6371a8f284d4257267f709380342a216fcf0e3c36750a0",
+            "final_url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/",
+          "quote": "You can set up webhooks for OpenProject in order to integrate OpenProject with other applications.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/",
+          "quote": "updating or creating projects, work packages, work package comments, time entries and attachments",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/blog/openproject-18-0-release/",
+          "quote": "the OpenProject MCP Server, first introduced with OpenProject 17.2 in March 2026, is now available in the free Community edition",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5cfd256000b27fae0d440b42e28b81194a5d6c930f04f097a478d5c51a4f8d91",
+            "final_url": "https://www.openproject.org/blog/openproject-18-0-release/"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Under Scopes, select what the OAuth client application will be able to access.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Access to the MCP Server endpoints, a limited subset of APIv3 tailored for AI agents.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/"
+          }
+        }
+      ],
+      "note": "Scopes are coarse (one per API); the api_v3 scope and personal API tokens carry the user's full rights."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Every request is logged with the acting user, HTTP method, route and performed action.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        }
+      ],
+      "note": "The documented log entry fields contain the user ID but no token or app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/community-edition/",
+          "quote": "The Community version is free of charge with unlimited users and projects.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c7531c583dcd2fa207169b58aaec5c148d77da17b0dc42e18be06e4c963fe285",
+            "final_url": "https://www.openproject.org/community-edition/"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/imprint/",
+          "quote": "Zimmerstraße 78 10117 Berlin Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74350455127113f4149902606a5e87f8cfe0c71d02bcc65787f2b1a48e636047",
+            "final_url": "https://www.openproject.org/legal/imprint/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No page states who the shareholders of OpenProject GmbH are, so neither a parent nor its absence could be confirmed."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT",
+          "quote": "modify it under the terms of the GNU General Public License version 3.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e881db168fb2279c21aa9c0aca8c6bb93029bd84eaf2ee2fc88dfd5c213795f5",
+            "final_url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT"
+          }
+        }
+      ]
+    }
+  }
+}

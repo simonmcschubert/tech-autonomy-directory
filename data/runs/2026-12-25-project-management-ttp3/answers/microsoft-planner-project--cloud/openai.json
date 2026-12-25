@@ -1,0 +1,521 @@
+{
+  "offering": "microsoft-planner-project--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:01:20Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "quote": "The current and archived editions of the DPA are available for download."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access",
+          "quote": "Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data in Microsoft Online Services."
+        },
+        {
+          "url": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/115f1cb5-7f7b-4a5e-838d-df6d03c84dda",
+          "quote": "Entity Name Applicable Online Service or Product Sub-processing Activity Processing Location(s)"
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide",
+          "quote": "Microsoft 365 customers with a sign-up location in a country or region in the EU or EFTA are in scope"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-data-location-faq?view=o365-worldwide",
+          "quote": "Planner data storage follows the Static data location information based on your Tenant's Default Geography"
+        }
+      ],
+      "note": "EU and EFTA tenants are covered by default, with a separate exception for customers who purchase Multi-Geo."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/MCASample_Germany_March2023_en-us.docx",
+          "quote": "“Microsoft” means Microsoft Ireland Operations Limited"
+        }
+      ],
+      "note": "Microsoft’s published German customer agreement names its Irish entity."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all",
+          "quote": "will not use Customer Data to train any generative AI foundation model"
+        }
+      ],
+      "note": "The contractual commitment covers generative AI foundation models."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/planner/export-a-plan-to-excel",
+          "quote": "Exporting a plan as an Excel spreadsheet gives you a structured copy of your tasks"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/export-user-data",
+          "quote": "It doesn't apply to To Do lists or premium plans in the Planner app in Teams."
+        }
+      ],
+      "note": "Excel exports task details per plan, and the admin JSON export excludes premium plans."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-planner-service-description",
+          "quote": "Export to Excel Yes Yes Yes Yes"
+        }
+      ],
+      "note": "Microsoft lists Excel export for every Planner subscription."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/what-if-my-subscription-expires?view=o365-worldwide",
+          "quote": "Any customer data that you leave behind might be deleted after 90 days and will be deleted no later than 180 days after cancellation."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all",
+          "quote": "Microsoft reserves all other rights."
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all",
+          "quote": "to reverse engineer any Online Service"
+        }
+      ],
+      "note": "Microsoft licenses the service under its commercial Online Services terms."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-planner-service-description",
+          "quote": "Microsoft Planner is Microsoft’s cloud-based work management solution"
+        }
+      ],
+      "note": "Microsoft treats Project Server as a separate product from cloud Planner."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/planner-security-privacy-compliance",
+          "quote": "Users authenticate via Microsoft Entra ID"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/azure-active-directory",
+          "quote": "single sign-on across Azure, Microsoft 365, and many popular SaaS apps."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on",
+          "quote": "Cloud apps usually use federation protocols like SAML or OpenID Connect."
+        }
+      ],
+      "note": "Planner uses Microsoft Entra ID, whose free edition includes Microsoft 365 single sign-on."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userstates",
+          "quote": "When you enable users individually, they perform MFA each time they sign in."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "After this setting is enabled, all users in the organization will need to register for multifactor authentication."
+        }
+      ],
+      "note": "Admins can enable per-user MFA for each account or use tenant-wide security defaults with risk-based prompts."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+          "quote": "The following table lists the user and admin activities in Microsoft Planner that the Microsoft 365 audit log records."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+          "quote": "Microsoft 365 Business Basic/Standard/Premium Audit (Standard) Included Included Included"
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide",
+          "quote": "you can use the service status page to check for known issues preventing you from logging into your tenant."
+        }
+      ],
+      "note": "Microsoft directs users to the public status page for current issues and to the signed-in admin center for history."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/restore-deleted-plan",
+          "quote": "Submitting a request within 30 days doesn't guarantee that the plan can be restored. Microsoft Support confirms eligibility after reviewing the request."
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-incident-management",
+          "quote": "Microsoft notifies affected customers within 72 hours"
+        }
+      ],
+      "note": "The clock starts at official incident declaration."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/microsoft-planner-feature-details",
+          "quote": "The Planner API in Microsoft Graph lets developers programmatically create, read, update, and delete plans, buckets, and tasks"
+        }
+      ],
+      "note": "Standard plans support read and write operations for basic plans through Microsoft Graph."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/planner/microsoft-planner-business-plans-and-pricing",
+          "quote": "Planner Plan 1 €8.70 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/planner/microsoft-planner-business-plans-and-pricing",
+          "quote": "Planner and Project Plan 3 €26.00 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/planner/microsoft-planner-business-plans-and-pricing",
+          "quote": "Microsoft 365 Copilot €26.00"
+        }
+      ],
+      "note": "Basic Planner is included in eligible Microsoft 365 subscriptions."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/about/office-locations",
+          "quote": "Microsoft’s global headquarters are located on 500 acres in Redmond, Washington"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/planner-overview",
+          "quote": "Premium plans and tasks aren't available on the Planner API in Microsoft Graph. Only basic plans may be accessed using this API."
+        }
+      ],
+      "note": "Premium data requires a separate Dataverse integration."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/planner-security-privacy-compliance",
+          "quote": "access to the plan is defined by the container."
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/planner/frequently-asked-questions-about-microsoft-planner",
+          "quote": "Guests can work on tasks, but they can’t do everything a member can."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/businessscenario-planner-overview?view=graph-rest-beta",
+          "quote": "The policies are grouped by roles"
+        }
+      ],
+      "note": "Standard plans use membership and fixed roles, while custom policies through the preview business scenarios API apply only to scenario-managed tasks."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2",
+          "quote": "Office Services Infrastructure, OneDrive, Planner, Power Apps, Power Automate, Power BI, Project Online"
+        }
+      ],
+      "note": "Planner appears in the commercial Office 365 scope for SOC 2 Type 2."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/msrc/faqs-report-an-issue",
+          "quote": "please submit the report to MSRC at https://msrc.microsoft.com/create-report"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services",
+          "quote": "The current and archived editions of the SLA are available for download and they cover Azure, Dynamics 365, Office 365, and Intune."
+        }
+      ],
+      "note": "Microsoft’s December 2026 Online Services SLA lists individual Office 365 services but I could not verify an uptime commitment for Planner."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/planner-security-privacy-compliance",
+          "quote": "The data of premium plans are stored in Dataverse."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-webhooks",
+          "quote": "Use webhooks to send Microsoft Dataverse server events to an external web application."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/connectors/planner/",
+          "quote": "Frequency of trigger polls 1 360 seconds"
+        }
+      ],
+      "note": "Premium plans can use Dataverse webhooks, while the basic Planner connector polls for task events."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/planner/frequently-asked-questions-about-microsoft-planner",
+          "quote": "Microsoft Planner MCP server is generally available"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-planner-service-description",
+          "quote": "Planner MCP Server No No No Yes"
+        }
+      ],
+      "note": "The server is part of the Work IQ APIs and requires Microsoft 365 Copilot."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/plannerplan-list-tasks?view=graph-rest-1.0",
+          "quote": "Delegated (work or school account) Tasks.Read Group.Read.All, Group.ReadWrite.All, Tasks.ReadWrite"
+        }
+      ],
+      "note": "Microsoft Graph distinguishes read access from read and write access."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+          "quote": "Microsoft Graph activity logs provide an audit trail of all HTTP requests"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+          "quote": "AppId string The identifier for the application."
+        }
+      ],
+      "note": "Admins must enable Graph activity logs with Entra ID P1 or P2 and an Azure destination."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/licensing",
+          "quote": "Microsoft Planner is part of the M365 and Office 365 suite subscriptions."
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/planner/microsoft-planner-business-plans-and-pricing",
+          "quote": "one-month free trial ends"
+        }
+      ],
+      "note": "Ordinary commercial use requires a subscription after the trial, with separate grants for qualifying organizations."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/business/nonprofit-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic (Nonprofit Staff Pricing) Grant Free up to 300 users"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/planner/planner-for-admins",
+          "quote": "Microsoft 365 Business Basic"
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/billing-and-payments/change-payment-frequency?view=o365-worldwide",
+          "quote": "choose either Pay monthly or Pay yearly"
+        },
+        {
+          "url": "https://o365hq.com/subscriptions/planner-plan-1",
+          "quote": "Planner Plan 1 — Commercial · 1-year commitment · monthly billing"
+        },
+        {
+          "url": "https://o365hq.com/subscriptions/planner-and-project-plan-3",
+          "quote": "Planner and Project Plan 3 — Commercial · 1-year commitment · monthly billing"
+        }
+      ],
+      "note": "A Microsoft licensing reseller lists monthly billing for both standalone subscriptions."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/about/office-locations",
+          "quote": "Microsoft is based in Redmond, Washington with offices across the US."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+          "quote": "Our common stock is traded on the NASDAQ Stock Market under the symbol MSFT."
+        }
+      ],
+      "note": "Microsoft is itself publicly listed on Nasdaq."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA",
+          "quote": "as expressly permitted in Customer’s licensing agreement. Microsoft reserves all other rights."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 2.16,
+        "currency": "EUR",
+        "plan": "Microsoft 365 F1 EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/enterprise/frontline-plans-and-pricing",
+          "quote": "Microsoft 365 F1 EEA (no Teams) ... €2.16 user/month, paid yearly"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/frontline/switch-from-enterprise-to-frontline",
+          "quote": "Microsoft 365 F1 (no Teams) Microsoft Planner Yes Yes Yes Yes Yes"
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA",
+          "quote": "Frontline Worker Licenses may only be assigned to users"
+        }
+      ],
+      "note": "This annual price excludes VAT and is restricted to eligible frontline workers."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 2.16,
+        "currency": "EUR",
+        "plan": "Microsoft 365 F1 EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/enterprise/frontline-plans-and-pricing",
+          "quote": "Microsoft 365 F1 EEA (no Teams) ... €2.16 user/month, paid yearly"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/frontline/switch-from-enterprise-to-frontline",
+          "quote": "Microsoft 365 F1 (no Teams) Microsoft Planner Yes Yes Yes Yes Yes"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/microsoft-entra-pricing",
+          "quote": "Microsoft Entra ID Free is a free cloud-based identity management service included with your Microsoft 365 or Azure subscription."
+        }
+      ],
+      "note": "Frontline eligibility restrictions apply and Microsoft 365 single sign-on is included."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "CH",
+        "UK",
+        "US",
+        "CA",
+        "BR",
+        "CL",
+        "MX",
+        "AU",
+        "HK",
+        "IN",
+        "ID",
+        "JP",
+        "MY",
+        "NZ",
+        "SG",
+        "KR",
+        "ZA",
+        "AE"
+      ],
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-other?view=o365-worldwide",
+          "quote": "Europe and Macro Region Geography 4 - European Union/EFTA ... Macro Region Geography 2 - Asia Pacific ... Macro Region Geography 3 - Americas"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations",
+          "quote": "Chile (Santiago), Mexico (Querétaro), United States"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations",
+          "quote": "Malaysia (Kuala Lumpur), New Zealand (Auckland)"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-data-location-faq?view=o365-worldwide",
+          "quote": "Premium plan data is stored in Dataverse."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/macro-regions",
+          "quote": "United Kingdom, France, Germany, Norway, Sweden, Switzerland ... South Africa, United Arab Emirates (UAE) ... Australia, India, Japan, South Korea"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/macro-regions",
+          "quote": "Singapore and Hong Kong SAR"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations",
+          "quote": "Brazil (Campinas, Rio de Janeiro), Canada"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations",
+          "quote": "Indonesia (Jakarta), Japan"
+        }
+      ],
+      "note": "These are potential datacenter locations in Planner’s Microsoft 365 and premium Dataverse regions, with placement dependent on tenant and environment."
+    }
+  }
+}

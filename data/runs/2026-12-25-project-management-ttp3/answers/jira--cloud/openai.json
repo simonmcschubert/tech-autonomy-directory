@@ -1,0 +1,529 @@
+{
+  "offering": "jira--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:58:38Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "The DPA applies automatically when your organization accepts",
+          "url": "https://www.atlassian.com/legal/data-processing-addendum"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/legal/sub-processors",
+          "quote": "Sub-processor Applicable Cloud Products Nature and Purpose of Processing Categories of personal data Location of Processing"
+        },
+        {
+          "url": "https://www.atlassian.com/legal/sub-processors",
+          "quote": "Amazon Web Services, Inc."
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/software/data-residency",
+          "quote": "Data residency is available for Enterprise, Standard, and Premium cloud plans"
+        },
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-data-residency/",
+          "quote": "EU Consists of Europe (Frankfurt) and Europe (Dublin) regions"
+        },
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/understand-data-residency/",
+          "quote": "Connected DevOps data (including commits, branches, pull requests, builds, deployments. feature flags, remote links)"
+        }
+      ],
+      "note": "All paid plans support EU pinning for work items, comments and attachments, but connected DevOps data and app analytics are excluded."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/legal/product-terms",
+          "quote": "All Products not named elsewhere in this table, including Confluence and Jira Atlassian Pty Ltd"
+        },
+        {
+          "url": "https://www.atlassian.com/legal/impressum",
+          "quote": "Atlassian Pty Ltd is a company incorporated and registered under Australian law."
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "partial",
+      "evidence": [
+        {
+          "quote": "Standard Metadata: On In-app data: On",
+          "url": "https://www.atlassian.com/trust/ai/data-contribution"
+        },
+        {
+          "quote": "You can change this setting to Off",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/data-contribution-settings/"
+        },
+        {
+          "url": "https://www.atlassian.com/trust/ai/data-contribution/faqs",
+          "quote": "We may also use common Rovo search query keywords that are aggregated across customers to help us train our search models"
+        }
+      ],
+      "note": "Free and Standard default to contributing in-app data, while aggregated metadata can still be used to train search models."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/export-issues/",
+          "quote": "Jira work items and field content"
+        },
+        {
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/export-issues/",
+          "quote": "Board and Sprint Data"
+        },
+        {
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/export-issues/",
+          "quote": "database data is stored in both activeobjects.xml and entities.xml"
+        }
+      ],
+      "note": "Backup Manager exports core work data, comments, users, configuration and optional media in a ZIP, excluding automation flows and third-party app data."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://jira.atlassian.com/browse/CLOUD-12817",
+          "quote": "they can still manually create backups using the Jira Backup Manager through the UI."
+        },
+        {
+          "quote": "data backups for trials, only for monthly and annual subscribers.",
+          "url": "https://www.atlassian.com/licensing/purchase-licensing"
+        }
+      ],
+      "note": "The manual backup is available from Standard, while enhanced scheduled backups have separate plan requirements."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "data will be permanently deleted and cannot be recovered.",
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/track-storage-and-move-data-across-products"
+        },
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/track-storage-and-move-data-across-products",
+          "quote": "Free, Standard, Premium or Enterprise plan 60 days"
+        }
+      ],
+      "note": "The retention period starts at deactivation, after the 15-day access period following subscription expiry."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/licensing/purchase-licensing",
+          "quote": "Cloud customers do not have access to source code"
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/licensing/data-center-end-of-life",
+          "quote": "Jira Software Data Center"
+        },
+        {
+          "url": "https://www.atlassian.com/licensing/data-center-end-of-life",
+          "quote": "new customers will no longer be able to purchase new Data Center subscriptions"
+        },
+        {
+          "quote": "existing customers can continue to purchase",
+          "url": "https://www.atlassian.com/licensing/data-center-end-of-life"
+        }
+      ],
+      "note": "New customer sales ended March 30, 2026, while existing Data Center customers can still buy subscriptions until March 30, 2028."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/configure-saml-single-sign-on-with-an-identity-provider/",
+          "quote": "before you set up SAML single sign-on:"
+        },
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/configure-saml-single-sign-on-with-an-identity-provider/",
+          "quote": "Subscribe to Atlassian Guard Standard from your organization."
+        },
+        {
+          "url": "https://www.atlassian.com/software/jira/pricing",
+          "quote": "Standard Requires Atlassian Guard Standard subscription"
+        }
+      ],
+      "note": "Guard Standard is a paid add-on and included with Enterprise."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/enforce-two-step-verification/",
+          "quote": "Atlassian Cloud: All plans"
+        },
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/enforce-two-step-verification/",
+          "quote": "You enforce two-step verification on your organization’s managed accounts"
+        },
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/enforce-two-step-verification/",
+          "quote": "You can require external users to verify their identity"
+        }
+      ],
+      "note": "Managed accounts use authentication policies, and external users have a separate passcode policy."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications",
+          "quote": "The audit log isn't intended to record all activity in Jira."
+        },
+        {
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications",
+          "quote": "The audit log is intended to record configuration changes"
+        }
+      ],
+      "note": "Full Jira user activity logs require Cloud Enterprise or Guard Premium."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://jira-software.status.atlassian.com/",
+          "quote": "Here we will post updates about Jira's service availability."
+        },
+        {
+          "url": "https://jira-software.status.atlassian.com/",
+          "quote": "Degraded user search and mentions in Jira, JSM and Confluence"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/export-issues/",
+          "quote": "Create a backup for Jira Cloud"
+        },
+        {
+          "quote": "To import your backup file:",
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/import-issues/"
+        },
+        {
+          "quote": "select Import Jira Cloud and follow the steps.",
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/import-issues/"
+        }
+      ],
+      "note": "Admins can create downloadable backups for recovery."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/legal/data-processing-addendum",
+          "quote": "Atlassian must notify Customer without undue delay and, where feasible, no later than seventy-two (72) hours"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/",
+          "quote": "Returns the details for an issue."
+        },
+        {
+          "url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/",
+          "quote": "Creates an issue or, where the option to create subtasks is enabled in Jira, a subtask."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "Jira Cloud Enterprise Annual",
+          "url": "https://www.atlassian.com/licensing/future-pricing/cloud/list/pricing-tables"
+        },
+        {
+          "quote": "USD 166,000 USD 179,000",
+          "url": "https://www.atlassian.com/licensing/future-pricing/cloud/list/pricing-tables"
+        },
+        {
+          "quote": "Pricing can be found on Jira Cloud Enterprise Pricing",
+          "url": "https://www.atlassian.com/licensing/jira"
+        }
+      ],
+      "note": "Atlassian publishes annual list prices for Standard, Premium and Enterprise, including the October 2026 changes."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/company/contact",
+          "quote": "Sydney (Global HQ)"
+        },
+        {
+          "url": "https://www.atlassian.com/company/contact",
+          "quote": "San Francisco (US HQ)"
+        }
+      ],
+      "note": "Atlassian names Sydney as its global headquarters and San Francisco as its US headquarters."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "Read Jira project and issue data",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
+        },
+        {
+          "url": "https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/",
+          "quote": "Returns all boards. This only includes boards that the user has permission to view."
+        },
+        {
+          "quote": "objects associated with issues like attachments and worklogs.",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "use it to define what actions users can perform in your spaces.",
+          "url": "https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/"
+        },
+        {
+          "url": "https://www.atlassian.com/software/jira/pricing",
+          "quote": "Control what users can create, view, and comment on in Jira."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/trust/compliance/resources/iso27001",
+          "quote": "ISO/IEC 27001 Certificate"
+        },
+        {
+          "url": "https://www.atlassian.com/trust/compliance/resources/iso27001",
+          "quote": "Project and issue tracking Jira"
+        }
+      ],
+      "note": "Jira is listed under the relevant products for ISO/IEC 27001:2022."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "We make use of Bugcrowd to run our Bug Bounty Program",
+          "url": "https://www.atlassian.com/trust/security/vulnerability-management"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/legal/sla",
+          "quote": "Jira (Premium and Enterprise)"
+        },
+        {
+          "url": "https://www.atlassian.com/legal/sla",
+          "quote": "Premium 99.9% Enterprise 99.95%"
+        }
+      ],
+      "note": "Premium offers 99.9% uptime and Enterprise offers 99.95%, with no SLA for Standard."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developer.atlassian.com/cloud/jira/platform/webhooks/",
+          "quote": "You can use Jira webhooks to notify your app or web application when certain events occur in Jira."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://confluence.atlassian.com/cloud/blog/2026/01/atlassian-cloud-changes-dec-29-to-jan-5-2026",
+          "quote": "The Atlassian Rovo Model Context Protocol (MCP) Server is now GA for Jira, Confluence, and Compass."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "Scopes enable an app to request a level of access",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "App activity logs record activity by third-party apps in the form of API calls to Jira and Confluence",
+          "url": "https://developer.atlassian.com/cloud/oauth/changelog/"
+        },
+        {
+          "url": "https://community.atlassian.com/forums/discussion/2954758/app-activity-logs-are-coming-to-atlassian-audit-logs",
+          "quote": "Logs will display an app’s API call and related response code"
+        },
+        {
+          "url": "https://support.atlassian.com/security-and-access-policies/docs/view-audit-log-activities/",
+          "quote": "organized by activity type, date, time, actor, app, location, and IP address."
+        }
+      ],
+      "note": "Cloud Enterprise and Guard Premium log calls by Connect, Forge and OAuth apps, including whether the app acted for a user."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/software/jira/pricing",
+          "quote": "Free forever for 10 users"
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "quote": "eligible nonprofits and social enterprises can access 100% off",
+          "url": "https://www.atlassian.com/blog/confluence/new-nonprofit-discounts"
+        },
+        {
+          "url": "https://www.atlassian.com/blog/confluence/new-nonprofit-discounts",
+          "quote": "Jira – for project management Standard or Premium up to 25 users"
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/licensing/jira",
+          "quote": "For monthly subscriptions—including Jira, Confluence, Jira Service Management, and Marketplace apps"
+        },
+        {
+          "url": "https://www.atlassian.com/en/software/jira/pricing",
+          "quote": "Contact our sales team for Enterprise pricing, available only for annual subscriptions."
+        }
+      ],
+      "note": "Standard and Premium support monthly billing, while Enterprise is annual only."
+    },
+    "info.hq_country": {
+      "value": "AU",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/company/contact",
+          "quote": "Sydney (Global HQ)"
+        },
+        {
+          "url": "https://www.atlassian.com/company/contact",
+          "quote": "Level 6, 341 George Street, Sydney, NSW 2000, Australia"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "quote": "We are listed on NASDAQ as TEAM.",
+          "url": "https://www.atlassian.com/company"
+        }
+      ],
+      "note": "Atlassian Corporation is itself publicly listed."
+    },
+    "info.data_regions": {
+      "value": [
+        "US",
+        "EU",
+        "AU",
+        "SG",
+        "CA",
+        "UK",
+        "JP",
+        "IN",
+        "KR",
+        "CH"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/software/data-residency",
+          "quote": "US, EU, Australia, Germany, Singapore, Canada, UK, Japan, India, South Korea or Switzerland"
+        }
+      ],
+      "note": "Germany is included in EU and can also be chosen separately."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/licensing/purchase-licensing",
+          "quote": "Atlassian products are proprietary software applications."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 7.92,
+        "currency": "USD",
+        "plan": "Standard"
+      },
+      "evidence": [
+        {
+          "quote": "Jira Cloud Standard Annual",
+          "url": "https://www.atlassian.com/licensing/future-pricing/cloud/list/pricing-tables"
+        },
+        {
+          "quote": "10 USD 900 USD 950",
+          "url": "https://www.atlassian.com/licensing/future-pricing/cloud/list/pricing-tables"
+        }
+      ],
+      "note": "The 10-user tier costs USD 950 annually from October 13, 2026, equivalent to USD 7.92 per month per user at full occupancy."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 2.5,
+        "currency": "USD",
+        "plan": "Jira Free + Atlassian Guard Standard"
+      },
+      "evidence": [
+        {
+          "url": "https://www.atlassian.com/software/guard/pricing",
+          "quote": "This includes the free versions of Jira, Jira Service Management, Confluence, Bitbucket, or Trello on a domain governed by Atlassian Guard."
+        },
+        {
+          "quote": "Guard Cloud Standard Annual",
+          "url": "https://www.atlassian.com/licensing/future-pricing/cloud/list/pricing-tables"
+        },
+        {
+          "quote": "USD 300 USD 300",
+          "url": "https://www.atlassian.com/licensing/future-pricing/cloud/list/pricing-tables"
+        }
+      ],
+      "note": "Jira Free supports Guard Standard at USD 300 annually for 10 users, equivalent to USD 2.50 per month per user at full occupancy."
+    }
+  }
+}

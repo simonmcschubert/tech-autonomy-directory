@@ -1,0 +1,520 @@
+{
+  "offering": "openproject--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:01:22.776Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/privacy/",
+          "quote": "The Release API allows users of a self-hosted OpenProject application to check if a new software version has been released. The collection is for statistical purposes only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "26d439051ca9766f222d26f268963ed66844b96e2f7c9c5321c43a693eb12e83",
+            "final_url": "https://www.openproject.org/legal/privacy/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/legal/privacy/",
+          "quote": "You can disable the call of the Release API in your OpenProject entity by unchecking",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "26d439051ca9766f222d26f268963ed66844b96e2f7c9c5321c43a693eb12e83",
+            "final_url": "https://www.openproject.org/legal/privacy/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/configuration/environment/",
+          "quote": "OPENPROJECT_OPENTELEMETRY__ENABLED false Enable OpenTelemetry metrics",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1e03cbad4f2c0694b01066983af918253998701f8bd00837fdce800f5c2b42e5",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/configuration/environment/"
+          }
+        }
+      ],
+      "note": "Self-hosted instances send no usage telemetry to the vendor; OpenTelemetry metrics are off by default and the only default outbound call is an anonymized version check that can be disabled."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/user-guide/work-packages/exporting/",
+          "quote": "You can export multiple work packages in PDF/XLS/CSV formats or a single work package in PDF/Atom format.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "115bdfa9bf780450f4d0e2723b60b0588aa813f594a0c2716dbef0d2d815e361",
+            "final_url": "https://www.openproject.org/docs/user-guide/work-packages/exporting/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "The DEB/RPM packages provide a backup tool which can be used to take a snapshot of the current OpenProject installation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/"
+          }
+        }
+      ],
+      "note": "Work packages export self-service to CSV/XLS/PDF, and admins can take full self-service backups (database dump, attachments, configuration files) in documented formats."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/LICENSE",
+          "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e78186b5fa6dd6c9f8e2b2cfab420b534f3027ba0c37086bdbb87a6c5d42edf6",
+            "final_url": "https://raw.githubusercontent.com/opf/openproject/dev/LICENSE"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/community-edition/",
+          "quote": "The Community version is free of charge with unlimited users and projects.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c7531c583dcd2fa207169b58aaec5c148d77da17b0dc42e18be06e4c963fe285",
+            "final_url": "https://www.openproject.org/community-edition/"
+          }
+        }
+      ],
+      "note": "The core product's source code is published in the official repository under GPLv3, an OSI-approved open-source licence."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/",
+          "quote": "All from Basic + Professional Enterprise add-ons : ... - Single sign-on (OIDC & SAML)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2545ef7c6f38b9e2ab924d57876d894ed517ce9eb03c000fe15cb8987036314",
+            "final_url": "https://www.openproject.org/docs/enterprise-guide/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "setting up the Single Sign-on via OpenID Connect Identity Provider is an Enterprise Add-on and can only be used with Enterprise cloud or Enterprise on-premises",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/saml/",
+          "quote": "SAML (Enterprise add-on) - OpenProject",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c9b05d0930994eb641761bc057ed9fae871771ff7fd7a134899e1708d2ae3b22",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/saml/"
+          }
+        }
+      ],
+      "note": "SAML and OIDC SSO are Enterprise add-ons included from the Professional plan, not on the cheapest paid plan (Basic) and not free."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/",
+          "quote": "Enforce 2FA (two-factor authentication) for every user. All users will be forced to register a 2FA device on their next login.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25424e46d51c660972141837ce93a0deee9fb4e6dc697bb3ff8b72a9beaa04d5",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/"
+          }
+        }
+      ],
+      "note": "Admin-enforced 2FA for all users is documented in the community system admin guide with no enterprise add-on restriction."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "OpenProject provides different means of monitoring and auditing your application. ... Every request will result in the following info log level: I, [2023-11-14T09:21:15.136914 #56791] INFO -- : [87a5dceb-0560-4e17-8577-2822106dfc00] method=GET path=/ format=html controller=HomescreenController action=index status=200 allocations=133182 duration=237.82 view=107.45 db=116.50 user=85742",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Successful/failed logins and logouts ... Covered by application logging for all internal login requests.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        }
+      ],
+      "note": "Application logs in every edition (including self-hosted Community) record logins and every user and admin request with the acting user id."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/",
+          "quote": "This document describes how to restore a complete backup of OpenProject.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "57973a876573f300b003192e5b7919ab98693613b7dabea6b9f0388b572d0249",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/restoring-a-deleted-project/",
+          "quote": "Sometimes it may happen that you delete a project on accident. ... For these kinds of cases we describe here how to restore a single project from a backup.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a5eb9e8e6fa420d4d2d0c979abf7ccc312b0d671725d7f7a913f8f2c26933c8",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/restoring-a-deleted-project/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "We advise to backup your OpenProject installation regularly — especially before upgrading to a newer version.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/"
+          }
+        }
+      ],
+      "note": "Self-service backups and documented restore procedures (full backup restore, single deleted project restore) exist; there is no automatic 30-day trash retention."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/opf/openproject/releases/tag/v18.0.3",
+          "quote": "Release date: 2026-12-21",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8b154f513db549bf95fa034b38bbd97222974bc7acfd42df61f962a3bb052363",
+            "final_url": "https://github.com/opf/openproject/releases/tag/v18.0.3"
+          }
+        },
+        {
+          "url": "https://github.com/opf/openproject/releases/tag/v18.0.3",
+          "quote": "We released OpenProject 18.0.3. The release contains several bug fixes and we recommend updating to the newest version.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8b154f513db549bf95fa034b38bbd97222974bc7acfd42df61f962a3bb052363",
+            "final_url": "https://github.com/opf/openproject/releases/tag/v18.0.3"
+          }
+        },
+        {
+          "url": "https://github.com/opf/openproject/releases/tag/v18.0.3",
+          "quote": "Security fixes GHSA-57r9-3hm7-9p73 PATCH /api/v3/documents/:id assigns the raw request body",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"security fixes ghsa-57r9-3hm7-9p73 patch /api/v3/documents/:id assigns the raw r\""
+          }
+        }
+      ],
+      "note": "Version 18.0.3 was released on 2026-12-21, four days before today, and includes published security fixes."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/",
+          "quote": "The API v3 is a general purpose API supporting multiple use cases. ... Examples for this include managing work packages, projects and users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bcb8c638c6c04c657e7b42d382c907126500287840641ef32feb665a4f91f17f",
+            "final_url": "https://www.openproject.org/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/introduction/",
+          "quote": "The APIv3 is a hypermedia REST API, a shorthand for “Hypermedia As The Engine Of Application State” (HATEOAS).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "614f93bd733b12889ae6cecbbf4678eff16580b176411d13212ebde2f1247485",
+            "final_url": "https://www.openproject.org/docs/api/introduction/"
+          }
+        }
+      ],
+      "note": "A documented OpenAPI 3.1 REST API (API v3) with GET/POST/PATCH/DELETE read and write access is available in all editions including self-hosted Community."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Basic €5.95 per user per month 25 minimum users ... Premium €15.95 per user per month 100 minimum users ... Corporate On request 250 minimum users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2",
+            "final_url": "https://www.openproject.org/pricing/"
+          }
+        }
+      ],
+      "note": "On-premises licence prices are public for Community (free), Basic, Professional and Premium, but the highest tier (Corporate) is listed as 'On request'."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/",
+          "quote": "Examples for this include managing work packages, projects and users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bcb8c638c6c04c657e7b42d382c907126500287840641ef32feb665a4f91f17f",
+            "final_url": "https://www.openproject.org/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/",
+          "quote": "Endpoints ... Actions & Capabilities Activities Attachments Budgets Categories Configuration Custom Actions Custom Fields ... Principals ... Projects ... Time Entries",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "API v3 documents read endpoints for all core objects (projects, work packages, users/principals, time entries, attachments, news, wiki, budgets); docs note some non-core resources are not yet exposed."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "Permissions control what users can see and do within OpenProject. Permissions are granted to users by assigning one or more roles to the users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "A role bundles a collection of permissions. ... Customize roles with individual permissions ... Create a new project role ... Create a new global role",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/"
+          }
+        }
+      ],
+      "note": "Admins can create custom project and global roles with individual permission sets."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/.well-known/security.txt",
+          "quote": "Contact: mailto:security@openproject.com ... Policy: https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "99e2dda6aa666d15fbf5c0b40fb6ae9900e37059f55b295bf130e8b8471d9c33",
+            "final_url": "https://www.openproject.org/.well-known/security.txt"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "quote": "If you want to report a security concern, have remarks, or contributions regarding security at OpenProject, please reach out to us at security@openproject.com.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a6e6748b90a23f89e6371a8f284d4257267f709380342a216fcf0e3c36750a0",
+            "final_url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/"
+          }
+        }
+      ],
+      "note": "A signed security.txt with a contact and policy URL plus a published responsible-disclosure statement on security are available."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/",
+          "quote": "Set the events for which the webhook should be activate, i.e. webhook for updating or creating projects, work packages, work package comments, time entries and attachments.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/"
+          }
+        }
+      ],
+      "note": "Configurable webhooks for core objects (projects, work packages, comments, time entries, attachments) are documented in the community system admin guide with no plan restriction."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/release-notes/18-0-0/",
+          "quote": "In addition, the MCP Server is now available in the Community edition and can create and update work packages based on your form configuration.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "160052f976202ec9cf5064bacd986072a0421f29b0310a135ef8f00a0c738530",
+            "final_url": "https://www.openproject.org/docs/release-notes/18-0-0/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/integrations/mcp-server/",
+          "quote": "the endpoint of the OpenProject MCP server, which is available under /mcp",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b0085631f79427454f3aa585e9727ecb37dfe37f5537c3226ed3f21db07673d3",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/ai/mcp-server/"
+          }
+        }
+      ],
+      "note": "The vendor's official MCP server is GA and since OpenProject 18.0 part of the Community edition, so it is available for self-hosted installs at no extra charge."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Access to APIv3 (api_v3): Full read and write access to the standard OpenProject API on behalf of the user.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/"
+          }
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Under Scopes, select what the OAuth client application will be able to access. ... If no scope is checked, api_v3 is assumed. The available scopes are:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167",
+            "final_url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/"
+          }
+        }
+      ],
+      "note": "OAuth scopes exist (api_v3, mcp, scim_v2, bcf_v2_1) but only select the API surface; API tokens act with the full permissions of the owning user, with no narrower permission scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Every request will result in the following info log level: I, [2023-11-14T09:21:15.136914 #56791] INFO -- : [87a5dceb-0560-4e17-8577-2822106dfc00] method=GET path=/ format=html controller=HomescreenController action=index status=200 allocations=133182 duration=237.82 view=107.45 db=116.50 user=85742",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197",
+            "final_url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/"
+          }
+        }
+      ],
+      "note": "API actions are recorded in the request/audit logs with the acting user id, but the log entry does not identify the API token or OAuth app used."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/community-edition/",
+          "quote": "The Community version is free of charge with unlimited users and projects.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c7531c583dcd2fa207169b58aaec5c148d77da17b0dc42e18be06e4c963fe285",
+            "final_url": "https://www.openproject.org/community-edition/"
+          }
+        }
+      ],
+      "note": "The self-hosted Community edition is free with no user limit, usable by a team of any size indefinitely."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/imprint/",
+          "quote": "OpenProject GmbH Zimmerstraße 78 10117 Berlin Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74350455127113f4149902606a5e87f8cfe0c71d02bcc65787f2b1a48e636047",
+            "final_url": "https://www.openproject.org/legal/imprint/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/imprint/",
+          "quote": "OpenProject GmbH Zimmerstraße 78 10117 Berlin Germany ... Lower regional court Charlottenburg (Berlin): HRB 117935 B",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74350455127113f4149902606a5e87f8cfe0c71d02bcc65787f2b1a48e636047",
+            "final_url": "https://www.openproject.org/legal/imprint/"
+          }
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/OpenProject",
+          "quote": "OpenProject GmbH, the commercial entity behind the project, provides enterprise support, hosting services, and contributes the majority of development work.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e047aa974410dd7c2a4349066b0b3fc7b29238b6a532359adb242a755b64fa10",
+            "final_url": "https://en.wikipedia.org/wiki/OpenProject"
+          }
+        }
+      ],
+      "note": "The vendor OpenProject GmbH is an independent, privately held company registered in Berlin; it is not publicly listed and no other company controls it."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/LICENSE",
+          "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e78186b5fa6dd6c9f8e2b2cfab420b534f3027ba0c37086bdbb87a6c5d42edf6",
+            "final_url": "https://raw.githubusercontent.com/opf/openproject/dev/LICENSE"
+          }
+        }
+      ],
+      "note": "The core product (Community edition) is licensed under the GNU GPL v3; enterprise add-ons are enabled by licence key on the same codebase."
+    }
+  }
+}
