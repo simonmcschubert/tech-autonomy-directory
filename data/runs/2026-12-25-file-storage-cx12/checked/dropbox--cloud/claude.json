@@ -1,0 +1,770 @@
+{
+  "offering": "dropbox--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:56:59+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business_agreement",
+          "quote": "\"Data Processing Agreement\" means the data processing agreement set forth at the following link: https://assets.dropbox.com/documents/en/legal/dfb-data-processing-agreement.pdf",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "20ecc2ec5f8583d3c18d8bafedc42586ef9c61bb149324c5cd3695227080e80c",
+            "final_url": "https://www.dropbox.com/business_agreement"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business_agreement",
+          "quote": "The Service-Specific Terms, the Data Processing Agreement, Customer invoices and the Order Forms executed by the Parties are hereby incorporated into the Agreement by this reference.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"the service-specific terms, the data processing agreement, customer invoices and\""
+          }
+        }
+      ],
+      "note": "The DPA is linked publicly and incorporated into the standard business agreement; the PDF itself refused automated fetching."
+    },
+    "dp.subprocessors_published": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "A public page exists (https://www.dropbox.com/privacy/subprocessor/dropbox), but its list is loaded by script and could not be read, so purpose and location columns are unconfirmed."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/features/security",
+          "quote": "Additional storage servers are available in Australia, the European Union, Japan and the United Kingdom for eligible users of Dropbox team plans.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"additional storage servers are available in australia, the european union, japan\""
+          }
+        },
+        {
+          "url": "https://www.it-management.today/dropbox-erweitert-die-datenspeicherung-in-der-eu-durch-neue-infrastruktur-in-frankfurt-und-paris/",
+          "quote": "Dropbox-Kunden mit kostenpflichtigen Team-Abonnements können die Aktivierung über ein Support-Ticket beantragen.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "962164a2f5290cee0f450892862db1452ba6ba54c3a208ccd90d3a24b116f81f",
+            "final_url": "https://www.it-management.today/dropbox-erweitert-die-datenspeicherung-in-der-eu-durch-neue-infrastruktur-in-frankfurt-und-paris/"
+          }
+        }
+      ],
+      "note": "US storage is the default; EU storage (Paris, Frankfurt) is on request for eligible team customers, and secondary sources report a minimum of 10 licences."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business_agreement",
+          "quote": "Dropbox International Unlimited Company: Customers based outside Canada, Mexico or the United States, or their territories and possessions.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"dropbox international unlimited company: customers based outside canada, mexico \""
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/terms",
+          "quote": "your agreement is with Dropbox International Unlimited Company",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b9deafd2f42467f7d0f7dab8a222b1006597f874a124feb3028fb76b1ec3314",
+            "final_url": "https://www.dropbox.com/terms"
+          }
+        }
+      ],
+      "note": "Dropbox International Unlimited Company is an Irish company; the cited pages name the entity but not its country."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/ai-principles",
+          "quote": "We will not build generative AI models using customer content without consent.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "73437eec43f28e400785a438da1c1cdc0a66d0d0c4a22306f26f67ec41b21c51",
+            "final_url": "https://www.dropbox.com/ai-principles"
+          }
+        }
+      ],
+      "note": "The commitment covers generative AI only; search excerpts of Dropbox's privacy FAQ, which could not be opened, say other machine-learning models may be trained on documents, so sources conflict."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files",
+          "quote": "enables an app to efficiently enumerate all team content",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ded80321a373579d0c72f59afb2b855922be46840c668ef353eeacc26489c9f",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/privacy",
+          "quote": "you can download a copy of Your Stuff in a machine-readable format",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"you can download a copy of your stuff in a machine-readable format\""
+          }
+        }
+      ],
+      "note": "Files download in their original format via web, desktop sync or API; no single-click export of a whole team was found, so a team-wide export goes through the Business API."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/privacy",
+          "quote": "you can download a copy of Your Stuff in a machine-readable format",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"you can download a copy of your stuff in a machine-readable format\""
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "Unlimited API access to productivity platform partners",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        }
+      ],
+      "note": "Inferred: file download is described for all Dropbox accounts, the comparison table includes API access on every team plan, and no plan limit on export was found."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business_agreement",
+          "quote": "Dropbox will delete any End User Accounts and Stored Data in Customer’s account in a commercially reasonable period of time following receipt of an Administrator’s request to do so",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "20ecc2ec5f8583d3c18d8bafedc42586ef9c61bb149324c5cd3695227080e80c",
+            "final_url": "https://www.dropbox.com/business_agreement"
+          }
+        }
+      ],
+      "note": "Business terms promise deletion only on admin request and without a fixed period; the 30-day start of deletion in the privacy policy concerns deleted accounts."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/terms",
+          "quote": "we give you a limited, non-exclusive, non-transferable, revocable licence to use the Software, solely to access the Services",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"we give you a limited, non-exclusive, non-transferable, revocable licence to use\""
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business_agreement",
+          "quote": "reverse engineer the Services or Software, or attempt or assist anyone else to do so",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "20ecc2ec5f8583d3c18d8bafedc42586ef9c61bb149324c5cd3695227080e80c",
+            "final_url": "https://www.dropbox.com/business_agreement"
+          }
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/trust/security/architecture",
+          "quote": "Dropbox corporate and production systems are housed at third-party subservice organisation data centres and managed service providers located in the United States.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"dropbox corporate and production systems are housed at third-party subservice or\""
+          }
+        }
+      ],
+      "note": "Only offered as a hosted service; no self-hosted edition appears among the plans."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "Compliance tracking Single sign-on View all features",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/trust/security/control-visibility",
+          "quote": "with your own SAML 2.0-compliant solution",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b3f1c7b50deaf72dd5c493765261db211f0af7f518ef05fc4ed933b1ad454a8d",
+            "final_url": "https://www.dropbox.com/business/trust/security/control-visibility"
+          }
+        }
+      ],
+      "note": "The comparison table marks SSO as not included in Standard and included in Advanced and Enterprise."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/trust/security/control-visibility",
+          "quote": "Admins can require team members to use two-step verification for their accounts.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b3f1c7b50deaf72dd5c493765261db211f0af7f518ef05fc4ed933b1ad454a8d",
+            "final_url": "https://www.dropbox.com/business/trust/security/control-visibility"
+          }
+        },
+        {
+          "url": "https://learn.dropbox.com/video-library/enable-two-factor-authentication",
+          "quote": "Dropbox gives team admins the ability to require two-factor authentication for team members",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e3c044bf15b5f8fa6cb40862cca74ada49d499296efb92fc5a0fc1e11f93e775",
+            "final_url": "https://learn.dropbox.com/video-library/enable-two-factor-authentication"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "Audit logs with file event tracking",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/trust/security/control-visibility",
+          "quote": "Dropbox for Teams admins can generate activity reports at any time for hundreds of events, filtered by date range.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b3f1c7b50deaf72dd5c493765261db211f0af7f518ef05fc4ed933b1ad454a8d",
+            "final_url": "https://www.dropbox.com/business/trust/security/control-visibility"
+          }
+        }
+      ],
+      "note": "The comparison table marks audit logs with file event tracking as not included in Standard, only in Advanced and Enterprise."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.dropbox.com/history",
+          "quote": "Dropbox Status - Incident History",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "403641b7d7d14e172136f712c8f95efccbb84a36a628205daf1caed3e06e3eaa",
+            "final_url": "https://status.dropbox.com/history"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "180 days to restore deleted files",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/trust/security/control-visibility",
+          "quote": "All Dropbox for Teams customers have the ability to restore lost files and recover previous versions of files up to 180 days old",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b3f1c7b50deaf72dd5c493765261db211f0af7f518ef05fc4ed933b1ad454a8d",
+            "final_url": "https://www.dropbox.com/business/trust/security/control-visibility"
+          }
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://privacyboard.io/vendors/dropbox",
+          "quote": "Commercially reasonable efforts to give breach notice within 72 hours: a target, not a firm deadline.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a61a8bc14ce3e8115805c50ffa94a4e873fbc5b0ffd3ffa7054d8dfcd3f3f621",
+            "final_url": "https://privacyboard.io/vendors/dropbox"
+          }
+        }
+      ],
+      "note": "Secondary source describing the current Dropbox DPA (read 22 Nov 2026), because the DPA PDF refused automated fetching; search excerpts of the DPA also mention notice \"without undue delay\"."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/welcome",
+          "quote": "The Dropbox API allows developers to work with files in Dropbox, including advanced functionality like full-text search, thumbnails, and sharing.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "68886c732e18d44c02d1667bb6f451d5c49fdecb6bf15fbbd758df37ceba0936",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/welcome"
+          }
+        },
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files",
+          "quote": "When reading or writing files to team folders or team spaces",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ded80321a373579d0c72f59afb2b855922be46840c668ef353eeacc26489c9f",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "€12 €9.60/user/month €18 €14.40/user/month Contact sales for pricing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        }
+      ],
+      "note": "Standard and Advanced prices are public; Enterprise requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000061/dbx-20260930.htm",
+          "quote": "The Company is headquartered in San Francisco, California.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "af944a6b066ec7814d65155d482d9884899af80d1f95d7aec081e07b53e5d437",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000061/dbx-20260930.htm"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files",
+          "quote": "enables an app to efficiently enumerate all team content",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ded80321a373579d0c72f59afb2b855922be46840c668ef353eeacc26489c9f",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files"
+          }
+        },
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files",
+          "quote": "When reading content and metadata, using Dropbox-API-Select-Admin enables the caller to see any team accessible content",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ded80321a373579d0c72f59afb2b855922be46840c668ef353eeacc26489c9f",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/docs/team-files"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/trust/security/control-visibility",
+          "quote": "Admins can create team folders that automatically give groups and other collaborators the correct access level (view or edit) to the content they need.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b3f1c7b50deaf72dd5c493765261db211f0af7f518ef05fc4ed933b1ad454a8d",
+            "final_url": "https://www.dropbox.com/business/trust/security/control-visibility"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "Create groups and roles",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        }
+      ],
+      "note": "Tiered admin roles need Advanced or Enterprise."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.dropbox.com/",
+          "quote": "Dropbox’s updated SOC reports for the period of October 1, 2025 through September 30, 2026 are now available for download in the Trust Center.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "85035356be01d0a9b95e30785a53f1d5579f15745943ac5166bc3f840a01806e",
+            "final_url": "https://trust.dropbox.com/"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/trust/compliance/certifications-compliance",
+          "quote": "View the Dropbox Standard, Advanced, Enterprise and Education ISO 27001 certificate.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4feff2876928b14a3dc359ad793080aed7b84895f51f75f005b67c08d52978eb",
+            "final_url": "https://www.dropbox.com/business/trust/compliance/certifications-compliance"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/.well-known/security.txt",
+          "quote": "Vulnerability Disclosure Program: https://app.intigriti.com/programs/dropbox/dropbox-vdp",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "aeb26e73854e860e25f76d8c17216fe019260514169b08ac2664f3974615dce4",
+            "final_url": "https://www.dropbox.com/.well-known/security.txt"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/.well-known/security.txt",
+          "quote": "Dropbox uses Intigriti for responsible disclosure.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "aeb26e73854e860e25f76d8c17216fe019260514169b08ac2664f3974615dce4",
+            "final_url": "https://www.dropbox.com/.well-known/security.txt"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business_agreement",
+          "quote": "THE SERVICES, SOFTWARE AND ANY RELATED DOCUMENTATION ARE PROVIDED ‘AS IS’ AND ON AN ‘AS AVAILABLE’ BASIS.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"the services, software and any related documentation are provided 'as is' and on\""
+          }
+        }
+      ],
+      "note": "No uptime commitment was found in the business agreement or the plan comparison; individually negotiated Enterprise terms are not published."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/webhooks",
+          "quote": "Once you register a URI to receive webhooks, Dropbox will send an HTTP request to that URI every time there’s a change in any of the accounts connected to your app.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bcc35f6f5efaa9a030c3057c3c21192cda077a0b1af4bb273e85258e9051ad03",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/docs/webhooks"
+          }
+        }
+      ],
+      "note": "Notifications cover file changes and name the affected account; details are then fetched through the API."
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/resources/mcp-risks",
+          "quote": "With the Dropbox remote MCP server, you can connect Dropbox to supported MCP clients",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a88b2ed3d9e163ce8f04d87eab7b1b0036963e17fbdbad61eee358c3675cbd5",
+            "final_url": "https://www.dropbox.com/resources/mcp-risks"
+          }
+        },
+        {
+          "url": "https://innfactory.ai/en/services/companygpt/integrations/dropbox/",
+          "quote": "Dropbox operates an official remote MCP server at mcp.dropbox.com/mcp, connected via streamable HTTP. The server is in open beta: openly accessible, but not yet declared generally available.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "558c5b40256ccdddcf216b5e16e670c94a0d04908c0a72c1b906687837d99c6a",
+            "final_url": "https://innfactory.ai/en/services/companygpt/integrations/dropbox/"
+          }
+        }
+      ],
+      "note": "The beta status comes from a third-party page; Dropbox's own help article could not be opened."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+          "quote": "The Dropbox API uses OAuth scopes to determine the actions your application is allowed to perform on a user’s data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8ff8c8d131e344af3f2146217a5513fb1f8471c750752b8de3e1580759e3c27f",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/api-reference/business-endpoints/team-log/get-events.md",
+          "quote": "The application who did the action.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "30719ac80384e61dbf7b4a8cc87105b78d6823d5b82b8ec7744f67d2ecc249aa",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/api-reference/business-endpoints/team-log/get-events.md"
+          }
+        },
+        {
+          "url": "https://docs.dropboxapi.com/dropbox-api/api-reference/business-endpoints/team-log/get-events.md",
+          "quote": "The method that was used to perform the action.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "30719ac80384e61dbf7b4a8cc87105b78d6823d5b82b8ec7744f67d2ecc249aa",
+            "final_url": "https://docs.dropboxapi.com/dropbox-api/api-reference/business-endpoints/team-log/get-events.md"
+          }
+        }
+      ],
+      "note": "The event schema has an app actor with app ID and name and an API access method with request ID; the audit log with file events needs Advanced or Enterprise."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/de/plans",
+          "quote": "BasicKostenlos 2 GB zum Speichern und Teilen Ihrer Dateien",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f45a25d586f7e147ab7817ff4d5a1f1e6cd69e27335761862c0a38e96968cedc",
+            "final_url": "https://www.dropbox.com/de/plans"
+          }
+        }
+      ],
+      "note": "Dropbox Basic is a free individual account with 2 GB; team plans only have a time-limited trial."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/faqs",
+          "quote": "Do you have any discounts for non-profits or educational institutions? Yes! Please contact our sales team for more information.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c9c70452926886452609d4744b15d4a0bc6dfbc04eadd4260647788ed54dd348",
+            "final_url": "https://www.dropbox.com/business/faqs"
+          }
+        }
+      ],
+      "note": "The FAQ asks for a US 501(c)3 document, so eligibility of European nonprofits is unclear."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "Choose your billing cycle Billed monthly Billed yearly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        }
+      ],
+      "note": "Applies to Standard and Advanced; Enterprise is by quote."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000061/dbx-20260930.htm",
+          "quote": "The Company is headquartered in San Francisco, California.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "af944a6b066ec7814d65155d482d9884899af80d1f95d7aec081e07b53e5d437",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000061/dbx-20260930.htm"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000061/dbx-20260930.htm",
+          "quote": "the Company's Class A common stock as reported on the Nasdaq Global Select Market",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "af944a6b066ec7814d65155d482d9884899af80d1f95d7aec081e07b53e5d437",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000061/dbx-20260930.htm"
+          }
+        }
+      ],
+      "note": "Dropbox, Inc. is itself publicly listed (Nasdaq: DBX); voting control lies with co-founder Drew Houston, not with another company."
+    },
+    "info.data_regions": {
+      "value": [
+        "US",
+        "EU",
+        "UK",
+        "AU",
+        "JP"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/features/security",
+          "quote": "Additional storage servers are available in Australia, the European Union, Japan and the United Kingdom for eligible users of Dropbox team plans.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"additional storage servers are available in australia, the european union, japan\""
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/features/security",
+          "quote": "synced to our secure online servers, located in data centres across the United States",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"synced to our secure online servers, located in data centres across the united s\""
+          }
+        }
+      ],
+      "note": "US is the default; other regions are for eligible team customers; the EU locations are Paris and Frankfurt."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/terms",
+          "quote": "we give you a limited, non-exclusive, non-transferable, revocable licence to use the Software, solely to access the Services",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"we give you a limited, non-exclusive, non-transferable, revocable licence to use\""
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 12,
+        "currency": "EUR",
+        "plan": "Standard"
+      },
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "€12 €9.60/user/month €18 €14.40/user/month Contact sales for pricing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "The displayed monthly price for each plan is its annual purchase price divided by 15 months, which includes the 3 free months offered through this promotion.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        }
+      ],
+      "note": "Regular price with yearly billing; €9.60 is a promotional rate until 1 January 2027, and the page does not state whether VAT is included."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 18,
+        "currency": "EUR",
+        "plan": "Advanced"
+      },
+      "evidence": [
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "€12 €9.60/user/month €18 €14.40/user/month Contact sales for pricing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        },
+        {
+          "url": "https://www.dropbox.com/business/plans-comparison",
+          "quote": "Compliance tracking Single sign-on View all features",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dc233e26f23ac702409b611c04812347249dcb7f40a5ffafdce3a3c70b850c69",
+            "final_url": "https://www.dropbox.com/business/plans-comparison"
+          }
+        }
+      ],
+      "note": "Regular price with yearly billing, minimum 3 users; €14.40 is a promotional rate until 1 January 2027, and the page does not state whether VAT is included."
+    }
+  }
+}

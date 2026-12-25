@@ -1,0 +1,455 @@
+{
+  "offering": "infomaniak-public-cloud--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T07:02:15Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/trust-center",
+          "quote": "As a subcontractor for the data you host with us, we provide a Data Processing Agreement (DPA) that complies with the Swiss FADP and the European GDPR."
+        },
+        {
+          "url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_%28DPA%29.pdf",
+          "quote": "This Data Processing Agreement (“Agreement”) forms an integral part of the General Terms and Conditions of Use"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The privacy policy refers to a service-specific DPA annex, but I could not verify a list for Public Cloud content."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/components/cgu/latest?id=70&locale=en_GB",
+          "quote": "All data transmitted by the Customer to Infomaniak is stored and hosted exclusively in data centers located in Switzerland and owned by Infomaniak."
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/components/cgu/latest?id=1&locale=en_GB",
+          "quote": "The TCU are concluded between Infomaniak Network SA (hereinafter referred to as \"Infomaniak\"), a Swiss company based in Geneva, and any individual or legal entity under private or public law who has a Customer Account with Infomaniak"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/sovereign-cloud",
+          "quote": "Your data, requests and content are used solely to provide you with our services. They are never used for commercial purposes or to train AI."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1052/public-cloud-understanding-asset-withdrawal-and-return-upon-termination",
+          "quote": "It is recommended to export and manually delete all resources before terminating the product."
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/block_storage/backups/",
+          "quote": "openstack image save --file /tmp/my-snapshot.raw my-snapshot"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/s3aas/swift/",
+          "quote": "Download an Object"
+        }
+      ],
+      "note": "Raw instance snapshots and object downloads are documented, but I could not verify documented export formats for every resource."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "You only pay for the resources you consume at the end of each month."
+        },
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1052/public-cloud-understanding-asset-withdrawal-and-return-upon-termination",
+          "quote": "You are responsible for exporting the assets."
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/compute/images/custom_images/",
+          "quote": "You have the possibility to download locally the images stored on th einfomaniak Openstack Public Cloud"
+        }
+      ],
+      "note": "The documented downloads apply to the metered service without a separate plan requirement."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1052/public-cloud-understanding-asset-withdrawal-and-return-upon-termination",
+          "quote": "With the exception of DNS resources, assets are retained for a period of 7 days after termination."
+        },
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1052/public-cloud-understanding-asset-withdrawal-and-return-upon-termination",
+          "quote": "On the 7th day at 3:00 AM, all remaining resources are permanently deleted, with no possibility of restoration."
+        }
+      ],
+      "note": "DNS resources are deleted immediately."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/2601/public-cloud-discover-the-iaas-offering-virtual-instances-and-complementary-services",
+          "quote": "Infomaniak's Public Cloud platform, based on the open-source OpenStack technology, offers virtual instances tailored to different performance profiles:"
+        },
+        {
+          "url": "https://docs.openstack.org/glossary/common/glossary.html",
+          "quote": "OpenStack is an open source project licensed under the Apache License 2.0."
+        }
+      ],
+      "note": "This covers the OpenStack infrastructure core only."
+    },
+    "exit.self_host_option": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "OpenStack can be installed independently, but I could not verify a self-hosted edition of Infomaniak Public Cloud."
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Infomaniak documents SAML activation through support without confirming Public Cloud eligibility or fees."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/2192/manager-organization-require-two-factor-authentication-2fa-to-be-enabled-for-users",
+          "quote": "A Legal Representative can require this activation, otherwise the user will no longer be able to access the Manager and web apps."
+        },
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/2492/public-cloud-manage-openstack-users-for-a-project",
+          "quote": "These OpenStack users are not related to Infomaniak Manager users."
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/totp/",
+          "quote": "Using TOTP for Multi-Factor Authentication in OpenStack"
+        }
+      ],
+      "note": "Manager enforcement is documented, while OpenStack users have separate individual TOTP setup."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1504/manager-view-the-organizations-activity-log",
+          "quote": "To view an activity log of the actions performed on the Infomaniak Manager within the Organization you belong to:"
+        },
+        {
+          "url": "https://welcome.infomaniak.com/api/components/cgu/latest?id=70&locale=en_GB",
+          "quote": "Infomaniak provides the Customer with a system event log relating to instances (e.g., start, stop, state change, etc.)."
+        }
+      ],
+      "note": "Manager actions and instance events are visible, but I could not confirm a customer audit log covering all OpenStack users and logins."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://infomaniakstatus.com/en/",
+          "quote": "See the Public Cloud status"
+        },
+        {
+          "url": "https://infomaniakstatus.com/en/",
+          "quote": "Last 60 days' history"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/block_storage/backups/",
+          "quote": "The first step is to create a snapshot file (a bootable image) of the instance into OpenStack Glance. It will give you the ability to build or rebuild a instance based with the configuration you had at the start of your tests."
+        }
+      ],
+      "note": "Customers must create their own backups."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_%28DPA%29.pdf",
+          "quote": "Infomaniak must notify the Company without undue delay as soon as Infomaniak becomes aware of a breach affecting the Company’s Personal Data"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/identity/applications_credentials/",
+          "quote": "Read and write access to load balancer APIs"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/s3aas/swift/",
+          "quote": "In addition to the primary S3 API, Infomaniak Ceph Object Storage supports the OpenStack Swift API for bucket and object operations."
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/s3aas/swift/",
+          "quote": "Upload an Object ... Download an Object"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "From CHF 0.00435 /Hour"
+        },
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "Train and deploy your LLMs on a large scale with the H100 Hopper GPU ... Contact our team"
+        }
+      ],
+      "note": "Standard instances have public rates, while the H100 listing directs customers to the sales team."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/legal/impressum",
+          "quote": "Les Acacias, Geneva, Switzerland"
+        },
+        {
+          "url": "https://www.infomaniak.com/en/investors/corporate-governance",
+          "quote": "The Infomaniak Foundation, the majority shareholder, elects the Board but does not manage the company."
+        },
+        {
+          "url": "https://www.infomaniak.com/en/investors/corporate-governance",
+          "quote": "As a Swiss public-benefit foundation, it holds the majority of voting rights"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/identity/applications_credentials/",
+          "quote": "Read-only access to project resources"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/policies/nova/",
+          "quote": "List servers (detailed)"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/policies/cinder/",
+          "quote": "Can list project volumes"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/policies/neutron/",
+          "quote": "Read-Only Subnet Access"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/policies/glance/",
+          "quote": "Read-Only Image and Schema Access"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/policies/octavia/",
+          "quote": "List load balancers"
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/s3aas/swift/",
+          "quote": "List Objects in a Bucket"
+        }
+      ],
+      "note": "Infomaniak documents OpenStack service endpoints and access to stored objects via Swift or S3."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1633/manager-modify-a-users-role-and-permissions-within-an-organization",
+          "quote": "If you assign the user a simple collaborator role ... you can modify the services they can access"
+        },
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/2492/public-cloud-manage-openstack-users-for-a-project",
+          "quote": "These OpenStack users are linked to a project, so they cannot access multiple projects."
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/compliance/shared_responsibility_model/",
+          "quote": "Manages its users and their access rights to the Manager, OpenStack and the APIs"
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/documents/iso/27001_1EN.pdf",
+          "quote": "has been assessed and certified as meeting the requirements of ISO/IEC 27001:2022"
+        },
+        {
+          "url": "https://www.infomaniak.com/documents/iso/27001_1EN.pdf",
+          "quote": "Development and provision of cloud infrastructures, web services, apps, customer support, operational maintenance of data centers."
+        },
+        {
+          "url": "https://www.infomaniak.com/documents/iso/27001_1EN.pdf",
+          "quote": "This certificate is valid from 30 March 2024 until 29 March 2027"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/secure/bug-bounty",
+          "quote": "Join the YesWeHack platform to report vulnerabilities to us and receive payment for your contribution."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/components/cgu/latest?id=70&locale=en_GB",
+          "quote": "Instances, Load balancers Monthly availability rate: 99.99 %"
+        }
+      ],
+      "note": "The SLA sets 99.99% monthly availability for instances and load balancers and 99.90% for storage, backups and snapshots."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/monitoring/alarming/",
+          "quote": "These are the de facto notification type used by Telemetry alarming and simply involve an HTTP(S) POST request being sent to an endpoint, with a request body containing a description of the state transition encoded as a JSON fragment."
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/monitoring/alarming/",
+          "quote": "An example of creating a event alarm based on power state of instance:"
+        }
+      ],
+      "note": "OpenStack Aodh can send state changes and instance events to customer endpoints."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found no official MCP server documented for managing Infomaniak Public Cloud resources."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/identity/applications_credentials/",
+          "quote": "Application Credentials can be further restricted using Access Rules to limit permissions to specific API endpoints and HTTP methods."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Documentation describes instance events and Manager activity but does not establish how OpenStack API requests are logged or attributed."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/components/cgu/latest?id=70&locale=en_GB",
+          "quote": "Use of the Service begins with a trial period in the form of a Free Tier. This is a one-time amount offered until the amount is exhausted and for a maximum period of three (3) months."
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Infomaniak mentions support for nonprofits but I could not verify that a discount or programme covers Public Cloud."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "The billing period extends from the first to the last day of the month. As Public Cloud is billed based on usage, your card is charged before the 10th of the following month, based on your actual consumption."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "CH",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/legal/impressum",
+          "quote": "Les Acacias, Geneva, Switzerland"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Infomaniak Foundation (CH)",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/investors/corporate-governance",
+          "quote": "The Infomaniak Foundation, the majority shareholder, elects the Board but does not manage the company."
+        },
+        {
+          "url": "https://www.infomaniak.com/en/investors/corporate-governance",
+          "quote": "As a Swiss public-benefit foundation, it holds the majority of voting rights"
+        },
+        {
+          "url": "https://www.infomaniak.com/en/investors/corporate-governance",
+          "quote": "They grant the Foundation 63.3% of the voting rights for 14.7% of the capital."
+        }
+      ],
+      "note": "The Swiss foundation controls the listed group through preferential voting shares."
+    },
+    "info.data_regions": {
+      "value": [
+        "CH"
+      ],
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/components/cgu/latest?id=70&locale=en_GB",
+          "quote": "All data transmitted by the Customer to Infomaniak is stored and hosted exclusively in data centers located in Switzerland and owned by Infomaniak."
+        }
+      ]
+    },
+    "info.licence": {
+      "value": "Apache-2.0",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/2601/public-cloud-discover-the-iaas-offering-virtual-instances-and-complementary-services",
+          "quote": "Infomaniak's Public Cloud platform, based on the open-source OpenStack technology"
+        },
+        {
+          "url": "https://docs.openstack.org/glossary/common/glossary.html",
+          "quote": "OpenStack is an open source project licensed under the Apache License 2.0."
+        }
+      ],
+      "note": "The licence covers OpenStack, the cloud infrastructure core, and does not establish licensing for Infomaniak Manager."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "No minimum amount. Can be terminated at any time. You only pay for the resources you actually use at the end of each month."
+        }
+      ],
+      "note": "Public Cloud is metered by resources and has no annual per-seat plan."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "You only pay for the resources you consume at the end of each month."
+        }
+      ],
+      "note": "There is no annual per-seat Public Cloud plan, and SSO activation fees are unspecified."
+    }
+  }
+}

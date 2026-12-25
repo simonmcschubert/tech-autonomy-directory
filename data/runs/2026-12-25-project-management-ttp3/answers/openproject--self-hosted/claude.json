@@ -1,0 +1,289 @@
+{
+  "offering": "openproject--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:10:11+00:00",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/information/",
+          "quote": "the check will include your installation type, current version, database type, enterprise status and an anonymous unique ID of the instance"
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/information/",
+          "quote": "To disable rendering the badge, uncheck the setting at Administration > System settings > General"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/config/constants/settings/definition.rb",
+          "quote": "Display update / security badge, enabled by default"
+        }
+      ],
+      "note": "The security badge update check sends basic instance data to the vendor by default; it is documented and can be switched off."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/backup/",
+          "quote": "You can yourself create backups of your OpenProject installation."
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "This tool will create a backup of all parts mentioned above."
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/backing-up/",
+          "quote": "If you need a regular dump of the database you can get one using pg_dump"
+        }
+      ],
+      "note": "The full export is a PostgreSQL dump plus attachments; work packages can also be exported as CSV or XLS."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-on-premises-guide/enterprise-on-premises-faq/",
+          "quote": "Yes, all features, also the Enterprise add-ons, are developed under the GPL v3."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT",
+          "quote": "This program is free software; you can redistribute it"
+        }
+      ],
+      "note": "Enterprise add-ons need a paid token but their code is also GPLv3."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/authentication-faq/",
+          "quote": "Please note that single sign-on is an Enterprise add-on and can only be activated for Enterprise cloud and Enterprise on-premises."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/saml/",
+          "quote": "Single sign-on with SAML is an Enterprise add-on."
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Control and secure access to your projects by supporting the main authentication providers, such as CAS, SAML, OpenID Connect"
+        }
+      ],
+      "note": "The plan table on the pricing and description-of-services pages shows SSO as not included in Basic, only from Professional upwards."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/",
+          "quote": "Enforce 2FA (two-factor authentication) for every user. All users will be forced to register a 2FA device on their next login."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "OpenProject covers application-level logging, including request logs, authentication-related events, application errors and security-relevant application behavior."
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Creation/modification of OpenProject users, groups and permissions"
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Covered by application logging for all internal login requests."
+        }
+      ],
+      "note": "Logins and user or permission changes are written to technical application logs; no dedicated audit log for admins was found in the documentation."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/backup/",
+          "quote": "You can yourself create backups of your OpenProject installation."
+        },
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/restoring/",
+          "quote": "This document describes how to restore a complete backup of OpenProject."
+        }
+      ],
+      "note": "Self-service backups; there is no trash for single deleted work packages."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/opf/openproject/releases",
+          "quote": "Release date: 2026-12-21"
+        },
+        {
+          "url": "https://www.openproject.org/docs/release-notes/18-0-3/",
+          "quote": "We released OpenProject 18.0.3. The release contains several bug fixes and we recommend updating to the newest version."
+        },
+        {
+          "url": "https://www.openproject.org/docs/release-notes/18-0-3/",
+          "quote": "RCE via a Git \"gitfile\" Attachment used as a Local Repository Path"
+        }
+      ],
+      "note": "The release notes for 18.0.3 list the security advisories fixed."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/introduction/",
+          "quote": "The APIv3 is a hypermedia REST API"
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/work-packages/",
+          "quote": "Create work package in project"
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Our REST API lets you integrate with any system"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "per user per month 25 minimum users"
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Our recommendation for at least 250 users Corporate On request"
+        }
+      ],
+      "note": "Community, Basic, Professional and Premium prices are public; Corporate is on request."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/work-packages/",
+          "quote": "Returns a collection of work packages."
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/projects/",
+          "quote": "Returns a collection of projects."
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/wiki-pages/",
+          "quote": "This resource is currently a stub"
+        }
+      ],
+      "note": "Projects, work packages, time entries, meetings and more are readable, but the wiki page endpoint returns only title and links, not the page text."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "Permissions control what users can see and do within OpenProject."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "Administrators can add new roles with custom permissions or configure existing ones"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "quote": "If you want to report a security concern, have remarks, or contributions regarding security at OpenProject, please reach out to us at security@openproject.com."
+        },
+        {
+          "url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "quote": "You can also report a vulnerability directly in GitHub, if you prefer."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/",
+          "quote": "You can set up webhooks for OpenProject in order to integrate OpenProject with other applications."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/",
+          "quote": "updating or creating projects, work packages, work package comments, time entries and attachments"
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/blog/openproject-18-0-release/",
+          "quote": "the OpenProject MCP Server, first introduced with OpenProject 17.2 in March 2026, is now available in the free Community edition"
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Under Scopes, select what the OAuth client application will be able to access."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Access to the MCP Server endpoints, a limited subset of APIv3 tailored for AI agents."
+        }
+      ],
+      "note": "Scopes are coarse (one per API); the api_v3 scope and personal API tokens carry the user's full rights."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/installation-and-operations/operation/monitoring/",
+          "quote": "Every request is logged with the acting user, HTTP method, route and performed action."
+        }
+      ],
+      "note": "The documented log entry fields contain the user ID but no token or app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/community-edition/",
+          "quote": "The Community version is free of charge with unlimited users and projects."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/imprint/",
+          "quote": "Zimmerstraße 78 10117 Berlin Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No page states who the shareholders of OpenProject GmbH are, so neither a parent nor its absence could be confirmed."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT",
+          "quote": "modify it under the terms of the GNU General Public License version 3."
+        }
+      ]
+    }
+  }
+}

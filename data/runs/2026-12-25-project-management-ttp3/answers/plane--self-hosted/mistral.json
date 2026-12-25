@@ -1,0 +1,327 @@
+{
+  "offering": "plane--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:09:12.132Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plane.so/blog/self-hosted-plane-network-and-firewall-requirements",
+          "quote": "Telemetry is enabled by default, so disable it during instance setup or through God mode"
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/telemetry",
+          "quote": "If for any reason you don't want to send us that data, you can turn telemetry collection off in three clicks."
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/telemetry",
+          "quote": "switch off Let Plane collect anonymous usage data under Chat + telemetry"
+        }
+      ],
+      "note": "Self-hosted instances send anonymized usage data to Plane by default, but it is documented and can be switched off in God Mode (or disabled during setup)."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/core-concepts/export",
+          "quote": "Plane allows you to export all your work items, from a single project or multiple projects, so you can access your data outside of Plane. You can export work items into CSV, Excel, or JSON formats."
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/manage/migration/migrate-data-to-external-services",
+          "quote": "Run pg_dump inside the running database container. This creates a compressed binary dump file in your current directory."
+        }
+      ],
+      "note": "Workspace admins can self-service export all work items in CSV/JSON, and self-hosted operators can dump the full PostgreSQL database and uploads as documented."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/makeplane/plane/blob/preview/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "the Community Edition, Is governed by the AGPL v3.0 license, ensuring free and open usage"
+        }
+      ],
+      "note": "The core product (Community Edition) source is published under AGPL-3.0, an OSI-approved licence; the Commercial Edition is closed-source."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/govern/saml-sso",
+          "quote": "SAML SSO Pro Business"
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/govern/saml-sso",
+          "quote": "Plane signs users in through any identity provider (IdP) that supports SAML 2.0."
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/govern/oidc-sso",
+          "quote": "OIDC SSO Pro Business"
+        }
+      ],
+      "note": "SAML 2.0 and OIDC SSO are configurable in God Mode on the self-hosted Pro plan (the cheapest paid plan) and Business; Google/GitHub OAuth are also available."
+    },
+    "sec.mfa_enforcement": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/govern/authentication",
+          "quote": "Plane offers several methods you can choose from to let your users log in to your Plane instance."
+        },
+        {
+          "url": "https://docs.plane.so/core-concepts/account/settings",
+          "quote": "Security Manage account access credentials. Password must meet security criteria (minimum length, complexity requirements as configured by your instance)."
+        }
+      ],
+      "note": "No 2FA/MFA feature exists in Plane itself: documented login methods are password, email unique code, Google/GitHub OAuth and OIDC/SAML/LDAP SSO, and the account Security tab only covers passwords; MFA can only come from the external IdP, so an admin cannot enforce 2FA in Plane."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/workspaces-and-users/audit-logs",
+          "quote": "Workspace Audit Logs Enterprise Grid"
+        },
+        {
+          "url": "https://docs.plane.so/workspaces-and-users/audit-logs",
+          "quote": "The workspace audit log is a dedicated record of key actions taken across your workspace... covering sign-ins, membership changes, role changes, settings changes, integration activity, and security-sensitive events."
+        }
+      ],
+      "note": "A tamper-evident audit log of logins and admin/user actions exists, but it is gated to the Enterprise Grid plan (highest tier), not standard plans."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/workspaces/trash",
+          "quote": "When you delete a work item or a page, Plane moves it to Trash instead of removing it right away. It stays there for 60 days by default. Until then you can restore it to where it was, or delete it permanently."
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/manage/backup-restore",
+          "quote": "This command initiates a full backup of all critical data, storing it in the default backup location at: /opt/plane/backups"
+        }
+      ],
+      "note": "Deleted work items and pages can be self-service restored from Trash for 60 days, and operators have documented self-service full backups (prime-cli backup / setup.sh option 7)."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/makeplane/plane/releases/tag/v1.5.3",
+          "quote": "github-actions released this 21 Dec 22:42 v1.5.3"
+        },
+        {
+          "url": "https://github.com/makeplane/plane/releases",
+          "quote": "v1.5.3 Latest"
+        }
+      ],
+      "note": "Latest release v1.5.3 was published 2026-12-21 (4 days before today), with frequent releases v1.5.0-v1.5.3 during Nov-Dec 2026 and an active security policy."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/introduction",
+          "quote": "The Plane API is a REST API. It has predictable, resource-oriented URLs, accepts application/json request bodies, returns JSON responses, and uses standard HTTP response codes, authentication, and verbs."
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/introduction",
+          "quote": "Base URL Deployment Base URL Plane Cloud https://api.plane.so Self-hosted Your instance URL, for example https://plane.example.com"
+        }
+      ],
+      "note": "Documented REST API v1 and v2 with read and write access, served from the self-hosted instance URL, no enterprise plan required."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plane.so/pricing",
+          "quote": "Enterprise Grid Quote on request"
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/manage/manage-licenses/overview",
+          "quote": "Pro and Business are the only plans you can buy yourself, from the Prime portal. Self-hosted checkout starts at 10 seats. Enterprise Grid and airgapped deployments go through sales."
+        }
+      ],
+      "note": "Community Edition is free (price zero), Pro ($6/seat/month billed annually) and Business ($13) are public on plane.so/pricing, but the Enterprise Grid self-hosted licence requires a quote via sales."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/introduction",
+          "quote": "For example, to retrieve all projects in a workspace: GET https://api.plane.so/api/v1/workspaces/{workspace_slug}/projects/"
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/introduction",
+          "quote": "API v2 is the current version of the Plane REST API. It is resource-oriented, accepts JSON request bodies, and returns JSON responses."
+        }
+      ],
+      "note": "The API reference documents read (and write) endpoints for all core objects: projects, work items, cycles, modules, pages, epics, customers, labels, states, estimates, members, webhooks and audit logs."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/roles-and-permissions/overview",
+          "quote": "Plane uses a layered access control system to determine what every user can see and do."
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/roles/overview",
+          "quote": "Plane ships system roles, such as admin, contributor, and guest, and a workspace can add custom roles. A custom role is built from one or more permission schemes"
+        }
+      ],
+      "note": "Roles operate at workspace, project and instance scope; system roles ship on all plans and custom roles are composed from permission schemes (granular access control on higher plans)."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/makeplane/plane/blob/preview/SECURITY.md",
+          "quote": "If you have identified a security vulnerability, report it privately through GitHub's private vulnerability reporting ... or submit your findings to security@plane.so."
+        }
+      ],
+      "note": "SECURITY.md in the repository publishes a vulnerability disclosure policy with private GitHub advisory reporting and a security@plane.so contact."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/dev-tools/intro-webhooks",
+          "quote": "Webhooks give you a way to push Plane events into other systems the moment they happen."
+        },
+        {
+          "url": "https://developers.plane.so/dev-tools/intro-webhooks",
+          "quote": "Webhooks in Plane work at the workspace level. A single webhook can subscribe to events from every project in the workspace."
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/webhooks/overview",
+          "quote": "Webhooks v2 overview"
+        }
+      ],
+      "note": "Configurable workspace-level webhooks (v2) for work item and other events with secret verification, plus a documented webhooks API; no higher-plan gating documented."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/ai/mcp-server",
+          "quote": "The Plane MCP server exposes your workspace to any client that speaks the Model Context Protocol, so you can create work items, plan cycles, and query projects in natural language."
+        },
+        {
+          "url": "https://developers.plane.so/dev-tools/mcp-server",
+          "quote": "Connect to https://mcp.plane.so/http/mcp and sign in with your Plane account."
+        },
+        {
+          "url": "https://docs.plane.so/ai/mcp-server",
+          "quote": "For a self-hosted instance, use local mode or run your own server."
+        }
+      ],
+      "note": "Vendor-operated MCP server (mcp.plane.so, MIT-licensed plane-mcp-server) is generally available and also supports self-hosted instances via local mode or self-deployment."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/dev-tools/build-plane-app/oauth-scopes",
+          "quote": "Request only the scopes your app needs."
+        },
+        {
+          "url": "https://developers.plane.so/dev-tools/build-plane-app/oauth-scopes",
+          "quote": "projects:read Read projects projects:write Create and update projects ... projects.work_items:read Read project work items projects.work_items:write Create and update project work items"
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/introduction",
+          "quote": "The access token is scoped to the permissions (scopes) the user granted when authorizing your app."
+        }
+      ],
+      "note": "OAuth access tokens carry granular per-resource read/write scopes; personal access tokens (API keys) inherit the user's own permissions."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/audit-logs/overview",
+          "quote": "api marks calls made with a token like yours; admin marks actions taken through instance God Mode; system marks actions Plane took on its own."
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/audit-logs/overview",
+          "quote": "actor_type string What kind of principal acted. One of user, api_token, system, or anonymous."
+        },
+        {
+          "url": "https://docs.plane.so/workspaces-and-users/audit-logs",
+          "quote": "Plane records them however the change is made: in the web app, through the API, by an import, or by SSO group sync."
+        }
+      ],
+      "note": "The audit log records API actions and attributes them to the token (source api, actor_type api_token); the log itself is Enterprise Grid only."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/manage/manage-licenses/overview",
+          "quote": "The Commercial Edition includes 12 free seats per workspace, so a small team can run it without buying anything."
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "the Community Edition, Is governed by the AGPL v3.0 license, ensuring free and open usage"
+        },
+        {
+          "url": "https://plane.so/pricing",
+          "quote": "Free $ 0 per seat per month No-frills project management for startups, passion projects and more."
+        }
+      ],
+      "note": "The open-source Community Edition is free to self-host without a time limit, and even the Commercial Edition includes 12 free seats (cloud Free plan is $0 for 12 users), so a team of at least 3 can use it free."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/terms-and-conditions",
+          "quote": "These Terms of Service (\"Terms\") are entered into by and between Plane Software, Inc., a Delaware corporation"
+        },
+        {
+          "url": "https://plane.so/legals/terms-and-conditions",
+          "quote": "Plane Software, Inc. Attention: Legal Department Email: legal@plane.so 651 N Broad St, Suite 201, Middletown, New Castle County, Delaware 19709"
+        }
+      ],
+      "note": "Vendor is Plane Software, Inc., a Delaware corporation with a registered address in Middletown, Delaware, United States."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://plane.so/blog/plane-raises-4m-seed",
+          "quote": "Founded in November, 2022 by brothers Vamsi Kurama and Vihar Kurama"
+        },
+        {
+          "url": "https://plane.so/blog/plane-raises-4m-seed",
+          "quote": "The seed round has been funded solely by OSS Capital"
+        }
+      ],
+      "note": "Plane is an independent, founder-led company (Plane Software, Inc.); its only funding is a venture seed round from OSS Capital, and no acquisition or controlling parent company is known."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/makeplane/plane/blob/preview/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "the Community Edition, Is governed by the AGPL v3.0 license"
+        }
+      ],
+      "note": "The core self-hosted product (Community Edition) is licensed AGPL-3.0; only the separate Commercial/Airgapped editions are closed-source."
+    }
+  }
+}

@@ -1,0 +1,739 @@
+{
+  "offering": "nordpass--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:34:51Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/data-processing-agreement",
+          "quote": "This Data Processing Agreement (\"DPA\") is an integral part of the General Terms of Service",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4579e349f1635ac1345391d2a066312adea529977624d04b25088f3e694db974",
+            "final_url": "https://business.nordsec.com/legal/data-processing-agreement"
+          }
+        },
+        {
+          "url": "https://business.nordsec.com/legal/terms-of-service",
+          "quote": "Data Processing Agreement, as published on our Website(s), forms part of the Terms between Nord and the Customer.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b1a0770e8c2d861cdb038247eb878d441739444de59429fba71bce98ded4213",
+            "final_url": "https://business.nordsec.com/legal/terms-of-service"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/data-processing-agreement",
+          "quote": "provided that Nord maintains a list of sub-processors and, upon receiving a written request from the Customer, provides the Customer with such list.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4579e349f1635ac1345391d2a066312adea529977624d04b25088f3e694db974",
+            "final_url": "https://business.nordsec.com/legal/data-processing-agreement"
+          }
+        }
+      ],
+      "note": "The DPA offers the list only on written request; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/privacy-policy/nordpass",
+          "quote": "NordPass Business allows the Customer to select a region between the United States or the European Union",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "24fcf46e0e4d44ac58c0cf5580efcf0c5946d1cbc03d784fc92fcec9fbb744bb",
+            "final_url": "https://business.nordsec.com/legal/privacy-policy/nordpass"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass Business clients can choose to host their data on US or EU (Frankfurt) AWS data centers.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "Region is chosen before the service starts; hashed user emails and organization membership are always stored in the US."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/terms-of-service",
+          "quote": "The Terms are between the organization agreeing to these Terms (\"you\" or \"Customer\") and Nord Security Inc.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b1a0770e8c2d861cdb038247eb878d441739444de59429fba71bce98ded4213",
+            "final_url": "https://business.nordsec.com/legal/terms-of-service"
+          }
+        },
+        {
+          "url": "https://business.nordsec.com/legal/terms-of-service/nordpass",
+          "quote": "Nord Security Inc. 16192 Coastal Highway Lewes, Delaware 19958",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9fe928d02ac48f200244c043f47b6164b2e6c3d0be456ffca34f14474e7355a4",
+            "final_url": "https://business.nordsec.com/legal/terms-of-service/nordpass"
+          }
+        }
+      ],
+      "note": "The published terms name one US entity for all customers; nordsec B.V. (Amsterdam) is only the EEA data protection representative."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The terms, DPA and privacy policies on business.nordsec.com contain no statement on AI training; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/security-hardening.pdf",
+          "quote": "Allow members to export their passwords and other items as a CSV file",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "19a1ce37de7d71f82a4f70fa2b2c905e2db86bbd2705523d62ed4c6d388d7903",
+            "final_url": "https://assets.nordpass.com/security-hardening.pdf"
+          }
+        },
+        {
+          "url": "https://teampassword.com/blog/migrate-from-nordpass-to-teampassword",
+          "quote": "NordPass, unfortunately, does not allow TOTP secrets to be exported with its export feature.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b7525e384bfe688d283de5d1fb5c8d3f66a42c74d45f540a401fb07ca4a15d27",
+            "final_url": "https://teampassword.com/blog/migrate-from-nordpass-to-teampassword"
+          }
+        }
+      ],
+      "note": "Members export their own vault as CSV once an admin allows it; TOTP secrets are left out and no organization-wide admin export was found."
+    },
+    "exit.export_on_all_plans": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No source found that states on which plans the export is available; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/terms-of-service",
+          "quote": "Nord shall delete or otherwise make unrecoverable and (or) anonymized any end user accounts and other data relating to Customer’s and its end users’ account in a commercially reasonable period",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b1a0770e8c2d861cdb038247eb878d441739444de59429fba71bce98ded4213",
+            "final_url": "https://business.nordsec.com/legal/terms-of-service"
+          }
+        }
+      ],
+      "note": "Deletion after termination is committed, but without a specific time frame."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/NordPass",
+          "quote": "NordPass is a proprietary password manager launched in 2019.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "92dc302f42991464093d57299b1e4ffc71b50255cd76f375ca1283bc1cdab2f2",
+            "final_url": "https://en.wikipedia.org/wiki/NordPass"
+          }
+        },
+        {
+          "url": "https://business.nordsec.com/legal/terms-of-service",
+          "quote": "We grant you a limited, non-exclusive, revocable, non- transferable, non-sublicensable, fixed-term, worldwide license",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b1a0770e8c2d861cdb038247eb878d441739444de59429fba71bce98ded4213",
+            "final_url": "https://business.nordsec.com/legal/terms-of-service"
+          }
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass is a multi-tenant vault as our infrastructure serves multiple clients.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass Business clients can choose to host their data on US or EU (Frankfurt) AWS data centers.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "Only an external encryption component for group provisioning can be hosted by the customer, not the product itself."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://officesoftwaremarketplace.com/nordpass-review.html",
+          "quote": "Teams includes password generation and sharing, offline access, activity monitoring, company-wide security settings, MFA and SSO with Google Workspace",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b12490c386e8a3f734e8cc239984cc5c65ea3fbd05fd68e80c94690744ad6aa",
+            "final_url": "https://officesoftwaremarketplace.com/nordpass-review.html"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass utilizes OpenID Connect (OIDC) to deliver a secure single sign-on (SSO) solution",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "On Teams and Business, SSO works only with Google Workspace; Entra ID, ADFS and Okta need the Enterprise plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "Admins and owners can enforce a given MFA method via the admin panel. Enforcement can apply to the entire organization, specific roles, or individual members.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/MSP-Product-Brochure-EN.pdf",
+          "quote": "All user activity within the company is tracked, including credential creation, ownership, and access to shared items.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "2c3effb2d0fe16e35c4909d76ce0eb49a876cc7d36a25c691330fd2ae8d96364",
+            "final_url": "https://assets.nordpass.com/MSP-Product-Brochure-EN.pdf"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/security-hardening.pdf",
+          "quote": "the organization, including app access, authentication activities, user invitations, role changes, organization settings updates, integrations, and item management.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "19a1ce37de7d71f82a4f70fa2b2c905e2db86bbd2705523d62ed4c6d388d7903",
+            "final_url": "https://assets.nordpass.com/security-hardening.pdf"
+          }
+        }
+      ],
+      "note": "Available in the admin panel; extracting it through the API needs the Enterprise plan."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.nordpass.com/history",
+          "quote": "NordPass Status - Incident History",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cb89c0011cb371f330f270f21cc6108a0102449ffc82807e9941ea84947c4ab9",
+            "final_url": "https://status.nordpass.com/history"
+          }
+        },
+        {
+          "url": "https://status.nordpass.com/",
+          "quote": "Uptime over the past 90 days. View historical uptime.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9a699249d99ba213a772dc577bfe93c92c9ef39343a1b9dff07b9fb269311e2b",
+            "final_url": "https://status.nordpass.com/"
+          }
+        }
+      ],
+      "note": "The history page lists dated incidents, for example a B2B login incident on 2 December 2026."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "Deletion is a soft delete. Deleted items move to Trash, where they can be listed, restored, and permanently deleted (individually or in bulk).",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "If no action is taken within 180 days, the items will be automatically deleted.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "The 180 days apply to items of deleted members; no retention limit for the Trash was found, and password history keeps the last ten passwords."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/data-processing-agreement",
+          "quote": "report the breach to the Customer without undue delay, after becoming surely aware of the personal data breach",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4579e349f1635ac1345391d2a066312adea529977624d04b25088f3e694db974",
+            "final_url": "https://business.nordsec.com/legal/data-processing-agreement"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass Enterprise users can extract activity logs via a dedicated API.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "Documented APIs cover activity log extraction and SCIM provisioning, not vault items; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://officesoftwaremarketplace.com/nordpass-review.html",
+          "quote": "Teams €1.99 on 1 year, €1.79 on 2 years and €2.49 billed monthly, sold as a 10-user pack only; Business €3.99, €3.59 and €5.99 with a 5-user minimum; Enterprise €5.99, €5.39 and €7.99 with a 5-user minimum.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b12490c386e8a3f734e8cc239984cc5c65ea3fbd05fd68e80c94690744ad6aa",
+            "final_url": "https://officesoftwaremarketplace.com/nordpass-review.html"
+          }
+        }
+      ],
+      "note": "Third-party reading of nordpass.com/pricing, re-verified there on 17 December 2026; the vendor page refused automated access."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/NordVPN",
+          "quote": "NordVPN is developed by the Dutch company Nord Security (formerly Nordsec Ltd), a division of Cyberspace B.V.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b53a48ec3c6e67f6985624f4f76d131069d8e80e504481bf431fb111a923534a",
+            "final_url": "https://en.wikipedia.org/wiki/NordVPN"
+          }
+        },
+        {
+          "url": "https://www.revenuememo.com/p/who-owns-surfshark",
+          "quote": "That holding company is Cyberspace B.V., registered in the Netherlands.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1bf5a5908f8d39b43971c2648758c3bf1e1b64711d887f7d4c31dde4ea063ecf",
+            "final_url": "https://www.revenuememo.com/p/who-owns-surfshark"
+          }
+        }
+      ],
+      "note": "The group and its holding are Dutch, but business customers contract with its US company Nord Security Inc."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "A GET request to a user-specific endpoint retrieves specific user details.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass Enterprise users can extract activity logs via a dedicated API.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "Users (SCIM) and activity logs can be read through an API; no API for reading vault items is documented, only a command line tool."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "These policies can be customized per individual user or role, as well as applied seamlessly across all users.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "When sharing items or shared folders with others, NordPass offers 4 access levels a user can choose from",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "The admin roles (owner, admin, user) are fixed; access to data is set by groups, shared folders, access levels and policies."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "The NordPass Business Information Security Management System (ISMS) has been independently audited and certified according to the ISO/IEC 27001:2017 standard",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass Business has undergone a thorough audit according to the SOC 2 Type 2 procedures.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "Vendor statement from the whitepaper dated 10 December 2026; the certificates themselves were not seen."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "With our bug bounty program, we employ the help of white hat hackers to discover bugs and vulnerabilities and make NordPass more secure.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/terms-of-service",
+          "quote": "THE SERVICES AND SOFTWARE ARE PROVIDED \"AS IS\" AND \"AS AVAILABLE\".",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b1a0770e8c2d861cdb038247eb878d441739444de59429fba71bce98ded4213",
+            "final_url": "https://business.nordsec.com/legal/terms-of-service"
+          }
+        },
+        {
+          "url": "https://business.nordsec.com/legal/terms-of-service",
+          "quote": "OR THAT THE OPERATION OF THE SOFTWARE OR SERVICES WILL BE UNINTERRUPTED OR ERROR FREE",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b1a0770e8c2d861cdb038247eb878d441739444de59429fba71bce98ded4213",
+            "final_url": "https://business.nordsec.com/legal/terms-of-service"
+          }
+        }
+      ],
+      "note": "The published business terms contain no uptime commitment and no SLA was found; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No statement for or against webhooks was found; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Searches and the December 2026 whitepaper show no MCP server, but no source rules one out; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "ai.scoped_access": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The activity log API uses token authentication, but no source describes token permissions or scopes; nordpass.com and support.nordpass.com refused automated access, so their pages could not be checked."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The whitepaper confirms logging for command line actions, but says nothing about calls to the activity log or SCIM APIs being attributed to a token."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://saascrmreview.com/nordpass-pricing/",
+          "quote": "Free covers one account; business plans have a 14-day trial with no credit card.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6b0ae2d0066d40542951381ab866f48e762ab89b113a1ff574960770c54a8dea",
+            "final_url": "https://saascrmreview.com/nordpass-pricing/"
+          }
+        }
+      ],
+      "note": "The business offering has only a 14-day trial; the separate free personal plan covers one user."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.goodhearttech.org/tech-recommendations/it-management-and-security-solutions/password-and-documentation-platforms-for-nonprofits",
+          "quote": "NordPass is a secure and easy-to-manage password management platform that offers up to 35% off for nonprofits.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7edb7ca49a5b3a81e2c9dd89a4570c1cff5b2bfb31dd81d64e2991fa8e0c5d05",
+            "final_url": "https://learn.goodhearttech.org/tech-recommendations/it-management-and-security-solutions/password-and-documentation-platforms-for-nonprofits"
+          }
+        }
+      ],
+      "note": "Third-party source; the vendor has a nonprofit page (nordpass.com/nonprofit-password-manager), which refused automated access, and a search result for it named up to 60%."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://officesoftwaremarketplace.com/nordpass-review.html",
+          "quote": "monthly billing is €2.49, €5.99 and €7.99.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b12490c386e8a3f734e8cc239984cc5c65ea3fbd05fd68e80c94690744ad6aa",
+            "final_url": "https://officesoftwaremarketplace.com/nordpass-review.html"
+          }
+        },
+        {
+          "url": "https://saascrmreview.com/nordpass-pricing/",
+          "quote": "Teams, Business and Enterprise cost $2.49, $5.99 and $7.99 per user per month billed monthly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6b0ae2d0066d40542951381ab866f48e762ab89b113a1ff574960770c54a8dea",
+            "final_url": "https://saascrmreview.com/nordpass-pricing/"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "NL",
+      "evidence": [
+        {
+          "url": "https://sacra.com/c/nord-security/",
+          "quote": "Headquarters Amsterdam, Netherlands",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5eaf979d1bdd0842a00e889931e77b3a77b64f8eeeb4b3252be91a9b748ebca8",
+            "final_url": "https://sacra.com/c/nord-security/"
+          }
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/NordVPN",
+          "quote": "NordVPN is developed by the Dutch company Nord Security (formerly Nordsec Ltd)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b53a48ec3c6e67f6985624f4f76d131069d8e80e504481bf431fb111a923534a",
+            "final_url": "https://en.wikipedia.org/wiki/NordVPN"
+          }
+        }
+      ],
+      "note": "Some company directories list Vilnius, Lithuania, where the company was founded and has offices."
+    },
+    "info.ultimate_parent": {
+      "value": "Cyberspace (NL)",
+      "evidence": [
+        {
+          "url": "https://www.revenuememo.com/p/who-owns-surfshark",
+          "quote": "It placed both companies under one holding company but kept the brands and their operations separate. That holding company is Cyberspace B.V., registered in the Netherlands.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1bf5a5908f8d39b43971c2648758c3bf1e1b64711d887f7d4c31dde4ea063ecf",
+            "final_url": "https://www.revenuememo.com/p/who-owns-surfshark"
+          }
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/NordVPN",
+          "quote": "the Dutch company Nord Security (formerly Nordsec Ltd), a division of Cyberspace B.V.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b53a48ec3c6e67f6985624f4f76d131069d8e80e504481bf431fb111a923534a",
+            "final_url": "https://en.wikipedia.org/wiki/NordVPN"
+          }
+        }
+      ],
+      "note": "Holding created by the 2022 merger with Surfshark; founders keep control and investors hold minority stakes. Not checked in the company register."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://business.nordsec.com/legal/privacy-policy/nordpass",
+          "quote": "NordPass Business allows the Customer to select a region between the United States or the European Union",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "24fcf46e0e4d44ac58c0cf5580efcf0c5946d1cbc03d784fc92fcec9fbb744bb",
+            "final_url": "https://business.nordsec.com/legal/privacy-policy/nordpass"
+          }
+        },
+        {
+          "url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf",
+          "quote": "NordPass Business clients can choose to host their data on US or EU (Frankfurt) AWS data centers.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1ea7f24141a3656a1fab6be8612446c87090ba6ace032b64e238ccf8b6abfeab",
+            "final_url": "https://assets.nordpass.com/nordpass-business-whitepaper.pdf"
+          }
+        }
+      ],
+      "note": "EU location is Frankfurt, Germany (AWS)."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/NordPass",
+          "quote": "NordPass is a proprietary password manager launched in 2019.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "92dc302f42991464093d57299b1e4ffc71b50255cd76f375ca1283bc1cdab2f2",
+            "final_url": "https://en.wikipedia.org/wiki/NordPass"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 1.99,
+        "currency": "EUR",
+        "plan": "Teams"
+      },
+      "evidence": [
+        {
+          "url": "https://officesoftwaremarketplace.com/nordpass-review.html",
+          "quote": "Teams €1.99 per user a month yearly in a 10-user pack, Business €3.99 and Enterprise €5.99 per user a month yearly with 5 users minimum",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b12490c386e8a3f734e8cc239984cc5c65ea3fbd05fd68e80c94690744ad6aa",
+            "final_url": "https://officesoftwaremarketplace.com/nordpass-review.html"
+          }
+        }
+      ],
+      "note": "Sold only as a pack of 10 users; third-party reading of the vendor price page (EUR, excluding VAT), re-verified there on 17 December 2026."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 1.99,
+        "currency": "EUR",
+        "plan": "Teams"
+      },
+      "evidence": [
+        {
+          "url": "https://officesoftwaremarketplace.com/nordpass-review.html",
+          "quote": "Teams and Business list SSO with Google Workspace only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b12490c386e8a3f734e8cc239984cc5c65ea3fbd05fd68e80c94690744ad6aa",
+            "final_url": "https://officesoftwaremarketplace.com/nordpass-review.html"
+          }
+        },
+        {
+          "url": "https://officesoftwaremarketplace.com/nordpass-review.html",
+          "quote": "Teams €1.99 per user a month yearly in a 10-user pack, Business €3.99 and Enterprise €5.99 per user a month yearly with 5 users minimum",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b12490c386e8a3f734e8cc239984cc5c65ea3fbd05fd68e80c94690744ad6aa",
+            "final_url": "https://officesoftwaremarketplace.com/nordpass-review.html"
+          }
+        }
+      ],
+      "note": "SSO on Teams works only with Google Workspace; Entra ID, ADFS and Okta need Enterprise at EUR 5.99. Sold only as a pack of 10 users."
+    }
+  }
+}

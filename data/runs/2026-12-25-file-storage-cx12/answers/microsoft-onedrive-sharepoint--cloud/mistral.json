@@ -1,0 +1,434 @@
+{
+  "offering": "microsoft-onedrive-sharepoint--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:17:26Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "quote": "When you subscribe to a Product under the terms of the Product Terms site, the data processing and security terms are defined in Microsoft Online Services Data Protection Addendum (DPA). ... The current and archived editions of the DPA are available for download."
+        }
+      ],
+      "note": "The Microsoft Products and Services DPA (GDPR Art. 28 terms) is published and downloadable self-service for all online services including Microsoft 365."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://servicetrust.microsoft.com/ViewPage/DocumentPreview?documentId=37bec9fa-5bbd-450f-8178-1418411358ba",
+          "quote": "Microsoft subprocessors, as defined in the Products and Services Data Protection Addendum (DPA), may process Customer Data and Personal Data ... they are prohibited from using your data for any other purpose."
+        }
+      ],
+      "note": "The public Microsoft Online Services Subprocessors List (Service Trust Portal, issue 2026-11-04) names each subprocessor in columns for Entity Name, Applicable Online Service or Product, Sub-processing Activity (purpose) and Processing Location(s)."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide",
+          "quote": "The EU Data Boundary is a geographically defined boundary within which Microsoft stores and processes Customer Data ... for enterprise online services, including Microsoft 365. ... customers with a sign-up location in a country or region in the EU or EFTA are in scope for the EU Data Boundary."
+        }
+      ],
+      "note": "EU/EEA sign-up tenants store customer content in the EU Data Boundary (EU + EFTA, which includes Switzerland) by default; other regions selectable via Multi-Geo/Advanced Data Residency on paid plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-gb/servicesagreement",
+          "quote": "you are contracting with Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland."
+        }
+      ],
+      "note": "EU/EEA/CH customers contract with Microsoft Ireland Operations Limited, an Irish (EU) entity."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy",
+          "quote": "Prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation LLMs, including those used by Microsoft Copilot."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy",
+          "quote": "Your personal data collected from the use of connected experiences in Microsoft 365 isn't used to train large language models (LLMs), including those used by Microsoft Copilot."
+        }
+      ],
+      "note": "Microsoft commits that OneDrive/SharePoint content accessed through Microsoft Graph is not used to train AI/LLM models."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/ediscovery-export-search-results",
+          "quote": "you can export the search results to a local computer. ... When you export content from SharePoint and OneDrive for Business sites, copies of native Office documents are exported."
+        }
+      ],
+      "note": "Admins can self-service export all SharePoint/OneDrive content via Microsoft Purview Content search / eDiscovery in native formats plus reports."
+    },
+    "exit.export_on_all_plans": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+          "quote": "Feature Microsoft 365 E5 + Microsoft 365 Copilot Microsoft 365 E3 + Microsoft 365 Copilot ... Office 365 E3/A3/G3/F3, Microsoft 365 E3 eDiscovery (standard) for sites and files Included Included Included Included Included"
+        }
+      ],
+      "note": "The eDiscovery-based full export requires Purview eDiscovery-capable licences (Microsoft 365 E3/E5-class, Business Premium, SharePoint/OneDrive Plan 2); it is not included on the cheapest plans such as OneDrive for Business Plan 1 or Microsoft 365 Business Basic."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-plans-and-pricing",
+          "quote": "After you cancel your subscription, data associated with your Microsoft 365 account will be available to your administrator(s) in a limited function account for 90 days."
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/MicrosoftProductandServicesDPA(WW)(English)(November_2026)(CR).docx",
+          "quote": "Microsoft will retain Customer Data ... in a limited function account for 90 days after expiration or termination of Customer's subscription ... Microsoft will disable Customer's account and delete the Customer Data and Personal Data stored in Online Services within an additional 90 days."
+        }
+      ],
+      "note": "Documented time frame: 90-day limited-function retention, then deletion within an additional 90 days after cancellation."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/legal/information-protection/software-license-terms",
+          "quote": "The software is licensed, not sold. Microsoft reserves all other rights."
+        }
+      ],
+      "note": "OneDrive/SharePoint are proprietary Microsoft software; no OSI-approved open-source licence exists for the core product."
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://marketplace.microsoft.com/en-us/product/sharepointserver.spse?tab=overview",
+          "quote": "SharePoint Server Subscription Edition is the latest on-premises collaboration platform from Microsoft."
+        }
+      ],
+      "note": "An on-premises edition (SharePoint Server Subscription Edition, via Volume Licensing) exists for SharePoint, but OneDrive for Business has no self-hosted edition and the on-premises product is a separate edition, not this cloud offering."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/microsoft-entra-pricing",
+          "quote": "Microsoft Entra ID Free Get seamless, protected sign in experiences with MFA, unlimited SSO, and password self-service."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-fed",
+          "quote": "Federation with AD FS and PingFederate is available. ... Security Assertion Markup Language (SAML) 2.0 ... OpenID Connect (OIDC)"
+        }
+      ],
+      "note": "Microsoft Entra ID (SAML 2.0 / OIDC / WS-Fed federation) is included with every Microsoft 365 plan, including the cheapest paid plan, at no extra charge (unlimited SSO in the free tier)."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "Requiring all users to register for multifactor authentication ... After this setting is enabled, all users in the organization will need to register for multifactor authentication."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-licensing",
+          "quote": "Basic multifactor authentication features are available to Microsoft 365 and Microsoft Entra ID users and administrators for no extra cost."
+        }
+      ],
+      "note": "Admins can enforce MFA for all users via security defaults (enabled by default on new tenants) or Conditional Access, available on all plans."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+          "quote": "Microsoft 365 Business Basic/Standard/Premium Audit (Standard) Included Included Included"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+          "quote": "Your organization's unified audit log captures, records, and retains thousands of user and admin operations performed in dozens of Microsoft services and solutions."
+        }
+      ],
+      "note": "Microsoft Purview Audit (Standard) is included in Microsoft 365 Business Basic/Standard/Premium and E3/E5, covering user and admin actions incl. SharePoint/OneDrive."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.cloud.microsoft/",
+          "quote": "Microsoft service health status"
+        }
+      ],
+      "note": "Public status page at status.cloud.microsoft shows current status of Microsoft 365 services; its public feed (status.cloud.microsoft/api/posts/mac) lists past incidents with dates (e.g. 2026-12-14), so incident history is public."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/onedrive/restore-deleted-files-or-folders-in-onedrive",
+          "quote": "For personal accounts, you can restore files or folders deleted within the last 30 days. For work or school accounts, you can restore files or folders deleted within the last 93 days, unless your administrator changed the retention setting."
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/onedrive/restore-your-onedrive",
+          "quote": "If your OneDrive files or folders have been deleted, overwritten, corrupted, or affected by malware, you can restore your entire OneDrive to an earlier date within the last 30 days."
+        }
+      ],
+      "note": "Self-service restore: 93-day recycle bin for work/school accounts plus version history and Files Restore (30 days)."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-breach-office365",
+          "quote": "Notify customers of a personal data breach within 72 hours of a breach being declared."
+        }
+      ],
+      "note": "Microsoft commits to notify Office 365/Microsoft 365 customers of personal data breaches within 72 hours (DPA: 'without undue delay')."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/onedrive-concept-overview",
+          "quote": "Files in Microsoft 365 are stored in drives. Users can store files in a personal drive—their OneDrive—or in a shared drive powered by a SharePoint document library. ... with Microsoft Graph, you can use a single API to work with them."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+          "quote": "Files.ReadWrite Category Application Delegated ... DisplayText Have full access to user files"
+        }
+      ],
+      "note": "Documented Microsoft Graph REST API provides read and write access to OneDrive/SharePoint files (driveItem) on standard paid plans."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-plans-and-pricing",
+          "quote": "Microsoft 365 E5 ... $60.00 user/month, paid yearly ... Microsoft 365 E3 ... $39.00 user/month, paid yearly ... Microsoft 365 E7 ... $99.00 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/onedrive/onedrive-business-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic ... $7.00 user/month, paid yearly ... Microsoft 365 Business Basic (no Teams) ... $5.40 user/month, paid yearly"
+        }
+      ],
+      "note": "All cloud plans of the offering, including the highest tier (Microsoft 365 E7 at $99.00), show public per-user prices on Microsoft's pricing pages."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "Corporate Address Microsoft Corporation One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ],
+      "note": "Microsoft is headquartered in the United States (Redmond, WA), so the vendor and its ultimate parent are US-based."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/onedrive-concept-overview",
+          "quote": "with Microsoft Graph, you can use a single API to work with them ... Files in Microsoft 365 are stored in drives. Users can store files in a personal drive—their OneDrive—or in a shared drive powered by a SharePoint document library."
+        }
+      ],
+      "note": "Microsoft Graph documents read access to all core objects (drives, driveItems, sites, lists) of OneDrive and SharePoint."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/sharepoint/customize-sharepoint-site-permissions",
+          "quote": "A SharePoint group is a collection of users who all have the same set of permissions to sites and content. Instead of assigning permissions one person at a time, use groups to conveniently assign the same permission level to many people at once."
+        }
+      ],
+      "note": "Configurable SharePoint groups, permission levels and Microsoft Entra roles control what users see and do."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2",
+          "quote": "Office Online, Office Pro Plus, OneDrive, Planner, Power Apps, Power Automate, Power BI, SharePoint Online, Windows 365 (in-scope services of the SOC 2 Type 2 attestation)"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001",
+          "quote": "Microsoft Office 365 is a multi-tenant hyperscale cloud platform and an integrated experience of apps and services available to customers in several regions worldwide ... certified to ISO/IEC 27001 by a third-party accredited certification body."
+        }
+      ],
+      "note": "Microsoft 365 (incl. SharePoint Online and OneDrive) holds current ISO/IEC 27001 certification and SOC 2 Type 2 attestation, reports via Service Trust Portal."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/.well-known/security.txt",
+          "quote": "Contact: https://msrc.microsoft.com/report/vulnerability/new # Our Bounty policy Policy: https://www.microsoft.com/en-us/msrc/bounty/ # Our Coordinated Vulnerability Disclosure Policy Policy: https://www.microsoft.com/en-us/msrc/cvd"
+        }
+      ],
+      "note": "Published security.txt with MSRC reporting contact, coordinated vulnerability disclosure policy and bug bounty programme."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services",
+          "quote": "The Service Level Agreements (SLA) describe Microsoft's commitments for uptime and connectivity for Microsoft Online Services. The current and archived editions of the SLA are available for download and they cover Azure, Dynamics 365, Office 365, and Intune."
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/OnlineSvcsConsolidatedSLA(WW)(English)(September_2026)(CR).docx",
+          "quote": "SharePoint Online Downtime: Any period of time when users are unable to read or write any portion of a SharePoint Online site collection ... Service Credit: Uptime Percentage < 99.9% 25% < 99% 50% < 95% 100% ... OneDrive for work or school ... < 99.9% 25%"
+        }
+      ],
+      "note": "Financially backed 99.9% monthly uptime SLA with service credits for SharePoint Online and OneDrive for work or school, published for standard paid plans."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks",
+          "quote": "A webhook is an HTTP-based user-defined callback API that you can set up in your infrastructure to receive change notifications and events from a service, such as Microsoft Graph. ... Microsoft Graph sends a notification to your endpoint whenever it detects a change in the resource."
+        }
+      ],
+      "note": "Microsoft Graph change notifications (webhooks) cover driveItem/SharePoint changes (created, updated, deleted) on standard paid plans."
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/connectors/workiqonedrive/",
+          "quote": "Work IQ OneDrive MCP (Preview) Work IQ MCP server for Microsoft OneDrive operations. This feature is in preview and is part of the Work IQ tools, providing shared work intelligence and actions for agents."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-microsoft-mcp-servers",
+          "quote": "Work IQ MCP By: Microsoft ... Work IQ OneDrive MCP By: Microsoft ... Work IQ SharePoint MCP By: Microsoft"
+        }
+      ],
+      "note": "Microsoft ships official MCP servers for OneDrive and SharePoint (Work IQ OneDrive/SharePoint MCP), but they are currently in preview, not GA."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+          "quote": "As a best practice, request the least privileged permissions that your app needs in order to access data and function correctly."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+          "quote": "Have full access to user files ... Read all files that the user can access"
+        }
+      ],
+      "note": "Microsoft Graph OAuth permission scopes (delegated and application, e.g. Files.Read vs Files.ReadWrite, Sites.Selected) allow least-privilege API access."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+          "quote": "ApplicationId Edm.String No The ID of the application performing the operation. ApplicationDisplayName Edm.String No The display name of the application performing the operation."
+        }
+      ],
+      "note": "The unified audit log (Purview / Office 365 Management Activity API) records API operations and attributes them to the application (ApplicationId/ApplicationDisplayName) that performed them."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/onedrive/free-online-cloud-storage",
+          "quote": "Free cloud storage for your files and photos ... Sign up for free"
+        }
+      ],
+      "note": "The only free option is OneDrive personal (5 GB with a single Microsoft account) or a 1-month free trial of paid plans; there is no free plan usable by a team of 3+ without a time limit."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/nonprofits/offers-for-nonprofits",
+          "quote": "Free technology grants and discounts available for nonprofits. ... Microsoft 365 Business Basic ... 1TB of cloud storage per user, and support for free up to 300 users ... Available at a discounted price of $9.75 (USD) per user per month, paid yearly."
+        }
+      ],
+      "note": "Microsoft publishes nonprofit grants/discounts: Microsoft 365 Business Basic free for up to 300 users and discounted paid plans for eligible nonprofits."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-plans-and-pricing",
+          "quote": "For Microsoft 365 plans, depending on your choice of service, you'll be billed monthly or annually. ... Annual commitment with monthly payment: Sign up for a one-year subscription and pay monthly."
+        }
+      ],
+      "note": "Paid Microsoft 365 plans can be billed monthly (monthly commitment, or annual commitment paid monthly)."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "Corporate Address Microsoft Corporation One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/investor/",
+          "quote": "Microsoft Corp (MSFT)"
+        }
+      ],
+      "note": "Microsoft Corporation is itself the top company, publicly listed on NASDAQ under MSFT; no other company controls it, so there is no ultimate parent above Microsoft."
+    },
+    "info.data_regions": {
+      "value": ["EU", "UK", "CH", "US", "CA", "BR", "CL", "AU", "NZ", "JP", "KR", "IN", "ID", "IL", "MY", "MX", "QA", "ZA", "TW", "AE"],
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations?view=o365-worldwide&geo=All",
+          "quote": "These Local Region Geographies are Australia, Austria, Brazil, Canada, Chile, Denmark, France, Germany, India, Indonesia, Israel, Italy, Japan, Malaysia, Mexico, New Zealand, Norway, Poland, Qatar, South Africa, South Korea, Spain, Sweden, Switzerland, Taiwan, ... and United Kingdom."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide",
+          "quote": "The EU Data Boundary consists of countries or regions in the European Union (EU) and the European Free Trade Association (EFTA)"
+        }
+      ],
+      "note": "EU covers Austria, Denmark, the EU geography, France, Germany, Italy, Norway, Poland, Spain, Sweden etc.; the United States is the default geography; Switzerland (CH) and the UK have their own geographies; the list above is the full set of Local Region Geographies plus the EU Data Boundary."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/legal/information-protection/software-license-terms",
+          "quote": "The software is licensed, not sold. Microsoft reserves all other rights."
+        }
+      ],
+      "note": "OneDrive/SharePoint are proprietary Microsoft software licensed under Microsoft Product Terms; no open-source licence."
+    },
+    "info.cheapest_paid_price": {
+      "value": { "amount": 4.67, "currency": "EUR", "plan": "Microsoft 365 Business Basic EWR (ohne Teams)" },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/de-de/microsoft-365/onedrive/onedrive-business-plans-and-pricing?market=de",
+          "quote": "Microsoft 365 Business Basic EWR (ohne Teams) Leichte Web-Apps und mobile Apps für den Start Ihres Unternehmens 4,67 € Benutzer/Monat, jährliche Abrechnung (Jahresabonnement mit automatischer Verlängerung) Preise zzgl. MwSt."
+        }
+      ],
+      "note": "Cheapest paid plan card on the German (EUR) OneDrive business pricing page, billed annually, excluding VAT; includes 1 TB OneDrive + SharePoint per user. (US equivalent: Microsoft 365 Business Basic (no Teams) $5.40 user/month, paid yearly.)"
+    },
+    "info.sso_plan_price": {
+      "value": { "amount": 4.67, "currency": "EUR", "plan": "Microsoft 365 Business Basic EWR (ohne Teams)" },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/de-de/microsoft-365/onedrive/onedrive-business-plans-and-pricing?market=de",
+          "quote": "Microsoft 365 Business Basic EWR (ohne Teams) ... 4,67 € Benutzer/Monat, jährliche Abrechnung (Jahresabonnement mit automatischer Verlängerung) Preise zzgl. MwSt."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/microsoft-entra-pricing",
+          "quote": "Microsoft Entra ID Free Get seamless, protected sign in experiences with MFA, unlimited SSO, and password self-service. ... Microsoft Entra ID Free is a free cloud-based identity management service included with your Microsoft 365 or Azure subscription."
+        }
+      ],
+      "note": "SAML/OIDC SSO (Microsoft Entra ID with unlimited SSO) is included at no extra charge with every paid plan, so the cheapest plan with SSO is the cheapest paid plan itself."
+    }
+  }
+}

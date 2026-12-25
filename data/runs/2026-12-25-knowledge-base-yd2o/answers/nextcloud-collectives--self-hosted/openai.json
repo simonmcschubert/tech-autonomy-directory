@@ -1,0 +1,326 @@
+{
+  "offering": "nextcloud-collectives--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:11:36Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html",
+          "quote": "submitted data: server version, subscription key, install time, instance id, instance size"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/config_sample_php_parameters.html",
+          "quote": "It sends current version, PHP version, installation and last update time, and release channel to the updater server which responds with the latest available version based on those metrics. Defaults to true"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html",
+          "quote": "if the admin has agreed to share anonymized server data"
+        }
+      ],
+      "note": "The usage survey is opt-in, but Nextcloud’s default update checks send instance size and can be disabled with updatechecker."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/collectives/markdown_files.html",
+          "quote": "The pages of your collectives are stored in Markdown files. You can access them via the Files app."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
+          "quote": "A folder can be downloaded as an archive by sending a GET request to the WebDAV URL of the folder."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "Alternatively, copy your entire Nextcloud installation directory (including the data directory)."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "To backup MariaDB using mariadb-dump"
+        }
+      ],
+      "note": "An admin can copy the files and dump the database for a complete export, including metadata outside the Markdown files."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/README.md",
+          "quote": "AGPL v3 or later."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/user_oidc/main/appinfo/info.xml",
+          "quote": "Use an OpenID Connect backend to login to your Nextcloud"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/user_oidc/main/README.md",
+          "quote": "SPDX-FileCopyrightText: 2021 Nextcloud GmbH and Nextcloud contributors\n  - SPDX-License-Identifier: AGPL-3.0-or-later"
+        }
+      ],
+      "note": "Collectives uses Nextcloud authentication, including its open-source user_oidc app."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html",
+          "quote": "Enforcement is possible system-wide (all users) or for selected groups only."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/CHANGELOG.md",
+          "quote": "Log collective lifecycle, permission changes and page deletions to the admin audit log."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "If additional event logging is required, you can optionally activate the admin_audit app."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "Activity such as user logins and file activities, plus warnings, errors, and fatal errors."
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "Copy your config, data, and theme directories to a location outside your Nextcloud environment."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html",
+          "quote": "You must have the database, data directory, and configuration files. You cannot complete restoration without all three."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Restore a page from trash"
+        }
+      ],
+      "note": "The self-hosted operator can back up and restore the whole installation."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/CHANGELOG.md",
+          "quote": "4.9.0 - 2026.12.17\n\n### ✨New\n* 🔒 Shares: allow to name share links with a label. (#1188)"
+        },
+        {
+          "url": "https://github.com/nextcloud/security-advisories/security/advisories/GHSA-qwm4-h3xh-gmvc",
+          "quote": "It is recommended that the Nextcloud Collectives app is upgraded to 4.4.0"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Get pages of a collective"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Create a new page"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Update an existing collective"
+        }
+      ],
+      "note": "Collectives publishes its OCS endpoints in OpenAPI format."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://collectives.cloud/",
+          "quote": "Transparent, free and open source. Hosted by your geeky friend, your local tech collective or yourself."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/README.md",
+          "quote": "AGPL v3 or later."
+        }
+      ],
+      "note": "The self-hosted Collectives software is free."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Get pages of a collective"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Get collective and page shares of a collective"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Get attachments of a page"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/collectives/markdown_files.html",
+          "quote": "The pages of your collectives are stored in Markdown files. You can access them via the Files app."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
+          "quote": "A file can be downloaded by sending a GET request to the WebDAV url of the file."
+        }
+      ],
+      "note": "The OCS API covers collective and page metadata, shares and attachments, while WebDAV reads the Markdown files."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Set edit level for an existing collective"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json",
+          "quote": "Set share level for an existing collective"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/l10n/en_GB.json",
+          "quote": "Editing this collective is limited to admins and moderators. Share links are view only."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/security/",
+          "quote": "If you have discovered a security issue with Nextcloud, please read our responsible disclosure guidelines and contact us at hackerone.com/nextcloud"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "The Webhook Listeners app enables your Nextcloud server to automatically notify external services whenever important events - such as file changes, uploads, or deletions - occur in your instance."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/collectives/markdown_files.html",
+          "quote": "The pages of your collectives are stored in Markdown files. You can access them via the Files app."
+        }
+      ],
+      "note": "Nextcloud’s bundled webhooks cover the files that store Collectives pages."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/ai_assistant.html",
+          "quote": "The Context Agent app exposes your Nextcloud as a Model Context Protocol (MCP) server."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/context_agent/main/CHANGELOG.md",
+          "quote": "add Collectives support for page management"
+        }
+      ],
+      "note": "Nextcloud’s official Context Agent provides the MCP server and Collectives tools."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/apps/settings/lib/Activity/Provider.php",
+          "quote": "You revoked filesystem access from app password \"{token}\""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/stable35/apps/settings/src/components/AuthToken.vue",
+          "quote": "Allow filesystem access"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html",
+          "quote": "Nextcloud does not support OAuth scope negotiation."
+        }
+      ],
+      "note": "Nextcloud 35 can restrict filesystem access per app password, without individual Collectives permissions or negotiated OAuth scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/CHANGELOG.md",
+          "quote": "Log collective lifecycle, permission changes and page deletions to the admin audit log."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "acting user’s id (if applicable)"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "affected app (always admin_audit in audit.log)"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "HTTP method, for example GET, POST, PROPFIND, etc."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/lib/Service/CollectiveService.php",
+          "quote": "Collective %s permission %s was set to level %s"
+        }
+      ],
+      "note": "Audited operations identify the user and HTTP request, but the documented app field identifies the audit logger and no token ID is listed."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://collectives.cloud/",
+          "quote": "Transparent, free and open source. Hosted by your geeky friend, your local tech collective or yourself."
+        },
+        {
+          "url": "https://nextcloud.com/all-in-one/",
+          "quote": "For very small installations (<100 users) this is 100% free, though without any service or guarantees."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/impressum/",
+          "quote": "Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/blog/armira-growth-teams-up-with-nextcloud-frank-karlitschek-on-what-it-means-for-the-community/",
+          "quote": "The founders keep the majority of the company, while Armira Growth holds a minority share."
+        }
+      ],
+      "note": "The founders retain majority control and Armira Growth is a minority shareholder."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/README.md",
+          "quote": "AGPL v3 or later."
+        }
+      ]
+    }
+  }
+}

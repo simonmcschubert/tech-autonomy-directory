@@ -1,0 +1,289 @@
+{
+  "offering": "passbolt--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:38:38+00:00",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/security",
+          "quote": "Our servers do not send usage data or any form of analytics to us."
+        },
+        {
+          "url": "https://github.com/passbolt/passbolt_api",
+          "quote": "Passbolt doesn't collect personal data or telemetry, and can be deployed in an air-gapped environment."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/user/basic-features/browser/export/",
+          "quote": "If you want to export all the passwords you have access to"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/user/basic-features/browser/export/",
+          "quote": "This means that in the export file, the description will be missing in favor of the note."
+        }
+      ],
+      "note": "Export to KDBX (or CSV once the operator allows it) is self-service but covers only items the exporting user can access and can drop descriptions; a full SQL database dump is also documented, but its secrets stay encrypted per user."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Passbolt pro is distributed under AGPL V3. It means that you have access to the entire source code."
+        },
+        {
+          "url": "https://github.com/passbolt/passbolt_api",
+          "quote": "under the terms of the GNU Affero General Public License (AGPL) as published by the Free Software Foundation version 3"
+        }
+      ],
+      "note": "Both the Community and Pro editions are AGPL; Pro needs a subscription key to run."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Single Sign On (SSO) with Microsoft, Google & OpenID"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Single Sign On (SSO) with OpenID Not included in Community Edition Included in Pro Edition"
+        }
+      ],
+      "note": "Included in Pro, the cheapest paid plan; not in the free Community Edition."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/",
+          "quote": "passbolt reminds users to configure multi factor authentication, it does not force them to."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/",
+          "quote": "Prompt does not block sign-in and does not restrict access: a user can postpone the invitation indefinitely"
+        }
+      ],
+      "note": "MFA is available in all editions, but the policy stored as \"mandatory\" is only a reminder."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "The audit log presents those rows as activity entries: resources created and updated, secrets read and updated, permission changes, folders created and updated, and user accounts created, updated and deleted."
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Activity log (audit changes) Not included in Community Edition Included in Pro Edition"
+        }
+      ],
+      "note": "Included in Pro, the cheapest paid plan; exports are not recorded."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/",
+          "quote": "This section covers backup procedures for different deployment methods."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/",
+          "quote": "The database is restored with the mysql_import command, the counterpart of the sql_export used for backups."
+        }
+      ],
+      "note": "Rests on self-service backups run by the operator; no trash for deleted items was found, and secret history is view-only."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/CHANGELOG.md",
+          "quote": "## [5.19.0] - 2026-12-10 ### Added"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/CHANGELOG.md",
+          "quote": "Bump symfony/serializer package to v7.4.24 (CVE-2026-133752)"
+        },
+        {
+          "url": "https://www.passbolt.com/blog/2026-a-year-in-review",
+          "quote": "12 major API and browser extension releases (Passbolt 5.8 to 5.19)"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/getting-started/",
+          "quote": "The API works over HTTPS in a REST fashion, so it is language framework agnostic."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple resources. post Create a resource. get Get a resource."
+        }
+      ],
+      "note": "The open API is listed in the Community Edition and therefore also in Pro."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "€4.5 /month per user Billed annually"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Enterprise Edition Engineered for the enterprise with sophisticated operations and advanced compliance requirements. Custom Get a quote tailored to your requirements"
+        }
+      ],
+      "note": "Community is free and Pro has a public price; Enterprise requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple folders. post Create a folder. get Get a folder."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple resources. post Create a resource. get Get a resource."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "View user's secret for a resource."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple users. post Create a user. get Get a user."
+        }
+      ],
+      "note": "Resources, secrets, folders, groups, users, tags and comments have read endpoints; a session returns only items its user can access."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/role-based-access-control/",
+          "quote": "According to the administrator choices, users can be restricted to some functionalities."
+        },
+        {
+          "url": "https://github.com/passbolt/passbolt_api/releases/tag/v5.8.0",
+          "quote": "making it possible to create additional roles and assign them to users for more granular control"
+        }
+      ],
+      "note": "At their introduction in 5.8 custom roles were limited to two per instance, and some restrictions apply only in the interface; items also have owner, update and read permissions."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "If you've found a security-related issue with Passbolt, please email"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "Passbolt SA bug bounty program outlines the scope for security researchers and bug bounty hunters working on the Passbolt product."
+        }
+      ],
+      "note": "A security.txt file is also published."
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No mention of outgoing webhooks or event subscriptions was found in the documentation, API reference or changelog, but no source states that they are missing."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Only community MCP servers were found and none in the vendor's GitHub organisation or documentation, but no source states that there is no official one."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/getting-started/",
+          "quote": "A passbolt user account if you want to access protected data."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/development/authentication/",
+          "quote": "The server decrypts the payload and checks that its signature is valid for the user_id provided."
+        }
+      ],
+      "note": "API clients log in as a user and get a token for that user; no scopes or separately restricted API tokens are documented, so a dedicated low-privilege user is the way to limit access."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "passbolt writes one row per authenticated API call, except for the calls excluded by its logging denylist, which an operator can extend."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "Each entry shows the author's avatar and name, the sentence above, and a relative date"
+        }
+      ],
+      "note": "Entries name the user, and the documented log fields contain no token, app or integration."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free forever Community Edition"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free With unlimited users Open source under AGPLV3 license"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "LU",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/about",
+          "quote": "our headquarters are conveniently located in Luxembourg"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge",
+          "quote": "Our headquarters remain in Luxembourg and all our investors are based in Europe."
+        },
+        {
+          "url": "https://www.passbolt.com/about",
+          "quote": "Passbolt is backed by some of the most prominent funds in western Europe."
+        }
+      ],
+      "note": "Passbolt SA is venture-backed (Series A led by Airbridge Equity Partners in January 2025); no controlling company or acquisition was found, but shareholdings were not checked in the company register."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/composer.json",
+          "quote": "\"type\": \"application\", \"license\": \"AGPL-3.0-or-later\""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/src/Application.php",
+          "quote": "Licensed under GNU Affero General Public License version 3 of the or any later version."
+        }
+      ],
+      "note": "composer.json and the source headers say \"or later\", while the README names version 3 only."
+    }
+  }
+}

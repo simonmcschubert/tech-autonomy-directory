@@ -1,0 +1,1035 @@
+offering: seafile--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-file-storage-cx12
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'yes'
+        supported: true
+  exit.full_export:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://manual.seafile.com/latest/administration/seafile_fsck/
+        quote: You can use seaf-fsck to export all the files in libraries to external file system (such as Ext4).
+        found_via: plain
+        page_sha256: d22d52eb498b53035ebc54ed1fe6c44f820efadb67822a51bea82a004c0e7d27
+        vendor: claude
+      - url: https://manual.seafile.com/latest/administration/seafile_fsck/
+        quote: Currently only un-encrypted libraries can be exported. Encrypted libraries will be skipped.
+        found_via: plain
+        page_sha256: d22d52eb498b53035ebc54ed1fe6c44f820efadb67822a51bea82a004c0e7d27
+        vendor: claude
+      - url: https://manual.seafile.com/latest/administration/seafile_fsck/
+        quote: Encrypted libraries will be skipped.
+        found_via: plain
+        page_sha256: d22d52eb498b53035ebc54ed1fe6c44f820efadb67822a51bea82a004c0e7d27
+        vendor: openai
+      - url: https://manual.seafile.com/latest/administration/export_report/
+        quote: Since version 7.0.8 pro, Seafile provides commands to export reports via command line.
+        found_via: plain
+        page_sha256: 39caa055f42aa32451d43eed38feb1703c3a629d7e195d8c13ef73b3379c8580
+        vendor: mistral
+      - url: https://manual.seafile.com/latest/administration/backup_recovery/
+        quote: There are generally two parts of data to backup Seafile library data Databases
+        found_via: plain
+        page_sha256: 1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/haiwen/seafile
+        quote: 'Seafile Server core: AGPLv3'
+        found_via: plain
+        page_sha256: 2d72aad3f1cebad2a84b01d54cb6b264583a307d401bd4292999983d422e1477
+        vendor: claude
+      - url: https://manual.seafile.com/latest/introduction/seafile_professional_sdition_software_license_agreement/
+        quote: >-
+          READ THE FOLLOWING TERMS AND CONDITIONS CAREFULLY BEFORE YOU DOWNLOAD, INSTALL OR USE Seafile Ltd.'S
+          PROPRIETARY SOFTWARE.
+        found_via: plain
+        page_sha256: 85e90859636e2e231adf04dd7d20790ed60e2cfcb75e40f179062ca142c6d7a3
+        vendor: claude
+      - url: https://manual.seafile.com/latest/administration/auditing/
+        quote: In the Pro Edition, Seafile offers four audit logs in system admin panel
+        found_via: plain
+        page_sha256: ac9b24ba718c54d686268e6385c2cf4c1f90e81adaef4121467dea953efd8cf2
+        vendor: claude
+      - url: https://github.com/haiwen/seafile-server
+        quote: The Seafile server core is published under AGPLv3.
+        found_via: plain
+        page_sha256: 4589a3e4efe54e912625c25bdea8779c1e691410701435ba7c34021658fad1c5
+        vendor: openai
+      - url: https://manual.seafile.com/latest/introduction/seafile_professional_sdition_software_license_agreement/
+        quote: You may not create or distribute derivative works based on the Software or any part thereof.
+        found_via: plain
+        page_sha256: 85e90859636e2e231adf04dd7d20790ed60e2cfcb75e40f179062ca142c6d7a3
+        vendor: openai
+      - url: https://www.seafile.com/en/features/
+        quote: Professional Edition supports audit logs for logins, file access, file updates, and permission changes.
+        found_via: plain
+        page_sha256: 28acda77d3552c3062c5677b573a6cc3defbe6500c92be2afaa0324bdc3dd597
+        vendor: openai
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://manual.seafile.com/latest/config/single_sign_on/
+        quote: >-
+          Seafile supports most of the popular single-sign-on authentication protocols. Some are included in Community
+          Edition, some are only in Pro Edition.
+        found_via: plain
+        page_sha256: fd2179fbfe3dd72b20ae3c43ced548e973701c1061f91d4f558351da9f39bde7
+        vendor: claude
+      - url: https://manual.seafile.com/latest/config/single_sign_on/
+        quote: ADFS or SAML 2.0
+        found_via: plain
+        page_sha256: fd2179fbfe3dd72b20ae3c43ced548e973701c1061f91d4f558351da9f39bde7
+        vendor: claude
+      - url: https://manual.seafile.com/latest/config/single_sign_on/
+        quote: 'In Pro Edition: ADFS or SAML 2.0'
+        found_via: plain
+        page_sha256: fd2179fbfe3dd72b20ae3c43ced548e973701c1061f91d4f558351da9f39bde7
+        vendor: openai
+      - url: https://www.seafile.com/en/pricing/
+        quote: You don't need a license file to run the pro edition for 3 users.
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: openai
+      - url: https://manual.seafile.com/latest/config/single_sign_on/
+        quote: 'In the Community Edition: Shibboleth OAuth Remote User (Proxy Server)'
+        found_via: plain
+        page_sha256: fd2179fbfe3dd72b20ae3c43ced548e973701c1061f91d4f558351da9f39bde7
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://manual.seafile.com/latest/config/seahub_settings_py/
+        quote: Since version 7.0.9, you can force a full user to log in with a two factor authentication.
+        found_via: plain
+        page_sha256: 65c359bdc4ceabb9c4558315f704b0300ea7f02832dfda4fa6d282786dcb5c37
+        vendor: claude
+      - url: https://manual.seafile.com/latest/config/seahub_settings_py/
+        quote: ENABLE_FORCE_2FA_TO_ALL_USERS = True
+        found_via: plain
+        page_sha256: 65c359bdc4ceabb9c4558315f704b0300ea7f02832dfda4fa6d282786dcb5c37
+        vendor: claude
+      - url: https://manual.seafile.com/latest/config/seahub_settings_py/
+        quote: >-
+          Then you can add the following configuration information to the configuration file.
+          ENABLE_FORCE_2FA_TO_ALL_USERS = True
+        found_via: plain
+        page_sha256: 65c359bdc4ceabb9c4558315f704b0300ea7f02832dfda4fa6d282786dcb5c37
+        vendor: openai
+      - url: https://manual.seafile.com/latest/config/seahub_settings_py/
+        quote: >-
+          Since version 7.0.9, you can force a full user to log in with a two factor authentication. ...
+          ENABLE_FORCE_2FA_TO_ALL_USERS = True
+        found_via: plain
+        page_sha256: 65c359bdc4ceabb9c4558315f704b0300ea7f02832dfda4fa6d282786dcb5c37
+        vendor: mistral
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://manual.seafile.com/latest/administration/auditing/
+        quote: In the Pro Edition, Seafile offers four audit logs in system admin panel
+        found_via: plain
+        page_sha256: ac9b24ba718c54d686268e6385c2cf4c1f90e81adaef4121467dea953efd8cf2
+        vendor: claude
+      - url: https://manual.seafile.com/latest/administration/auditing/
+        quote: File access log (including access to shared files)
+        found_via: plain
+        page_sha256: ac9b24ba718c54d686268e6385c2cf4c1f90e81adaef4121467dea953efd8cf2
+        vendor: claude
+      - url: https://manual.seafile.com/latest/config/admin_roles_permissions/
+        quote: audit_admin, can only view system info and admin log.
+        found_via: plain
+        page_sha256: ab952616dbcd8ce6e17517bd7e1464ce4872d156c1c2c4c761b26259775e9328
+        vendor: claude
+      - url: https://www.seafile.com/en/features/
+        quote: Professional Edition supports audit logs for logins, file access, file updates, and permission changes.
+        found_via: plain
+        page_sha256: 28acda77d3552c3062c5677b573a6cc3defbe6500c92be2afaa0324bdc3dd597
+        vendor: openai
+      - url: https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py
+        quote: >-
+          admin_operation.send(sender=None, admin_name=request.user.username, operation=USER_ADD,
+          detail=admin_op_detail)
+        found_via: plain
+        page_sha256: f608fe8fa3c3d1141f59d6fa334e4a4436a702930b95861eb11b84c424adf1e8
+        vendor: openai
+      - url: https://manual.seafile.com/latest/administration/auditing/
+        quote: >-
+          In the Pro Edition, Seafile offers four audit logs in system admin panel: Login log File access log (including
+          access to shared files) File update log Permission change log
+        found_via: plain
+        page_sha256: ac9b24ba718c54d686268e6385c2cf4c1f90e81adaef4121467dea953efd8cf2
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://manual.seafile.com/latest/config/seafile-conf/
+        quote: The default time for automatic cleanup of the libraries trash is 30 days.
+        found_via: plain
+        page_sha256: 94c9a9181bfe8c09075a491b1057e1817b886dfa3286471a3e4b22c673f643fa
+        vendor: claude
+      - url: https://help.seafile.com/file_folder_managing/restoring_deleted_files/
+        quote: You can find back your deleted files in the trash bin of each library.
+        found_via: plain
+        page_sha256: d5cfe673a6588034b993e79c11168528d263da22876dff81c369acd49234744a
+        vendor: claude
+      - url: https://manual.seafile.com/latest/config/seafile-conf/
+        quote: >-
+          If you don't want to keep all file revision history, you may set a default history length limit for all
+          libraries.
+        found_via: plain
+        page_sha256: 94c9a9181bfe8c09075a491b1057e1817b886dfa3286471a3e4b22c673f643fa
+        vendor: claude
+      - url: https://manual.seafile.com/latest/administration/backup_recovery/
+        quote: 'The backup is a two step procedure: Backup the databases; Backup the seafile data directory;'
+        found_via: plain
+        page_sha256: 1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2
+        vendor: openai
+      - url: https://manual.seafile.com/latest/administration/backup_recovery/
+        quote: 'Using the backup data to restore your Seafile instance:'
+        found_via: plain
+        page_sha256: 1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2
+        vendor: openai
+      - url: https://www.seafile.com/en/features/
+        quote: >-
+          Browse previous versions and restore an earlier copy when needed. Administrators can configure version-history
+          retention.
+        found_via: plain
+        page_sha256: 28acda77d3552c3062c5677b573a6cc3defbe6500c92be2afaa0324bdc3dd597
+        vendor: openai
+      - url: https://help.seafile.com/file_folder_managing/restoring_deleted_files/
+        quote: In the deleted files list, you can restore file and folders.
+        found_via: plain
+        page_sha256: d5cfe673a6588034b993e79c11168528d263da22876dff81c369acd49234744a
+        vendor: mistral
+      - url: https://help.seafile.com/file_folder_managing/finding_older_version_files/
+        quote: You can download, restore, view any version of the file.
+        found_via: plain
+        page_sha256: 4836e640c4e60acb6c0efabe3c7d4a43e0289232a4777dc4241d4ed6a614aa5d
+        vendor: mistral
+      - url: https://manual.seafile.com/latest/administration/backup_recovery/
+        quote: There are generally two parts of data to backup Seafile library data Databases
+        found_via: plain
+        page_sha256: 1d93ade73ef3487bfafc6ec547c8dd63ae1f92d5f9d15beb9a943de008a8bda2
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/
+        quote: 13.0.32 (2026-12-04) Upgrade the Django version.
+        found_via: plain
+        page_sha256: 578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4
+        vendor: claude
+      - url: https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/
+        quote: Fixed multiple security vulnerabilities including privilege escalation in share-link
+        found_via: plain
+        page_sha256: 578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4
+        vendor: claude
+      - url: https://plus.seafile.com/wiki/publish/seafile-wiki/Y2si/
+        quote: >-
+          For each supported version, when there is a high security issue discovered or reported, we will create a new
+          release within 3 weeks.
+        found_via: plain
+        page_sha256: cd47a6af8214b051fe3cf4d2bba6af0dc06818a4e4a05e2547c5916ca8fe8dc5
+        vendor: claude
+      - url: https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/
+        quote: 13.0.31 (2026-12-02) Fixed multiple security vulnerabilities including privilege escalation in share-link
+        found_via: plain
+        page_sha256: 578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4
+        vendor: openai
+      - url: https://en.wikipedia.org/wiki/Seafile
+        quote: Stable release 13.0.32 (4 December 2026
+        found_via: plain
+        page_sha256: 33a634198c73e1ddee1540a94e528d270b1723147ce20d8e3d2b3347153fc6fd
+        vendor: mistral
+      - url: https://github.com/haiwen/seafile-server/tags
+        quote: v14.0.12-server Toggle v14.0.12-server's commit message Verified
+        found_via: plain
+        page_sha256: c4e6e672f19569c01f0f51714714eb0c61f9432ae0f39d9e4bbd830ea37ed383
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://seafile-api.readme.io/reference/introduction
+        quote: The Seafile API is organized around REST.
+        found_via: plain
+        page_sha256: 25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/authentication
+        quote: Every Repo-Token can have read or write permissions.
+        found_via: plain
+        page_sha256: d763ee9f51245222ae9c8230fd712290f75a488092d44af0406a40142c8ab6a0
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file
+        quote: Return a download link for this file
+        found_via: plain
+        page_sha256: a90782fe833be216b5a6de179078435db85b43bcadb87e001e3304182dbcfae1
+        vendor: openai
+      - url: https://seafile-api.readme.io/reference/post_seafhttp-upload-api-upload-token-ret-json-1
+        quote: After getting the upload link, POST to this link for uploading files.
+        found_via: plain
+        page_sha256: aec93717d49ec7ba2468e9b3b03cf845ca3f5c64b87340ca77331048ff9f385e
+        vendor: openai
+      - url: https://manual.seafile.com/latest/develop/web_api_v2.1/
+        quote: 'The API document can be accessed in the following location: https://seafile-api.readme.io/ (New)'
+        found_via: plain
+        page_sha256: f081c755e67dcbdcabb5ff3ac8b5c5963e6751fc6519201c9708cf7f2e20627f
+        vendor: mistral
+      - url: https://seafile-api.readme.io/llms.txt
+        quote: >-
+          - [Operation file](https://seafile-api.readme.io/reference/post_api-v2-1-via-repo-token-file.md): Rename or
+          revert or create or move a file
+        found_via: plain
+        page_sha256: 695d855dc493b13dcf97dc9e6da09d976a330d8118c78cc26ba91e709ae835dd
+        vendor: mistral
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.seafile.com/en/pricing/
+        quote: $100 in total for 9 users is a special offer for small businesses.
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: claude
+      - url: https://www.seafile.com/en/pricing/
+        quote: 1000+ Contact us
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: claude
+      - url: https://www.seafile.com/en/pricing/
+        quote: 9 users $100 in Total
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: openai
+      - url: https://www.seafile.com/en/pricing/
+        quote: 1000+ Contact us Contact us
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: openai
+      - url: https://www.seafile.com/en/pricing/
+        quote: From 750 to 999 $35 /User (€30) $16 /User (€14) 1000+ Contact us Contact us
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://seafile-api.readme.io/reference/introduction
+        quote: On this page you will find everything you need to use the Seafile API.
+        found_via: plain
+        page_sha256: 25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/introduction
+        quote: List items in directory
+        found_via: plain
+        page_sha256: 25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/introduction
+        quote: Get all libraries/Search library by owner
+        found_via: plain
+        page_sha256: 25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/introduction
+        quote: List all users' info
+        found_via: plain
+        page_sha256: 25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/get_api2-repos
+        quote: Returns all eligible library information.
+        found_via: plain
+        page_sha256: 248b4ed0a5c3f50c75fab1d2e6915c8003bb55df72f3d4a9709df77f4131f2cd
+        vendor: openai
+      - url: https://seafile-api.readme.io/reference/get_api2-repos-repo-id-dir
+        quote: Lists all the items information in the directory
+        found_via: plain
+        page_sha256: b11c07adc5d1f1c3f9bde95ee07c4e610afee97d24dd755ce4bc5ce58c1a985c
+        vendor: openai
+      - url: https://seafile-api.readme.io/reference/get_api2-repos-repo-id-file
+        quote: Return a download link for this file
+        found_via: plain
+        page_sha256: a90782fe833be216b5a6de179078435db85b43bcadb87e001e3304182dbcfae1
+        vendor: openai
+      - url: https://seafile-api.readme.io/reference/get_api-v2-1-repos-repo-id-file-history
+        quote: Gets the history of the specified file
+        found_via: plain
+        page_sha256: 196a1743990f36d0349838e92f33069eb76c1fc30ec47092cebf545f380b67f5
+        vendor: openai
+      - url: https://seafile-api.readme.io/reference/get_api-v2-1-share-links
+        quote: This api will list all folder/file download share links in all libraries created by user.
+        found_via: plain
+        page_sha256: 14f567922a96aa7ca882c82c9fe30999670c5c1780640ccefd491edfdfdb7f6b
+        vendor: openai
+      - url: https://seafile-api.readme.io/llms.txt
+        quote: >-
+          - [List items in directory](https://seafile-api.readme.io/reference/get_api-v2-1-via-repo-token-dir.md): List
+          all files and folders in a directory
+        found_via: plain
+        page_sha256: 695d855dc493b13dcf97dc9e6da09d976a330d8118c78cc26ba91e709ae835dd
+        vendor: mistral
+      - url: https://seafile-api.readme.io/llms.txt
+        quote: >-
+          - [Get login log](https://seafile-api.readme.io/reference/get_api-v2-1-admin-logs-login.md): Return login log
+          information. - [Get file access
+          log](https://seafile-api.readme.io/reference/get_api-v2-1-admin-logs-file-audit.md): Return file access log
+          information.
+        found_via: plain
+        page_sha256: 695d855dc493b13dcf97dc9e6da09d976a330d8118c78cc26ba91e709ae835dd
+        vendor: mistral
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://manual.seafile.com/latest/config/roles_permissions/
+        quote: >-
+          You can add/edit roles and permission for users. A role is just a group of users with some pre-defined
+          permissions, you can toggle user roles in user list page at admin panel.
+        found_via: plain
+        page_sha256: 3a89598057944349f6a815e71692d8730a168d45d2a7b71558473ccfa7f7b5f7
+        vendor: claude
+      - url: https://www.seafile.com/en/product/seafile_on_premise/
+        quote: Set detailed access rights for folders and subfolders
+        found_via: plain
+        page_sha256: 73c97b9511fa60612576d06a1000d70ba1bcaacf7e2334e870006676cde2ca60
+        vendor: claude
+      - url: https://manual.seafile.com/latest/config/roles_permissions/
+        quote: You can add/edit roles and permission for users.
+        found_via: plain
+        page_sha256: 3a89598057944349f6a815e71692d8730a168d45d2a7b71558473ccfa7f7b5f7
+        vendor: openai
+      - url: https://manual.seafile.com/latest/config/roles_permissions/
+        quote: >-
+          If you want to add a new role and assign some users with this role, e.g. new role employee can invite guest
+          and can create public library
+        found_via: plain
+        page_sha256: 3a89598057944349f6a815e71692d8730a168d45d2a7b71558473ccfa7f7b5f7
+        vendor: openai
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.seafile.com/en/responsible_disclosure_policy/
+        quote: If you are a security researcher and have discovered a security vulnerability in our code base
+        found_via: plain
+        page_sha256: 4ffd7535ae91e0adc5a30ee375e2ea22e3546dcbb3f72def2144eb2a51297059
+        vendor: claude
+      - url: https://www.seafile.com/.well-known/security.txt
+        quote: 'Contact: mailto:support@seafile.com Expires: 2030-04-01T00:00:00Z'
+        found_via: plain
+        page_sha256: 62e0ec1ce8ecc3649b041ef9c7a071d1fd24139ae4371c57a76fa963fdd54a6c
+        vendor: claude
+      - url: https://www.seafile.com/en/responsible_disclosure_policy/
+        quote: >-
+          Please send email to info@seafile.com report any security vulnerabilities found in our community server, any
+          of the open source code bases maintained by Seafile Ltd., or any of our commercial offerings.
+        found_via: plain
+        page_sha256: 4ffd7535ae91e0adc5a30ee375e2ea22e3546dcbb3f72def2144eb2a51297059
+        vendor: openai
+      - url: https://www.seafile.com/.well-known/security.txt
+        quote: >-
+          Contact: mailto:support@seafile.com Expires: 2030-04-01T00:00:00Z Preferred-Languages: en Canonical:
+          https://www.seafile.com/.well-known/security.txt
+        found_via: plain
+        page_sha256: 62e0ec1ce8ecc3649b041ef9c7a071d1fd24139ae4371c57a76fa963fdd54a6c
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/
+        quote: Support Webhook, when a library has been changed, a webhook can be configured to receive notification.
+        found_via: plain
+        page_sha256: 578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4
+        vendor: claude
+      - url: https://raw.githubusercontent.com/haiwen/seafevents/master/webhook/models.py
+        quote: 'if event.get(''event'') == ''repo-update'':'
+        found_via: plain
+        page_sha256: 9d88709800423fe7d632207ddf2159d71f7631d2e2b6ee4aaf8add311f7fb761
+        vendor: claude
+      - url: https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/
+        quote: 14.0.9 beta (2026-10-14)
+        found_via: plain
+        page_sha256: 578cad48b54cafa425937cd112a8866462084e5fa067007e58f51458b27da7e4
+        vendor: openai
+      - url: https://raw.githubusercontent.com/haiwen/seahub/v14.0.12-server/seahub/api2/endpoints/webhook.py
+        quote: Webhooks are not supported for wikis.
+        found_via: plain
+        page_sha256: d133e5f341151fb159707e4d9b452d9936eb897b8c66fce471f2e046d0c87a4d
+        vendor: openai
+      - url: https://manual.seafile.com/13.0/config/seafevents-conf/
+        quote: >-
+          [EVENTS PUBLISH] ## must be "true" to enable publish events messages enabled = false ## message format:
+          repo-update\t{{repo_id}}}\t{{commit_id}} ## Currently only support redis message queue mq_type = redis
+        found_via: plain
+        page_sha256: b357591c8c5543d14ca8f028a441bb8df7d94bab9a4c08c21ad591f94ca636a4
+        vendor: mistral
+  ai.official_mcp_server:
+    value: 'no'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'no'
+        supported: true
+    evidence:
+      - url: https://github.com/haiwen/seafile-skill
+        quote: >-
+          seafile-skill is built on the open Agent Skills protocol and can run in any skills-compatible AI agent
+          runtime.
+        found_via: plain
+        page_sha256: 7bb4d8b054fd486e9b98000d77835e381970b2e8f9b7a19414b401da2b62df17
+        vendor: claude
+      - url: https://manual.seafile.com/latest/develop/web_api_v2.1/
+        quote: >-
+          The API document can be accessed in the following location: https://seafile-api.readme.io/ (New)
+          https://download.seafile.com/published/web-api/home.md (Old) Admin Only
+        found_via: plain
+        page_sha256: f081c755e67dcbdcabb5ff3ac8b5c5963e6751fc6519201c9708cf7f2e20627f
+        vendor: mistral
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://seafile-api.readme.io/reference/authentication
+        quote: A Repo-Token is like a password to use the APIs of a single library.
+        found_via: plain
+        page_sha256: d763ee9f51245222ae9c8230fd712290f75a488092d44af0406a40142c8ab6a0
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/authentication
+        quote: Every Repo-Token can have read or write permissions.
+        found_via: plain
+        page_sha256: d763ee9f51245222ae9c8230fd712290f75a488092d44af0406a40142c8ab6a0
+        vendor: claude
+      - url: https://seafile-api.readme.io/reference/authentication
+        quote: >-
+          A Repo-Token is like a password to use the APIs of a single library. You can create as many Repo-Token per
+          library as you want. Every Repo-Token can have read or write permissions.
+        found_via: plain
+        page_sha256: d763ee9f51245222ae9c8230fd712290f75a488092d44af0406a40142c8ab6a0
+        vendor: openai
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/haiwen/seahub/master/seahub/utils/__init__.py
+        quote: '''file-download-api'': (''API'', e.device),'
+        found_via: plain
+        page_sha256: c86cc2bb9284bee513c0911759de64b009928b74cd49e0e9697862cf667e2716
+        vendor: claude
+      - url: https://manual.seafile.com/latest/administration/auditing/
+        quote: In the Pro Edition, Seafile offers four audit logs in system admin panel
+        found_via: plain
+        page_sha256: ac9b24ba718c54d686268e6385c2cf4c1f90e81adaef4121467dea953efd8cf2
+        vendor: claude
+      - url: https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/api2/endpoints/admin/users.py
+        quote: >-
+          admin_operation.send(sender=None, admin_name=request.user.username, operation=USER_ADD,
+          detail=admin_op_detail)
+        found_via: plain
+        page_sha256: f608fe8fa3c3d1141f59d6fa334e4a4436a702930b95861eb11b84c424adf1e8
+        vendor: openai
+      - url: https://raw.githubusercontent.com/haiwen/seahub/v13.0.32-server/seahub/admin_log/models.py
+        quote: AdminLog.objects.add_admin_log(admin_name, operation, detail_json)
+        found_via: plain
+        page_sha256: 9d5a0dbe1fa978eb62fbfb70d56a566ffaf2182914022992b10a1f2ea078507a
+        vendor: openai
+      - url: https://manual.seafile.com/latest/administration/logs/
+        quote: >-
+          logs for recording HTTP/API access to the Seafile web interface for troubleshooting, auditing, and usage
+          analysis.
+        found_via: plain
+        page_sha256: 7c1a2e7852fef2297f3d144a36015dd1d640b29d8ebb2b0a8f1c42f9a03b0464
+        vendor: openai
+      - url: https://seafile-api.readme.io/reference/get_api-v2-1-admin-logs-file-audit.md
+        quote: >-
+          "file_path": "/readme.md", "etype": "file-download-api", "user_email":
+          "0005926c7d894c7e91e163fd399529a5@auth.local"
+        found_via: plain
+        page_sha256: 457e9d28a76953a7b389d20b4f3d372c1c1c554e2c7bfa416d0671fffc45fb38
+        vendor: mistral
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.seafile.com/en/product/seafile_on_premise/
+        quote: >-
+          Seafile Community Edition is a free, open-source file synchronization and collaboration platform designed for
+          individuals, developers, and small teams.
+        found_via: plain
+        page_sha256: 73c97b9511fa60612576d06a1000d70ba1bcaacf7e2334e870006676cde2ca60
+        vendor: claude
+      - url: https://www.seafile.com/en/pricing/
+        quote: You don't need a license file to run the pro edition for 3 users.
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: claude
+      - url: https://www.seafile.com/en/pricing/
+        quote: 3 users Free Free 9 users $100 in Total
+        found_via: plain
+        page_sha256: f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: CN
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: CN
+        supported: true
+      openai:
+        value: CN
+        supported: true
+      mistral:
+        value: CN
+        supported: true
+    evidence:
+      - url: https://www.seafile.com/en/about/
+        quote: 'GuiGuLiangCheng, Block 2B, #401,'
+        found_via: plain
+        page_sha256: b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae
+        vendor: claude
+      - url: https://www.cbinsights.com/company/seafile
+        quote: Seafile's headquarters is located at GuiGuLiangCheng, Block 2B, HaiDian District, Beijing.
+        found_via: plain
+        page_sha256: bb1abf3f444636d9725fa5c7139c05cb924d7150165067cf2707320c4cdbc6b3
+        vendor: claude
+      - url: https://seatable.com/about-us/
+        quote: Seafile Ltd. is a software company from Beijing, China.
+        found_via: plain
+        page_sha256: 126349c78fe9e9d09d9699b12ce37771bc81f2de1530889da80b54aa2c7706e5
+        vendor: openai
+      - url: https://www.seafile.com/en/about/
+        quote: A Singaporean entity, SeaCloud Labs Pte. Ltd., was established to operate this SaaS for the global market.
+        found_via: plain
+        page_sha256: b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae
+        vendor: openai
+      - url: https://de.seafile.com/impressum/
+        quote: 'Anschrift Seafile Ltd. GuiGuLiangCheng, Block 2B, #310 HaiDian District Beijing, 100085 Volksrepublik China'
+        found_via: plain
+        page_sha256: 293405cf64f2356d984c6ea2bc7669ca1e9cc5d5a6549e37ea6bf6dc193c1a0d
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://www.seafile.com/en/about/
+        quote: Seafile was established in 2012 by CEO Daniel Pan and CTO Jonathan Xu.
+        found_via: plain
+        page_sha256: b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae
+        vendor: claude
+      - url: https://techyorker.com/products/seafile/
+        quote: LinkedIn lists Seafile Ltd as a privately held Beijing software company founded in 2012
+        found_via: plain
+        page_sha256: dc8015a39d2753cc082ac5c32fbd0d89db10baec4fd0183f20c21837ead8b1c4
+        vendor: claude
+      - url: https://www.seafile.com/en/about/
+        quote: >-
+          Seafile is developed by a team of seasoned professionals specializing in software, storage and collaborative
+          technologies from Seafile Ltd. and SeaCloud Labs Pte. Ltd.
+        found_via: plain
+        page_sha256: b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae
+        vendor: mistral
+      - url: https://de.seafile.com/impressum/
+        quote: Registernummer 91110108592395244C
+        found_via: plain
+        page_sha256: 293405cf64f2356d984c6ea2bc7669ca1e9cc5d5a6549e37ea6bf6dc193c1a0d
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-only
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-only
+        supported: true
+      openai:
+        value: AGPL-3.0-only
+        supported: true
+      mistral:
+        value: AGPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://github.com/haiwen/seafile
+        quote: 'Seafile Server core: AGPLv3'
+        found_via: plain
+        page_sha256: 2d72aad3f1cebad2a84b01d54cb6b264583a307d401bd4292999983d422e1477
+        vendor: claude
+      - url: https://github.com/haiwen/seafile-server/blob/master/LICENSE.txt
+        quote: This program is released under Affero GPLv3, with the following additional
+        found_via: plain
+        page_sha256: 34b6ee0a6fb8ec264d252d4f522020e5aff2ae037559005e1005a0eaa89d6c48
+        vendor: claude
+      - url: https://github.com/haiwen/seafile-server
+        quote: The Seafile server core is published under AGPLv3.
+        found_via: plain
+        page_sha256: 4589a3e4efe54e912625c25bdea8779c1e691410701435ba7c34021658fad1c5
+        vendor: openai
+      - url: https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt
+        quote: >-
+          This program is released under Affero GPLv3, with the following additional permission to link with OpenSSL
+          library.
+        found_via: plain
+        page_sha256: 9f49993ece5af5e4491b5a98389eba2a1ae60aada582646447926e64862cb22f
+        vendor: mistral
+      - url: https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 9f49993ece5af5e4491b5a98389eba2a1ae60aada582646447926e64862cb22f
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

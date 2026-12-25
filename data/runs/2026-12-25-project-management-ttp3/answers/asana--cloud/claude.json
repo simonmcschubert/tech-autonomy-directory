@@ -1,0 +1,464 @@
+{
+  "offering": "asana--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:56:32+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/data-processing",
+          "quote": "This DPA is incorporated by reference into the applicable subscription agreement governing use of the Service"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/subprocessors",
+          "quote": "Amazon Web Services, Inc. Cloud service provider United States, Germany, Ireland, Australia, and Japan"
+        },
+        {
+          "url": "https://asana.com/terms/subprocessors",
+          "quote": "Asana engages third-party subprocessors and Asana affiliates to help us provide services to our customers."
+        }
+      ],
+      "note": "The public tables give entity name, subprocessing activity and entity country."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.asana.com/s/article/data-residency-for-asana",
+          "quote": "Data residency is available to be purchased as an add-on in Enterprise organizations and divisions and is included in Enterprise+ tiers."
+        },
+        {
+          "url": "https://help.asana.com/s/article/data-residency-for-asana",
+          "quote": "For data residency access, paid plan customers must upgrade to an Enterprise organization plan or Enterprise+."
+        }
+      ],
+      "note": "EU storage (Frankfurt, backup in Dublin) is only for Enterprise (add-on) and Enterprise+; the default region is the US."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/subscriber-terms",
+          "quote": "These Subscriber Terms (“Agreement”) are between Asana, Inc. (“Asana”) and the party identified as the customer in the applicable Order Form"
+        },
+        {
+          "url": "https://asana.com/terms/data-processing",
+          "quote": "“Asana” means Asana, Inc., a company incorporated in Delaware, and its Affiliates."
+        }
+      ],
+      "note": "The terms name only the US company as contracting party, with no separate entity for EU customers."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/asana-product-specific-terms",
+          "quote": "Asana does not use or permit third-party AI partners to use Customer Data to train generative artificial intelligence models used to provide Asana AI."
+        },
+        {
+          "url": "https://help.asana.com/s/article/asana-ai-features-and-admin-controls",
+          "quote": "Neither Asana nor Asana’s AI partners use customer data to train AI models of any kind."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.asana.com/s/article/managing-organization-settings",
+          "quote": "Super admins can request an export of all the data in your organization as a JSON file."
+        },
+        {
+          "url": "https://developers.asana.com/reference/organization-exports",
+          "quote": "An organization_export object represents a request to export the complete data of an organization in JSON format."
+        }
+      ],
+      "note": "The full organization export is limited to top plans; other plans export per project as CSV or JSON."
+    },
+    "exit.export_on_all_plans": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.asana.com/s/article/managing-organization-settings",
+          "quote": "domain export feature is only available on Asana Enterprise+ tier, as well as legacy tier Legacy Enterprise."
+        },
+        {
+          "url": "https://help.asana.com/s/article/project-importing-and-exporting",
+          "quote": "You can export your project to the text-based file formats JSON or CSV."
+        }
+      ],
+      "note": "The full organization export needs Enterprise+ (or the Enterprise compliance add-on per the pricing page); lower plans only export single projects, searches and My tasks."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/subscriber-terms",
+          "quote": "within one-hundred and eighty (180) days of receipt of such request, securely destroy all Customer Data from its systems; provided that all back-ups will be deleted within thirty (30) days after such one-hundred and eighty (180) day period."
+        },
+        {
+          "url": "https://asana.com/terms/data-processing",
+          "quote": "If no such request is received by Asana following termination, Asana may delete Customer Personal Data in line with its obligations under Applicable Law."
+        }
+      ],
+      "note": "The 180-day time frame applies only when the customer requests deletion; without a request Asana may delete the data but gives no deadline."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/subscriber-terms",
+          "quote": "Asana and its licensors exclusively own all right, title, and interest in and to all intellectual property rights in the Services."
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "We are passionate about the web and do not plan to offer an internally hosted version of Asana."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Everything in Advanced, plus: SAML authentication"
+        },
+        {
+          "url": "https://help.asana.com/s/article/authentication-and-access-management-options-for-paid-plans",
+          "quote": "If you purchase a division plan on Enterprise, Enterprise+, then SAML can also be enabled."
+        }
+      ],
+      "note": "SAML needs Enterprise; Starter and Advanced only offer Google and Microsoft sign-in, not a free choice of identity provider."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.asana.com/s/article/mandatory-two-factor-authentication",
+          "quote": "Available on Asana Enterprise and Enterprise+ tiers, as well as legacy tier Legacy Enterprise."
+        },
+        {
+          "url": "https://help.asana.com/s/article/mandatory-two-factor-authentication",
+          "quote": "Admins can enforce two-factor authentication (2FA) for all domain members and guests, enhancing security."
+        }
+      ],
+      "note": "2FA is available on all plans, but enforcement needs Enterprise or higher."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.asana.com/docs/audit-log-events",
+          "quote": "only Service Accounts belonging to organizations on the Asana Enterprise+ tier, legacy tier Legacy Enterprise, or an Enterprise domain with the Compliance Management Add-on can access audit log API endpoints."
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.asana.com/history",
+          "quote": "Asana Status - Incident History"
+        },
+        {
+          "url": "https://status.asana.com/",
+          "quote": "Get email notifications whenever Asana creates, updates or resolves an incident."
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.asana.com/s/article/recover-deleted-tasks-projects-and-more",
+          "quote": "You can recover deleted items like tasks, messages, and projects within 30 days of their removal."
+        },
+        {
+          "url": "https://help.asana.com/s/article/recover-deleted-tasks-projects-and-more",
+          "quote": "Only the Creator and the Deletor of an item can see it in the Deleted view and take action to recover or permanently delete it."
+        }
+      ],
+      "note": "Self-service for tasks, messages and projects for 30 days."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/data-processing",
+          "quote": "Asana will assist Customer by notifying it of a Security Incident without undue delay or within the time period required under Applicable Law."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.asana.com/docs/quick-start",
+          "quote": "leverage the API to perform create, read, update, and delete (i.e., CRUD) operations on data in your Asana instance."
+        },
+        {
+          "url": "https://developers.asana.com/docs/rate-limits",
+          "quote": "Limits are based on minute-long windows and differ depending on whether the domain is free or paid"
+        }
+      ],
+      "note": "The REST API works on free and paid plans, with different rate limits."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Starter For small teams and professionals that need to track their projects progress and hit deadlines. $10.99 Per user, per month billed annually"
+        },
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Contact sales for custom pricing for your organization"
+        }
+      ],
+      "note": "Personal, Starter and Advanced prices are public; Enterprise and Enterprise+ need a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://asana.com/company",
+          "quote": "Asana HQ - San Francisco 633 Folsom Street, Suite 100 San Francisco, CA 94107 United States"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.asana.com/docs/object-hierarchy",
+          "quote": "For an exhaustive list, descriptions, and properties of all objects in the API, visit the API reference."
+        },
+        {
+          "url": "https://developers.asana.com/docs/oauth-scopes",
+          "quote": "GET /projects/{project_gid} GET /tasks/{task_gid}/projects GET /teams/{team_gid}/projects"
+        },
+        {
+          "url": "https://developers.asana.com/docs/oauth-scopes",
+          "quote": "GET /goals/{goal_gid} GET /goals GET /goals/{goal_gid}/parentGoals"
+        }
+      ],
+      "note": "The reference documents read endpoints for tasks, projects, sections, portfolios, goals, stories, attachments, custom fields, teams and users."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Custom role-based access controls Permissions mgmt. add-on"
+        },
+        {
+          "url": "https://asana.com/features/admin-security/permissions",
+          "quote": "User roles include super admin, admin, member, and guest."
+        },
+        {
+          "url": "https://asana.com/features/admin-security/permissions",
+          "quote": "Project access levels include admin, editor, commenter, and viewer."
+        }
+      ],
+      "note": "Custom roles need Enterprise+ or the Enterprise permissions add-on; other plans have fixed user roles plus access levels per project and goal."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/trust",
+          "quote": "SOC 2 (Type 2) Security, availability, confidentiality, and privacy trust services criteria"
+        },
+        {
+          "url": "https://asana.com/trust",
+          "quote": "ISO/IEC 27001:2022 Global standard for information security management systems"
+        },
+        {
+          "url": "https://trustcenter.asana.com/",
+          "quote": "Asana Platform - 2026 SOC 2 Type 2 + HIPAA - Report"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/.well-known/security.txt",
+          "quote": "Contact: https://bugcrowd.com/asana Contact: mailto:security@asana.com"
+        },
+        {
+          "url": "https://asana.com/trust",
+          "quote": "secure software development, and a public bug bounty program."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://asana.com/service-levels",
+          "quote": "Applicable to Enterprise & Enterprise+ Subscriptions Only"
+        },
+        {
+          "url": "https://asana.com/service-levels",
+          "quote": "Asana will maintain a target Service Availability Level of 99.9% during each Asana Fiscal Quarter."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.asana.com/docs/webhooks-guide",
+          "quote": "Webhooks allow an application to be notified of changes in Asana."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server",
+          "quote": "The Asana V2 MCP server is generally available and uses OAuth for authorization."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.asana.com/docs/oauth-scopes",
+          "quote": "Scopes allow your app to request only the access it needs, following the principle of least privilege."
+        }
+      ],
+      "note": "Scopes apply to OAuth apps; personal access tokens act with the rights of the user."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.asana.com/reference/audit-log-api",
+          "quote": "The authentication method used in the context of an API request. Only present if the context_type is api. Can be one of cookie, oauth, personal_access_token, or service_account."
+        },
+        {
+          "url": "https://developers.asana.com/reference/audit-log-api",
+          "quote": "The name of the OAuth App that initiated the event. Only present if the api_authentication_method is oauth."
+        }
+      ],
+      "note": "OAuth apps are named; for personal access tokens only the token type and user are recorded. The audit log needs Enterprise+ or the Enterprise compliance add-on."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "For one or two people managing personal projects. $0 Free forever"
+        }
+      ],
+      "note": "The free Personal plan is limited to 2 users."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/industry/nonprofit",
+          "quote": "a discount of 50% off a Starter or Advanced plan will be applied to your account"
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Per user, per month billed annually. $13.49 billed monthly"
+        },
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Per user, per month billed annually. $30.49 billed monthly"
+        }
+      ],
+      "note": "Confirmed for Starter and Advanced; billing terms for the quote-only Enterprise plans are not published."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://asana.com/company",
+          "quote": "Asana HQ - San Francisco 633 Folsom Street, Suite 100 San Francisco, CA 94107 United States"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://asana.com/llms.txt",
+          "quote": "Public company: NYSE: ASAN."
+        }
+      ],
+      "note": "Asana, Inc. is itself publicly listed on the NYSE and no parent company was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "US",
+        "EU",
+        "JP",
+        "AU"
+      ],
+      "evidence": [
+        {
+          "url": "https://help.asana.com/s/article/data-residency-for-asana",
+          "quote": "Virginia, United States (default) Ohio, United States (default) Frankfurt, Germany Dublin, Ireland Tokyo, Japan Osaka, Japan Sydney, Australia Melbourne, Australia"
+        }
+      ],
+      "note": "Regions other than the US need Enterprise with add-on or Enterprise+; the page also mentions the Middle East in passing, but its region table does not list it."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://asana.com/terms/subscriber-terms",
+          "quote": "Asana reserves all rights in the Services and does not grant Customer or its End Users any intellectual property rights to the Services"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 10.99,
+        "currency": "USD",
+        "plan": "Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Starter For small teams and professionals that need to track their projects progress and hit deadlines. $10.99 Per user, per month billed annually"
+        }
+      ],
+      "note": "The page showed USD; no EUR price was visible."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://asana.com/pricing",
+          "quote": "Contact sales for custom pricing for your organization"
+        }
+      ],
+      "note": "The cheapest plan with SAML is Enterprise, whose price is not public."
+    }
+  }
+}

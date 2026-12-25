@@ -1,0 +1,863 @@
+{
+  "offering": "hetzner--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:57:02+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/",
+          "quote": "You can conclude our DPA directly in your customer account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b2961539377f2a2420e19822027d796b6ed4045d2ee77446ff194f3bdc1f06d",
+            "final_url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/"
+          }
+        },
+        {
+          "url": "https://www.hetzner.com/AV/DPA_en.pdf",
+          "quote": "Data Processing Agreement in Accordance with Article 28 of the GDPR",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "183778d1d0a2438413e5b84993d86c691328db5b9caa2837181d55ee6d6be82d",
+            "final_url": "https://www.hetzner.com/AV/DPA_en.pdf"
+          }
+        }
+      ],
+      "note": "The template is a public PDF; it is accepted by checkbox in the customer account."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/AV/subcontractors.pdf",
+          "quote": "The following is a list of approved subcontractors:",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "16994cd2f8121991182e8464a9d5312f4614ee95848a447fde12fb340474e9ef",
+            "final_url": "https://www.hetzner.com/AV/subcontractors.pdf"
+          }
+        },
+        {
+          "url": "https://www.hetzner.com/AV/subcontractors.pdf",
+          "quote": "Server location Subcontractor Subcontractor’s address Type of service",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "16994cd2f8121991182e8464a9d5312f4614ee95848a447fde12fb340474e9ef",
+            "final_url": "https://www.hetzner.com/AV/subcontractors.pdf"
+          }
+        }
+      ],
+      "note": "Appendix 3 of the DPA (version 1.3, August 2024) names each subcontractor with server location, address and type of service."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/",
+          "quote": "If you choose a product location within the EU, your server data and related data are stored and processed exclusively within the EU.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b2961539377f2a2420e19822027d796b6ed4045d2ee77446ff194f3bdc1f06d",
+            "final_url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/",
+          "quote": "You can choose from several locations within the EU (Falkenstein, Nuremberg, Helsinki) and outside the EU (USA and Singapore).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b2961539377f2a2420e19822027d796b6ed4045d2ee77446ff194f3bdc1f06d",
+            "final_url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/"
+          }
+        }
+      ],
+      "note": "The location is chosen per resource; some server plans are limited to certain locations, but EU locations are offered in every plan line."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/terms-and-conditions/",
+          "quote": "The following Terms and Conditions apply to all business relationships between the Customer and Hetzner Online GmbH",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "be7c93b9cac46500e11106785d6274c0bdf26464db99c879f7977ee2b13e275c",
+            "final_url": "https://www.hetzner.com/legal/terms-and-conditions/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/",
+          "quote": "Your contractual partner remains Hetzner Online GmbH.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b2961539377f2a2420e19822027d796b6ed4045d2ee77446ff194f3bdc1f06d",
+            "final_url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/"
+          }
+        }
+      ],
+      "note": "Hetzner Online GmbH is based in Gunzenhausen, Germany."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The privacy policy rules out AI training only for chatbot requests and Inference API prompts; no explicit statement was found for content stored on cloud servers, volumes or buckets, although the DPA limits processing to the customer's instructions."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/how-to-rescue/back-up-data/",
+          "quote": "Transfer the data to your local machine using scp or rsync.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b65253a8ee2752f4838c268c17ddb8b4847b47df9067d0d3ea4dd1668db37433",
+            "final_url": "https://docs.hetzner.com/cloud/servers/how-to-rescue/back-up-data/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.cloud/cloud.spec.json",
+          "quote": "The Hetzner Cloud API operates over HTTPS and uses JSON as its data format.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6538f26b5376de64bff8303415a9d1bb9f33c968eec7198a494f83edd2ac2b03",
+            "final_url": "https://docs.hetzner.cloud/cloud.spec.json"
+          }
+        }
+      ],
+      "note": "Files can be copied with root access and resource configuration read as JSON via the API, but no documented download of snapshots or backups and no single export function was found."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/terms-and-conditions/",
+          "quote": "The Customer has full and sole administrator rights for all root and cloud server service products.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "be7c93b9cac46500e11106785d6274c0bdf26464db99c879f7977ee2b13e275c",
+            "final_url": "https://www.hetzner.com/legal/terms-and-conditions/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/how-to-rescue/back-up-data/",
+          "quote": "Transfer the data to your local machine using scp or rsync.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b65253a8ee2752f4838c268c17ddb8b4847b47df9067d0d3ea4dd1668db37433",
+            "final_url": "https://docs.hetzner.com/cloud/servers/how-to-rescue/back-up-data/"
+          }
+        }
+      ],
+      "note": "Root access, rescue system and API are not tied to a server plan; the export has the limits described in exit.full_export."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/billing-and-account-management/cancellation/cancellations-overview/",
+          "quote": "After you have finished the cancellation, we at Hetzner will immediately delete your data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ee615b31da0333cfc52019b1c72dad8d247310590218d360235ca6f61773095d",
+            "final_url": "https://docs.hetzner.com/general/billing-and-account-management/cancellation/cancellations-overview/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/",
+          "quote": "For products that were used for a longer period, the final deletion usually takes place within up to 48 hours.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "77876555dd3768949272eb795fee53f04b39bebfb5bf420ae6dd35493e982330",
+            "final_url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/"
+          }
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/terms-and-conditions/",
+          "quote": "We and our licensor(s) are and will remain the sole and exclusive owners of all (intellectual property) rights in and to each product and service made available on the Site",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "be7c93b9cac46500e11106785d6274c0bdf26464db99c879f7977ee2b13e275c",
+            "final_url": "https://www.hetzner.com/legal/terms-and-conditions/"
+          }
+        }
+      ],
+      "note": "The quote is from the special terms for US customers; only client tools and integrations are open source, and no source code of the cloud platform is published."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/",
+          "quote": "order your new server conveniently in the Hetzner Console and start using it in seconds",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1058196296004d652cfe275ad9d0d09bb72faed97e33d644dd1f3b84562d9126",
+            "final_url": "https://www.hetzner.com/cloud/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/",
+          "quote": "Our products at these locations run on servers owned by Hetzner.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b2961539377f2a2420e19822027d796b6ed4045d2ee77446ff194f3bdc1f06d",
+            "final_url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/"
+          }
+        }
+      ],
+      "note": "Hetzner Cloud is offered only as a service on Hetzner hardware; no self-hosted edition was found on the product, documentation or GitHub pages."
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "the invitee is forwarded to Hetzner's login page to either log in with their existing Hetzner Account details or create a new account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5941f474697269613f414b9ad71baccb7f58c5636bdf95dd41a3761b71ea5e8f",
+            "final_url": "https://docs.hetzner.com/cloud/general/faq/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "During registration, only an email address and a password are provided.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5941f474697269613f414b9ad71baccb7f58c5636bdf95dd41a3761b71ea5e8f",
+            "final_url": "https://docs.hetzner.com/cloud/general/faq/"
+          }
+        }
+      ],
+      "note": "Login uses Hetzner accounts with optional 2FA; no SAML or OIDC option appears in the documentation index, changelog or security pages, but Hetzner does not state its absence explicitly."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "After registration, you can enable two-factor authentication (2FA) regardless of the account type.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5941f474697269613f414b9ad71baccb7f58c5636bdf95dd41a3761b71ea5e8f",
+            "final_url": "https://docs.hetzner.com/cloud/general/faq/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/",
+          "quote": "You can activate two-factor authentication (2FA) on your account at any time to better protect it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "77876555dd3768949272eb795fee53f04b39bebfb5bf420ae6dd35493e982330",
+            "final_url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/"
+          }
+        }
+      ],
+      "note": "Each user enables 2FA on their own account; no admin enforcement is documented."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.cloud/whats-new",
+          "quote": "We only show activities from the past 90 days. To view all activities at any time, you can now download the activities of the selected month as CSV file.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ed630df4ecfc3b12155ae6ca6a74886e60199cbf09a88cb7716a4bf41bb241b",
+            "final_url": "https://docs.hetzner.cloud/whats-new"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/",
+          "quote": "Our log system saves logins and administrative changes within the customer account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "77876555dd3768949272eb795fee53f04b39bebfb5bf420ae6dd35493e982330",
+            "final_url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/"
+          }
+        }
+      ],
+      "note": "The Console activities page covers project actions for 90 days; it is not documented that admins can view the logins of project members."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.hetzner.com/",
+          "quote": "On this site, you'll find status reports about Hetzner Online's products and services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9923b0aa69c5c92ec884a101777eee6cee8726988d965973bd49cf88171409a9",
+            "final_url": "https://status.hetzner.com/"
+          }
+        },
+        {
+          "url": "https://status.hetzner.com/",
+          "quote": "Resolved incidents Dec 25, 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9923b0aa69c5c92ec884a101777eee6cee8726988d965973bd49cf88171409a9",
+            "final_url": "https://status.hetzner.com/"
+          }
+        }
+      ],
+      "note": "Shows current reports and a dated list of resolved incidents."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/",
+          "quote": "Backups are copies of a server's disk that are created automatically on a daily basis.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9a97a184fd700add35f7f05714ca7aa985d6d34f00877a4903ed6cf5b114a013",
+            "final_url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/faq/",
+          "quote": "Rebuild an existing server using the Backup or Snapshot as source image.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b45bd96641652496622d323b83fb5b5a9642613c32b689deb6f65c637834e601",
+            "final_url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/faq/"
+          }
+        }
+      ],
+      "note": "Self-service backups are a paid option (7 daily slots) and snapshots are kept until deleted; both exclude attached volumes, and deleted resources cannot be recovered without them."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/AV/DPA_en.pdf",
+          "quote": "The Supplier will inform the Client immediately if the Supplier becomes aware of any violations of the Client’s personal data protection.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "183778d1d0a2438413e5b84993d86c691328db5b9caa2837181d55ee6d6be82d",
+            "final_url": "https://www.hetzner.com/AV/DPA_en.pdf"
+          }
+        },
+        {
+          "url": "https://www.hetzner.com/AV/DPA_en.pdf",
+          "quote": "This is an obligation for the Supplier to report personal data breaches to the Client without delay.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "183778d1d0a2438413e5b84993d86c691328db5b9caa2837181d55ee6d6be82d",
+            "final_url": "https://www.hetzner.com/AV/DPA_en.pdf"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/",
+          "quote": "All essential functions for automatic management of the cloud infrastructure are also available via a developer-friendly REST API and a CLI tool.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1058196296004d652cfe275ad9d0d09bb72faed97e33d644dd1f3b84562d9126",
+            "final_url": "https://www.hetzner.com/cloud/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/",
+          "quote": "If you select Read & Write, the token will be allowed to perform GET, DELETE, PUT and POST requests.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1f457af3e03acbfdfeedc25c3007deb0d438b95b0f7f5cdab360d30ea0ab3f3e",
+            "final_url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/regular-performance/",
+          "quote": "CPX02 New 1 AMD 1 GB 20 GB ... € 5.49 per month, excl. VAT",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5cff361168287de9526056b043f70067d62d54a6d05ae2503c1a50f1591b0e59",
+            "final_url": "https://www.hetzner.com/cloud/regular-performance/"
+          }
+        },
+        {
+          "url": "https://www.hetzner.com/cloud/general-purpose/",
+          "quote": "CCX63 48 AMD 192 GB ... € 725.49 per month, excl. VAT",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9a3843da02fc64c9c35dee6fbc037bcf35ff23e42b99d5e26106449f585201cc",
+            "final_url": "https://www.hetzner.com/cloud/general-purpose/"
+          }
+        },
+        {
+          "url": "https://www.hetzner.com/legal/terms-and-conditions/",
+          "quote": "We will invoice the Customer for any contractually binding services using the updated prices visible on www.hetzner.com",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "be7c93b9cac46500e11106785d6274c0bdf26464db99c879f7977ee2b13e275c",
+            "final_url": "https://www.hetzner.com/legal/terms-and-conditions/"
+          }
+        }
+      ],
+      "note": "Every cloud server plan, including the largest dedicated vCPU plan, is listed with a monthly and hourly price."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/legal-notice/",
+          "quote": "Hetzner Online GmbH Industriestr. 25 91710 Gunzenhausen",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "747588ac5e04a14632ea3ca9f3cf33dc80eb41556e313e913ef13a211aa9b978",
+            "final_url": "https://www.hetzner.com/legal/legal-notice/"
+          }
+        },
+        {
+          "url": "https://career.hetzner.com/en/unsere-story/",
+          "quote": "As an owner-managed company with Martin Hetzner as founder and managing director",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "767619124de2837bbbfcced58fc80fd9fccc28102c6f83e6cf32a350262f89f0",
+            "final_url": "https://career.hetzner.com/en/unsere-story/"
+          }
+        }
+      ],
+      "note": "German company managed by its owner; no parent company was found."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.cloud/",
+          "quote": "you’re able to manage all cloud services and resources linked to them",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3fd5af60948ddbde07bb3898cc7a32ad7ffcc17a9358ec5056bc9f6a83472dc4",
+            "final_url": "https://docs.hetzner.cloud/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/",
+          "quote": "If you select Read, the token will only be allowed to perform GET requests.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1f457af3e03acbfdfeedc25c3007deb0d438b95b0f7f5cdab360d30ea0ab3f3e",
+            "final_url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/"
+          }
+        }
+      ],
+      "note": "The Cloud API has GET endpoints for servers, images, volumes, networks, firewalls, load balancers, DNS zones and more; bucket contents are read through the S3-compatible API and disk contents through the server itself."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "Each member's role in a project determines what they are allowed to do:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5941f474697269613f414b9ad71baccb7f58c5636bdf95dd41a3761b71ea5e8f",
+            "final_url": "https://docs.hetzner.com/cloud/general/faq/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "choose their role, which determines their access level in this project",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5941f474697269613f414b9ad71baccb7f58c5636bdf95dd41a3761b71ea5e8f",
+            "final_url": "https://docs.hetzner.com/cloud/general/faq/"
+          }
+        }
+      ],
+      "note": "Fixed roles per project (owner, admin, member, restricted); no custom roles or permission sets are documented."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/information-security-at-hetzner/",
+          "quote": "Hetzner has received a BSI C5 Type 2 certification, demonstrating the independently verified high level of security of its cloud services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7661901731a4cfbfdc11dbff50e59d7f908e4df06ff3c32ffbefe53f4b6f6ba5",
+            "final_url": "https://docs.hetzner.com/general/company-and-policy/information-security-at-hetzner/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/information-security-at-hetzner/",
+          "quote": "is certified in accordance with the internationally recognized ISO/IEC 27001:2022 standard",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7661901731a4cfbfdc11dbff50e59d7f908e4df06ff3c32ffbefe53f4b6f6ba5",
+            "final_url": "https://docs.hetzner.com/general/company-and-policy/information-security-at-hetzner/"
+          }
+        }
+      ],
+      "note": "C5 Type 2 report of November 2025 covers cloud servers, volumes and load balancers; both C5 and ISO 27001 cover European locations only."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/.well-known/security.txt",
+          "quote": "Contact: mailto:security@hetzner.com Expires: 2027-11-11T13:14:00.000Z",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a98eb0d5765db3b5b6223817566e420a36ce349c08e15f17a267b63ae5dd6b3e",
+            "final_url": "https://www.hetzner.com/.well-known/security.txt"
+          }
+        }
+      ],
+      "note": "security.txt with a contact address and PGP key."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/cloud-server/",
+          "quote": "Hetzner will use commercially reasonable efforts to ensure a monthly availability of 99.9% for its Cloud Servers",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b199aa7a826345ac156b5f7fec7478c08dc33425ddb2bb577bfca8eebe93f23b",
+            "final_url": "https://www.hetzner.com/legal/cloud-server/"
+          }
+        }
+      ],
+      "note": "Applies to every cloud server with cloud credits as compensation; snapshots, backups, firewalls and load balancers are excluded."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.cloud/cloud.spec.json",
+          "quote": "Avoid polling the action's state too frequently to reduce the risk of exhausting your API requests",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6538f26b5376de64bff8303415a9d1bb9f33c968eec7198a494f83edd2ac2b03",
+            "final_url": "https://docs.hetzner.cloud/cloud.spec.json"
+          }
+        }
+      ],
+      "note": "The full API specification contains no webhook or event subscription endpoint; changes are tracked by polling actions."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/hetznercloud/awesome-hcloud",
+          "quote": "Projects formatted in bold are official Hetzner Cloud projects.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "afc43e14c10c5f9cd4d3ed4fd08082c882482618fa1aea97c3f6f64a4bf4e680",
+            "final_url": "https://github.com/hetznercloud/awesome-hcloud"
+          }
+        },
+        {
+          "url": "https://github.com/hetznercloud/awesome-hcloud",
+          "quote": "A Model Context Protocol (MCP) server for interacting with the Hetzner Cloud API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "afc43e14c10c5f9cd4d3ed4fd08082c882482618fa1aea97c3f6f64a4bf4e680",
+            "final_url": "https://github.com/hetznercloud/awesome-hcloud"
+          }
+        }
+      ],
+      "note": "Hetzner's own list shows only community MCP servers (not in bold); none was found in the hetznercloud GitHub organisation, documentation or changelog."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/",
+          "quote": "Choose a permission. You can choose between Read and Read & Write.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1f457af3e03acbfdfeedc25c3007deb0d438b95b0f7f5cdab360d30ea0ab3f3e",
+            "final_url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.cloud/cloud.spec.json",
+          "quote": "A token is bound to a Project",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6538f26b5376de64bff8303415a9d1bb9f33c968eec7198a494f83edd2ac2b03",
+            "final_url": "https://docs.hetzner.cloud/cloud.spec.json"
+          }
+        }
+      ],
+      "note": "Scoping is coarse: read or read and write per project, not per resource type."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/api/faq/",
+          "quote": "The prefix can be retrieved again to identify the token, for example, in the list of account activities.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e2cc5d50fc15265f0f3a5dbba04b8ea0b53bc0ceb599612823ca8e97bf4cb7b0",
+            "final_url": "https://docs.hetzner.com/cloud/api/faq/"
+          }
+        }
+      ]
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/billing/faq/",
+          "quote": "We will bill you for each cloud server until you choose to delete them.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb8d8e6c67bef3ad5face3d6aed3b0cdf8340d52f96411b51a51e3ce0d0f4e35",
+            "final_url": "https://docs.hetzner.com/cloud/billing/faq/"
+          }
+        },
+        {
+          "url": "https://www.hetzner.com/cloud/regular-performance/",
+          "quote": "€ 5.49 per month, excl. VAT",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5cff361168287de9526056b043f70067d62d54a6d05ae2503c1a50f1591b0e59",
+            "final_url": "https://www.hetzner.com/cloud/regular-performance/"
+          }
+        }
+      ],
+      "note": "No free server plan or free tier was found; the Console account itself and some add-ons such as firewalls are free."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/terms-and-conditions/",
+          "quote": "We will invoice the Customer for any contractually binding services using the updated prices visible on www.hetzner.com",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "be7c93b9cac46500e11106785d6274c0bdf26464db99c879f7977ee2b13e275c",
+            "final_url": "https://www.hetzner.com/legal/terms-and-conditions/"
+          }
+        }
+      ],
+      "note": "No nonprofit discount or programme was found on the pricing, support, documentation or terms pages or by web search."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/billing/faq/",
+          "quote": "Servers have both a monthly price cap and a price per hour.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb8d8e6c67bef3ad5face3d6aed3b0cdf8340d52f96411b51a51e3ce0d0f4e35",
+            "final_url": "https://docs.hetzner.com/cloud/billing/faq/"
+          }
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/billing/faq/",
+          "quote": "After the first invoice, we will create invoices based on full calendar months.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb8d8e6c67bef3ad5face3d6aed3b0cdf8340d52f96411b51a51e3ce0d0f4e35",
+            "final_url": "https://docs.hetzner.com/cloud/billing/faq/"
+          }
+        }
+      ],
+      "note": "Usage is billed hourly up to a monthly cap, with no annual contract."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/legal-notice/",
+          "quote": "Hetzner Online GmbH Industriestr. 25 91710 Gunzenhausen",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "747588ac5e04a14632ea3ca9f3cf33dc80eb41556e313e913ef13a211aa9b978",
+            "final_url": "https://www.hetzner.com/legal/legal-notice/"
+          }
+        },
+        {
+          "url": "https://www.hetzner.com/cloud/",
+          "quote": "As a data center operator and hosting provider headquartered in Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1058196296004d652cfe275ad9d0d09bb72faed97e33d644dd1f3b84562d9126",
+            "final_url": "https://www.hetzner.com/cloud/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://career.hetzner.com/en/unsere-story/",
+          "quote": "As an owner-managed company with Martin Hetzner as founder and managing director",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "767619124de2837bbbfcced58fc80fd9fccc28102c6f83e6cf32a350262f89f0",
+            "final_url": "https://career.hetzner.com/en/unsere-story/"
+          }
+        },
+        {
+          "url": "https://career.hetzner.com/en/unsere-story/",
+          "quote": "Since we are not dependent on investors, we can make independent decisions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "767619124de2837bbbfcced58fc80fd9fccc28102c6f83e6cf32a350262f89f0",
+            "final_url": "https://career.hetzner.com/en/unsere-story/"
+          }
+        }
+      ],
+      "note": "Managed by its owner, Martin Hetzner; no parent company was found, but the shareholder list in the company register was not checked."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US",
+        "SG"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/",
+          "quote": "Our cloud servers are available to you in Germany, Finland, Singapore, and the USA.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1058196296004d652cfe275ad9d0d09bb72faed97e33d644dd1f3b84562d9126",
+            "final_url": "https://www.hetzner.com/cloud/"
+          }
+        }
+      ],
+      "note": "Falkenstein, Nuremberg, Helsinki, Ashburn, Hillsboro and Singapore; object storage only in the EU."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/terms-and-conditions/",
+          "quote": "We and our licensor(s) are and will remain the sole and exclusive owners of all (intellectual property) rights in and to each product and service made available on the Site",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "be7c93b9cac46500e11106785d6274c0bdf26464db99c879f7977ee2b13e275c",
+            "final_url": "https://www.hetzner.com/legal/terms-and-conditions/"
+          }
+        }
+      ],
+      "note": "The quote is from the special terms for US customers; client tools such as the hcloud CLI are open source, the platform is not."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 5.49,
+        "currency": "EUR",
+        "plan": "CPX02"
+      },
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/regular-performance/",
+          "quote": "CPX02 New 1 AMD 1 GB 20 GB ... € 5.49 per month, excl. VAT",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5cff361168287de9526056b043f70067d62d54a6d05ae2503c1a50f1591b0e59",
+            "final_url": "https://www.hetzner.com/cloud/regular-performance/"
+          }
+        }
+      ],
+      "note": "Price per server and month (Helsinki), not per user; users are not charged and there is no annual billing."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "the invitee is forwarded to Hetzner's login page to either log in with their existing Hetzner Account details or create a new account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5941f474697269613f414b9ad71baccb7f58c5636bdf95dd41a3761b71ea5e8f",
+            "final_url": "https://docs.hetzner.com/cloud/general/faq/"
+          }
+        }
+      ],
+      "note": "No plan with SAML or OIDC SSO was found."
+    }
+  }
+}

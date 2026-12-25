@@ -1,0 +1,742 @@
+{
+  "offering": "notion--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:16:25Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/gdpr-at-notion",
+          "quote": "The terms of the data processing addendum (\"Notion DPA\") available below are hereby incorporated by reference",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2aec29749095210d08a0e6e45a8d3c38e8483d0440e30b391000ef5eeeb4d92e",
+            "final_url": "https://www.notion.com/help/gdpr-at-notion"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.notion.com/subprocessors",
+          "quote": "AWS · USA, European Union, Korea, Japan ... Hosting and storage systems provider.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "777b5e0871909506c5144e30a93227b79b490371c83bb777b6b95a924e5c975c",
+            "final_url": "https://trust.notion.com/subprocessors"
+          }
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/data-residency",
+          "quote": "If you’re on an Enterprise Plan, you can request to move existing workspace data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c650ab252d6aae2b4cc6a3550bef29ebb128a256b82028d691b219b176264c16",
+            "final_url": "https://www.notion.com/help/data-residency"
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/data-residency",
+          "quote": "EU-Central-1 (Frankfurt) EU-West-1 (Ireland)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c650ab252d6aae2b4cc6a3550bef29ebb128a256b82028d691b219b176264c16",
+            "final_url": "https://www.notion.com/help/data-residency"
+          }
+        }
+      ],
+      "note": "Enterprise customers can request EU storage for page content, uploads and search indexes."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://notion.notion.site/master-subscription-agreement?pvs=25",
+          "quote": "This Agreement sets forth the terms and conditions between Customer (as defined in the paragraph below) and Notion Labs, Inc.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"this agreement sets forth the terms and conditions between customer (as defined \""
+          }
+        },
+        {
+          "url": "https://www.notion.com/trust/privacy-policy",
+          "quote": "Notion Labs, Inc. 685 Market St. San Francisco, CA 94105 United States",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "14f1d0dce3d3087bbc6605b2052d23d0e6e5e7e19237e8de3dbcdb8e92ad9876",
+            "final_url": "https://www.notion.com/trust/privacy-policy"
+          }
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/security",
+          "quote": "Customer data is never used to train AI models by Notion or its subprocessors.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "09d8502123986cdbefea5ecf745453827062bcefe1bf882da9a5eb0a78f651a6",
+            "final_url": "https://www.notion.com/security"
+          }
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/export-your-content",
+          "quote": "You can export all your pages as HTML, Markdown, or CSV (for databases)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a66560648e142bf65b186077b87a83ad148c4406755a3adfd0f0da438dd66b8",
+            "final_url": "https://www.notion.com/help/export-your-content"
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/export-your-content",
+          "quote": "Other people's private pages aren't included by default.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a66560648e142bf65b186077b87a83ad148c4406755a3adfd0f0da438dd66b8",
+            "final_url": "https://www.notion.com/help/export-your-content"
+          }
+        }
+      ],
+      "note": "Workspace owners can export teamspaces and files, but other members’ private pages and some database views are omitted."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "quote": "Export entire workspace as HTML, Markdown, & CSV",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3486f14a46d6d8e4ab549dc63ac27f4d4be571c7736e67754e0ce336caab43e5",
+            "final_url": "https://www.notion.com/pricing"
+          }
+        }
+      ],
+      "note": "The plan comparison marks HTML, Markdown and CSV export as included on every plan."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://notion.notion.site/Data-Processing-Addendum-361b540101274b1fa7e16b90402b0d99",
+          "quote": "Upon termination or expiration of the Agreement, Notion shall, upon Customer’s request ... or securely destroy such Customer Personal Data",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"upon termination or expiration of the agreement, notion shall, upon customer's r\""
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/gdpr-at-notion",
+          "quote": "After 30 days, the content will be deleted from our servers and can no longer be recovered.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2aec29749095210d08a0e6e45a8d3c38e8483d0440e30b391000ef5eeeb4d92e",
+            "final_url": "https://www.notion.com/help/gdpr-at-notion"
+          }
+        }
+      ],
+      "note": "The DPA requires a request, and the 30-day deletion period applies to explicitly deleting a workspace."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://affine.pro/blog/open-source-notion-alternative",
+          "quote": "Notion is a proprietary, cloud-hosted product. Its code is not public",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de167b8cc41b41fdb919e8faeca7232d69d9f365cda47d981ae80558f1f81fd0",
+            "final_url": "https://affine.pro/blog/open-source-notion-alternative"
+          }
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://appflowy.com/blog/best-self-hosted-notion-alternatives",
+          "quote": "Notion does not offer a self-hosted or on-premises version of its workspace product.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1d741347ff08c1bfeb8eca414abdaa4b44b03c4509e9419b7cf2be8c846af724",
+            "final_url": "https://appflowy.com/blog/best-self-hosted-notion-alternatives"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/saml-sso-configuration",
+          "quote": "Single Sign-On (SSO) functionality for Business and Enterprise customers",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b4a5d7b51f29c33789e5024453ac4d464f2a0e304e0fac2cd270827fdd137a2",
+            "final_url": "https://www.notion.com/help/saml-sso-configuration"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/two-step-verification",
+          "quote": "MFA enforcement isn't available for workspace members, or on other Notion plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4ca5d9cca2970396fa6f47453e32987d07e1c6f7c44064dbae5c5607cf3b8719",
+            "final_url": "https://www.notion.com/help/two-step-verification"
+          }
+        }
+      ],
+      "note": "Enterprise organization owners can require MFA for guests only."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/audit-log",
+          "quote": "The organization audit log is available to organization owners on the Enterprise Plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b6074a423d7123c2fe71045d670d71a7f5253f99a7aa0696e56e3061d1158b42",
+            "final_url": "https://www.notion.com/help/audit-log"
+          }
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion-status.com/",
+          "quote": "We’re fully operational",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f056f56c59598416dd887cb72c03c85bda3acedf2e5555099b63bce4efdd6e75",
+            "final_url": "https://www.notion-status.com/"
+          }
+        },
+        {
+          "url": "https://www.notion-status.com/history",
+          "quote": "Confluence imports into Notion are now working normally.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7a7de19cb40ce9d2ecf8c200cf8f9516dca3f81ac38a68004de482a28faaef58",
+            "final_url": "https://www.notion-status.com/history"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/duplicate-delete-and-restore-content",
+          "quote": "The page goes to Trash, where you can still open it and restore it. By default, pages stay in Trash for 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a8c1bbf802add34477dfa6a0489823117f746c0d3733dc0ac786476220c7a779",
+            "final_url": "https://www.notion.com/help/duplicate-delete-and-restore-content"
+          }
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://notion.notion.site/Data-Processing-Addendum-361b540101274b1fa7e16b90402b0d99",
+          "quote": "Upon becoming aware of a Security Incident, Notion agrees to provide written notice to Customer without undue delay.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"upon becoming aware of a security incident, notion agrees to provide written not\""
+          }
+        },
+        {
+          "url": "https://trust.notion.com/controls",
+          "quote": "Notion provides written notice without undue delay",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3ffc0c37cd4144cea79275991ea736401a1e758bdd2d19d134b2ed127611452d",
+            "final_url": "https://trust.notion.com/controls"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.notion.com/reference/capabilities",
+          "quote": "it can read and write to both that resource and its children.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a57dde118b24b019024fe7016611afdc364df68fd41fab426a9c8f2d11764b1e",
+            "final_url": "https://developers.notion.com/reference/capabilities"
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+          "quote": "On Free and Plus plans, only workspace owners can create connections.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ece095a6a9cdc88c20f2363efaef97fcf37c679f6d2a1ef826711d3a883a1aa",
+            "final_url": "https://www.notion.com/help/create-integrations-with-the-notion-api"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "quote": "Plus €9.50 per seat / month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3486f14a46d6d8e4ab549dc63ac27f4d4be571c7736e67754e0ce336caab43e5",
+            "final_url": "https://www.notion.com/pricing"
+          }
+        },
+        {
+          "url": "https://www.notion.com/pricing",
+          "quote": "Enterprise Custom pricing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3486f14a46d6d8e4ab549dc63ac27f4d4be571c7736e67754e0ce336caab43e5",
+            "final_url": "https://www.notion.com/pricing"
+          }
+        }
+      ]
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/about",
+          "quote": "Notion is based in beautiful downtown San Francisco, with offices around the world.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7a718ec219af42ea35b0081bdc06484051505c3fc7ff51c4058002fbe3418999",
+            "final_url": "https://www.notion.com/about"
+          }
+        },
+        {
+          "url": "https://www.notion.com/trust/privacy-policy",
+          "quote": "Notion Labs, Inc. 685 Market St. San Francisco, CA 94105 United States",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "14f1d0dce3d3087bbc6605b2052d23d0e6e5e7e19237e8de3dbcdb8e92ad9876",
+            "final_url": "https://www.notion.com/trust/privacy-policy"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.notion.com/reference/block",
+          "quote": "The API does not support all block types.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "50b6d64c64c39ae7cff88132ebd98ebfd76853e1bdf47d5221225968a6c6f627",
+            "final_url": "https://developers.notion.com/reference/block"
+          }
+        }
+      ],
+      "note": "Unsupported blocks expose their type but omit their content."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/sharing-and-permissions",
+          "quote": "For every person, group, or teamspace you share a page with, you can assign a different permission level.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d3f3eb28f932c0ba3da9cc595db53437408394fcdae04298d18e7bdba62ca60",
+            "final_url": "https://www.notion.com/help/sharing-and-permissions"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.notion.com/controls",
+          "quote": "Notion undergoes annual SOC 2 Type II audits",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3ffc0c37cd4144cea79275991ea736401a1e758bdd2d19d134b2ed127611452d",
+            "final_url": "https://trust.notion.com/controls"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/security",
+          "quote": "Notion bug bounty",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "09d8502123986cdbefea5ecf745453827062bcefe1bf882da9a5eb0a78f651a6",
+            "final_url": "https://www.notion.com/security"
+          }
+        },
+        {
+          "url": "https://trust.notion.com/controls",
+          "quote": "public bug bounty program through HackerOne",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3ffc0c37cd4144cea79275991ea736401a1e758bdd2d19d134b2ed127611452d",
+            "final_url": "https://trust.notion.com/controls"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://notion.notion.site/Service-Level-Terms-6f805fa1d4ca4463b805e2832ae8ff0d",
+          "quote": "The Services shall be available 99.9%, measured monthly, excluding holidays and weekends and scheduled maintenance",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"the services shall be available 99.9%, measured monthly, excluding holidays and \""
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan",
+          "quote": "not offer a standard SLA.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f54d52eb27ba5689a24ef0ee38cb0c4a8b03d91d48a69a2fba7105d26fa1b05",
+            "final_url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan"
+          }
+        }
+      ],
+      "note": "Notion’s Service Level Terms promise 99.9% availability, but its plan FAQ says only custom SLAs are offered."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.notion.com/reference/webhooks",
+          "quote": "Whenever a page or database changes, Notion sends a secure HTTP POST request to your webhook endpoint.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1fef4cc8dce09fd50855f0e1903c4d264d203715a735cad42cea754637483225",
+            "final_url": "https://developers.notion.com/reference/webhooks"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+          "quote": "Add Notion MCP using a server URL or client configuration.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5987c8c919cdfd6061fb53b6533141864294f13719a5714540cd2d52e023603",
+            "final_url": "https://developers.notion.com/guides/mcp/get-started-with-mcp"
+          }
+        },
+        {
+          "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+          "quote": "The remote server URL is https://mcp.notion.com/mcp",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5987c8c919cdfd6061fb53b6533141864294f13719a5714540cd2d52e023603",
+            "final_url": "https://developers.notion.com/guides/mcp/get-started-with-mcp"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.notion.com/reference/capabilities",
+          "quote": "For PATs, choose capabilities when you create the token.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a57dde118b24b019024fe7016611afdc364df68fd41fab426a9c8f2d11764b1e",
+            "final_url": "https://developers.notion.com/reference/capabilities"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/audit-log",
+          "quote": "Actions taken with an admin token appear under the admin bot’s name.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b6074a423d7123c2fe71045d670d71a7f5253f99a7aa0696e56e3061d1158b42",
+            "final_url": "https://www.notion.com/help/audit-log"
+          }
+        }
+      ],
+      "note": "The Enterprise audit log also lets admins filter actions by integration."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan",
+          "quote": "If you add additional members to the Free Plan, you can collaborate",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f54d52eb27ba5689a24ef0ee38cb0c4a8b03d91d48a69a2fba7105d26fa1b05",
+            "final_url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan"
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/understanding-block-usage",
+          "quote": "You can continue to view, edit, move, export, and delete existing content even if your workspace has reached its block limit.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cb70d6b34310ce07217985ae1810b17592f71e0dc3d67628ccbc4a8777e1c25",
+            "final_url": "https://www.notion.com/help/understanding-block-usage"
+          }
+        }
+      ],
+      "note": "Free teams can keep editing existing content after reaching the block limit, but cannot add new blocks."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/nonprofits",
+          "quote": "We support civil society organizations worldwide in solving global challenges with 50% off our Business Plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7747bf6efacb1ffc627aea550744d275a47e3489376487067071e571b344a39a",
+            "final_url": "https://www.notion.com/nonprofits"
+          }
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan",
+          "quote": "both monthly and yearly billing options",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f54d52eb27ba5689a24ef0ee38cb0c4a8b03d91d48a69a2fba7105d26fa1b05",
+            "final_url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.notion.com/about",
+          "quote": "Notion is based in beautiful downtown San Francisco, with offices around the world.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7a718ec219af42ea35b0081bdc06484051505c3fc7ff51c4058002fbe3418999",
+            "final_url": "https://www.notion.com/about"
+          }
+        },
+        {
+          "url": "https://www.notion.com/trust/privacy-policy",
+          "quote": "Notion Labs, Inc. 685 Market St. San Francisco, CA 94105 United States",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "14f1d0dce3d3087bbc6605b2052d23d0e6e5e7e19237e8de3dbcdb8e92ad9876",
+            "final_url": "https://www.notion.com/trust/privacy-policy"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://getleadwave.io/dossier/notion",
+          "quote": "Notion is private and independent: no acquirer, and no shares listed on any exchange as of October 2026.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6e6ab1d25b6731fbec283cce1f2ee6c34d376b515eac6650ac37ca5b3fd88845",
+            "final_url": "https://getleadwave.io/dossier/notion"
+          }
+        }
+      ],
+      "note": "Notion Labs is an independent, privately held company."
+    },
+    "info.data_regions": {
+      "value": [
+        "US",
+        "EU",
+        "JP",
+        "KR"
+      ],
+      "evidence": [
+        {
+          "url": "https://trust.notion.com/subprocessors",
+          "quote": "AWS · USA, European Union, Korea, Japan",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "777b5e0871909506c5144e30a93227b79b490371c83bb777b6b95a924e5c975c",
+            "final_url": "https://trust.notion.com/subprocessors"
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/data-residency",
+          "quote": "US-West-2 (Oregon) US-East-2 (Ohio) ... EU-Central-1 (Frankfurt) EU-West-1 (Ireland) ... AP-Northeast-1 (Tokyo) AP-Northeast-3 (Osaka) ... AP-Northeast-2 (Seoul) AP-Northeast-2 (Seoul)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c650ab252d6aae2b4cc6a3550bef29ebb128a256b82028d691b219b176264c16",
+            "final_url": "https://www.notion.com/help/data-residency"
+          }
+        }
+      ],
+      "note": "The default is Oregon, with regional options in Frankfurt, Tokyo and Seoul."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://affine.pro/blog/open-source-notion-alternative",
+          "quote": "Notion is a proprietary, cloud-hosted product. Its code is not public",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de167b8cc41b41fdb919e8faeca7232d69d9f365cda47d981ae80558f1f81fd0",
+            "final_url": "https://affine.pro/blog/open-source-notion-alternative"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 9.5,
+        "currency": "EUR",
+        "plan": "Plus"
+      },
+      "evidence": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "quote": "Plus €9.50 per seat / month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3486f14a46d6d8e4ab549dc63ac27f4d4be571c7736e67754e0ce336caab43e5",
+            "final_url": "https://www.notion.com/pricing"
+          }
+        }
+      ],
+      "note": "Yearly billing is selected in the EUR price table."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 19.5,
+        "currency": "EUR",
+        "plan": "Business"
+      },
+      "evidence": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "quote": "Business Recommended €19.50 per seat / month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3486f14a46d6d8e4ab549dc63ac27f4d4be571c7736e67754e0ce336caab43e5",
+            "final_url": "https://www.notion.com/pricing"
+          }
+        },
+        {
+          "url": "https://www.notion.com/help/saml-sso-configuration",
+          "quote": "only available for users on the Business Plan or Enterprise Plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b4a5d7b51f29c33789e5024453ac4d464f2a0e304e0fac2cd270827fdd137a2",
+            "final_url": "https://www.notion.com/help/saml-sso-configuration"
+          }
+        }
+      ],
+      "note": "Yearly billing is selected in the EUR price table."
+    }
+  }
+}

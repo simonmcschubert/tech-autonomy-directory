@@ -1,0 +1,508 @@
+{
+  "offering": "plane--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:12:56Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/dpa",
+          "quote": "This Data Processing Addendum (\"DPA\") forms part of the Terms of Service (\"Terms\") between Plane Software, Inc., a Delaware corporation"
+        }
+      ],
+      "note": "The DPA is public and incorporated into the terms, so no negotiation is needed."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/sub-processors",
+          "quote": "engages the third-party sub-processors listed below to process Personal Data on behalf of our customers"
+        },
+        {
+          "url": "https://plane.so/legals/sub-processors",
+          "quote": "Amazon Web Services, Inc. Cloud Hosting United States"
+        }
+      ],
+      "note": "Public table with company, description and location (country level)."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/self-hosting-101",
+          "quote": "Data residency US (default) Anywhere you deploy"
+        },
+        {
+          "url": "https://plane.so/industries/manufacturing",
+          "quote": "Plane Cloud offers regional residency in the EU, US, and APAC."
+        },
+        {
+          "url": "https://plane.so/security",
+          "quote": "enterprise-grade Cloud with region-locked private deployments for your enterprise"
+        }
+      ],
+      "note": "US is the default; EU residency is only advertised for the managed/private enterprise cloud, no self-service region choice for Pro or Business is documented, and the sub-processor list names AWS hosting in the United States only."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/terms-and-conditions",
+          "quote": "are entered into by and between Plane Software, Inc., a Delaware corporation (\"Plane,\" \"we,\" \"our,\" or \"us\")"
+        }
+      ],
+      "note": "No separate EU entity is named for EU customers."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/ai-terms",
+          "quote": "Plane does not use Customer Data (including AI Input and AI Output) to train, fine-tune, or improve general-purpose AI models"
+        },
+        {
+          "url": "https://plane.so/legals/terms-and-conditions",
+          "quote": "Plane does not use Customer Data to train general-purpose machine learning models."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/core-concepts/export",
+          "quote": "Plane allows you to export all your work items, from a single project or multiple projects"
+        },
+        {
+          "url": "https://docs.plane.so/pages/publish-and-export",
+          "quote": "An export can include up to 100 pages."
+        }
+      ],
+      "note": "Admins can export all work items as CSV, Excel or JSON, but pages are exported one page tree at a time and no full workspace export (wiki, attachments, settings) is documented."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/core-concepts/export",
+          "quote": "Choose to export work items from all projects or a specific project using the dropdown."
+        },
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "| Advanced Exports | No | Yes | Yes | Yes |"
+        }
+      ],
+      "note": "The workspace work item export carries no plan restriction in the docs, and custom exports start at Pro, the cheapest paid plan."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/dpa",
+          "quote": "After this period, Plane will delete all Personal Data from its systems within sixty (60) days except to the extent retention is required by applicable law."
+        },
+        {
+          "url": "https://plane.so/legals/dpa",
+          "quote": "available for export for thirty (30) days"
+        }
+      ],
+      "note": "Applies on termination of the subscription term; a workspace that only cancels a paid plan moves to the Free plan and keeps its data until it is deleted."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "The Community Edition is completely open-source, with no restrictions beyond those outlined in the AGPL v3.0 license."
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "The Community Edition is at par with the Free tier of the Cloud edition in its feature availability."
+        }
+      ],
+      "note": "Open core: the Community Edition is AGPL-3.0, while paid cloud features exist only in the closed Commercial Edition."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "Full feature parity with our Cloud"
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "This edition also comes with a Free tier, but also lets you upgrade seamlessly to all our paid plans."
+        }
+      ],
+      "note": "Community (AGPL) and Commercial self-hosted editions are available to all customers."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "| SAML | No | No | Yes | Yes |"
+        },
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "| OIDC | No | No | Yes | Yes |"
+        }
+      ],
+      "note": "On Plane Cloud SAML and OIDC start with the Business plan, not with Pro, the cheapest paid plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Current docs and pricing do not mention 2FA for Plane accounts; only email codes and enforced SSO (Business) are documented, and a GitHub feature request for MFA is still open."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/workspaces-and-users/audit-logs",
+          "quote": "Workspace Audit Logs Enterprise Grid"
+        },
+        {
+          "url": "https://docs.plane.so/workspaces-and-users/audit-logs",
+          "quote": "covering sign-ins, membership changes, role changes, settings changes, integration activity, and security-sensitive events"
+        }
+      ],
+      "note": "Only on Enterprise Grid, the highest plan."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/service-level-agreement",
+          "quote": "Incident history and post-incident reports are published on the status page."
+        },
+        {
+          "url": "https://status.plane.so/",
+          "quote": "We’re not aware of any issues affecting our systems."
+        }
+      ],
+      "note": "status.plane.so shows current status, a calendar of past months and a feed with past incidents."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/workspaces/trash",
+          "quote": "It stays there for 60 days by default. Until then you can restore it to where it was, or delete it permanently."
+        },
+        {
+          "url": "https://docs.plane.so/workspaces/trash",
+          "quote": "Projects, cycles, modules, and views don't use Trash yet. Deleting one of those is still permanent."
+        }
+      ],
+      "note": "Work items and pages can be restored for 60 days, but deleted projects, cycles, modules and views cannot."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/dpa",
+          "quote": "Plane will notify Customer without undue delay (and in any event within seventy-two (72) hours) after becoming aware of a Personal Data Breach."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/introduction",
+          "quote": "API v2 is the current version of the Plane REST API."
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "which grants write access to all resources"
+        }
+      ],
+      "note": "REST API with read and write access on Plane Cloud; no plan restriction on the API itself is documented, only on plan-gated features."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "**Pricing:** Custom pricing (quote on request)"
+        },
+        {
+          "url": "https://plane.so/pricing",
+          "quote": "Enterprise Grid Quote on request"
+        }
+      ],
+      "note": "Free, Pro and Business prices are public; Enterprise Grid needs a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/privacy-policy",
+          "quote": "Plane Software, Inc. is based in the United States."
+        },
+        {
+          "url": "https://plane.so/legals/terms-and-conditions",
+          "quote": "651 N Broad St, Suite 201, Middletown, New Castle County, Delaware 19709"
+        }
+      ],
+      "note": "US company with a large team in Hyderabad, India."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "which grants read access to all resources"
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/work-items/overview",
+          "quote": "List work items"
+        }
+      ],
+      "note": "API v2 documents list and get endpoints for projects, work items, comments, attachments, cycles, modules, pages and more."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/roles-and-permissions/custom-roles",
+          "quote": "Custom roles let you define exactly what users in your workspace can do."
+        },
+        {
+          "url": "https://docs.plane.so/roles-and-permissions/custom-roles",
+          "quote": "Custom roles Enterprise Grid"
+        }
+      ],
+      "note": "Configurable roles and permission groups need Enterprise Grid; Free, Pro and Business have only fixed system roles at workspace and project level."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/blog/plane-wins-all-top-compliance-certifications",
+          "quote": "On Jan 16th, 2025, Plane became compliant with SOC 2 Type II"
+        },
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "Plane is independently audited and certified across cloud and self-hosted deployments for four popular compliance standards: GDPR, HIPAA, ISO 27001, and SOC 2."
+        },
+        {
+          "url": "https://plane.so/enterprise-grid",
+          "quote": "Compliance artifacts are available during procurement and security reviews."
+        }
+      ],
+      "note": "The certificates themselves are only available on request."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/makeplane/plane/blob/preview/SECURITY.md",
+          "quote": "If you have identified a security vulnerability, report it privately through"
+        }
+      ],
+      "note": "SECURITY.md in the public repository, with security@plane.so as contact."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/service-level-agreement",
+          "quote": "Business Plan: 99.95% monthly uptime"
+        },
+        {
+          "url": "https://plane.so/legals/service-level-agreement",
+          "quote": "Pro Plan: 99.95% monthly uptime (targeted; not financially backed)"
+        }
+      ],
+      "note": "Service credits apply only to Business and Enterprise."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/dev-tools/intro-webhooks",
+          "quote": "A single webhook can subscribe to events from every project in the workspace."
+        },
+        {
+          "url": "https://developers.plane.so/dev-tools/intro-webhooks",
+          "quote": "The form groups events by type - Projects, Cycles, Modules, Work items, and so on."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/ai/mcp-server",
+          "quote": "The Plane MCP server exposes your workspace to any client that speaks the Model Context Protocol"
+        },
+        {
+          "url": "https://docs.plane.so/ai/mcp-server",
+          "quote": "Paste this URL into your AI tool and sign in with your Plane account."
+        }
+      ],
+      "note": "Hosted by the vendor at mcp.plane.so with no beta label in the docs."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "an OAuth token is limited to the scopes the user granted"
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "narrow scopes limit the damage if a token leaks"
+        }
+      ],
+      "note": "OAuth apps have fine-grained scopes; personal access tokens (API keys) always carry the full rights of their owner."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/audit-logs/overview",
+          "quote": "marks calls made with a token like yours"
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/audit-logs/overview",
+          "quote": "What kind of principal acted. One of"
+        }
+      ],
+      "note": "Entries flag API as source and api_token as actor type, but the documented fields name the acting user, not the specific token or app; the log is Enterprise Grid only and covers workspace-level events, not work item edits."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/workspaces-and-users/billing-and-plans",
+          "quote": "The Free plan supports up to 12 seats."
+        },
+        {
+          "url": "https://plane.so/llms.txt",
+          "quote": "For individuals and small teams, up to 12 users"
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/nonprofits",
+          "quote": "Qualifying nonprofit organizations receive up to 75% off Plane's standard pricing"
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "$8/user/mo (monthly) · $6/user/mo (annually)"
+        },
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "$15/user/mo (monthly) · $13/user/mo (annually)"
+        }
+      ],
+      "note": "Applies to Pro and Business; Enterprise Grid terms are by quote."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/privacy-policy",
+          "quote": "Plane Software, Inc. is based in the United States."
+        }
+      ],
+      "note": "Press reports from 2024 describe the company as headquartered in Delaware and India."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://plane.so/blog/plane-raises-4m-seed",
+          "quote": "The seed round has been funded solely by OSS Capital"
+        },
+        {
+          "url": "https://plane.so/legals/terms-and-conditions",
+          "quote": "by and between Plane Software, Inc., a Delaware corporation"
+        }
+      ],
+      "note": "Venture-funded, founder-led company; no controlling parent or acquisition was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "US",
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/self-hosting-101",
+          "quote": "Data residency US (default) Anywhere you deploy"
+        },
+        {
+          "url": "https://plane.so/industries/manufacturing",
+          "quote": "Plane Cloud offers regional residency in the EU, US, and APAC."
+        }
+      ],
+      "note": "US is the default; EU and an unspecified APAC region are advertised for the managed enterprise cloud, and the finance page also names the UK."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/makeplane/plane/preview/COPYRIGHT.txt",
+          "quote": "Plane Software, Inc. and contributors SPDX-License-Identifier: AGPL-3.0-only"
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/editions-and-versions",
+          "quote": "Is governed by the AGPL v3.0 license, ensuring free and open usage"
+        }
+      ],
+      "note": "Applies to the open-source core (Community Edition); paid features run on proprietary code."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6,
+        "currency": "USD",
+        "plan": "Pro"
+      },
+      "evidence": [
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "$8/user/mo (monthly) · $6/user/mo (annually)"
+        },
+        {
+          "url": "https://plane.so/llms.txt",
+          "quote": "$6/user/mo annually · $8/user/mo monthly"
+        }
+      ],
+      "note": "Only USD prices are shown."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 13,
+        "currency": "USD",
+        "plan": "Business"
+      },
+      "evidence": [
+        {
+          "url": "https://plane.so/pricing.md",
+          "quote": "$15/user/mo (monthly) · $13/user/mo (annually)"
+        },
+        {
+          "url": "https://docs.plane.so/authentication/sso",
+          "quote": "Single sign-on (SSO) Business"
+        }
+      ],
+      "note": "Only USD prices are shown."
+    }
+  }
+}

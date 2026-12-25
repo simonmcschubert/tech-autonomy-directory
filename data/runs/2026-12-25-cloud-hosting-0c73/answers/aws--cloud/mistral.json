@@ -1,0 +1,471 @@
+{
+  "offering": "aws--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:53:34Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/service-terms/",
+          "quote": "1.14.1 These Service Terms incorporate the AWS Data Processing Addendum (“DPA”), when you use AWS Services to process Customer Data (as defined in the DPA)."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/aws-data-processing-addendum-dpa.html",
+          "quote": "The AWS DPA is incorporated into the AWS Service Terms and applies automatically to all customers globally whenever customers use AWS services to process customer data"
+        },
+        {
+          "url": "https://aws.amazon.com/artifact/",
+          "quote": "On-demand accept, terminate, and download compliance agreements with AWS."
+        }
+      ],
+      "note": "The GDPR DPA is incorporated into the Service Terms automatically and can also be accepted self-service in AWS Artifact, so no negotiation is required."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compliance/sub-processors/",
+          "quote": "This page provides information about the sub-processors that AWS has engaged in accordance with the AWS Data Processing Addendum (AWS DPA) to provide processing activities on Customer Data"
+        },
+        {
+          "url": "https://aws.amazon.com/compliance/sub-processors/",
+          "quote": "there are four types of sub-processors: AWS entities that provide the infrastructure on which the AWS services run; ... third parties that AWS has contracted with to provide processing activities for specific AWS services"
+        },
+        {
+          "url": "https://aws.amazon.com/compliance/sub-processors/",
+          "quote": "AWS entity Processing location and associated AWS Region (if applicable)"
+        }
+      ],
+      "note": "The public sub-processor page lists each sub-processor entity with its processing location/associated AWS Region and its purpose category."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compliance/eu-data-protection/",
+          "quote": "You can choose to store your customer data in any one or more of our European Regions, including EU Regions in France, Germany, Ireland, Italy, Spain, and Sweden. You can also choose to store your customer data in our Regions in Switzerland and in the United Kingdom."
+        }
+      ],
+      "note": "Customers select the AWS Region where content is stored; EU/EEA and CH regions are selectable on every account."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/legal/aws-emea/",
+          "quote": "On 1 July 2018, AWS began selling our services from our Luxembourg-based AWS entity, Amazon Web Services EMEA SARL, (“AWS Europe”)."
+        },
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "Any country within Europe, the Middle East, or Africa (excluding South Africa) ... Amazon Web Services EMEA SARL ... 38 Avenue John F. Kennedy, L-1855, Luxembourg"
+        }
+      ],
+      "note": "EU customers contract with Amazon Web Services EMEA SARL, a Luxembourg company (AWS Europe), per the AWS Customer Agreement contracting-party table."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/bedrock/faqs/",
+          "quote": "No, AWS and the third-party model providers will not use any inputs to or outputs from Amazon Bedrock to train Amazon Nova, Amazon Titan, or any third-party models."
+        },
+        {
+          "url": "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+          "quote": "Amazon Bedrock never shares your data with model providers or uses it to train foundation models."
+        }
+      ],
+      "note": "Official AWS policy for its generative AI services: customer inputs/outputs are not used to train AI models; the Generative AI Development Disclosure lists only licensed, proprietary, synthetic, open-source and publicly available data as training data."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html",
+          "quote": "However, we recommend you back up any resources or data that you want to keep. For instructions about how to back up a particular resource, see the appropriate AWS documentation for that service."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html",
+          "quote": "Use AWS Cloud Control API to create, read, update, delete, and list (CRUD-L) your cloud resources that belong to AWS and third-party services."
+        }
+      ],
+      "note": "There is no single bulk export-all tool, but self-service export/backup of all data is documented per service and all data is readable through documented APIs."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html",
+          "quote": "Cloud Control API provides API operations for generating create, read, update, delete, and list (CRUD-L) resource requests in addition to tracking and managing those requests."
+        }
+      ],
+      "note": "AWS has no plan tiers gating export or APIs; the same documented features are available on free and paid accounts alike."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html",
+          "quote": "The post-closure period is 90 days. ... After the post-closure period, AWS permanently closes your AWS account, and you can no longer reopen it. AWS will also delete content and resources in your account (except for CloudTrail trails)."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html",
+          "quote": "Your account will permanently close in 90 days, after which you will not be able to reopen your account and AWS will delete the content remaining in your account."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "software included in the Services or AWS Content (except to the extent applicable law doesn’t allow this restriction), (b) access or use the Services or AWS Content in a way intended to avoid incurring fees or exceeding usage limits or quotas, or (c) resell the Services or AWS Content"
+        }
+      ],
+      "note": "AWS services are proprietary; the source code of the cloud services is not published under any open-source licence."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/what-is-cloud-computing/",
+          "quote": "Cloud computing is the on-demand delivery of IT resources over the Internet with pay-as-you-go pricing."
+        },
+        {
+          "url": "https://aws.amazon.com/outposts/",
+          "quote": "AWS Outposts is a family of fully managed services delivering AWS infrastructure and services to virtually any on-premises or edge location"
+        }
+      ],
+      "note": "The product is only available as the vendor's cloud service; even on-premises Outposts hardware is fully managed by AWS, not run by the customer or a partner of its choice."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html",
+          "quote": "AWS supports identity federation with SAML 2.0 (Security Assertion Markup Language 2.0), an open standard that many identity providers (IdPs) use."
+        },
+        {
+          "url": "https://aws.amazon.com/iam/identity-center/faqs/",
+          "quote": "How much does IAM Identity Center cost? IAM Identity Center is offered at no extra charge."
+        }
+      ],
+      "note": "SAML 2.0 and OIDC federation are part of IAM at no extra charge; IAM Identity Center provides workforce SSO free of charge on the cheapest (free) account plan too."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html",
+          "quote": "A policy must include the aws:MultiFactorAuthPresent condition key to enforce the use of MFA."
+        }
+      ],
+      "note": "Admins can attach IAM policies (or SCPs) that deny all requests not authenticated with MFA, enforcing 2FA for all users of the account."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/cloudtrail/pricing/",
+          "quote": "AWS CloudTrail enables auditing, security monitoring, and operational troubleshooting by tracking your user activity and API calls."
+        },
+        {
+          "url": "https://aws.amazon.com/cloudtrail/pricing/",
+          "quote": "You can deliver one copy of your ongoing management events to your Amazon Simple Storage Service (S3) bucket for free by creating trails."
+        },
+        {
+          "url": "https://aws.amazon.com/cloudtrail/",
+          "quote": "AWS CloudTrail is a service that enables governance, compliance, operational auditing, and auditing of your AWS account."
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
+          "quote": "You can use the AWS Health Dashboard – Service health to view the health of all AWS services. This page shows reported service events for services across AWS Regions. You don't need to sign in or have an AWS account to access the AWS Health Dashboard – Service health page."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
+          "quote": "Choose Service history to view the Service history table. This table shows all AWS service interruptions for the last 12 months."
+        }
+      ],
+      "note": "The public status page with current status and incident history is https://health.aws.amazon.com/health/status."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+          "quote": "You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+          "quote": "Versioning-enabled buckets can help you recover objects from accidental deletion or overwrite. ... You can always restore the previous version."
+        }
+      ],
+      "note": "Self-service restore of deleted/overwritten objects via S3 Versioning (kept indefinitely until deleted), plus AWS Backup and per-service point-in-time recovery."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compliance/gdpr-center/",
+          "quote": "AWS has a security incident monitoring and data breach notification process in place and will notify customers of breaches of AWS's security without undue delay and in accordance with the AWS DPA."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html",
+          "quote": "Use AWS Cloud Control API to create, read, update, delete, and list (CRUD-L) your cloud resources that belong to AWS and third-party services. With the Cloud Control API standardized set of application programming interfaces (APIs), you can perform CRUD-L operations on any supported resource"
+        }
+      ],
+      "note": "Every AWS service also exposes its own documented REST API (API references in AWS Documentation) with read and write access."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/pricing/",
+          "quote": "AWS offers you a pay-as-you-go approach for pricing for the vast majority of our cloud services. With AWS you pay only for the individual services you need, for as long as you use them, and without requiring long-term contracts or complex licensing."
+        },
+        {
+          "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+          "quote": "On-Demand Instances let you pay for compute capacity by the hour or second (minimum of 60 seconds) with no long-term commitments"
+        }
+      ],
+      "note": "List prices for every service are published on per-service pricing pages and via the public AWS Price List API; only negotiated Private Pricing discounts are non-public."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "Amazon Web Services, Inc. 206-266-7010 410 Terry Avenue North, Seattle, WA 98109-5210 U.S.A."
+        },
+        {
+          "url": "https://aws.amazon.com/legal/aws-emea/",
+          "quote": "Both AWS and AWS Europe are wholly owned subsidiaries of Amazon.com, Inc."
+        }
+      ],
+      "note": "The vendor (Amazon Web Services, Inc., Seattle, US) and its ultimate parent (Amazon.com, Inc., Seattle, US) are both headquartered in the United States."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html",
+          "quote": "Cloud Control API provides API operations for generating create, read, update, delete, and list (CRUD-L) resource requests in addition to tracking and managing those requests."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html",
+          "quote": "Use AWS Cloud Control API to create, read, update, delete, and list (CRUD-L) your cloud resources that belong to AWS and third-party services."
+        }
+      ],
+      "note": "All customer data/resources can be read through the documented Cloud Control API and each service's API reference."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+          "quote": "A policy is an object in AWS that, when associated with an identity or resource, defines their permissions. AWS evaluates these policies when an IAM principal (user or role) makes a request. Permissions in the policies determine whether the request is allowed or denied."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compliance/iso-certified/",
+          "quote": "AWS has certification for compliance with ISO/IEC 27001:2022, 27017:2015, 27018:2019, 27701:2019, 22301:2019, 20000-1:2018, 9001:2015, and CSA STAR CCM v4.0."
+        },
+        {
+          "url": "https://aws.amazon.com/compliance/programs/",
+          "quote": "Compliance certifications and attestations are assessed by a third-party, independent auditor and result in a certification, audit report, or attestation of compliance."
+        }
+      ],
+      "note": "AWS also holds SOC 1, SOC 2 and SOC 3 attestations (listed on the compliance programs page) covering the in-scope services."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/.well-known/security.txt",
+          "quote": "AWS Vulnerability Disclosure Program: https://hackerone.com/aws_vdp"
+        },
+        {
+          "url": "https://aws.amazon.com/security/vulnerability-reporting/",
+          "quote": "To report a vulnerability or security concern with AWS cloud services or open-source projects, visit our Vulnerability Disclosure Program on HackerOne."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/ec2/sla/",
+          "quote": "AWS will use commercially reasonable efforts to make Amazon EC2 available for each AWS region with a Monthly Uptime Percentage of at least 99.99%, in each case during any monthly billing cycle (the “Region-Level SLA”)."
+        },
+        {
+          "url": "https://aws.amazon.com/legal/service-level-agreements/",
+          "quote": "AWS commits to offer Service Level Agreements (SLAs) for all paid, generally available services."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html",
+          "quote": "EventBridge API destinations are HTTPS endpoints. You can invoke one as the target of an event bus rule or pipe, just as you invoke an AWS service or resource. With API destinations, you route events between"
+        }
+      ],
+      "note": "Amazon EventBridge routes events to configurable HTTPS endpoints (webhooks) and many services emit events to EventBridge, so changes can notify external systems."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/",
+          "quote": "I'm happy to announce the general availability of the AWS MCP Server, a managed remote Model Context Protocol (MCP) server that gives AI agents and coding assistants secure, authenticated access to all AWS services through a small, fixed set of tools."
+        }
+      ],
+      "note": "The official AWS MCP Server reached general availability on 6 May 2026; the awslabs/mcp GitHub repo hosts additional open-source AWS MCP servers."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "quote": "When you set permissions with IAM policies, grant only the permissions required to perform a task. You do this by defining the actions that can be taken on specific resources under specific conditions, also known as least-privilege"
+        }
+      ],
+      "note": "API access via IAM users/roles, access keys or the MCP server is controlled by attachable IAM policies, allowing least-privilege scoping."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html",
+          "quote": "The userIdentity element contains details about the type of IAM identity that made the request, and which credentials were used."
+        },
+        {
+          "url": "https://aws.amazon.com/cloudtrail/pricing/",
+          "quote": "AWS CloudTrail enables auditing, security monitoring, and operational troubleshooting by tracking your user activity and API calls."
+        }
+      ],
+      "note": "CloudTrail records every API call including the calling identity and access key ID, so API actions are attributed to the token/role that made them."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/free/",
+          "quote": "Always free 30+ AWS services are always free within monthly usage limits on both the Free and Paid plans."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html",
+          "quote": "Always free You receive an ongoing monthly allowance for some AWS services."
+        }
+      ],
+      "note": "The Free Tier is granted per AWS account, not per user, so a team of 3+ sharing one account can use it; Always Free offers have no time limit."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/government-education/nonprofits/nonprofit-credit-program/",
+          "quote": "The AWS Nonprofit Credit Program provides access to up to $5,000 USD in AWS Promotional Credit, helping to offset costs for nonprofits associated with implementing cloud-based solutions."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-making-a-payment.html",
+          "quote": "AWS charges your default payment method automatically at the beginning of each month."
+        }
+      ],
+      "note": "Pay-as-you-go accounts are billed monthly; only optional long-term commitments (Savings Plans, Reserved Instances) are annual."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "Amazon Web Services, Inc. 206-266-7010 410 Terry Avenue North, Seattle, WA 98109-5210 U.S.A."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Amazon (US)",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/legal/aws-emea/",
+          "quote": "Both AWS and AWS Europe are wholly owned subsidiaries of Amazon.com, Inc."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+          "quote": "410 Terry Avenue North, Seattle, Washington 98109-5210 (Address and telephone number, including area code, of registrant's principal executive offices)"
+        }
+      ],
+      "note": "Amazon.com, Inc. (AWS's sole owner) has its principal executive offices in Seattle, Washington, USA, per its Form 10-K filed with the SEC."
+    },
+    "info.data_regions": {
+      "value": ["EU", "UK", "CH", "US", "CA", "AU", "JP", "IN", "SG", "BR", "HK", "TW", "KR", "ID", "MY", "TH", "ZA", "IL", "AE", "BH", "MX", "CL", "CN"],
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+          "quote": "AWS Cloud spans 127 Availability Zones within 40 Geographic Regions, with announced plans for 4 more Availability Zones and 1 more AWS Region in the Kingdom of Saudi Arabia."
+        },
+        {
+          "url": "https://aws.amazon.com/compliance/eu-data-protection/",
+          "quote": "You can choose to store your customer data in any one or more of our European Regions, including EU Regions in France, Germany, Ireland, Italy, Spain, and Sweden. You can also choose to store your customer data in our Regions in Switzerland and in the United Kingdom."
+        }
+      ],
+      "note": "Region codes mapped to countries: EU (eu-central-1 Frankfurt, eu-west-1 Ireland, eu-west-3 Paris, eu-north-1 Stockholm, eu-south-1 Milan, eu-south-2 Spain, eu-sovereign-4 European Sovereign Cloud), UK (eu-west-2 London), CH (eu-central-2 Zurich), US (us-east-1/2, us-west-1/2 incl. GovCloud), CA (ca-central-1, ca-west-1), AU (ap-southeast-2, ap-southeast-4), JP (ap-northeast-1, ap-northeast-3), IN (ap-south-1/2), SG (ap-southeast-1), BR (sa-east-1), plus HK, TW, KR, ID, MY, TH, ZA, IL, AE, BH, MX, CL and CN (cn-north-4, cn-northwest-4); Saudi Arabia (me-south-2) is announced but not yet available."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "software included in the Services or AWS Content (except to the extent applicable law doesn’t allow this restriction), (b) access or use the Services or AWS Content in a way intended to avoid incurring fees or exceeding usage limits or quotas, or (c) resell the Services or AWS Content"
+        }
+      ],
+      "note": "AWS cloud services are licensed only as a service under the AWS Customer Agreement; no source code is published under an OSI-approved licence."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/pricing/",
+          "quote": "AWS offers you a pay-as-you-go approach for pricing for the vast majority of our cloud services. With AWS you pay only for the individual services you need, for as long as you use them, and without requiring long-term contracts or complex licensing."
+        }
+      ],
+      "note": "AWS is usage-based (pay-as-you-go) and offers no per-user seat plans for the cloud, so no per-user-per-month plan price exists."
+    },
+    "info.sso_plan_price": {
+      "value": {"amount": 0, "currency": "USD", "plan": "AWS IAM Identity Center (offered at no extra charge)"},
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/iam/identity-center/faqs/",
+          "quote": "How much does IAM Identity Center cost? IAM Identity Center is offered at no extra charge."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html",
+          "quote": "AWS supports identity federation with SAML 2.0 (Security Assertion Markup Language 2.0), an open standard that many identity providers (IdPs) use."
+        }
+      ],
+      "note": "SAML/OIDC SSO is included at no extra charge with any account, including the free account plan, so the published price is zero rather than a paid plan."
+    }
+  }
+}

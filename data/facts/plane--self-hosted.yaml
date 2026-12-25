@@ -1,0 +1,1033 @@
+offering: plane--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-project-management-ttp3
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/self-hosting/telemetry
+        quote: If for any reason you don't want to send us that data, you can turn telemetry collection off in three clicks.
+        found_via: plain
+        page_sha256: 29a428e0a9a7b5f6f0684fa95074bec6bd5b36ba2bded348d6f13240ce33bf5c
+        vendor: claude
+      - url: https://plane.so/self-hosted
+        quote: Usage metrics toggle off from God Mode
+        found_via: plain
+        page_sha256: 5b9886879eb70e85ba5d1b05debd719b9ec50256ed4c5de49e2f6f099aa5193b
+        vendor: claude
+      - url: https://raw.githubusercontent.com/makeplane/plane/v1.5.3/apps/api/plane/license/models/instance.py
+        quote: |-
+          # telemetry and support
+              is_telemetry_enabled = models.BooleanField(default=True)
+        found_via: plain
+        page_sha256: dd1bd265a3ec2ec39429fb6e9cbb780d5353dccef14e98386bcd783151bd37d7
+        vendor: openai
+      - url: https://plane.so/blog/self-hosted-plane-network-and-firewall-requirements
+        quote: Telemetry is enabled by default, so disable it during instance setup or through God mode
+        found_via: plain
+        page_sha256: f05ee549357f785686edf5809daa54fb162380ae8fb53fcc1fc7e1dc077356a4
+        vendor: mistral
+      - url: https://developers.plane.so/self-hosting/telemetry
+        quote: switch off Let Plane collect anonymous usage data under Chat + telemetry
+        found_via: plain
+        page_sha256: 29a428e0a9a7b5f6f0684fa95074bec6bd5b36ba2bded348d6f13240ce33bf5c
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/self-hosting/upgrade-from-community
+        quote: PostgreSQL database (all Plane data)
+        found_via: plain
+        page_sha256: 0773c1a9827dcc5d67f6161b3d8848c8efbe00d20dfb53c2f40de1df378f1c93
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/upgrade-from-community
+        quote: MinIO uploads (attachments, images, files)
+        found_via: plain
+        page_sha256: 0773c1a9827dcc5d67f6161b3d8848c8efbe00d20dfb53c2f40de1df378f1c93
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/upgrade-from-community
+        quote: This folder will contain 3 tar.gz files.
+        found_via: plain
+        page_sha256: 0773c1a9827dcc5d67f6161b3d8848c8efbe00d20dfb53c2f40de1df378f1c93
+        vendor: openai
+      - url: https://docs.plane.so/core-concepts/export
+        quote: You can export work items into CSV, Excel, or JSON formats.
+        found_via: plain
+        page_sha256: 1dd4c65ae422cc3586ae6e7b8977308093bdf9c7c9ae5111f75c847134caa7b3
+        vendor: openai
+      - url: https://docs.plane.so/core-concepts/export
+        quote: >-
+          Plane allows you to export all your work items, from a single project or multiple projects, so you can access
+          your data outside of Plane. You can export work items into CSV, Excel, or JSON formats.
+        found_via: plain
+        page_sha256: 1dd4c65ae422cc3586ae6e7b8977308093bdf9c7c9ae5111f75c847134caa7b3
+        vendor: mistral
+      - url: https://developers.plane.so/self-hosting/manage/migration/migrate-data-to-external-services
+        quote: >-
+          Run pg_dump inside the running database container. This creates a compressed binary dump file in your current
+          directory.
+        found_via: plain
+        page_sha256: e74c769e3621a9adc7a1beebd044159dc974b8d3acf409a48ba854d171fbea98
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/self-hosting/editions-and-versions
+        quote: Is governed by the AGPL v3.0 license, ensuring free and open usage
+        found_via: plain
+        page_sha256: b0f0951264676d84cdf1bd1eb734635d81ac9c60a511d1561411f66ac7f2b885
+        vendor: claude
+      - url: https://developers.plane.so/self-hosting/self-hosting-101
+        quote: with no Pro, Business, or Enterprise features
+        found_via: plain
+        page_sha256: 9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276
+        vendor: claude
+      - url: https://developers.plane.so/self-hosting/self-hosting-101
+        quote: Community Edition is open source under AGPL v3.0
+        found_via: plain
+        page_sha256: 9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/self-hosting-101
+        quote: Commercial Edition is closed-source.
+        found_via: plain
+        page_sha256: 9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276
+        vendor: openai
+      - url: https://plane.so/open-source
+        quote: >-
+          Commercial adds governance and scale: workflows, approvals, SSO, audit trails, work item types, integrations,
+          and air-gapped deployment.
+        found_via: plain
+        page_sha256: e1bb4e310b71ea1ba47aadf11985ff3a2dac5adcb9ee3ea81f575c0ba30ce91c
+        vendor: openai
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/self-hosting/govern/oidc-sso
+        quote: OIDC SSO Pro Business
+        found_via: plain
+        page_sha256: cceccda15634494f4f1d36918b22a7246745025114221bd3c97addd24bc4a44b
+        vendor: claude
+      - url: https://developers.plane.so/self-hosting/govern/saml-sso
+        quote: SAML SSO Pro Business
+        found_via: plain
+        page_sha256: a2cdf48c1b2b99b5f50c92d840684373b2921570df495e1fe201f6031dfc3fc2
+        vendor: claude
+      - url: https://plane.so/pro
+        quote: Self-hosted Pro also includes SAML and OIDC SSO.
+        found_via: plain
+        page_sha256: d7336a276679ccab56260f29c36d9e604a8378a795add1c8a5c771b60d454659
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/govern/saml-sso
+        quote: Plane signs users in through any identity provider (IdP) that supports SAML 2.0.
+        found_via: plain
+        page_sha256: a2cdf48c1b2b99b5f50c92d840684373b2921570df495e1fe201f6031dfc3fc2
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+  sec.audit_log:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.plane.so/workspaces-and-users/audit-logs
+        quote: Workspace Audit Logs Enterprise Grid
+        found_via: plain
+        page_sha256: 50762735488f879c355e3f442088116d11c97b573d845ecf6bc9be09564d01a8
+        vendor: claude
+      - url: https://docs.plane.so/workspaces-and-users/audit-logs
+        quote: The workspace audit log is a dedicated record of key actions taken across your workspace.
+        found_via: plain
+        page_sha256: 50762735488f879c355e3f442088116d11c97b573d845ecf6bc9be09564d01a8
+        vendor: claude
+      - url: https://docs.plane.so/projects/project-audit-logs
+        quote: >-
+          The log covers the project's own lifecycle and settings, who's in it and what they can do, the structure its
+          work runs on, and the destructive actions that an auditor would want to see.
+        found_via: plain
+        page_sha256: 2142c7f137eeeaa5f9b8de7b630a4d74ae26589a5859b77e0aeac5afc7c88798
+        vendor: openai
+      - url: https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026
+        quote: Workspace and Project Audit Logs on Enterprise Grid
+        found_via: plain
+        page_sha256: 4a71c8064936fe97eca8faeaf00cbebe74d318b8bd91099b91aec9faeeb939c5
+        vendor: openai
+      - url: https://docs.plane.so/workspaces-and-users/audit-logs
+        quote: >-
+          The workspace audit log is a dedicated record of key actions taken across your workspace... covering sign-ins,
+          membership changes, role changes, settings changes, integration activity, and security-sensitive events.
+        found_via: plain
+        page_sha256: 50762735488f879c355e3f442088116d11c97b573d845ecf6bc9be09564d01a8
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/self-hosting/manage/backup-restore
+        quote: You can restore your data from a previous backup with
+        found_via: plain
+        page_sha256: 19e01256e72c61fdcf8d88cf048717a1a01441509e8a0733c35d620db3200c1b
+        vendor: claude
+      - url: https://docs.plane.so/workspaces/trash
+        quote: >-
+          It stays there for 60 days by default. Until then you can restore it to where it was, or delete it
+          permanently.
+        found_via: plain
+        page_sha256: 0fd5528b20277222cc7e29d95fd7928279eae8c20b39ff647b7af30e5757ad40
+        vendor: claude
+      - url: https://developers.plane.so/self-hosting/manage/backup-restore
+        quote: Follow these instructions to back up and restore your data using Plane’s command-line interface.
+        found_via: plain
+        page_sha256: 19e01256e72c61fdcf8d88cf048717a1a01441509e8a0733c35d620db3200c1b
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/manage/backup-restore
+        quote: You can restore your data from a previous backup
+        found_via: plain
+        page_sha256: 19e01256e72c61fdcf8d88cf048717a1a01441509e8a0733c35d620db3200c1b
+        vendor: openai
+      - url: https://docs.plane.so/workspaces/trash
+        quote: >-
+          When you delete a work item or a page, Plane moves it to Trash instead of removing it right away. It stays
+          there for 60 days by default. Until then you can restore it to where it was, or delete it permanently.
+        found_via: plain
+        page_sha256: 0fd5528b20277222cc7e29d95fd7928279eae8c20b39ff647b7af30e5757ad40
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/self-hosting/all-releases
+        quote: 4.2.1 December 17, 2026
+        found_via: plain
+        page_sha256: 5c25b939d259e906dc2385086f140a5ce24aa156a76bc3743b50aacd76a496a9
+        vendor: claude
+      - url: https://developers.plane.so/self-hosting/all-releases
+        quote: New features, bug fixes, and security updates ship often.
+        found_via: plain
+        page_sha256: 5c25b939d259e906dc2385086f140a5ce24aa156a76bc3743b50aacd76a496a9
+        vendor: claude
+      - url: https://github.com/makeplane/plane/releases
+        quote: Pinned github.com/klauspost/compress to 1.20.2 in the Caddy builds of the proxy, web and admin images
+        found_via: plain
+        page_sha256: b3e1611574fceed08a81a4f58c1b7b0a637fd269aa78167ce3bf9708544530a6
+        vendor: claude
+      - url: https://github.com/makeplane/plane/releases/tag/v1.5.3
+        quote: released this 21 Dec 22:42
+        found_via: plain
+        page_sha256: 7457d355febaaae2185aa9a424ec155b92a6c438c2520bcbd9b4e88aa409051e
+        vendor: openai
+      - url: https://github.com/makeplane/plane/releases/tag/v1.5.3
+        quote: >-
+          This release continues the access control and hardening work from v1.5.2. Self-hosted instances should
+          upgrade.
+        found_via: plain
+        page_sha256: 7457d355febaaae2185aa9a424ec155b92a6c438c2520bcbd9b4e88aa409051e
+        vendor: openai
+      - url: https://github.com/makeplane/plane/releases/tag/v1.5.3
+        quote: github-actions released this 21 Dec 22:42 v1.5.3
+        found_via: plain
+        page_sha256: 7457d355febaaae2185aa9a424ec155b92a6c438c2520bcbd9b4e88aa409051e
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://plane.so/self-hosted
+        quote: REST endpoints for every resource. Webhooks for every event.
+        found_via: plain
+        page_sha256: 5b9886879eb70e85ba5d1b05debd719b9ec50256ed4c5de49e2f6f099aa5193b
+        vendor: claude
+      - url: https://developers.plane.so/api-reference/v2/introduction
+        quote: API v2 is the current version of the Plane REST API.
+        found_via: plain
+        page_sha256: f5473bcf7b00f07902c3748bec4752371aa22bdd1d5cef7274724497f4dbd0ac
+        vendor: claude
+      - url: https://plane.so/pro
+        quote: Full REST API and webhooks for every event.
+        found_via: plain
+        page_sha256: d7336a276679ccab56260f29c36d9e604a8378a795add1c8a5c771b60d454659
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/v2/authentication
+        quote: Read access to project work items
+        found_via: plain
+        page_sha256: 989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/v2/authentication
+        quote: Write access to project work items
+        found_via: plain
+        page_sha256: 989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/v2/introduction
+        quote: Self-hosted Your instance URL, for example
+        found_via: plain
+        page_sha256: f5473bcf7b00f07902c3748bec4752371aa22bdd1d5cef7274724497f4dbd0ac
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/introduction
+        quote: >-
+          The Plane API is a REST API. It has predictable, resource-oriented URLs, accepts application/json request
+          bodies, returns JSON responses, and uses standard HTTP response codes, authentication, and verbs.
+        found_via: plain
+        page_sha256: 2d79814d6713f682024c8ee94c61bd31b68998077af1292d85169e2ec0086e4b
+        vendor: mistral
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://plane.so/pricing
+        quote: Enterprise Grid Quote on request
+        found_via: rendered
+        page_sha256: 20e4f4185790d4c9f0ea75dcc7205684d788963ccd6fbfe30a2165556a495825
+        vendor: claude
+      - url: https://plane.so/pricing
+        quote: Plan Pro Price $6 seat per month
+        found_via: rendered
+        page_sha256: 20e4f4185790d4c9f0ea75dcc7205684d788963ccd6fbfe30a2165556a495825
+        vendor: claude
+      - url: https://plane.so/open-source
+        quote: Commercial starts at $6 per seat per month.
+        found_via: plain
+        page_sha256: e1bb4e310b71ea1ba47aadf11985ff3a2dac5adcb9ee3ea81f575c0ba30ce91c
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/self-hosting-101
+        quote: Plane offers the Airgapped Edition with Enterprise Grid only.
+        found_via: plain
+        page_sha256: 9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/manage/manage-licenses/overview
+        quote: >-
+          Pro and Business are the only plans you can buy yourself, from the Prime portal. Self-hosted checkout starts
+          at 10 seats. Enterprise Grid and airgapped deployments go through sales.
+        found_via: plain
+        page_sha256: 44589016608c6dd1635acc79e2e99778edb0c5bdcdd1dff2c0561e71d54707bb
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://plane.so/self-hosted
+        quote: REST endpoints for every resource.
+        found_via: plain
+        page_sha256: 5b9886879eb70e85ba5d1b05debd719b9ec50256ed4c5de49e2f6f099aa5193b
+        vendor: claude
+      - url: https://developers.plane.so/api-reference/v2/work-items/overview
+        quote: Work items are the most heavily used resource in the API
+        found_via: plain
+        page_sha256: 59448d5a41ba3a11b75f9deb5401ca9f59e4eecf07cb3118a74e2d053e6b8d90
+        vendor: claude
+      - url: https://developers.plane.so/api-reference/page/list-project-pages
+        quote: List all pages in a project with optional filtering and search.
+        found_via: plain
+        page_sha256: 7133082b30ee2b39b4f8aaa15c95858970cce77b51d98f32ae1008b37e18da35
+        vendor: claude
+      - url: https://developers.plane.so/api-reference/v2/authentication
+        quote: Read access to projects ... Read access to workspace members
+        found_via: plain
+        page_sha256: 989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/v2/authentication
+        quote: Read access to project cycles ... Read access to project modules ... Read access to project pages
+        found_via: plain
+        page_sha256: 989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/v2/authentication
+        quote: >-
+          Read access to work item attachments ... Read access to work item comments ... Read access to project work
+          items
+        found_via: plain
+        page_sha256: 989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/introduction
+        quote: >-
+          For example, to retrieve all projects in a workspace: GET
+          https://api.plane.so/api/v1/workspaces/{workspace_slug}/projects/
+        found_via: plain
+        page_sha256: 2d79814d6713f682024c8ee94c61bd31b68998077af1292d85169e2ec0086e4b
+        vendor: mistral
+      - url: https://developers.plane.so/api-reference/v2/introduction
+        quote: >-
+          API v2 is the current version of the Plane REST API. It is resource-oriented, accepts JSON request bodies, and
+          returns JSON responses.
+        found_via: plain
+        page_sha256: f5473bcf7b00f07902c3748bec4752371aa22bdd1d5cef7274724497f4dbd0ac
+        vendor: mistral
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.plane.so/roles-and-permissions/overview
+        quote: This lets you go beyond system-defined roles to create and control exactly what a role can and cannot do.
+        found_via: plain
+        page_sha256: f25e54e92da62abbbdc7d7777e95739de40649566b485256dfdeb3cd1bbaae91
+        vendor: claude
+      - url: https://docs.plane.so/roles-and-permissions/overview
+        quote: Every user holds a role
+        found_via: plain
+        page_sha256: f25e54e92da62abbbdc7d7777e95739de40649566b485256dfdeb3cd1bbaae91
+        vendor: claude
+      - url: https://docs.plane.so/roles-and-permissions/overview
+        quote: GAC unlocks custom roles, each composed of one or more permission groups
+        found_via: plain
+        page_sha256: f25e54e92da62abbbdc7d7777e95739de40649566b485256dfdeb3cd1bbaae91
+        vendor: openai
+      - url: https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026
+        quote: >-
+          Enterprise Grid: Adds LDAP, SCIM, Granular Access Control, IdP Group Sync, and Workspace and Project Audit
+          Logs
+        found_via: plain
+        page_sha256: 4a71c8064936fe97eca8faeaf00cbebe74d318b8bd91099b91aec9faeeb939c5
+        vendor: openai
+      - url: https://docs.plane.so/roles-and-permissions/overview
+        quote: Plane uses a layered access control system to determine what every user can see and do.
+        found_via: plain
+        page_sha256: f25e54e92da62abbbdc7d7777e95739de40649566b485256dfdeb3cd1bbaae91
+        vendor: mistral
+      - url: https://developers.plane.so/api-reference/v2/roles/overview
+        quote: >-
+          Plane ships system roles, such as admin, contributor, and guest, and a workspace can add custom roles. A
+          custom role is built from one or more permission schemes
+        found_via: plain
+        page_sha256: a1926cd0696f27e9580e1445d412739837a3da4ccac241edc2323b640040d9d0
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/makeplane/plane/blob/preview/SECURITY.md
+        quote: If you have identified a security vulnerability, report it privately through
+        found_via: plain
+        page_sha256: 9c51fc48fec08ce2f9fa47c04e5ab93d225ec0ed097d489c2c7c3124adf97cd0
+        vendor: claude
+      - url: https://github.com/makeplane/plane/security/policy
+        quote: >-
+          If you have identified a security vulnerability, report it privately through GitHub's private vulnerability
+          reporting or submit your findings to security@plane.so
+        found_via: plain
+        page_sha256: 9855fd7452b1d850eb74618267b2c75ca4d9526ec2a47b0c592fb4a1b8c2bbf4
+        vendor: openai
+      - url: https://github.com/makeplane/plane/blob/preview/SECURITY.md
+        quote: >-
+          If you have identified a security vulnerability, report it privately through GitHub's private vulnerability
+          reporting ... or submit your findings to security@plane.so.
+        found_via: plain
+        page_sha256: 9c51fc48fec08ce2f9fa47c04e5ab93d225ec0ed097d489c2c7c3124adf97cd0
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/dev-tools/intro-webhooks
+        quote: Webhooks give you a way to push Plane events into other systems the moment they happen.
+        found_via: plain
+        page_sha256: 69e8ad023eab115a06849e1ee0e0dca2fe791b3ee265be7969ccc598c548b2e0
+        vendor: claude
+      - url: https://developers.plane.so/dev-tools/intro-webhooks
+        quote: The form groups events by type - Projects, Cycles, Modules, Work items, and so on.
+        found_via: plain
+        page_sha256: 69e8ad023eab115a06849e1ee0e0dca2fe791b3ee265be7969ccc598c548b2e0
+        vendor: claude
+      - url: https://developers.plane.so/dev-tools/intro-webhooks
+        quote: >-
+          The form groups events by type - Projects, Cycles, Modules, Work items, and so on. Check the specific actions
+          you care about.
+        found_via: plain
+        page_sha256: 69e8ad023eab115a06849e1ee0e0dca2fe791b3ee265be7969ccc598c548b2e0
+        vendor: openai
+      - url: https://plane.so/pro
+        quote: Full REST API and webhooks for every event.
+        found_via: plain
+        page_sha256: d7336a276679ccab56260f29c36d9e604a8378a795add1c8a5c771b60d454659
+        vendor: openai
+      - url: https://developers.plane.so/dev-tools/intro-webhooks
+        quote: >-
+          Webhooks in Plane work at the workspace level. A single webhook can subscribe to events from every project in
+          the workspace.
+        found_via: plain
+        page_sha256: 69e8ad023eab115a06849e1ee0e0dca2fe791b3ee265be7969ccc598c548b2e0
+        vendor: mistral
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/dev-tools/mcp-server
+        quote: The Plane MCP server sits between your client and Plane's REST API, then acts as the signed-in user.
+        found_via: plain
+        page_sha256: af33bd5537d11aa3260e734ce2c1c608196791b6843d0341d644fd654b3bd969
+        vendor: claude
+      - url: https://developers.plane.so/dev-tools/mcp-server
+        quote: For self-hosted Plane, run locally with
+        found_via: plain
+        page_sha256: af33bd5537d11aa3260e734ce2c1c608196791b6843d0341d644fd654b3bd969
+        vendor: claude
+      - url: https://developers.plane.so/dev-tools/mcp-server
+        quote: For self-hosted Plane, run locally with PLANE_BASE_URL set to your instance, or deploy your own server
+        found_via: plain
+        page_sha256: af33bd5537d11aa3260e734ce2c1c608196791b6843d0341d644fd654b3bd969
+        vendor: openai
+      - url: https://docs.plane.so/ai/mcp-server
+        quote: >-
+          The Plane MCP server exposes your workspace to any client that speaks the Model Context Protocol, so you can
+          create work items, plan cycles, and query projects in natural language.
+        found_via: plain
+        page_sha256: 5f130e8672621cfe89b7d87cdc1e3e91622e03cc9c686faa1f44c1957765343c
+        vendor: mistral
+      - url: https://developers.plane.so/dev-tools/mcp-server
+        quote: Connect to https://mcp.plane.so/http/mcp and sign in with your Plane account.
+        found_via: plain
+        page_sha256: af33bd5537d11aa3260e734ce2c1c608196791b6843d0341d644fd654b3bd969
+        vendor: mistral
+      - url: https://docs.plane.so/ai/mcp-server
+        quote: For a self-hosted instance, use local mode or run your own server.
+        found_via: plain
+        page_sha256: 5f130e8672621cfe89b7d87cdc1e3e91622e03cc9c686faa1f44c1957765343c
+        vendor: mistral
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/api-reference/v2/authentication
+        quote: an OAuth token is limited to the scopes the user granted
+        found_via: plain
+        page_sha256: 989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb
+        vendor: claude
+      - url: https://developers.plane.so/dev-tools/build-plane-app/oauth-scopes
+        quote: This document lists all OAuth scopes available when building a Plane app.
+        found_via: plain
+        page_sha256: 8836f2c2168886df92b64b0626b3a27085edefdf69a2eb473c4367aa542717db
+        vendor: claude
+      - url: https://developers.plane.so/api-reference/v2/authentication
+        quote: Unlike an API key, an OAuth token is limited to the scopes the user granted.
+        found_via: plain
+        page_sha256: 989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb
+        vendor: openai
+      - url: https://developers.plane.so/dev-tools/build-plane-app/oauth-scopes
+        quote: Request only the scopes your app needs.
+        found_via: plain
+        page_sha256: 8836f2c2168886df92b64b0626b3a27085edefdf69a2eb473c4367aa542717db
+        vendor: mistral
+      - url: https://developers.plane.so/dev-tools/build-plane-app/oauth-scopes
+        quote: >-
+          projects:read Read projects projects:write Create and update projects ... projects.work_items:read Read
+          project work items projects.work_items:write Create and update project work items
+        found_via: plain
+        page_sha256: 8836f2c2168886df92b64b0626b3a27085edefdf69a2eb473c4367aa542717db
+        vendor: mistral
+      - url: https://developers.plane.so/api-reference/introduction
+        quote: The access token is scoped to the permissions (scopes) the user granted when authorizing your app.
+        found_via: plain
+        page_sha256: 2d79814d6713f682024c8ee94c61bd31b68998077af1292d85169e2ec0086e4b
+        vendor: mistral
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/api-reference/v2/audit-logs/overview
+        quote: marks calls made with a token like yours
+        found_via: plain
+        page_sha256: da14cac00f7c76d2e254fc9af7cd23228d208d7e51a29c91eec2050fb0e4dc42
+        vendor: claude
+      - url: https://developers.plane.so/api-reference/v2/audit-logs/overview
+        quote: What kind of principal acted. One of user, api_token, system, or anonymous.
+        found_via: plain
+        page_sha256: da14cac00f7c76d2e254fc9af7cd23228d208d7e51a29c91eec2050fb0e4dc42
+        vendor: claude
+      - url: https://developers.plane.so/api-reference/v2/audit-logs/overview
+        quote: 'Combine source: api with actor_type: api_token to isolate automated activity.'
+        found_via: plain
+        page_sha256: da14cac00f7c76d2e254fc9af7cd23228d208d7e51a29c91eec2050fb0e4dc42
+        vendor: openai
+      - url: https://developers.plane.so/api-reference/v2/audit-logs/overview
+        quote: >-
+          The acting user. Nullable, because system and anonymous actors have no id. It matches member_id on the member
+          rosters.
+        found_via: plain
+        page_sha256: da14cac00f7c76d2e254fc9af7cd23228d208d7e51a29c91eec2050fb0e4dc42
+        vendor: openai
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://developers.plane.so/self-hosting/manage/manage-licenses/overview
+        quote: >-
+          The Commercial Edition includes 12 free seats per workspace, so a small team can run it without buying
+          anything.
+        found_via: plain
+        page_sha256: 44589016608c6dd1635acc79e2e99778edb0c5bdcdd1dff2c0561e71d54707bb
+        vendor: claude
+      - url: https://developers.plane.so/self-hosting/self-hosting-101
+        quote: Free, no license key, full source available, you can audit and modify it.
+        found_via: plain
+        page_sha256: 9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276
+        vendor: claude
+      - url: https://plane.so/open-source
+        quote: Community Edition is free with no user limits.
+        found_via: plain
+        page_sha256: e1bb4e310b71ea1ba47aadf11985ff3a2dac5adcb9ee3ea81f575c0ba30ce91c
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/editions-and-versions
+        quote: the Community Edition, Is governed by the AGPL v3.0 license, ensuring free and open usage
+        found_via: plain
+        page_sha256: b0f0951264676d84cdf1bd1eb734635d81ac9c60a511d1561411f66ac7f2b885
+        vendor: mistral
+      - url: https://plane.so/pricing
+        quote: Free $ 0 per seat per month No-frills project management for startups, passion projects and more.
+        found_via: rendered
+        page_sha256: 20e4f4185790d4c9f0ea75dcc7205684d788963ccd6fbfe30a2165556a495825
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: US
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: US
+        supported: true
+      openai:
+        value: US
+        supported: true
+      mistral:
+        value: US
+        supported: true
+    evidence:
+      - url: https://plane.so/legals/privacy-policy
+        quote: 651 N Broad St, Suite 201, Middletown, New Castle County, Delaware 19709
+        found_via: plain
+        page_sha256: 4513f92d83014e891bf3028c2ae1c5857b67e7940101c51b7f65920f10c5aab1
+        vendor: claude
+      - url: https://plane.so/blog/plane-raises-4m-seed
+        quote: The company is headquartered in Delaware and India.
+        found_via: plain
+        page_sha256: db88740f89f7ee009b9e844a613373dc548230b1377c21ed7d29faa28b84b0f5
+        vendor: claude
+      - url: https://plane.so/legals/privacy-policy
+        quote: Plane Software, Inc. is based in the United States.
+        found_via: plain
+        page_sha256: 4513f92d83014e891bf3028c2ae1c5857b67e7940101c51b7f65920f10c5aab1
+        vendor: openai
+      - url: https://plane.so/legals/terms-and-conditions
+        quote: These Terms of Service ("Terms") are entered into by and between Plane Software, Inc., a Delaware corporation
+        found_via: plain
+        page_sha256: 864070f2aca0db7601f9b6a77437bf97c1b690b52d81d5ce189b60200d58375a
+        vendor: mistral
+      - url: https://plane.so/legals/terms-and-conditions
+        quote: >-
+          Plane Software, Inc. Attention: Legal Department Email: legal@plane.so 651 N Broad St, Suite 201, Middletown,
+          New Castle County, Delaware 19709
+        found_via: plain
+        page_sha256: 864070f2aca0db7601f9b6a77437bf97c1b690b52d81d5ce189b60200d58375a
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://plane.so/blog/plane-raises-4m-seed
+        quote: The seed round has been funded solely by OSS Capital
+        found_via: plain
+        page_sha256: db88740f89f7ee009b9e844a613373dc548230b1377c21ed7d29faa28b84b0f5
+        vendor: claude
+      - url: https://plane.so/blog/plane-raises-4m-seed
+        quote: Founded in November, 2022 by brothers Vamsi Kurama and Vihar Kurama
+        found_via: plain
+        page_sha256: db88740f89f7ee009b9e844a613373dc548230b1377c21ed7d29faa28b84b0f5
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-only
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-only
+        supported: true
+      openai:
+        value: AGPL-3.0-only
+        supported: true
+      mistral:
+        value: AGPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://github.com/makeplane/plane/blob/preview/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE
+        found_via: plain
+        page_sha256: d22eac48808497201a3a532921bf2eff9e0b46a11f5924c91b10e45a3c0d6cc7
+        vendor: claude
+      - url: https://developers.plane.so/self-hosting/editions-and-versions
+        quote: Is governed by the AGPL v3.0 license, ensuring free and open usage
+        found_via: plain
+        page_sha256: b0f0951264676d84cdf1bd1eb734635d81ac9c60a511d1561411f66ac7f2b885
+        vendor: claude
+      - url: https://raw.githubusercontent.com/makeplane/plane/v1.5.3/apps/api/plane/license/models/instance.py
+        quote: |-
+          SPDX-License-Identifier: AGPL-3.0-only
+          # See the LICENSE file for details.
+        found_via: plain
+        page_sha256: dd1bd265a3ec2ec39429fb6e9cbb780d5353dccef14e98386bcd783151bd37d7
+        vendor: openai
+      - url: https://developers.plane.so/self-hosting/self-hosting-101
+        quote: Community Edition is open source under AGPL v3.0
+        found_via: plain
+        page_sha256: 9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276
+        vendor: openai
+      - url: https://github.com/makeplane/plane/blob/preview/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: d22eac48808497201a3a532921bf2eff9e0b46a11f5924c91b10e45a3c0d6cc7
+        vendor: mistral
+      - url: https://developers.plane.so/self-hosting/editions-and-versions
+        quote: the Community Edition, Is governed by the AGPL v3.0 license
+        found_via: plain
+        page_sha256: b0f0951264676d84cdf1bd1eb734635d81ac9c60a511d1561411f66ac7f2b885
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

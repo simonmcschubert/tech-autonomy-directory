@@ -1,0 +1,894 @@
+offering: openproject--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-project-management-ttp3
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'yes'
+        supported: true
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/system-admin-guide/backup/
+        quote: You can yourself create backups of your OpenProject installation.
+        found_via: plain
+        page_sha256: 2f5826d57dbf47d7e89a348419fb08d8c0110e41dd4bbb2d213eb7263782f1f1
+        vendor: claude
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/backing-up/
+        quote: This tool will create a backup of all parts mentioned above.
+        found_via: plain
+        page_sha256: 7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f
+        vendor: claude
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/backing-up/
+        quote: If you need a regular dump of the database you can get one using pg_dump
+        found_via: plain
+        page_sha256: 7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f
+        vendor: claude
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/backing-up/
+        quote: >-
+          The DEB/RPM packages provide a backup tool which can be used to take a snapshot of the current OpenProject
+          installation.
+        found_via: plain
+        page_sha256: 7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f
+        vendor: openai
+      - url: https://www.openproject.org/docs/installation-and-operations/misc/packaged-docker-migration/
+        quote: >-
+          You will need this plain SQL dump and the attachments-<timestamp>.tar.gz archive from the packaged backup
+          available for the steps below.
+        found_via: plain
+        page_sha256: 20ca471a9428f2c624ad6c202bb2774522c301765ab7cc9d49a8fda5b3ff9b7a
+        vendor: openai
+      - url: https://www.openproject.org/docs/user-guide/work-packages/exporting/
+        quote: You can export multiple work packages in PDF/XLS/CSV formats or a single work package in PDF/Atom format.
+        found_via: plain
+        page_sha256: 115bdfa9bf780450f4d0e2723b60b0588aa813f594a0c2716dbef0d2d815e361
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/enterprise-guide/enterprise-on-premises-guide/enterprise-on-premises-faq/
+        quote: Yes, all features, also the Enterprise add-ons, are developed under the GPL v3.
+        found_via: plain
+        page_sha256: c064b1806f00710b4dbd24cdf02312b5c4ece13deda54a9e61b9a99dbf35c486
+        vendor: claude
+      - url: https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT
+        quote: This program is free software; you can redistribute it
+        found_via: plain
+        page_sha256: e881db168fb2279c21aa9c0aca8c6bb93029bd84eaf2ee2fc88dfd5c213795f5
+        vendor: claude
+      - url: https://www.openproject.org/docs/development/application-architecture/
+        quote: OpenProject is developed as a GPLv3 licensed, open-source software.
+        found_via: plain
+        page_sha256: efb5bb47f53e582c9582b1517a76d8d18691ffc08da2b468c26ec8cc965de8e4
+        vendor: openai
+      - url: https://github.com/opf/openproject
+        quote: OpenProject is licensed under the terms of the GNU General Public License version 3.
+        found_via: plain
+        page_sha256: 42f66070e1db564bf6d617e7e36a21b79a5d8c78bc2266c23e44af891017e80e
+        vendor: openai
+      - url: https://raw.githubusercontent.com/opf/openproject/dev/LICENSE
+        quote: GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
+        found_via: plain
+        page_sha256: e78186b5fa6dd6c9f8e2b2cfab420b534f3027ba0c37086bdbb87a6c5d42edf6
+        vendor: mistral
+      - url: https://www.openproject.org/community-edition/
+        quote: The Community version is free of charge with unlimited users and projects.
+        found_via: plain
+        page_sha256: c7531c583dcd2fa207169b58aaec5c148d77da17b0dc42e18be06e4c963fe285
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/system-admin-guide/authentication/authentication-faq/
+        quote: >-
+          Please note that single sign-on is an Enterprise add-on and can only be activated for Enterprise cloud and
+          Enterprise on-premises.
+        found_via: plain
+        page_sha256: fa603f6880aa39bc6ab1beffce2ad18b86e48c75a81e36526b0f9928eeeaef2c
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/authentication/saml/
+        quote: Single sign-on with SAML is an Enterprise add-on.
+        found_via: plain
+        page_sha256: c9b05d0930994eb641761bc057ed9fae871771ff7fd7a134899e1708d2ae3b22
+        vendor: claude
+      - url: https://www.openproject.org/pricing/
+        quote: >-
+          Control and secure access to your projects by supporting the main authentication providers, such as CAS, SAML,
+          OpenID Connect
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: claude
+      - url: https://www.openproject.org/docs/enterprise-guide/
+        quote: 'Professional Enterprise add-ons:'
+        found_via: plain
+        page_sha256: b2545ef7c6f38b9e2ab924d57876d894ed517ce9eb03c000fe15cb8987036314
+        vendor: openai
+      - url: https://www.openproject.org/docs/enterprise-guide/
+        quote: Single sign-on (OIDC & SAML)
+        found_via: plain
+        page_sha256: b2545ef7c6f38b9e2ab924d57876d894ed517ce9eb03c000fe15cb8987036314
+        vendor: openai
+      - url: https://www.openproject.org/docs/enterprise-guide/
+        quote: 'All from Basic + Professional Enterprise add-ons : ... - Single sign-on (OIDC & SAML)'
+        found_via: plain
+        page_sha256: b2545ef7c6f38b9e2ab924d57876d894ed517ce9eb03c000fe15cb8987036314
+        vendor: mistral
+      - url: https://www.openproject.org/pricing/
+        quote: >-
+          setting up the Single Sign-on via OpenID Connect Identity Provider is an Enterprise Add-on and can only be
+          used with Enterprise cloud or Enterprise on-premises
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: mistral
+      - url: https://www.openproject.org/docs/system-admin-guide/authentication/saml/
+        quote: SAML (Enterprise add-on) - OpenProject
+        found_via: plain
+        page_sha256: c9b05d0930994eb641761bc057ed9fae871771ff7fd7a134899e1708d2ae3b22
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/
+        quote: >-
+          Enforce 2FA (two-factor authentication) for every user. All users will be forced to register a 2FA device on
+          their next login.
+        found_via: plain
+        page_sha256: 25424e46d51c660972141837ce93a0deee9fb4e6dc697bb3ff8b72a9beaa04d5
+        vendor: claude
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/monitoring/
+        quote: Creation/modification of OpenProject users, groups and permissions
+        found_via: plain
+        page_sha256: 82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197
+        vendor: openai
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/monitoring/
+        quote: Successful/failed logins and logouts
+        found_via: plain
+        page_sha256: 82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197
+        vendor: openai
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/monitoring/
+        quote: Successful/failed logins and logouts ... Covered by application logging for all internal login requests.
+        found_via: plain
+        page_sha256: 82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/system-admin-guide/backup/
+        quote: You can yourself create backups of your OpenProject installation.
+        found_via: plain
+        page_sha256: 2f5826d57dbf47d7e89a348419fb08d8c0110e41dd4bbb2d213eb7263782f1f1
+        vendor: claude
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/restoring/
+        quote: This document describes how to restore a complete backup of OpenProject.
+        found_via: plain
+        page_sha256: 57973a876573f300b003192e5b7919ab98693613b7dabea6b9f0388b572d0249
+        vendor: claude
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/backing-up/
+        quote: sudo openproject run backup
+        found_via: plain
+        page_sha256: 7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f
+        vendor: openai
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/restoring/restoring-a-deleted-project/
+        quote: >-
+          Sometimes it may happen that you delete a project on accident. ... For these kinds of cases we describe here
+          how to restore a single project from a backup.
+        found_via: plain
+        page_sha256: 3a5eb9e8e6fa420d4d2d0c979abf7ccc312b0d671725d7f7a913f8f2c26933c8
+        vendor: mistral
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/backing-up/
+        quote: We advise to backup your OpenProject installation regularly — especially before upgrading to a newer version.
+        found_via: plain
+        page_sha256: 7d9b993eff0bea3f3a3586fa76f25d96b2d97ddcc15952ff8f9d7c1ad9e2602f
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/opf/openproject/releases
+        quote: 'Release date: 2026-12-21'
+        found_via: plain
+        page_sha256: 6356c729cdba4db39a28b3c2210fe359c6487ef24b19d0b60d8950f99d39ac68
+        vendor: claude
+      - url: https://www.openproject.org/docs/release-notes/18-0-3/
+        quote: >-
+          We released OpenProject 18.0.3. The release contains several bug fixes and we recommend updating to the newest
+          version.
+        found_via: plain
+        page_sha256: c53f4cf8c1e3696f443cdea0d92225263ee9e0c3fc5a727ab54839e8b84b4ce4
+        vendor: claude
+      - url: https://www.openproject.org/docs/release-notes/18-0-3/
+        quote: RCE via a Git "gitfile" Attachment used as a Local Repository Path
+        found_via: plain
+        page_sha256: c53f4cf8c1e3696f443cdea0d92225263ee9e0c3fc5a727ab54839e8b84b4ce4
+        vendor: claude
+      - url: https://www.openproject.org/docs/release-notes/17/17-5-2/
+        quote: 'OpenProject 17.5.2 Release date: 2026-11-09'
+        found_via: plain
+        page_sha256: ef2cadd38633a2546614915b372cdf4a07fa5ec6c366bfd28c74660a5ea8b5fa
+        vendor: openai
+      - url: https://www.openproject.org/docs/release-notes/17/17-5-2/
+        quote: This release fixes a critical vulnerability
+        found_via: plain
+        page_sha256: ef2cadd38633a2546614915b372cdf4a07fa5ec6c366bfd28c74660a5ea8b5fa
+        vendor: openai
+      - url: https://github.com/opf/openproject/releases/tag/v18.0.3
+        quote: 'Release date: 2026-12-21'
+        found_via: plain
+        page_sha256: 8b154f513db549bf95fa034b38bbd97222974bc7acfd42df61f962a3bb052363
+        vendor: mistral
+      - url: https://github.com/opf/openproject/releases/tag/v18.0.3
+        quote: >-
+          We released OpenProject 18.0.3. The release contains several bug fixes and we recommend updating to the newest
+          version.
+        found_via: plain
+        page_sha256: 8b154f513db549bf95fa034b38bbd97222974bc7acfd42df61f962a3bb052363
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/api/introduction/
+        quote: The APIv3 is a hypermedia REST API
+        found_via: plain
+        page_sha256: 614f93bd733b12889ae6cecbbf4678eff16580b176411d13212ebde2f1247485
+        vendor: claude
+      - url: https://www.openproject.org/docs/api/endpoints/work-packages/
+        quote: Create work package in project
+        found_via: plain
+        page_sha256: 2f441c6c8af4d757a424bac8fccb7e9be5b61e47a6f3b755ad04e82ae206e021
+        vendor: claude
+      - url: https://www.openproject.org/pricing/
+        quote: Our REST API lets you integrate with any system
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/
+        quote: Full read and write access to the standard OpenProject API
+        found_via: plain
+        page_sha256: bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167
+        vendor: openai
+      - url: https://www.openproject.org/docs/api/
+        quote: >-
+          The API v3 is a general purpose API supporting multiple use cases. ... Examples for this include managing work
+          packages, projects and users.
+        found_via: plain
+        page_sha256: bcb8c638c6c04c657e7b42d382c907126500287840641ef32feb665a4f91f17f
+        vendor: mistral
+      - url: https://www.openproject.org/docs/api/introduction/
+        quote: The APIv3 is a hypermedia REST API, a shorthand for “Hypermedia As The Engine Of Application State” (HATEOAS).
+        found_via: plain
+        page_sha256: 614f93bd733b12889ae6cecbbf4678eff16580b176411d13212ebde2f1247485
+        vendor: mistral
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/pricing/
+        quote: per user per month 25 minimum users
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: claude
+      - url: https://www.openproject.org/pricing/
+        quote: Our recommendation for at least 250 users Corporate On request
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: claude
+      - url: https://www.openproject.org/pricing/
+        quote: Community Free No minimum users
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: openai
+      - url: https://www.openproject.org/pricing/
+        quote: Basic €5.95 per user per month
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: openai
+      - url: https://www.openproject.org/pricing/
+        quote: Corporate On request 250 minimum users
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: openai
+      - url: https://www.openproject.org/pricing/
+        quote: >-
+          Basic €5.95 per user per month 25 minimum users ... Premium €15.95 per user per month 100 minimum users ...
+          Corporate On request 250 minimum users
+        found_via: plain
+        page_sha256: d44c6bba76b9b3951a6f9ec42f606956411aa79501159d1bb84db883a65c4eb2
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/api/endpoints/work-packages/
+        quote: Returns a collection of work packages.
+        found_via: plain
+        page_sha256: 2f441c6c8af4d757a424bac8fccb7e9be5b61e47a6f3b755ad04e82ae206e021
+        vendor: claude
+      - url: https://www.openproject.org/docs/api/endpoints/projects/
+        quote: Returns a collection of projects.
+        found_via: plain
+        page_sha256: 8c1d840a62b7d0e7fc52203435b1c50c046d39f4cdd1dc28899445744dc4bdc7
+        vendor: claude
+      - url: https://www.openproject.org/docs/api/endpoints/wiki-pages/
+        quote: This resource is currently a stub
+        found_via: plain
+        page_sha256: 066529e1c51d200477a96406eafbc8928e2abda2f6fdb77916490930d070e5c5
+        vendor: claude
+      - url: https://www.openproject.org/docs/api/
+        quote: not all resources and actions in OpenProject are yet accessible through the APIs.
+        found_via: plain
+        page_sha256: bcb8c638c6c04c657e7b42d382c907126500287840641ef32feb665a4f91f17f
+        vendor: openai
+      - url: https://www.openproject.org/docs/api/
+        quote: Examples for this include managing work packages, projects and users.
+        found_via: plain
+        page_sha256: bcb8c638c6c04c657e7b42d382c907126500287840641ef32feb665a4f91f17f
+        vendor: openai
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/
+        quote: Permissions control what users can see and do within OpenProject.
+        found_via: plain
+        page_sha256: 0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/
+        quote: Administrators can add new roles with custom permissions or configure existing ones
+        found_via: plain
+        page_sha256: 0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/
+        quote: >-
+          you can grant permissions which define what the user with the respective role can see and do in the project
+          scope.
+        found_via: plain
+        page_sha256: 0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d
+        vendor: openai
+      - url: https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/
+        quote: >-
+          Permissions control what users can see and do within OpenProject. Permissions are granted to users by
+          assigning one or more roles to the users.
+        found_via: plain
+        page_sha256: 0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d
+        vendor: mistral
+      - url: https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/
+        quote: >-
+          A role bundles a collection of permissions. ... Customize roles with individual permissions ... Create a new
+          project role ... Create a new global role
+        found_via: plain
+        page_sha256: 0ff0956bd4c2fd2ce62f40affe41282ad5485896f48b03df16ed8c908ec6446d
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/security-and-privacy/statement-on-security/
+        quote: >-
+          If you want to report a security concern, have remarks, or contributions regarding security at OpenProject,
+          please reach out to us at security@openproject.com.
+        found_via: plain
+        page_sha256: 3a6e6748b90a23f89e6371a8f284d4257267f709380342a216fcf0e3c36750a0
+        vendor: claude
+      - url: https://www.openproject.org/docs/security-and-privacy/statement-on-security/
+        quote: You can also report a vulnerability directly in GitHub, if you prefer.
+        found_via: plain
+        page_sha256: 3a6e6748b90a23f89e6371a8f284d4257267f709380342a216fcf0e3c36750a0
+        vendor: claude
+      - url: https://www.openproject.org/.well-known/security.txt
+        quote: >-
+          Contact: mailto:security@openproject.com ... Policy:
+          https://www.openproject.org/docs/security-and-privacy/statement-on-security/
+        found_via: plain
+        page_sha256: 99e2dda6aa666d15fbf5c0b40fb6ae9900e37059f55b295bf130e8b8471d9c33
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/
+        quote: You can set up webhooks for OpenProject in order to integrate OpenProject with other applications.
+        found_via: plain
+        page_sha256: a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/
+        quote: updating or creating projects, work packages, work package comments, time entries and attachments
+        found_via: plain
+        page_sha256: a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/
+        quote: webhook for updating or creating projects, work packages, work package comments, time entries and attachments.
+        found_via: plain
+        page_sha256: a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347
+        vendor: openai
+      - url: https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/
+        quote: >-
+          Set the events for which the webhook should be activate, i.e. webhook for updating or creating projects, work
+          packages, work package comments, time entries and attachments.
+        found_via: plain
+        page_sha256: a20db560d71dc157b5275399ef6461419c3bf6df253bd3d3d02d4ff42c7f9347
+        vendor: mistral
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/blog/openproject-18-0-release/
+        quote: >-
+          the OpenProject MCP Server, first introduced with OpenProject 17.2 in March 2026, is now available in the free
+          Community edition
+        found_via: plain
+        page_sha256: 5cfd256000b27fae0d440b42e28b81194a5d6c930f04f097a478d5c51a4f8d91
+        vendor: claude
+      - url: https://www.openproject.org/blog/openproject-18-0-release/
+        quote: >-
+          the OpenProject MCP Server, first introduced with OpenProject 17.2 in March 2026, is now available in the free
+          Community edition.
+        found_via: plain
+        page_sha256: 5cfd256000b27fae0d440b42e28b81194a5d6c930f04f097a478d5c51a4f8d91
+        vendor: openai
+      - url: https://www.openproject.org/docs/release-notes/18-0-0/
+        quote: >-
+          In addition, the MCP Server is now available in the Community edition and can create and update work packages
+          based on your form configuration.
+        found_via: plain
+        page_sha256: 160052f976202ec9cf5064bacd986072a0421f29b0310a135ef8f00a0c738530
+        vendor: mistral
+      - url: https://www.openproject.org/docs/system-admin-guide/integrations/mcp-server/
+        quote: the endpoint of the OpenProject MCP server, which is available under /mcp
+        found_via: plain
+        page_sha256: b0085631f79427454f3aa585e9727ecb37dfe37f5537c3226ed3f21db07673d3
+        vendor: mistral
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/
+        quote: Under Scopes, select what the OAuth client application will be able to access.
+        found_via: plain
+        page_sha256: bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/
+        quote: Access to the MCP Server endpoints, a limited subset of APIv3 tailored for AI agents.
+        found_via: plain
+        page_sha256: bef19cdbd9203128e9fcb363f08e1ec90a2636dca9028c793d9768661805d167
+        vendor: claude
+      - url: https://www.openproject.org/docs/system-admin-guide/ai/mcp-server/
+        quote: The MCP endpoints require access with a token that includes the mcp scope.
+        found_via: plain
+        page_sha256: b0085631f79427454f3aa585e9727ecb37dfe37f5537c3226ed3f21db07673d3
+        vendor: openai
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/monitoring/
+        quote: Every request is logged with the acting user, HTTP method, route and performed action.
+        found_via: plain
+        page_sha256: 82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197
+        vendor: claude
+      - url: https://www.openproject.org/docs/installation-and-operations/operation/monitoring/
+        quote: >-
+          Every request will result in the following info log level: I, [2023-11-14T09:21:15.136914 #56791] INFO -- :
+          [87a5dceb-0560-4e17-8577-2822106dfc00] method=GET path=/ format=html controller=HomescreenController
+          action=index status=200 allocations=133182 duration=237.82 view=107.45 db=116.50 user=85742
+        found_via: plain
+        page_sha256: 82169f5b9a27432287dca5ddd3530b9b0c688da393bd7c94bf4f16c3a39bb197
+        vendor: mistral
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/community-edition/
+        quote: The Community version is free of charge with unlimited users and projects.
+        found_via: plain
+        page_sha256: c7531c583dcd2fa207169b58aaec5c148d77da17b0dc42e18be06e4c963fe285
+        vendor: claude
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: DE
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: DE
+        supported: true
+      openai:
+        value: DE
+        supported: true
+      mistral:
+        value: DE
+        supported: true
+    evidence:
+      - url: https://www.openproject.org/legal/imprint/
+        quote: Zimmerstraße 78 10117 Berlin Germany
+        found_via: plain
+        page_sha256: 74350455127113f4149902606a5e87f8cfe0c71d02bcc65787f2b1a48e636047
+        vendor: claude
+      - url: https://www.openproject.org/legal/imprint/
+        quote: OpenProject GmbH Zimmerstraße 78 10117 Berlin Germany
+        found_via: plain
+        page_sha256: 74350455127113f4149902606a5e87f8cfe0c71d02bcc65787f2b1a48e636047
+        vendor: openai
+  info.ultimate_parent:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: none
+        supported: true
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: GPL-3.0-only
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: GPL-3.0-only
+        supported: true
+      openai:
+        value: GPL-3.0-only
+        supported: true
+      mistral:
+        value: GPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT
+        quote: modify it under the terms of the GNU General Public License version 3.
+        found_via: plain
+        page_sha256: e881db168fb2279c21aa9c0aca8c6bb93029bd84eaf2ee2fc88dfd5c213795f5
+        vendor: claude
+      - url: https://raw.githubusercontent.com/opf/openproject/dev/LICENSE
+        quote: GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
+        found_via: plain
+        page_sha256: e78186b5fa6dd6c9f8e2b2cfab420b534f3027ba0c37086bdbb87a6c5d42edf6
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

@@ -1,0 +1,299 @@
+{
+  "offering": "nextcloud-forms--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:23:39Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/survey_client/blob/master/templates/admin.php",
+          "quote": "We take your privacy seriously. Sending data is disabled by default, and should you choose to turn it on, it will be anonymized first, and you are given the option of what things to share."
+        }
+      ],
+      "note": "The usage survey (survey_client) is the only usage telemetry sent to Nextcloud GmbH from a self-hosted instance; it is disabled unless the admin opts in."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/README.md",
+          "quote": "Results are visualized and can also be exported as CSV in the same format used by Google Forms."
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "Returns all submissions to the form in form of a csv-file."
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "- Endpoint: `/api/v3/forms/{formId}/submissions?fileFormat={fileFormat}`"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "| _fileFormat_ | String | `csv|ods|xlsx` |"
+        }
+      ],
+      "note": "Form submissions are self-service exportable as CSV/ODS/XLSX via the UI and the documented API; full forms are readable as JSON via the API and a full instance backup (config, data folder, database) is documented in the admin manual."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/LICENSE",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/appinfo/info.xml",
+          "quote": "<licence>AGPL-3.0-or-later</licence>"
+        }
+      ],
+      "note": "AGPL-3.0 is an OSI-approved open-source licence; the full source is published on GitHub."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/user_saml/blob/master/README.md",
+          "quote": "Using the SSO & SAML app of your Nextcloud you can make it easily possible to integrate your existing Single-Sign-On solution with Nextcloud."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html",
+          "quote": "The OpenID Connect user backend app makes it possible for users to authenticate using external Oidc identity providers."
+        }
+      ],
+      "note": "SAML (user_saml) and OpenID Connect (user_oidc) login apps are free AGPL apps in the official app store and work in the community edition; no enterprise plan is required."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html",
+          "quote": "Admins may, however, enforce the use of 2FA. Enforcement is possible system-wide (all users) or for selected groups only."
+        }
+      ],
+      "note": "Admin-enforced 2FA is a standard feature found under Administration Settings -> Security, with system-wide or per-group enforcement and exclusions."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "By enabling the admin_audit app, additional information about various events can be logged."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "\"user\" : \"admin\" , \"app\" : \"admin_audit\" , \"method\" : \"GET\" , \"url\" : \"/ocs/v1.php/cloud/users?disabled\" , \"message\" : \"Login successful: \\\" admin \\\" \""
+        },
+        {
+          "url": "https://github.com/nextcloud/server/blob/master/apps/admin_audit/appinfo/info.xml",
+          "quote": "Provides logging abilities for Nextcloud such as logging file accesses or otherwise sensitive actions."
+        }
+      ],
+      "note": "The admin_audit app ships with the server (AGPL, no enterprise plan needed) and records logins as well as admin and user actions (user/group management, sharing, files, apps) to a dedicated audit.log."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_files/trashbin_configuration.html",
+          "quote": "keeps files and folders in the trash bin for 30 days and automatically deletes anytime after that if space is needed"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html",
+          "quote": "From there, you can restore items, download them to your device, or delete them permanently."
+        }
+      ],
+      "note": "Deleted items are self-service restorable from the trash bin with a default 30-day retention, versions are kept for deleted files, and self-service instance backups are documented in the admin manual."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/releases/tag/v5.5.2",
+          "quote": "v5.5.2 - 2026-12-23 Full Changelog"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/releases",
+          "quote": "Chartman123 released this 23 Dec 15:51"
+        }
+      ],
+      "note": "Latest release v5.5.2 was published on 2026-12-23, two days before today (2026-12-25), with ongoing fixes and enhancements."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "# Forms Public API"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "Base URL for all calls to the forms API is `<nextcloud_base_url>/ocs/v2.php/apps/forms`"
+        }
+      ],
+      "note": "The Forms app ships a documented public OCS REST API (API_v3.md, plus an OpenAPI spec) with read and write endpoints for forms, questions, options, labels and submissions, available on any self-hosted instance."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://apps.nextcloud.com/apps/forms/releases",
+          "quote": "Licenses GNU Affero General Public License v3.0 or later"
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html",
+          "quote": "Community-supported (peer-to-peer help), 100% free."
+        }
+      ],
+      "note": "The only self-hosted licence is the AGPL licence, published as free of charge (published price of zero); paid Nextcloud items are optional support/hosting services, which are excluded for self-hosted software."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "Get all Submissions to a Form"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "- Endpoint: `/api/v3/forms/{formId}/submissions`"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "- Endpoint: `/api/v3/forms[?type=owned]`"
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/docs/API_v3.md",
+          "quote": "- Endpoint: `/api/v3/forms/{formId}/questions`"
+        }
+      ],
+      "note": "The documented API covers read access (GET) to all core objects: forms, questions, options, labels and submissions, as JSON or exportable CSV/ODS/XLSX."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_configuration.html",
+          "quote": "Group administrators have the rights to create, edit, and delete users in their assigned groups. Group administrators cannot access system settings or add or modify users in groups for which they are not Group Administrators."
+        }
+      ],
+      "note": "Nextcloud supports super admins, delegated group admins, groups with per-app access, quotas and fine-grained share permissions, controlling what users can see and do."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/server/blob/master/SECURITY.md",
+          "quote": "Please do _not_ report security vulnerabilities through public GitHub issues."
+        },
+        {
+          "url": "https://github.com/nextcloud/server/blob/master/SECURITY.md",
+          "quote": "You should receive an initial acknowledgement within 24 hours in most cases."
+        },
+        {
+          "url": "https://nextcloud.com/security/",
+          "quote": "If you have discovered a security issue with Nextcloud, please read our responsible disclosure guidelines and contact us at"
+        }
+      ],
+      "note": "A SECURITY.md policy in the vendor's repository plus the security page point to the HackerOne bug bounty programme (hackerone.com/nextcloud) as the public reporting channel."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "The Webhook Listeners app enables your Nextcloud server to automatically notify external services whenever important events - such as file changes, uploads, or deletions - occur in your instance."
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/README.md",
+          "quote": "to find information on which Forms events are available to be used with webhooks and how to configure them."
+        }
+      ],
+      "note": "Webhook listeners are configurable via OCS API/occ for core events, and dedicated Forms app events (form/submission created, updated, deleted) are documented for webhooks."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html",
+          "quote": "Context Agent exposes an MCP server that can be used by other large language models or applications to access the tools provided by Context Agent."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html",
+          "quote": "The server will be available at https://your-nextcloud-domain.com/index.php/apps/app_api/proxy/context_agent/mcp/"
+        }
+      ],
+      "note": "Nextcloud's own Context Agent app (documented in the official admin manual, including Forms tools) ships a generally available MCP server endpoint for external AI agents."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/oauth2.html",
+          "quote": "Added in version 36: Users can restrict a token’s access in their security settings using Edit access."
+        }
+      ],
+      "note": "Since Nextcloud 36, scoped app passwords let users limit an API token to selected scopes/apps (e.g. read-only files); OAuth2 clients otherwise receive broad access by default."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "\"app\" : \"admin_audit\" , \"method\" : \"GET\" , \"url\" : \"/ocs/v1.php/cloud/users?disabled\""
+        }
+      ],
+      "note": "API actions appear in the audit log with user, HTTP method and request URL (e.g. OCS calls), but log entries do not identify the specific app password/token or integration used."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html",
+          "quote": "Nextcloud Server is available in two editions: Community: Community-supported (peer-to-peer help), 100% free."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html",
+          "quote": "Both editions include all functionality and source code."
+        }
+      ],
+      "note": "The free self-hosted community edition has no user limit and no time limit, so a team of any size (well over 3 people) can use it indefinitely at no cost."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/impressum/",
+          "quote": "Legal address Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany"
+        }
+      ],
+      "note": "Nextcloud GmbH is headquartered in Stuttgart, Germany."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/impressum/",
+          "quote": "Managing director Frank Karlitschek Legal address Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany"
+        }
+      ],
+      "note": "Nextcloud GmbH is an independent, privately held German company owned by its founders (majority) with only minority outside investors, so no other company controls the vendor."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/blob/main/appinfo/info.xml",
+          "quote": "<licence>AGPL-3.0-or-later</licence>"
+        },
+        {
+          "url": "https://apps.nextcloud.com/apps/forms/releases",
+          "quote": "Licenses GNU Affero General Public License v3.0 or later"
+        }
+      ],
+      "note": "The Forms app declares AGPL-3.0-or-later in appinfo/info.xml and is published under the GNU AGPL v3 LICENSE file (individual source files carry AGPL-3.0-only SPDX headers)."
+    }
+  }
+}

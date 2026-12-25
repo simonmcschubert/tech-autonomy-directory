@@ -1,0 +1,499 @@
+{
+  "offering": "1password--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:34:57Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/legal-center",
+          "quote": "The DPA outlines the terms and conditions for 1Password's processing of personal data in compliance with various data protection regulations."
+        },
+        {
+          "url": "https://1password.com/legal/terms-of-service",
+          "quote": "the Customer shall comply with 1Password’s data processing terms available at: https://1Password.com/legal"
+        }
+      ],
+      "note": "The DPA is a public PDF (version 4.8, revised July 30, 2026) and the terms refer to it; only an executable copy goes through a sales rep."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/files/legal/1password-subprocessor-list.pdf",
+          "quote": "This page provides important information about the identity, location,"
+        },
+        {
+          "url": "https://1password.com/legal-center",
+          "quote": "This page provides important information about the identity, location, and role of our sub-processors."
+        }
+      ],
+      "note": "The public PDF (effective November 2, 2026) lists entity name, activity and location."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/regions/",
+          "quote": "You can create your 1Password account in one of three different regions."
+        },
+        {
+          "url": "https://support.1password.com/regions/",
+          "quote": "where your secure data is hosted"
+        }
+      ],
+      "note": "Accounts created on 1Password.eu are hosted in the EU; the page names no plan restriction, and some subprocessors for support and telemetry are in the US."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://1password.com/legal/terms-of-service",
+          "quote": "This Subscription Agreement is entered into by and between AgileBits Inc. dba 1Password (1Password) and the customer"
+        },
+        {
+          "url": "https://1password.com/legal/terms-of-service",
+          "quote": "shall be governed exclusively by the laws of the Province of Ontario"
+        }
+      ],
+      "note": "The terms name only the Canadian company AgileBits Inc., with no separate entity for EU customers."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/blog/simplifying-credential-security-on-chatgpt-atlas",
+          "quote": "your data remains yours – private, protected, and never used to train AI models"
+        }
+      ],
+      "note": "The commitment is in an official blog post describing the company's AI principles; the terms and DPA do not mention AI training, and the privacy notice allows contact, service and diagnostic data (not vault content) to be used to train new technology."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/export/",
+          "quote": "You can only export passkeys in 1Password for iOS and Android at this time."
+        },
+        {
+          "url": "https://support.1password.com/1pux-format/",
+          "quote": "You can export a 1PUX file for each of your accounts and use it to transition to another password manager."
+        },
+        {
+          "url": "https://support.1password.com/1password-privacy/",
+          "quote": "We can’t guarantee that vault permissions, group structures, and other details about relationships between people and information are included."
+        }
+      ],
+      "note": "The JSON-based 1PUX export is self-service and documented and covers vaults, items and files, but the desktop export omits passkeys and permissions or group structures are not guaranteed."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/membership-billing-policy/",
+          "quote": "you can still sign in to 1Password.com or the apps to view and export your data, as long as you don’t delete your account"
+        },
+        {
+          "url": "https://support.1password.com/1pux-format/",
+          "quote": "If you want to export your data from 1Password for any reason, you can."
+        }
+      ],
+      "note": "Export is a function of the apps and no plan restriction is documented."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/files/legal/agilebits-dpa-012026.pdf",
+          "quote": "upon request within 60 days, and in any event within one year of"
+        },
+        {
+          "url": "https://1password.com/legal/terms-of-service",
+          "quote": "1Password may retain (i) Customer Data for a period of thirty (30) days"
+        },
+        {
+          "url": "https://support.1password.com/delete-account/",
+          "quote": "You have 30 days before your information is permanently deleted."
+        }
+      ],
+      "note": "DPA section 11.1 sets the time frame after the services end; cancelling alone only freezes the account."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://1password.com/legal/terms-of-service",
+          "quote": "The Service and all contents, including but not limited to text, images, graphics or code are the property of AgileBits Inc."
+        }
+      ],
+      "note": "Only SDKs and some integrations are open source, not the core product."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://1password.com/legal/terms-of-service",
+          "quote": "1Password shall make the Services available to Customer and its Users via the internet during the Subscription Term"
+        },
+        {
+          "url": "https://support.1password.com/regions/",
+          "quote": "You can create your 1Password account in one of three different regions."
+        }
+      ],
+      "note": "No self-hosted edition is offered; 1Password Connect is a self-hosted API server for secrets that still depends on the cloud account."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/sso/",
+          "quote": "With 1Password Business and Unlock with SSO, you can connect your identity provider with your 1Password account"
+        },
+        {
+          "url": "https://support.1password.com/sso/",
+          "quote": "Unlock with SSO is only available using the OpenID Connect (OIDC) protocol."
+        }
+      ],
+      "note": "The pricing table marks Unlock with SSO as not included in Teams Starter Pack, the cheapest plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/manage-two-factor-authentication/",
+          "quote": "Enforce two-factor authentication for everyone in your organization."
+        },
+        {
+          "url": "https://support.1password.com/two-factor-authentication/",
+          "quote": "If you use 1Password Business, you can manage two-factor authentication for team members."
+        }
+      ],
+      "note": "Enforcement is documented for 1Password Business only, not for the cheaper Teams Starter Pack."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/audit-log/",
+          "quote": "The audit log is only available in 1Password Business."
+        }
+      ],
+      "note": "Full log of sign-ins and admin and user actions, but not included in Teams Starter Pack."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.1password.com/",
+          "quote": "All Systems Operational"
+        },
+        {
+          "url": "https://status.1password.com/history",
+          "quote": "1Password Status - Incident History"
+        }
+      ],
+      "note": "The status page also lists past incidents by day."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/archive-delete-items/",
+          "quote": "You can view or restore an item from Recently Deleted for 30 days after the item was deleted."
+        },
+        {
+          "url": "https://support.1password.com/item-history-teams/",
+          "quote": "1Password saves previous versions of items every time you make changes"
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/files/legal/agilebits-dpa-012026.pdf",
+          "quote": "Processor shall within 72 hours (or otherwise without undue delay) notify Customer upon"
+        }
+      ],
+      "note": "DPA section 8.1; applies to material personal data breaches."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.1password.dev/connect",
+          "quote": "1Password Connect Servers allow you to securely access your 1Password items and vaults in your company's apps and cloud infrastructure using a private REST API."
+        },
+        {
+          "url": "https://www.1password.dev/connect/api-reference",
+          "quote": "Replace an item"
+        },
+        {
+          "url": "https://www.1password.dev/connect/manage-connect",
+          "quote": "As of Feb 27, 2025, all 1Password customers have unlimited access to Connect."
+        }
+      ],
+      "note": "The items API needs a self-hosted Connect server; service accounts with SDKs or CLI are the alternative, and the hosted Users and Events APIs need the Business plan."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://1password.com/pricing/business",
+          "quote": "10 users required at $24.95 / month, billed yearly."
+        },
+        {
+          "url": "https://1password.com/pricing/enterprise",
+          "quote": "Protect every credential that keeps your business running."
+        }
+      ],
+      "note": "Teams Starter Pack and Business prices are public; Enterprise Password Manager shows only \"Request a quote\"."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/regions/",
+          "quote": "4711 Yonge St, 10th Floor, Toronto, Ontario, M2N 6K8, Canada."
+        },
+        {
+          "url": "https://betakit.com/1password-holds-100-million-secondary-sale-inks-deal-to-deepen-ai-focus/",
+          "quote": "Toronto-based 1Password has partnered with Browserbase"
+        }
+      ],
+      "note": "Headquartered in Toronto with no parent company found; US venture investors hold stakes."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.1password.dev/connect/manage-connect",
+          "quote": "You can't grant Connect servers access to your built-in Personal, Private, or Employee vault, or your default Shared vault."
+        },
+        {
+          "url": "https://www.1password.dev/users-api",
+          "quote": "account (not included with 1Password Teams)"
+        }
+      ],
+      "note": "Items in shared vaults can be read, but built-in vaults are excluded and the Users API needs the Business plan."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/custom-groups/",
+          "quote": "You can give everyone in a group access to specific vaults and assign vault permissions, like the ability to create and remove items from the vault."
+        },
+        {
+          "url": "https://1password.com/pricing/business",
+          "quote": "Assign access with role-based permissions"
+        }
+      ],
+      "note": "Custom groups with configurable permissions need 1Password Business; Teams has built-in groups and simpler vault permissions."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/legal-center",
+          "quote": "1Password has achieved ISO 27001, 27017, 27018, and 27701 certifications."
+        },
+        {
+          "url": "https://1password.com/legal-center",
+          "quote": "1Password is SOC2 Type 2 certified."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/.well-known/security.txt",
+          "quote": "Bug bounty program for security issues with 1Password"
+        },
+        {
+          "url": "https://support.1password.com/security-assessments/",
+          "quote": "HackerOne is engaged in an ongoing bug bounty program targeting the 1Password service and web-application."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No uptime SLA for the password manager was found on 1Password's own pages, but third-party sites disagree on whether Enterprise contracts include one."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.1password.community/developers-76/vault-change-notifications-webhooks-for-families-and-individual-plans-26477",
+          "quote": "they are only available on Business and Enterprise plans, and they still have to be polled"
+        },
+        {
+          "url": "https://www.1password.dev/events-api/v3",
+          "quote": "Use the 1Password Events API to retrieve activity from your 1Password account"
+        }
+      ],
+      "note": "The developer documentation has no webhooks for account or item events, only the pull-based Events API; the first quote is from a user's feature request of December 2026."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.1password.dev/environments/mcp-server",
+          "quote": "The 1Password Environments MCP Server runs locally on your computer as part of the 1Password desktop app."
+        }
+      ],
+      "note": "Not marked as beta; it manages 1Password Environments (developer secrets) and never returns secret values, so it does not cover normal vault items."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.1password.dev/service-accounts",
+          "quote": "You control which vaults and Environments are accessible and which actions the service account can perform."
+        },
+        {
+          "url": "https://www.1password.dev/users-api/authorization",
+          "quote": "Choose the least-privileged permissions your integration needs."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/audit-log/",
+          "quote": "View Activity on a person, group, vault, service account, or Connect server"
+        },
+        {
+          "url": "https://support.1password.com/reports/",
+          "quote": "Each time an item is used, you’ll see a separate event that shows when it happened, the action, and who or what performed it."
+        }
+      ],
+      "note": "The audit log needs the Business plan; Connect usage data can arrive with a delay or be lost while the server is offline."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://1password.com/pricing/business",
+          "quote": "Try FREE for 14 days"
+        }
+      ],
+      "note": "Only a 14-day trial; no free business plan is listed."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://1password.com/for-non-profits",
+          "quote": "you may be eligible for a one-time credit, discounted accounts, or a similar type of support"
+        }
+      ],
+      "note": "The discount amount is not published."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.1password.com/membership-billing-policy/",
+          "quote": "You can choose monthly or annual billing to suit your budgeting needs."
+        }
+      ],
+      "note": "Applies to self-managed subscriptions; the pricing page shows monthly prices for Teams Starter Pack and Business."
+    },
+    "info.hq_country": {
+      "value": "CA",
+      "evidence": [
+        {
+          "url": "https://1password.com/company",
+          "quote": "4711 Yonge St, 10th Floor, Toronto Ontario, M2N 6K8, Canada"
+        },
+        {
+          "url": "https://betakit.com/1password-holds-100-million-secondary-sale-inks-deal-to-deepen-ai-focus/",
+          "quote": "Toronto-based 1Password has partnered with Browserbase"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://1password.com/blog/accel-partnership",
+          "quote": "Accel will be investing USD$200 million for a minority stake in 1Password."
+        },
+        {
+          "url": "https://betakit.com/1password-holds-100-million-secondary-sale-inks-deal-to-deepen-ai-focus/",
+          "quote": "This transaction was designed to create a liquidity opportunity for long-tenured employees and our founders while welcoming a new strategic investor"
+        }
+      ],
+      "note": "AgileBits Inc. is privately held by founders, employees and venture investors such as Accel and ICONIQ; no controlling company or acquisition was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US",
+        "CA"
+      ],
+      "evidence": [
+        {
+          "url": "https://support.1password.com/regions/",
+          "quote": "You can create your 1Password account in one of three different regions."
+        },
+        {
+          "url": "https://1password.com/files/legal/1password-subprocessor-list.pdf",
+          "quote": "the location for this Sub-Processor will depend on the region chosen for your 1Password account"
+        }
+      ],
+      "note": "1Password.com is hosted in the United States, 1Password.ca in Canada and 1Password.eu in the European Union."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://1password.com/legal/terms-of-service",
+          "quote": "The Service and all contents, including but not limited to text, images, graphics or code are the property of AgileBits Inc."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 2.19,
+        "currency": "EUR",
+        "plan": "Teams Starter Pack"
+      },
+      "evidence": [
+        {
+          "url": "https://1password.com/de/pricing/business",
+          "quote": "EUR: 21,95 € pro Monat oder 263,40 € pro Jahr"
+        },
+        {
+          "url": "https://1password.com/pricing/business",
+          "quote": "10 users required at $24.95 / month, billed yearly."
+        }
+      ],
+      "note": "Flat price of EUR 21.95 per month for 10 users, shown as EUR 2.19 per user when EUR is selected; smaller teams pay the same flat price."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 7.99,
+        "currency": "EUR",
+        "plan": "Business"
+      },
+      "evidence": [
+        {
+          "url": "https://1password.com/de/pricing/business",
+          "quote": "EUR: 7,99 € pro Nutzer und Monat oder 95,88 € pro Nutzer und Jahr."
+        },
+        {
+          "url": "https://support.1password.com/sso/",
+          "quote": "With 1Password Business and Unlock with SSO, you can connect your identity provider with your 1Password account"
+        }
+      ]
+    }
+  }
+}

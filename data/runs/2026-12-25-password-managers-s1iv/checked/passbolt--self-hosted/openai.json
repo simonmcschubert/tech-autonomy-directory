@@ -1,0 +1,473 @@
+{
+  "offering": "passbolt--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:53:44Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/solutions/for-security-teams",
+          "quote": "Passbolt is self-hosted and supports isolated or air-gapped deployments, without telemetry or mandatory external dependencies",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b637ad0c3daec5181836901c08b3ff149ab5c046a9ed33b3a4ae5e1620b9192b",
+            "final_url": "https://www.passbolt.com/solutions/for-security-teams"
+          }
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/",
+          "quote": "Database - All user data, resources, and configuration",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236",
+            "final_url": "https://www.passbolt.com/docs/hosting/maintenance/backup/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/from-packages/",
+          "quote": "Under the hood, it uses the dump tool that matches your database engine and version (mariadb-dump, mysqldump, or pg_dump)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "867792b6010fa5ef5edd691ae89a7b7135862d02894191792c891be277cfe6f7",
+            "final_url": "https://www.passbolt.com/docs/hosting/maintenance/backup/from-packages/"
+          }
+        }
+      ],
+      "note": "The operator can export the whole database as SQL, with secrets still encrypted."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/README.md",
+          "quote": "under the terms of the GNU Affero General Public License (AGPL) as published by the Free Software Foundation version 3.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "92ef3a13bf808fc21d1da50a66bc963c645d4347540d3de1f39ed8f6bec3d12b",
+            "final_url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/README.md"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/sso/okta/",
+          "quote": "passbolt Pro Edition supports SSO with Okta through OpenID Connect.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "073c20f48b89b3a3d6638e9edff110f2885d356b6d8f353fa051dcc0a195a7eb",
+            "final_url": "https://www.passbolt.com/docs/admin/authentication/sso/okta/"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/",
+          "quote": "Prompt does not block sign-in and does not restrict access: a user can postpone the invitation indefinitely, one session at a time.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0760b53bcd57a3e39904939c5515fefa9318094d3e378b1894e35b078b9bcc31",
+            "final_url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/"
+          }
+        }
+      ],
+      "note": "Passbolt uses a private key and passphrase by default, but its admin policy only prompts users to add another factor."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "The whole action log Administrators only",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916",
+            "final_url": "https://www.passbolt.com/docs/admin/audit-log/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "permission changes, folders created and updated, and user accounts created, updated and deleted.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916",
+            "final_url": "https://www.passbolt.com/docs/admin/audit-log/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/",
+          "quote": "password_delete, user_login, user_logout and share",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3919aa048d7fe43c61deaecb8db55a6811fba8013e36b44cce2a9259bd7cb666",
+            "final_url": "https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/",
+          "quote": "The database is restored with the mysql_import command, the counterpart of the sql_export used for backups.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a0d4202539f5c126255ad65e73fbf8e5cffcec9bf04fe701cef2a055b068a236",
+            "final_url": "https://www.passbolt.com/docs/hosting/maintenance/backup/"
+          }
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/changelog/web/superstylin-browser-extension-api",
+          "quote": "Release date November 12th, 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d46aeb57310b50163ce4d3c48f9bb5d6c2eb9bcadfe5a075a86354d6afb83fde",
+            "final_url": "https://www.passbolt.com/changelog/web/superstylin-browser-extension-api"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/changelog/web/superstylin-browser-extension-api",
+          "quote": "This release also drives performance improvements on sharing operations, updates dependencies, and brings in essential security fixes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d46aeb57310b50163ce4d3c48f9bb5d6c2eb9bcadfe5a075a86354d6afb83fde",
+            "final_url": "https://www.passbolt.com/changelog/web/superstylin-browser-extension-api"
+          }
+        }
+      ],
+      "note": "The release covers both the API and browser extension in version 5.18.0."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/getting-started/",
+          "quote": "The API works over HTTPS in a REST fashion",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fac79096dc56d541868a08adfdf77dd698e86e81091c377347044aaceb1c1a65",
+            "final_url": "https://www.passbolt.com/docs/development/getting-started/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get a resource.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1",
+            "final_url": "https://www.passbolt.com/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Create a resource.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1",
+            "final_url": "https://www.passbolt.com/docs/api/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "€4.5 /month per user Billed annually",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Custom Get a quote tailored to your requirements",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ],
+      "note": "Pro lists a per-user price and Enterprise requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/resources/viewing/",
+          "quote": "GET /resources.json returns every resource you have access to.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd1955bb608772734650c0ba00f59b35e45eae97b47fd59b688b38b7e32b109a",
+            "final_url": "https://www.passbolt.com/docs/development/resources/viewing/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "View user's secret for a resource.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1",
+            "final_url": "https://www.passbolt.com/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple folders.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1",
+            "final_url": "https://www.passbolt.com/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple groups.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1",
+            "final_url": "https://www.passbolt.com/docs/api/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1430c1b3a210ed4e25707608f1d58c0fbe3dfa2276d435b7c5064ceaa32c2dc1",
+            "final_url": "https://www.passbolt.com/docs/api/"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/role-based-access-control/",
+          "quote": "The administrator has only to chose between allow or deny options for the functionalities.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bcdaf95ea6849267b7b0c90f21014b6817d41b56da35da9f82ba13f027c2567d",
+            "final_url": "https://www.passbolt.com/docs/admin/role-based-access-control/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/",
+          "quote": "Passbolt offers three permissions on the resource level",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "68a90f3ace67b59c683cf47b7c6c32226fea6aa927b9bb477d958b731e4b2e21",
+            "final_url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/"
+          }
+        }
+      ],
+      "note": "Resource permissions control reading, editing and sharing, while some role restrictions apply only in the interface."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "Passbolt SA bug bounty program outlines the scope for security researchers and bug bounty hunters working on the Passbolt product.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bb5d9e2e6ee855a14d85bd197f417d915dcee62a0064103c8d9b8c55d7dc0849",
+            "final_url": "https://www.passbolt.com/docs/contribute/security/vulnerability/"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Passbolt documents forwarding audit logs to syslog, but I could not verify outbound webhooks or event subscriptions for vault changes."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://security.edebost.com/en/ecosystem/passbolt/",
+          "quote": "no official MCP server, several community ones.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "10ec9864cf2c9c801f97dcb565909c643e3f9da0af09299507ffe901c635a9de",
+            "final_url": "https://security.atlases.dev/en/ecosystem/passbolt/"
+          }
+        }
+      ],
+      "note": "The independent listing matches the absence of an MCP server in Passbolt’s public repositories and developer guides."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-api-jwt",
+          "quote": "You’re officially talking to the passbolt API as an authenticated user.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8da2e01b3975f885d1c42f31e7934d6280163c752e6bae9f1186988d9403f57c",
+            "final_url": "https://www.passbolt.com/blog/passbolt-api-jwt"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/development/resources/viewing/",
+          "quote": "GET /resources.json returns every resource you have access to.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd1955bb608772734650c0ba00f59b35e45eae97b47fd59b688b38b7e32b109a",
+            "final_url": "https://www.passbolt.com/docs/development/resources/viewing/"
+          }
+        }
+      ],
+      "note": "JWT access follows the signed-in user's permissions and the login flow documents no narrower token scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "one row per authenticated API call",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b79137109a6beac339f05ce42a275b27045871b3c8cb0dd903d2b0ce79d2916",
+            "final_url": "https://www.passbolt.com/docs/admin/audit-log/"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/",
+          "quote": "Action logs record which user performed which action and when. They do not record where the request came from.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3919aa048d7fe43c61deaecb8db55a6811fba8013e36b44cce2a9259bd7cb666",
+            "final_url": "https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/"
+          }
+        }
+      ],
+      "note": "The log attributes requests to users, with no token or application identifier."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free forever Community Edition",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free With unlimited users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fe1eb7f074539ff2c47b9d5f9c677f195f08740eac7593d7ef7a30b6ffadbc62",
+            "final_url": "https://www.passbolt.com/pricing/pro"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "LU",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/about",
+          "quote": "our headquarters are conveniently located in Luxembourg",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "10bf78a8d4f619ecdbfafd7f427bcb70e67dacdb3e3efd787ec4ceff1a19a2f9",
+            "final_url": "https://www.passbolt.com/about"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge",
+          "quote": "Passbolt is and will remain an independent company.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5654a8c47a6692e703901b0ff11205ea895dd0842c2e997c5fa29e6aadbeb6eb",
+            "final_url": "https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge"
+          }
+        }
+      ],
+      "note": "Passbolt confirmed its independence when announcing its Series A funding."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/src/Application.php",
+          "quote": "Licensed under GNU Affero General Public License version 3 of the or any later version.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "eefe68eca8a2fd0831c204da6a7f6e63f9e06a75969a816036c10a6e4b6a5d74",
+            "final_url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/src/Application.php"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "offering": "ghost--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:32:04.407Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/dpa/",
+          "quote": "This Data Processing Agreement (“DPA”) is an addendum to the Terms of Service between Ghost Foundation Ltd (“Ghost Foundation”, \"we\", \"us\" or \"our\") and you"
+        },
+        {
+          "url": "https://ghost.org/help/ghost-gdpr-compliance/",
+          "quote": "By agreeing to our terms of service, you are automatically accepting our DPA and do not need to sign a separate document."
+        }
+      ],
+      "note": "DPA is published at ghost.org/dpa and accepted automatically with the ToS, no negotiation or signature needed."
+    },
+    "dp.subprocessors_published": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/dpa/",
+          "quote": "3.1 Authorized Sub-processors. You hereby agree that Ghost Foundation may engage Sub-processors from time to time... The Sub-processors currently engaged by Ghost Foundation are listed in Annex A of this DPA."
+        },
+        {
+          "url": "https://ghost.org/dpa/",
+          "quote": "Annex A - List of Ghost sub-processors Available upon request"
+        }
+      ],
+      "note": "The DPA references a subprocessor list (Annex A) but the annex itself is only available upon request, so no public per-subprocessor list with purpose and location was found."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/can-you-describe-your-security-and-data-practices/",
+          "quote": "All Ghost(Pro) servers are located in Amsterdam, The Netherlands."
+        },
+        {
+          "url": "https://ghost.org/privacy/",
+          "quote": "Ghost Foundation’s servers are located in Amsterdam, The Netherlands."
+        }
+      ],
+      "note": "Customer content is stored in the EU (Amsterdam, NL) by default; the DPA notes EU data may be processed outside the EU for support/maintenance."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "Ghost is a fully distributed non-profit organisation registered in Singapore, with team members spread all over the world."
+        },
+        {
+          "url": "https://ghost.org/dpa/",
+          "quote": "This Data Processing Agreement (“DPA”) is an addendum to the Terms of Service between Ghost Foundation Ltd (“Ghost Foundation”...)"
+        }
+      ],
+      "note": "The contracting party is Ghost Foundation, registered in Singapore (the ToS still reference the law of England and Wales); neither is in the EU/EEA/CH."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No clause in ghost.org's privacy policy, DPA or ToS commits to not using customer content to train AI models; the only AI-related feature (GEO/llms.txt) exposes public content to AI crawlers and is off by default."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/exports/",
+          "quote": "Publishing with Ghost gives you full ownership of your content and data, with JSON and CSV exports available at any time from Ghost Admin."
+        },
+        {
+          "url": "https://ghost.org/help/automatic-back-ups/",
+          "quote": "The export includes your content and settings, members, post analytics, themes, redirects and routes, and all of your images, video, and audio."
+        }
+      ]
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "Member import/export ... Easily import your existing subscriber list or export your member data at any time. We support CSV format for seamless data migration. Yes Yes Yes Yes"
+        },
+        {
+          "url": "https://ghost.org/help/ghost-gdpr-compliance/",
+          "quote": "You can easily download all content from a Ghost site at any time by exporting content or theme using the UI provided within Ghost Admin."
+        }
+      ],
+      "note": "Self-service JSON/CSV export is documented as available at any time on every plan; only canceled accounts lose export access."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/dpa/",
+          "quote": "7.1 Upon deactivation of the Services, all Personal Data shall be deleted promptly and in any event within 90 business days of deactivation of the Services"
+        },
+        {
+          "url": "https://ghost.org/help/what-happens-when-my-ghost-pro-trial-ends/",
+          "quote": "We will keep your content and settings for a period of 45 days after trial expiry. After 45 days, trial sites are permanently deleted."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/main/LICENSE",
+          "quote": "Copyright (c) 2013-2026 Ghost Foundation. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction"
+        }
+      ],
+      "note": "Ghost core is published under the MIT License (OSI-approved) in the TryGhost/Ghost repository."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/can-ghost-complete-a-security-questionnaire-for-my-organization/",
+          "quote": "If your organization needs more than what's published, self-hosting Ghost lets your team own and manage the whole setup."
+        },
+        {
+          "url": "https://ghost.org/about/",
+          "quote": "We've built a sustainable business around a free core application, funded by a premium managed-service to run it on."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "SSO (Single Sign-On) ... Enable enterprise-grade authentication with SSO support for SAML, OAuth, and other identity providers. ... – No – No – No Yes"
+        }
+      ],
+      "note": "SAML/OAuth SSO is only marked Yes on the Custom (top, quote-priced) plan; Starter, Publisher and Business show No."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/changelog/2fa/",
+          "quote": "Optionally, site administrators can now also configure Ghost to send email 2FA codes as part of every staff user login, regardless of device."
+        },
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "Two-factor authentication ... Add an extra layer of security to staff accounts with email-based two-factor authentication (2FA). ... Yes Yes Yes Yes"
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/history/",
+          "quote": "The history log allows you to view staff user events that take place on your site, so you can keep track of when changes are made to posts, pages, tags, integrations, tiers & offers, as well as settings and staff member profiles."
+        },
+        {
+          "url": "https://ghost.org/help/history/",
+          "quote": "The history log can be accessed by staff users with a role of Administrator or higher from the Settings → Advanced → History → View history area"
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.ghost.org/",
+          "quote": "We’re fully operational ... System status Sep 2026-Dec 2026 ... Ghost(Pro) Websites 99.85% uptime ... Ghost(Pro) Admin 99.95% uptime"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/automatic-back-ups/",
+          "quote": "On Ghost(Pro), your site is automatically backed up every 3 hours... To restore a backup from an available backup date/time (in the Ghost(Pro) > Backups area), contact Ghost(Pro) support."
+        },
+        {
+          "url": "https://ghost.org/changelog/post-history/",
+          "quote": "Now, we've introduced a simple new UI so you can browse through your post's edit history and see who edited what, when, and restore any version with a single click."
+        }
+      ],
+      "note": "Self-service restore exists for individual post versions; full backup restore requires contacting support."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/dpa/",
+          "quote": "4.3 Security Incident Response. Upon becoming aware of a Security Incident, Ghost Foundation shall notify you without undue delay and shall provide sufficient information relating to the Security Incident"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "Admin API ... Full access to Ghost's Admin API for creating, editing, and managing content programmatically. ... – No Yes Yes Yes"
+        },
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "Content API ... Full access to Ghost's Content API for reading and displaying content in custom applications and headless implementations. ... Yes Yes Yes Yes"
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "It’s possible to create and manage your content using the Ghost Admin API... everything Ghost Admin can do is also possible with the API"
+        }
+      ],
+      "note": "Read-only Content API is on all plans, but the read/write Admin API is not available on the cheapest paid (Starter) plan."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "Starter ... $ 15 USD / mo Billed yearly ... Publisher ... $ 29 USD / mo Billed yearly ... Business ... $ 199 USD / mo Billed yearly"
+        },
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "### Custom For more complex needs $ Custom ... Get in touch"
+        }
+      ],
+      "note": "Prices are public for Starter, Publisher and Business, but the highest Custom tier requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "Ghost is a fully distributed non-profit organisation registered in Singapore, with team members spread all over the world."
+        },
+        {
+          "url": "https://ghost.org/about/",
+          "quote": "We set Ghost up as non-profit foundation so that it would always be true to its users, rather than shareholders or investors. Our legal constitution ensures that the company can never be bought or sold"
+        }
+      ],
+      "note": "Vendor is headquartered/registered in Singapore and has no parent company, so neither is US-headquartered."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/content-api",
+          "quote": "Ghost’s RESTful Content API delivers published content to the world and can be accessed in a read-only manner by any client to render in a website, app, or other embedded media."
+        },
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "everything Ghost Admin can do is also possible with the API, and a whole lot more"
+        }
+      ],
+      "note": "Documented REST APIs (Content API read-only on all plans; Admin API covers all resources including members on Publisher and above) cover read access to core objects."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/staff",
+          "quote": "There are five different staff user roles within Ghost ... Contributors: Can log in and write posts, but cannot publish ... Authors: Can create and publish new posts and tags ... Editors: Can invite, manage and edit"
+        },
+        {
+          "url": "https://ghost.org/help/managing-staff-user-profiles/",
+          "quote": "Find out how to manage staff user roles, delete and suspend users, or transfer the owner user."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/can-ghost-complete-a-security-questionnaire-for-my-organization/",
+          "quote": "Everything you need for a security or vendor review is published, and you're welcome to share it with your team: Security overview, Privacy policy, How Ghost complies with GDPR, Data Processing Agreement"
+        }
+      ],
+      "note": "No ISO/IEC 27001, SOC 2 Type II or BSI C5 certification for Ghost(Pro) is published anywhere on ghost.org; the vendor's vendor-review page lists only policy documents and open-source code review."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/main/SECURITY.md",
+          "quote": "Reporting Security Vulnerabilities ... Potential security vulnerabilities can be reported directly us at `security@ghost.org`. The Ghost Security Team communicates privately"
+        },
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "To report security issues or vulnerabilities, follow our responsible disclosure guide"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "Custom ... 99.9% uptime SLA ... Uptime SLA ... – No – No – No 99.9%"
+        }
+      ],
+      "note": "A 99.9% uptime SLA is only published for the Custom (top) plan, not for standard paid plans."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "Webhooks ... Real-time event notifications sent to your applications when things happen in Ghost ... – No Yes Yes Yes"
+        },
+        {
+          "url": "https://docs.ghost.org/webhooks",
+          "quote": "Webhooks allows Ghost to send POST requests to user-configured URLs in order to send them a notification about it ... member.added ... member.edited ... member.deleted"
+        }
+      ],
+      "note": "Configurable webhooks for many core events exist, but are not available on the cheapest paid (Starter) plan."
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/ghst/main/README.md",
+          "quote": "# ghst cli (beta) ... Built-in MCP server mode for editor/agent integration ... | `mcp` | `stdio`, `http` |"
+        }
+      ],
+      "note": "The vendor's official ghst CLI (TryGhost/ghst) ships a built-in MCP server mode for AI agents, but the tool is explicitly labelled beta/pre-1.0."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.ghost.org/admin-api",
+          "quote": "Secure authentication is available either as a user with role-based permissions, or as an integration with a single standard set of permissions designed to support common publishing workflows."
+        }
+      ],
+      "note": "Integration API keys always carry one standard full-permission set; there are no OAuth-style granular scopes, only the read-only Content API vs full Admin API distinction."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The admin history log records staff user events, but no documentation was found stating that API/integration actions are recorded in it and attributed to the token or integration."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/ghostpro-discounts/",
+          "quote": "Every Ghost(Pro) site starts with a 14-day free trial, and you won't be charged when it ends unless you choose a plan and upgrade. There isn't a free plan after the initial trial."
+        }
+      ],
+      "note": "Only a time-limited 14-day trial exists for Ghost(Pro) cloud; the free option is the separate self-hosted edition, not this offering."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/ghostpro-discounts/",
+          "quote": "Ghost(Pro) plans cost less when you subscribe yearly rather than monthly. As a non-profit organization, we aren't able to offer discounts beyond that."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/manage-your-subscription/",
+          "quote": "Ghost(Pro) subscriptions are billed at either a monthly, or annual billing frequency, using the card placed on file at the time of signup."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "SG",
+      "evidence": [
+        {
+          "url": "https://ghost.org/contact/",
+          "quote": "Ghost is a fully distributed non-profit organisation registered in Singapore, with team members spread all over the world."
+        },
+        {
+          "url": "https://ghost.org/changelog/moving-to-singapore/",
+          "quote": "In the next couple of months we’ll be reincorporating the Ghost Foundation in Singapore and closing down all operations in the UK."
+        }
+      ],
+      "note": "Registered office in Singapore (re-incorporated from the UK in 2016); the DPA still names 'Ghost Foundation Ltd' and the ToS reference England & Wales law."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://ghost.org/about/",
+          "quote": "We set Ghost up as non-profit foundation so that it would always be true to its users, rather than shareholders or investors. Our legal constitution ensures that the company can never be bought or sold, and one hundred percent of our revenue is reinvested into the product and the community."
+        }
+      ],
+      "note": "Ghost Foundation is an independent non-profit foundation with no parent company or shareholders."
+    },
+    "info.data_regions": {
+      "value": "[\"EU\"]",
+      "evidence": [
+        {
+          "url": "https://ghost.org/help/can-you-describe-your-security-and-data-practices/",
+          "quote": "All Ghost(Pro) servers are located in Amsterdam, The Netherlands."
+        },
+        {
+          "url": "https://ghost.org/privacy/",
+          "quote": "Ghost Foundation’s servers are located in Amsterdam, The Netherlands. By using our services"
+        }
+      ],
+      "note": "Customer content is stored in Amsterdam, Netherlands (EU); the DPA allows EU data to be processed outside the EU for support and maintenance."
+    },
+    "info.licence": {
+      "value": "MIT",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/TryGhost/Ghost/main/LICENSE",
+          "quote": "Copyright (c) 2013-2026 Ghost Foundation. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": "{\"amount\": 15, \"currency\": \"USD\", \"plan\": \"Starter\"}",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "### Starter For solo blogs & newsletters $ 15 USD / mo Billed yearly"
+        }
+      ],
+      "note": "Cheapest paid plan is Starter at 15 USD per month billed yearly (excl. VAT); Ghost(Pro) prices per site, not per user/seat, and the page shows USD, not EUR."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://ghost.org/pricing/",
+          "quote": "SSO (Single Sign-On) ... SSO support for SAML, OAuth, and other identity providers. ... – No – No – No Yes ... ### Custom For more complex needs $ Custom ... Get in touch"
+        }
+      ],
+      "note": "SAML/OAuth SSO is only offered on the Custom plan, which is not publicly priced (quote on request), so no per-month price can be given."
+    }
+  }
+}

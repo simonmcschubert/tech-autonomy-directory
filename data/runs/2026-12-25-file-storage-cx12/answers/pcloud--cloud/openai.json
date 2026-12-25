@@ -1,0 +1,389 @@
+{
+  "offering": "pcloud--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:13:45Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/data-processing-agreement",
+          "quote": "accept the DPA together with the Business Agreement."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/subprocessors",
+          "quote": "For each one, the list shows what it does, where it works and how transfers are protected."
+        },
+        {
+          "url": "https://www.pcloud.com/data-processing-agreement",
+          "quote": "Every subprocessor is on a public list."
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/data-residency",
+          "quote": "You choose one data region when you sign up: the European Union or the United States. Your files, metadata and backups stay in that region"
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/business_agreement",
+          "quote": "This Business Agreement (the \"Agreement\") is between pCloud International AG, a Swiss corporation"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The Photos AI statement covers photos only, and I found no training commitment covering all Business content."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.pcloud.com/methods/archiving/getzip.html",
+          "quote": "When successful it returns a zip archive over the current API connection with all the files and directories in the requested tree."
+        },
+        {
+          "url": "https://help.pcloud.com/article/usage-by-user-team",
+          "quote": "What This Permission Does NOT Grant ... Access to encrypted Crypto Folder contents"
+        },
+        {
+          "url": "https://help.pcloud.com/article/connect-to-pcloud-using-webdav-and-rsync",
+          "quote": "pCloud supports WebDAV, rsync, SFTP, and SCP connections."
+        }
+      ],
+      "note": "Users can export accessible files, but the administrator’s View as Other User permission excludes encrypted Crypto folders."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.pcloud.com/article/connect-to-pcloud-using-webdav-and-rsync",
+          "quote": "These connection options are available for all pCloud plans, including free and paid accounts."
+        }
+      ],
+      "note": "File transfers via WebDAV and rsync are available across plans, subject to file access permissions."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/data-processing-agreement",
+          "quote": "On termination we delete or return it within 30 days"
+        }
+      ],
+      "note": "The DPA allows continued retention where legally required."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/compare-filesharing/pcloud-vs-owncloud/",
+          "quote": "pCloud is however not open source."
+        },
+        {
+          "url": "https://www.pcloud.com/business_agreement",
+          "quote": "The Customer may use the Software only to access the Services."
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/compare-filesharing/pcloud-vs-owncloud/",
+          "quote": "It is cloud-only, meaning it can not be operated in your own data center or in hybrid setups."
+        },
+        {
+          "url": "https://www.pcloud.com/security-compliance",
+          "quote": "Your files are stored on pCloud’s own servers"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not verify SAML or OpenID Connect support on either Business plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "pCloud documents individual two-factor authentication but does not clarify whether admins can require it for everyone."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.pcloud.com/article/usage-by-user-team",
+          "quote": "File uploads and downloads Sharing activities Storage changes Login history"
+        },
+        {
+          "url": "https://cloudstorageinfo.org/pcloud-business-pricing-review",
+          "quote": "Event logs show everything that happens across all the users (new devices, permission changes, user and team changes)."
+        },
+        {
+          "url": "https://www.pcloud.com/business.html",
+          "quote": "View detailed activity logs per user and team."
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://uptimerankings.com/vendors/pcloud",
+          "quote": "pCloud doesn't publish a public status page, so this answer comes from our own checks only."
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/business.html",
+          "quote": "Restore previous file versions from up to 180 days in the past."
+        }
+      ]
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/dpa-full-text",
+          "quote": "Processor shall notify Controller without undue delay and use commercially reasonable efforts to notify within forty-eight (48) hours"
+        }
+      ],
+      "note": "The binding standard is without undue delay, with a 48-hour target after discovery."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.pcloud.com/",
+          "quote": "any application could access and use the data that is stored in pCloud"
+        },
+        {
+          "url": "https://docs.pcloud.com/methods/file/uploadfile.html",
+          "quote": "Multiple files can be uploaded, using POST with multipart/form-data encoding."
+        },
+        {
+          "url": "https://docs.pcloud.com/methods/streaming/getfilelink.html",
+          "quote": "Get a download link for file"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/business-registration?plan=business",
+          "quote": "Business 3 USERS / 3 TB STORAGE 0.00 EUR TODAY 287.64 EUR / year after free trial expires"
+        },
+        {
+          "url": "https://www.pcloud.com/business-registration?plan=businesspro",
+          "quote": "Business Pro 3 USERS / 6 TB STORAGE 0.00 EUR TODAY 431.28 EUR / year after free trial expires"
+        }
+      ],
+      "note": "The Business Pro price includes a new-account promotion."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "pCloud is based in Switzerland, but I could not verify its ultimate ownership."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.pcloud.com/methods/folder/listfolder.html",
+          "quote": "If is set full directory tree will be returned"
+        },
+        {
+          "url": "https://docs.pcloud.com/methods/streaming/getfilelink.html",
+          "quote": "provides links from which the file can be downloaded."
+        },
+        {
+          "url": "https://docs.pcloud.com/methods/sharing/listshares.html",
+          "quote": "List current shares and share requests."
+        }
+      ],
+      "note": "The documented API covers folders, files and shares accessible to the authenticated user."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.pcloud.com/article/team-collaboration",
+          "quote": "Manage: Users can modify folder permissions, invite additional users, or revoke access from existing users"
+        },
+        {
+          "url": "https://help.pcloud.com/article/team-collaboration",
+          "quote": "Set team-specific permissions"
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/security-compliance",
+          "quote": "pCloud ISO/IEC 27001:2022 · ISO 9001:2015"
+        },
+        {
+          "url": "https://www.pcloud.com/business.html",
+          "quote": "GDPR-compliant and ISO-27001 certified."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found no verified vulnerability reporting policy, security.txt or active vendor bug bounty."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/terms_and_conditions",
+          "quote": "commercially reasonable efforts to ensure that pCloud storage is available and able to successfully process requests during at minimum 99.9% of each calendar year."
+        }
+      ],
+      "note": "The terms set an annual availability target on a commercially reasonable efforts basis."
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The diff endpoint supports long polling, but I could not verify a webhook or event subscription."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://blog.pcloud.com/pcloud-mcp-connect-claude-chatgpt/",
+          "quote": "pCloud MCP is pCloud’s official connection between your pCloud account and AI assistants. ... It’s available to all pCloud users."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.pcloud.com/methods/oauth_2.0/authorize.html",
+          "quote": "If set additional permissions will appear in the approval form. Currently the only option is manageshares"
+        }
+      ],
+      "note": "The only documented optional OAuth permission controls share management."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The activity log documentation does not specify whether it records API calls or identifies the calling application."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.pcloud.com/article/plan-details",
+          "quote": "When you sign up for pCloud Business, you get one month free subscription for 10 users with full functionality."
+        }
+      ],
+      "note": "The Business offering has a time-limited trial."
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not verify a published nonprofit programme or discount for pCloud Business."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/business?period=month&users=3",
+          "quote": "EUR MONTH 9.99 EUR PER USER"
+        },
+        {
+          "url": "https://www.pcloud.com/business?period=month&users=3",
+          "quote": "EUR MONTH 14.98 EUR PER USER"
+        }
+      ],
+      "note": "Both Business and Business Pro offer monthly billing."
+    },
+    "info.hq_country": {
+      "value": "CH",
+      "evidence": [
+        {
+          "url": "https://swiss-alternatives.ch/company/pcloud/",
+          "quote": "Headquarters Baar, Zug, Switzerland"
+        },
+        {
+          "url": "https://www.pcloud.com/security-compliance",
+          "quote": "pCloud International AG Baar, Switzerland"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Public company information did not establish the controlling shareholders or a parent company."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/data-regions",
+          "quote": "pCloud offers two options: the United States (Dallas, Texas) and the European Union (Luxembourg)."
+        }
+      ],
+      "note": "The EU region is in Luxembourg and the US region is in Dallas, Texas."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://linagora.com/index.php/en/topics/twake-drive-free-alternative-pcloud",
+          "quote": "Proprietary / closed, with some proprietary functions, paid plans for advanced versions."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 7.99,
+        "currency": "EUR",
+        "plan": "Business"
+      },
+      "evidence": [
+        {
+          "url": "https://www.pcloud.com/business?period=month&users=3",
+          "quote": "Business 3 USERS / 3 TB STORAGE ... EUR YEAR 7.99 EUR PER USER"
+        },
+        {
+          "url": "https://www.pcloud.com/terms_and_conditions.html",
+          "quote": "All fees are exclusive of all taxes, levies, or duties imposed by taxing authorities, including VAT"
+        }
+      ],
+      "note": "The Business plan requires at least three users."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not confirm any plan with SAML or OpenID Connect."
+    }
+  }
+}

@@ -41,19 +41,22 @@ Simon set the direction on 2026-12-06 and selected the tools and criteria on 202
 | # | Topic | Decision |
 |---|---|---|
 | D20 | Categories | Simon selected tools in 14 categories on 2026-12-12. Web analytics, uptime monitoring and backup have no selections and are outside the current scope. |
-| D21 | Tools | [Simon’s selections](../../data/categories.yaml) include 10 CRM tools for the pilot. Keep selections in each relevant category. Only create listings in `data/tools/` once the product and hosting options are defined. |
-| D22 | Launch | CRM pilot plus method, accuracy page, finder and MCP server; other categories follow one at a time |
+| D21 | Tools | [Simon’s selections](../../data/categories.yaml) include 10 CRM tools for the pilot. Keep selections in each relevant category. Only create listings in `data/tools/` once the product and hosting options are defined. For the 2026-12-25 round the agent chose products and hosting options for all selected tools; Simon may change the listing later. A tool that fits several categories is researched once and shown in each (`also_in`). |
+| D22 | Launch | CRM pilot plus method, accuracy page, finder and MCP server. On 2026-12-25 Simon asked for all remaining categories to be researched and rated in one round |
 | D23 | Licences | Data under CC BY 4.0; pipeline open source; the repository is public (made public 2026-12-06 after a history check) |
 | D24 | Crawlers | Allow search engines and AI answer bots; keep blocking AI training crawlers |
 | D25 | Grants | NLnet Restack: not applying. Its GenAI policy 2.0 (2026-10-20) bars AI-produced artefacts and Restack excludes AI-related projects |
 
-## Status (2026-12-12)
+## Status (2026-12-25)
 
 - The v2 implementation includes [method 2.0.0](../../data/method/method.yaml), the research pipeline, `verify-offerings` skill, site, JSON/CSV API, MCP server at `/mcp` and redirects from v1 URLs.
 - The pilot separates 10 vendor clouds from 5 self-hosted offerings across 10 CRMs. Odoo Online and the self-hosted Community and Enterprise editions have separate records because deployment and licence terms affect the answers. EspoCRM, SuiteCRM and Twenty each have cloud and self-hosted records.
-- Planned categories list selected tools. They stay out of the sitemap and search index until they have listings.
 - Smoke test with HubSpot CRM (cloud), Claude + GPT + Mistral: 36 of 38 applicable facts agreed, 2 unresolved. It led to prompt `research-2` and quote checker fixes (`data/learning/changelog.yaml`).
 - The [CRM pilot](../../data/runs/2026-12-12-crm-sger/report.md) used `research-2` and all three vendors. They agreed with verified quotes on 435 of 475 applicable facts. Another 29 remained unresolved and 11 lacked qualifying evidence. Of the 90 area scores, 89 reached the 60% coverage threshold. Agreement measures consistency between the vendors. Accuracy against a human reference set is still unknown.
+- The other 13 categories were rated on 2026-12-25 with `research-2` and all three vendors: 92 offerings, 2,874 of 3,132 applicable facts agreed. Reports are in `data/runs/2026-12-25-*/report.md`. Most open questions concern whether API actions are audited, the price of the cheapest plan with SSO, and AI training on customer data.
+- Areas with less than 60% known criteria show no score: 14 of 642 area scores.
+- The criteria were written for office software and fit two categories less well. Cloud hosting and AI agent platforms bill by usage, so the per-user price questions often end in "none".
+- In the AI categories the vendors also research their own products and those of competitors. The two-vendor rule and the quote check apply there too.
 
 ## Open work
 

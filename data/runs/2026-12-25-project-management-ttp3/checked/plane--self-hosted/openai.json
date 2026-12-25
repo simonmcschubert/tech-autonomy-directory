@@ -1,0 +1,553 @@
+{
+  "offering": "plane--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:10:23Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/makeplane/plane/v1.5.3/apps/api/plane/license/models/instance.py",
+          "quote": "# telemetry and support\n    is_telemetry_enabled = models.BooleanField(default=True)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dd1bd265a3ec2ec39429fb6e9cbb780d5353dccef14e98386bcd783151bd37d7",
+            "final_url": "https://raw.githubusercontent.com/makeplane/plane/v1.5.3/apps/api/plane/license/models/instance.py"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/telemetry",
+          "quote": "If for any reason you don't want to send us that data, you can turn telemetry collection off in three clicks.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "29a428e0a9a7b5f6f0684fa95074bec6bd5b36ba2bded348d6f13240ce33bf5c",
+            "final_url": "https://developers.plane.so/self-hosting/telemetry"
+          }
+        }
+      ],
+      "note": "Community Edition enables telemetry by default and instance admins can disable it in God mode."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/upgrade-from-community",
+          "quote": "PostgreSQL database (all Plane data)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0773c1a9827dcc5d67f6161b3d8848c8efbe00d20dfb53c2f40de1df378f1c93",
+            "final_url": "https://developers.plane.so/self-hosting/upgrade-from-community"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/upgrade-from-community",
+          "quote": "MinIO uploads (attachments, images, files)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0773c1a9827dcc5d67f6161b3d8848c8efbe00d20dfb53c2f40de1df378f1c93",
+            "final_url": "https://developers.plane.so/self-hosting/upgrade-from-community"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/upgrade-from-community",
+          "quote": "This folder will contain 3 tar.gz files.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0773c1a9827dcc5d67f6161b3d8848c8efbe00d20dfb53c2f40de1df378f1c93",
+            "final_url": "https://developers.plane.so/self-hosting/upgrade-from-community"
+          }
+        },
+        {
+          "url": "https://docs.plane.so/core-concepts/export",
+          "quote": "You can export work items into CSV, Excel, or JSON formats.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1dd4c65ae422cc3586ae6e7b8977308093bdf9c7c9ae5111f75c847134caa7b3",
+            "final_url": "https://docs.plane.so/core-concepts/export"
+          }
+        }
+      ],
+      "note": "The operator can export the full database and uploads as archives, while the in-app export covers work items."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/self-hosting-101",
+          "quote": "Community Edition is open source under AGPL v3.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276",
+            "final_url": "https://developers.plane.so/self-hosting/self-hosting-101"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/self-hosting-101",
+          "quote": "Commercial Edition is closed-source.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276",
+            "final_url": "https://developers.plane.so/self-hosting/self-hosting-101"
+          }
+        },
+        {
+          "url": "https://plane.so/open-source",
+          "quote": "Commercial adds governance and scale: workflows, approvals, SSO, audit trails, work item types, integrations, and air-gapped deployment.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1bb4e310b71ea1ba47aadf11985ff3a2dac5adcb9ee3ea81f575c0ba30ce91c",
+            "final_url": "https://plane.so/open-source"
+          }
+        }
+      ],
+      "note": "The open-source core excludes important commercial features such as SSO and audit trails."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/pro",
+          "quote": "Self-hosted Pro also includes SAML and OIDC SSO.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d7336a276679ccab56260f29c36d9e604a8378a795add1c8a5c771b60d454659",
+            "final_url": "https://plane.so/pro"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026",
+          "quote": "MFA can be enforced through the IdP with SSO",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4a71c8064936fe97eca8faeaf00cbebe74d318b8bd91099b91aec9faeeb939c5",
+            "final_url": "https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026"
+          }
+        },
+        {
+          "url": "https://academy.plane.so/videos/sign-in-and-sso",
+          "quote": "God mode won't switch off the last method, and keeps a password sign-in for instance admins.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7bbc196b2df38f8ed7382d02738a485c94cfb46cb6c7331a5b8f8548a55c77af",
+            "final_url": "https://academy.plane.so/videos/sign-in-and-sso"
+          }
+        }
+      ],
+      "note": "The identity provider can require MFA, but instance admins retain password access."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/workspaces-and-users/audit-logs",
+          "quote": "Workspace Audit Logs Enterprise Grid",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "50762735488f879c355e3f442088116d11c97b573d845ecf6bc9be09564d01a8",
+            "final_url": "https://docs.plane.so/workspaces-and-users/audit-logs"
+          }
+        },
+        {
+          "url": "https://docs.plane.so/projects/project-audit-logs",
+          "quote": "The log covers the project's own lifecycle and settings, who's in it and what they can do, the structure its work runs on, and the destructive actions that an auditor would want to see.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2142c7f137eeeaa5f9b8de7b630a4d74ae26589a5859b77e0aeac5afc7c88798",
+            "final_url": "https://docs.plane.so/projects/project-audit-logs"
+          }
+        },
+        {
+          "url": "https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026",
+          "quote": "Workspace and Project Audit Logs on Enterprise Grid",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4a71c8064936fe97eca8faeaf00cbebe74d318b8bd91099b91aec9faeeb939c5",
+            "final_url": "https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026"
+          }
+        }
+      ],
+      "note": "Workspace and project audit logs require Enterprise Grid."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/self-hosting/manage/backup-restore",
+          "quote": "Follow these instructions to back up and restore your data using Plane’s command-line interface.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "19e01256e72c61fdcf8d88cf048717a1a01441509e8a0733c35d620db3200c1b",
+            "final_url": "https://developers.plane.so/self-hosting/manage/backup-restore"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/manage/backup-restore",
+          "quote": "You can restore your data from a previous backup",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "19e01256e72c61fdcf8d88cf048717a1a01441509e8a0733c35d620db3200c1b",
+            "final_url": "https://developers.plane.so/self-hosting/manage/backup-restore"
+          }
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/makeplane/plane/releases/tag/v1.5.3",
+          "quote": "released this 21 Dec 22:42",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7457d355febaaae2185aa9a424ec155b92a6c438c2520bcbd9b4e88aa409051e",
+            "final_url": "https://github.com/makeplane/plane/releases/tag/v1.5.3"
+          }
+        },
+        {
+          "url": "https://github.com/makeplane/plane/releases/tag/v1.5.3",
+          "quote": "This release continues the access control and hardening work from v1.5.2. Self-hosted instances should upgrade.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7457d355febaaae2185aa9a424ec155b92a6c438c2520bcbd9b4e88aa409051e",
+            "final_url": "https://github.com/makeplane/plane/releases/tag/v1.5.3"
+          }
+        }
+      ],
+      "note": "Plane released v1.5.3 on 21 December 2026 with security fixes."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/pro",
+          "quote": "Full REST API and webhooks for every event.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d7336a276679ccab56260f29c36d9e604a8378a795add1c8a5c771b60d454659",
+            "final_url": "https://plane.so/pro"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "Read access to project work items",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb",
+            "final_url": "https://developers.plane.so/api-reference/v2/authentication"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "Write access to project work items",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb",
+            "final_url": "https://developers.plane.so/api-reference/v2/authentication"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/introduction",
+          "quote": "Self-hosted Your instance URL, for example",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f5473bcf7b00f07902c3748bec4752371aa22bdd1d5cef7274724497f4dbd0ac",
+            "final_url": "https://developers.plane.so/api-reference/v2/introduction"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plane.so/open-source",
+          "quote": "Commercial starts at $6 per seat per month.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1bb4e310b71ea1ba47aadf11985ff3a2dac5adcb9ee3ea81f575c0ba30ce91c",
+            "final_url": "https://plane.so/open-source"
+          }
+        },
+        {
+          "url": "https://plane.so/pricing",
+          "quote": "Enterprise Grid Quote on request",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "20e4f4185790d4c9f0ea75dcc7205684d788963ccd6fbfe30a2165556a495825",
+            "final_url": "https://plane.so/pricing"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/self-hosting-101",
+          "quote": "Plane offers the Airgapped Edition with Enterprise Grid only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276",
+            "final_url": "https://developers.plane.so/self-hosting/self-hosting-101"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "Read access to projects ... Read access to workspace members",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb",
+            "final_url": "https://developers.plane.so/api-reference/v2/authentication"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "Read access to project cycles ... Read access to project modules ... Read access to project pages",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb",
+            "final_url": "https://developers.plane.so/api-reference/v2/authentication"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "Read access to work item attachments ... Read access to work item comments ... Read access to project work items",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb",
+            "final_url": "https://developers.plane.so/api-reference/v2/authentication"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.plane.so/roles-and-permissions/overview",
+          "quote": "GAC unlocks custom roles, each composed of one or more permission groups",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f25e54e92da62abbbdc7d7777e95739de40649566b485256dfdeb3cd1bbaae91",
+            "final_url": "https://docs.plane.so/roles-and-permissions/overview"
+          }
+        },
+        {
+          "url": "https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026",
+          "quote": "Enterprise Grid: Adds LDAP, SCIM, Granular Access Control, IdP Group Sync, and Workspace and Project Audit Logs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4a71c8064936fe97eca8faeaf00cbebe74d318b8bd91099b91aec9faeeb939c5",
+            "final_url": "https://plane.so/blog/plane-vs-openproject-which-should-you-choose-in-2026"
+          }
+        }
+      ],
+      "note": "Enterprise Grid supports custom roles with configurable permission groups."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/makeplane/plane/security/policy",
+          "quote": "If you have identified a security vulnerability, report it privately through GitHub's private vulnerability reporting or submit your findings to security@plane.so",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9855fd7452b1d850eb74618267b2c75ca4d9526ec2a47b0c592fb4a1b8c2bbf4",
+            "final_url": "https://github.com/makeplane/plane/security/policy"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/dev-tools/intro-webhooks",
+          "quote": "The form groups events by type - Projects, Cycles, Modules, Work items, and so on. Check the specific actions you care about.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69e8ad023eab115a06849e1ee0e0dca2fe791b3ee265be7969ccc598c548b2e0",
+            "final_url": "https://developers.plane.so/dev-tools/intro-webhooks"
+          }
+        },
+        {
+          "url": "https://plane.so/pro",
+          "quote": "Full REST API and webhooks for every event.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d7336a276679ccab56260f29c36d9e604a8378a795add1c8a5c771b60d454659",
+            "final_url": "https://plane.so/pro"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/dev-tools/mcp-server",
+          "quote": "The Plane MCP server sits between your client and Plane's REST API, then acts as the signed-in user.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "af33bd5537d11aa3260e734ce2c1c608196791b6843d0341d644fd654b3bd969",
+            "final_url": "https://developers.plane.so/dev-tools/mcp-server"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/dev-tools/mcp-server",
+          "quote": "For self-hosted Plane, run locally with PLANE_BASE_URL set to your instance, or deploy your own server",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "af33bd5537d11aa3260e734ce2c1c608196791b6843d0341d644fd654b3bd969",
+            "final_url": "https://developers.plane.so/dev-tools/mcp-server"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/authentication",
+          "quote": "Unlike an API key, an OAuth token is limited to the scopes the user granted.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "989c91a39fb5b594fb91673146e774abc787650584954c39a7ae6ccb17cdccbb",
+            "final_url": "https://developers.plane.so/api-reference/v2/authentication"
+          }
+        }
+      ],
+      "note": "OAuth supports fine-grained permissions, while personal API keys inherit the user's permissions."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.plane.so/api-reference/v2/audit-logs/overview",
+          "quote": "Combine source: api with actor_type: api_token to isolate automated activity.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "da14cac00f7c76d2e254fc9af7cd23228d208d7e51a29c91eec2050fb0e4dc42",
+            "final_url": "https://developers.plane.so/api-reference/v2/audit-logs/overview"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/api-reference/v2/audit-logs/overview",
+          "quote": "The acting user. Nullable, because system and anonymous actors have no id. It matches member_id on the member rosters.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "da14cac00f7c76d2e254fc9af7cd23228d208d7e51a29c91eec2050fb0e4dc42",
+            "final_url": "https://developers.plane.so/api-reference/v2/audit-logs/overview"
+          }
+        }
+      ],
+      "note": "Audit records flag API use and identify the acting member, but the schema gives no separate token ID."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plane.so/open-source",
+          "quote": "Community Edition is free with no user limits.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1bb4e310b71ea1ba47aadf11985ff3a2dac5adcb9ee3ea81f575c0ba30ce91c",
+            "final_url": "https://plane.so/open-source"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://plane.so/legals/privacy-policy",
+          "quote": "Plane Software, Inc. is based in the United States.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4513f92d83014e891bf3028c2ae1c5857b67e7940101c51b7f65920f10c5aab1",
+            "final_url": "https://plane.so/legals/privacy-policy"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Public company information identifies Plane Software, Inc. but does not establish who ultimately controls it."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/makeplane/plane/v1.5.3/apps/api/plane/license/models/instance.py",
+          "quote": "SPDX-License-Identifier: AGPL-3.0-only\n# See the LICENSE file for details.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dd1bd265a3ec2ec39429fb6e9cbb780d5353dccef14e98386bcd783151bd37d7",
+            "final_url": "https://raw.githubusercontent.com/makeplane/plane/v1.5.3/apps/api/plane/license/models/instance.py"
+          }
+        },
+        {
+          "url": "https://developers.plane.so/self-hosting/self-hosting-101",
+          "quote": "Community Edition is open source under AGPL v3.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9b62a7e1a17b65981f36f02565bf55de36e8ee007dfd2f5986372273ba7c8276",
+            "final_url": "https://developers.plane.so/self-hosting/self-hosting-101"
+          }
+        }
+      ]
+    }
+  }
+}

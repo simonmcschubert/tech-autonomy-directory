@@ -1,0 +1,459 @@
+{
+  "offering": "collabora-online--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:15:51Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/coolwsd.xml.in",
+          "quote": "Every number of hours will fetch latest version data. Defaults to 10 hours.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "f115aeb1d76f2c17bfe29ba39dd3c6d8a8517c98db8f25d57a33de73f28717ba",
+            "final_url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/coolwsd.xml.in"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/wsd/COOLWSD.cpp",
+          "quote": "uriFetch.addQueryParameter(\"version\", Util::getCoolVersion());",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a21d94447e70e66619b504293c184bc891cf192ea47b65acc3d05d8ba278b2ec",
+            "final_url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/wsd/COOLWSD.cpp"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/wsd/COOLWSD.cpp",
+          "quote": "if (fetchUpdateCheck > std::chrono::milliseconds::zero() && durationFetch > fetchUpdateCheck)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a21d94447e70e66619b504293c184bc891cf192ea47b65acc3d05d8ba278b2ec",
+            "final_url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/wsd/COOLWSD.cpp"
+          }
+        }
+      ],
+      "note": "No usage statistics were found, but a default-on update check sends product name and version to a build-configured vendor URL; it is documented in coolwsd.xml and an interval of 0 disables it."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "We save back to the core Microsoft file formats, as well as OpenDocument equivalents. We provide PDF download as well.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa",
+            "final_url": "https://www.collaboraoffice.com/faqs/"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/faq.html",
+          "quote": "Collabora Online regularly saves documents to your existing storage.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a33c93d497cac96b026a01eaf377b1aff4f123e980a2ed595b5ba3f8190f46a2",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/faq.html"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html",
+          "quote": "Collabora Online allows you to convert between various file formats easily.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c2e6146c2178b1212254c469393a9adc23feae8fa39f18652ccde926c54ee095",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html"
+          }
+        }
+      ],
+      "note": "The core data are documents, which stay in the customer's own storage in standard ODF or OOXML formats; user accounts and folders belong to the connected host platform."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "All of the code in Collabora Online is Open Source",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa",
+            "final_url": "https://www.collaboraoffice.com/faqs/"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/COPYING",
+          "quote": "This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd9f8d7655a5faa01770a9c901f7afedb0733ccae8a79dadc9750097f353523a",
+            "final_url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/COPYING"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/faq.html",
+          "quote": "we use a WOPI-like protocol to defer both storage and authentication to the provider we are integrated with",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a33c93d497cac96b026a01eaf377b1aff4f123e980a2ed595b5ba3f8190f46a2",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/faq.html"
+          }
+        }
+      ],
+      "note": "Collabora Online has no user login of its own; SSO depends on the connected host platform (for example Nextcloud), so the criterion cannot be answered for this product alone."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/security/",
+          "quote": "Authentication is handled through the WOPI protocol integration.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2c78b33afb3b4a35180e0f03f679e3614f54b8beb0d6c752e7e2f9dfbe64f288",
+            "final_url": "https://www.collaboraoffice.com/security/"
+          }
+        }
+      ],
+      "note": "Collabora Online has no user accounts of its own; two-factor login depends on the connected host platform."
+    },
+    "sec.audit_log": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Docs describe live session monitoring, metrics, technical logs and a 'Server Audit' that shows configuration warnings, but neither describe nor rule out an audit log of user and admin actions."
+    },
+    "res.restore": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "we auto-save frequently and many integrations provide the ability to view previous revisions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa",
+            "final_url": "https://www.collaboraoffice.com/faqs/"
+          }
+        }
+      ],
+      "note": "Collabora Online stores no documents itself; trash, version history and backups depend on the connected host platform."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/collabora-online-26-04-release-notes/",
+          "quote": "Collabora Online 26.04.6.4 Released 11 December 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "79229b0233de2f3588c4a8aa72d5ea839227c64d47d0f0f81cc5bba5fdd54415",
+            "final_url": "https://www.collaboraoffice.com/collabora-online-26-04-release-notes/"
+          }
+        },
+        {
+          "url": "https://github.com/CollaboraOnline/online/security/advisories",
+          "quote": "CVE-2026-130163 Reflected cross-site scripting in the admin console",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a7d7cea911688e589b8be755aaa796bf8014390fc839b679c577c90f6450c8d4",
+            "final_url": "https://github.com/CollaboraOnline/online/security/advisories"
+          }
+        }
+      ],
+      "note": "Security advisories were published as recently as November 2026; development moved from GitHub to the vendor's Gerrit."
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html",
+          "quote": "all you need to do is to HTTP POST the content of the file to the specific endpoint",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c2e6146c2178b1212254c469393a9adc23feae8fa39f18652ccde926c54ee095",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html",
+          "quote": "Collabora Online allows you to extract the structure of a Writer or an Impress document, and transform it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html",
+          "quote": "Currently Collabora Online supports those features only in",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html"
+          }
+        }
+      ],
+      "note": "The documented HTTP API converts, extracts and transforms files sent with the request; it covers only some document elements and does not manage stored documents, which is the host platform's job."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/subscriptions/",
+          "quote": "Per User Per Month On premise Up to 99 users Long Term Support",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81",
+            "final_url": "https://www.collaboraoffice.com/subscriptions/"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/subscriptions/",
+          "quote": "for Enterprise Personalised Volume Discounts On premise 100+ users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba64ea6f953942a799f4887f56343186474cbd2efbf442bfb61f415326d73c81",
+            "final_url": "https://www.collaboraoffice.com/subscriptions/"
+          }
+        }
+      ],
+      "note": "Business (up to 99 users) is listed at EUR 3.08 per user per month and the development edition is free; Enterprise (100+ users) shows no price and requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html",
+          "quote": "The structure is extracted as a JSON document for easy parsing with JavaScript and other languages.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html",
+          "quote": "Currently Collabora Online supports those features only in",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cac09b39893793b1ef3a8fd82e68a26e6a1c3531c990e1445e221df078963b3",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/extract_transform_api.html"
+          }
+        }
+      ],
+      "note": "The API reads selected elements of Writer and Impress files that the caller supplies; it does not list or fetch stored documents."
+    },
+    "sec.role_permissions": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/what_is_collabora_online.html",
+          "quote": "it requires an EFSS (Enterprise File Synchronization and Sharing) or any other system to manage the documents and user permissions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "761d3458d3b3c595892d4033aa7f977c8e1c6574000c55d5423db3978bcd4db7",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/what_is_collabora_online.html"
+          }
+        }
+      ],
+      "note": "Collabora enforces per-user rights such as read-only, comment-only or no export, but roles and permissions are managed in the connected host platform."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/CollaboraOnline/online/security",
+          "quote": "Share the details of the vulnerability privately with our security team by emailing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a693bb8df37f4fb7d986848fd2f5dc270f18d423db982fdd18f50f343b94bf54",
+            "final_url": "https://github.com/CollaboraOnline/online/security"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No webhooks were found in the SDK documentation, but no page rules them out; browser postMessage events and WOPI save callbacks exist for the host platform only."
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/code-26-04-release-notes/",
+          "quote": "Added a Model Context Protocol endpoint at /cool/mcp, with tools to convert, transform and build documents.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "09b98e6130cabd9a76ce72bc4fbaf9513c44ea82f253d97ca9361b094c7db9f5",
+            "final_url": "https://www.collaboraoffice.com/code-26-04-release-notes/"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "CODE is a continuously updated, rolling release where we try out our latest feature work, and has no SLA or long term support.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa",
+            "final_url": "https://www.collaboraoffice.com/faqs/"
+          }
+        }
+      ],
+      "note": "The vendor's built-in MCP endpoint is off by default and so far listed only for the development edition (CODE 26.04.7.1), not in the release notes of the supported edition."
+    },
+    "ai.scoped_access": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/installation/Configuration.html",
+          "quote": "Filters the client IP address of POST and REST requests, such as the conversion and document structure endpoints.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "40c0199ba5a57a74817967c15a7d263874d6bc4ceb6002068f712193070f52bb",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/installation/Configuration.html"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html",
+          "quote": "The convert-to endpoint is restricted to allowed client addresses, set as net.post_allow.host entries",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c2e6146c2178b1212254c469393a9adc23feae8fa39f18652ccde926c54ee095",
+            "final_url": "https://www.collaboraoffice.com/docs/sdk/docs/conversion_api.html"
+          }
+        }
+      ],
+      "note": "The documented API is limited only by client IP address; no tokens, scopes or per-permission limits are documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No documentation was found on recording API calls in an audit log."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "we offer Collabora Online Development Edition (CODE) entirely for free",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa",
+            "final_url": "https://www.collaboraoffice.com/faqs/"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/code/",
+          "quote": "It is perfect for testing, home use or small teams, but not recommended for production environments.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "418522c24bb03787e11042ae4da79a656fc14b4d25be096885c3928d771b5594",
+            "final_url": "https://www.collaboraoffice.com/code/"
+          }
+        }
+      ],
+      "note": "The free edition has no stated user or time limit, but the vendor does not recommend it for production."
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/08644931",
+          "quote": "St John's Innovation Centre, Cowley Road, Cambridge, Cambridgeshire, United Kingdom, CB4 0WS",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bcf8871d468da7187d2b8208ce3fd9d86a4e08d966551d3bb19966ff41f8063c",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/08644931"
+          }
+        }
+      ],
+      "note": "Registered office of Collabora Productivity Limited."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/08644931/persons-with-significant-control",
+          "quote": "Ownership of shares – More than 25% but not more than 50%",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b1a59a67ad5e5eada708bcbf3e0731b7cf3be35ebacb678c28fe7619d52eeaec",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/08644931/persons-with-significant-control"
+          }
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/08644931/filing-history/MzQ2OTY5Nzc0MGFkaXF6a2N4/document?format=xhtml&download=1",
+          "quote": "there is no controlling party of the Company",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6fe51ca7422467007192a5d48f03db7d052f6a7aba0e813ed79719b5cb3e8f9f",
+            "final_url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/uw_VLemtRT1wSUAd13x3CR5pud2YdWaHa0vAdfsXhnk/application-xhtml%252Bxml?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAWRGBDBV3ASIQIUBV%2F20261225%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261225T053022Z&X-Amz-Expires=60&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCWV1LXdlc3QtMiJHMEUCIQC1wKqc2e5L5W3qd1JmtZdekRcLfG6AuYGwFn5ogRv6XAIgUq7C2pwcSiiRYkRX6iiCEpx9YsFFZ4UvqZIBU9pwzvgqkAQIaxAFGgw0NDkyMjkwMzI4MjIiDO3FyhMdin%2FMzfpalSrtA1W2Oar7S76EyhVKJ7s1LcMnBQTc9Gu%2BnPXDwZQY0FDKUwMW72TaGLljXKKzmQ4AoCAZ%2BjOuCzY5eY%2Fs2HhLwgFdhc84AkYWgz%2BHXm5Qldy3ixdE5sM%2BAgJbK06CGRnhhTgYOM6iPbtyvGPBjXptwNRwMLvn8n1C4%2B1YqXDB9Etm%2F20CkzLbL1yFlAo2qtqOm97XmfDODJZpZoD2%2B11RlqrKGH5JuTPi0jtl%2Bns0ihaQDLAhnDg8LOr3j6%2FJUPiXpMrO1xZRERs2CY1xQ7FfpS2ZsH5nnUisGIRhC1zKCvBWaoGn09W8YurZ%2Bs8yShb%2BR%2BINmbOFUxav2oUea8XYl%2FhchXLTNe6j7e18%2FYXqEyHCzsp46eDswqAEBsNYDitZ4FTL%2F7jJRPM%2Bj3wl63okLVltp5YTMkkSMxrYPskoqp45o3WsPfjrm1q3fxiXRhCK565j%2B2PRAKtTjvg6ZVWSlRGBYDoD2789cikquOnkF43DIMjSmAg2%2BJWoH6H9EWz66UVAI2Gva9p7CL7cKJjQzA33z8YYNnuAicb73XrluDfRCFL%2FV9tisy9BWrBX2tDbZjlaT1QzSeqA6TXa1IN0InYJske%2BrLZUtW7UKSpfLyZZXVmv30irSoZL6ByRR2eTDmIzXRlj96jwgxyU41gwq5%2B32QY6lgHaHOyka8FFWz0qzYSHnOSImdhcoYmkcSDkKLfREnj0SZHBPGIQpqhPKosfLJtx6JjS2rSjy53XMM%2FYzzwktGzOf3dJiUjfygx5KdNFyynVDaes05h%2Fo7UMsYDI0A4EMjq6N6EDiDolLZmjG5okHnnjNRYePmCqDjKLJtnsws5i4ql3%2BUQu%2Fw6X8xNiGDvl4XuQ2t%2FtZFw%3D&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3Bfilename%3D%2208644931_aa_2025-06-11.xhtml%22&X-Amz-Signature=ab2876b3191e82b093d8b37df16344980e5ec77c2c15038aa51f6b3fe4b12765"
+          }
+        }
+      ],
+      "note": "Collabora Limited and Cloudblue It Limited each hold more than 25% but not more than 50%, and the 2024 accounts state there is no controlling party."
+    },
+    "info.licence": {
+      "value": "MPL-2.0",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/COPYING",
+          "quote": "This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd9f8d7655a5faa01770a9c901f7afedb0733ccae8a79dadc9750097f353523a",
+            "final_url": "https://raw.githubusercontent.com/CollaboraOnline/online.mirror/HEAD/COPYING"
+          }
+        },
+        {
+          "url": "https://www.collaboraoffice.com/faqs/",
+          "quote": "our code is mostly licensed under the MPLv2",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f97aeee52f876c6efc64701f5496272ef6ea1f9b5b6cbb754688e632274a58aa",
+            "final_url": "https://www.collaboraoffice.com/faqs/"
+          }
+        }
+      ]
+    }
+  }
+}

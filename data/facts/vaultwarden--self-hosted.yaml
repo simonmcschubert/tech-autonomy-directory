@@ -1,0 +1,1030 @@
+offering: vaultwarden--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-password-managers-s1iv
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://myownsuite.org/docs/apps/vaultwarden/
+        quote: >-
+          The Vaultwarden 1.37.5 configuration template defines no telemetry, analytics, usage-reporting,
+          crash-reporting, or phone-home settings.
+        found_via: plain
+        page_sha256: d9c36447e96cdb0d6619189b34004be681e4c7d77f896534963af83b1b42a97b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261006092305/https://myownsuite.org/docs/apps/vaultwarden/
+      - url: https://www.serverspan.com/en/blog/how-to-install-and-configure-vaultwarden-on-your-virtual-server-vps
+        quote: >-
+          A self-hosted Vaultwarden instance does not report back to any central authority. There is no telemetry or
+          data collection beyond what you yourself configure.
+        found_via: plain
+        page_sha256: 4bbc327eb0752ed68db10d053366d22de0ed34b556e551862f4a7494d83f9134
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20260418193305/https://www.serverspan.com/en/blog/how-to-install-and-configure-vaultwarden-on-your-virtual-server-vps
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+        quote: Vaultwarden has no hosted service. Test only on instances you run yourself
+        found_via: plain
+        page_sha256: 9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261023082932/https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/export-shared-vaults/
+        quote: can export all shared vault data by using this instructions in this article
+        found_via: plain
+        page_sha256: a5150de2d403f1c803c3932d1c80914b8e863cf9b46cf57436188567bf1407f4
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225041927/https://bitwarden.com/help/export-shared-vaults/
+      - url: https://bitwarden.com/help/export-your-data/
+        quote: Exports can be downloaded in a few formats
+        found_via: plain
+        page_sha256: 6ad6dedb94a91f57b5935c595ce849b0c5c9f1322545069f582a864328e9e2a2
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261217064004/https://bitwarden.com/help/export-your-data/
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: stores almost all important vaultwarden data/state (database entries, user/org/device metadata, etc.)
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: >-
+          The SQLite database file (db.sqlite3) stores almost all important vaultwarden data/state (database entries,
+          user/org/device metadata, etc.), with the main exception being attachments, which are stored as separate files
+          on the filesystem.
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: >-
+          You'll still want to back up files in the data directory, as well as a dump of your MySQL or PostgreSQL
+          tables.
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+      - url: https://bitwarden.com/help/export-your-data/
+        quote: >-
+          Exports can be downloaded in a few formats: .json (plaintext) .csv (plaintext) .json (Encrypted) .zip (with
+          attachments)
+        found_via: plain
+        page_sha256: 6ad6dedb94a91f57b5935c595ce849b0c5c9f1322545069f582a864328e9e2a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261217064004/https://bitwarden.com/help/export-your-data/
+      - url: https://bitwarden.com/help/export-shared-vaults/
+        quote: Admins, owners, and custom users with the correct permissions can export all shared vault data
+        found_via: plain
+        page_sha256: a5150de2d403f1c803c3932d1c80914b8e863cf9b46cf57436188567bf1407f4
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041927/https://bitwarden.com/help/export-shared-vaults/
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: vaultwarden data should be backed up regularly, preferably via an automated process (e.g., cron job).
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE
+        found_via: plain
+        page_sha256: 44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261204101428/https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+        quote: Vaultwarden is an open source project and does not offer rewards
+        found_via: plain
+        page_sha256: 9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261023082932/https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/Cargo.toml
+        quote: license = "AGPL-3.0-only"
+        found_via: plain
+        page_sha256: 3142f58bff10b5c9f8eeb09ea11e8e7034e4d68f0f40a36d3ebb9c0dcb6288e5
+        vendor: openai
+      - url: https://opensource.org/license/agpl-3.0
+        quote: GNU Affero General Public License version 3
+        found_via: plain
+        page_sha256: 7dba2226ec61a2c216afb32a66cf01d742dc8488b86777884e729f33f542860c
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261223110909/https://opensource.org/license/agpl-3.0
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261204101428/https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect
+        quote: To use an external source of authentication your SSO will need to support OpenID Connect
+        found_via: plain
+        page_sha256: d965ed19ebc12d503d953e6adc477f5159a849b5adb0c28435c2cce35667386b
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20260826025258/https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+        quote: Controls whether users can login using an OpenID Connect identity provider
+        found_via: plain
+        page_sha256: f8c12dd3a3cba7243bfb3bf8410243018fc11b94877372e23ea0c39e8922adb9
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20250303145044/https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect
+        quote: 'SSO_ENABLED : Activate the SSO'
+        found_via: plain
+        page_sha256: d965ed19ebc12d503d953e6adc477f5159a849b5adb0c28435c2cce35667386b
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20260826025258/https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/wiki
+        quote: Require two-step login
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222112106/https://github.com/dani-garcia/vaultwarden/wiki
+      - url: https://bitwarden.com/help/policies/
+        quote: policy to require members to use any two-step login method to access their vaults
+        found_via: plain
+        page_sha256: b7adc1c76ee5693164fca723b7846c422f92459fb45a2fae42db7f481d1fbe6a
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042300/https://bitwarden.com/help/policies/
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Home
+        quote: 'Certain enterprise policies: Require two-step login'
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: mistral
+      - url: https://bitwarden.com/help/policies/
+        quote: like mandating the use of a two-step login
+        found_via: plain
+        page_sha256: b7adc1c76ee5693164fca723b7846c422f92459fb45a2fae42db7f481d1fbe6a
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042300/https://bitwarden.com/help/policies/
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+        quote: Controls whether event logging is enabled for organizations
+        found_via: plain
+        page_sha256: f8c12dd3a3cba7243bfb3bf8410243018fc11b94877372e23ea0c39e8922adb9
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20250303145044/https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+      - url: https://bitwarden.com/help/event-logs/
+        quote: timestamped records that capture changes and usage across your Teams or Enterprise organization
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/.env.template
+        quote: Controls whether event logging is enabled for organizations
+        found_via: plain
+        page_sha256: f8c12dd3a3cba7243bfb3bf8410243018fc11b94877372e23ea0c39e8922adb9
+        vendor: openai
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/db/models/event.rs
+        quote: UserLoggedIn = 1000, UserChangedPassword = 1001,
+        found_via: plain
+        page_sha256: 9eca7007614efd335eb305fea3da0d1c019e7fc1d7d853dcf14b91e9a18bd513
+        vendor: openai
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/db/models/event.rs
+        quote: OrganizationUserInvited = 1500, OrganizationUserConfirmed = 1501,
+        found_via: plain
+        page_sha256: 9eca7007614efd335eb305fea3da0d1c019e7fc1d7d853dcf14b91e9a18bd513
+        vendor: openai
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/db/models/event.rs
+        quote: CipherCreated = 1100, CipherUpdated = 1101,
+        found_via: plain
+        page_sha256: 9eca7007614efd335eb305fea3da0d1c019e7fc1d7d853dcf14b91e9a18bd513
+        vendor: openai
+      - url: https://bitwarden.com/help/event-logs/
+        quote: >-
+          Track your organization's activity and investigate incidents with event logs, timestamped records that capture
+          changes and usage
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: Bitwarden records over 60 event types
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/.env.template
+        quote: This setting applies to organizations.
+        found_via: plain
+        page_sha256: d0ee146a49dc522ab45ed33cf1da6d62a64da41dded1ce00aa53e009bd89d325
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+        quote: If unset (the default) or 0, trashed items are not auto-deleted.
+        found_via: plain
+        page_sha256: f8c12dd3a3cba7243bfb3bf8410243018fc11b94877372e23ea0c39e8922adb9
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20250303145044/https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: Since version 1.32.1 there is also a built-in command to do SQLite backups
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: Make sure vaultwarden is stopped, and then simply replace each file or directory in the
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: 'Since version 1.32.1 there is also a built-in command to do SQLite backups:'
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+        quote: >-
+          Make sure vaultwarden is stopped, and then simply replace each file or directory in the data dir with its
+          backed up version.
+        found_via: plain
+        page_sha256: 04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261222085912/https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+      - url: https://bitwarden.com/help/managing-items/
+        quote: Deleted items are sent to the trash, where they remain for 30 days after deletion.
+        found_via: plain
+        page_sha256: f8f29fb00b0e8923f62ac71081cfe02e05e1e4c2115c7421917c61bd04fc5600
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042312/https://bitwarden.com/help/managing-items/
+      - url: https://bitwarden.com/help/managing-items/
+        quote: you can Restore an item to your vault
+        found_via: plain
+        page_sha256: f8f29fb00b0e8923f62ac71081cfe02e05e1e4c2115c7421917c61bd04fc5600
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042312/https://bitwarden.com/help/managing-items/
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+        quote: >-
+          This release contains security fixes for the following advisories. We strongly advise updating as soon as
+          possible.
+        found_via: plain
+        page_sha256: 60115ebaa706084f6ecdda840c9b97a9f9e8b00b0ee2945816a2f0f6e97905df
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222083620/https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+      - url: https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+        quote: released this 20 Dec 21:12
+        found_via: plain
+        page_sha256: 60115ebaa706084f6ecdda840c9b97a9f9e8b00b0ee2945816a2f0f6e97905df
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261222083620/https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+      - url: https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+        quote: This release contains security fixes for the following advisories.
+        found_via: plain
+        page_sha256: 60115ebaa706084f6ecdda840c9b97a9f9e8b00b0ee2945816a2f0f6e97905df
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261222083620/https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+      - url: https://github.com/dani-garcia/vaultwarden/security/advisories
+        quote: GHSA-x9cq-f669-vrr4 published Dec 20, 2026 by dani-garcia
+        found_via: plain
+        page_sha256: 2d477912b2ab776ef52a428016979b852b10c6d1dabde3a8727941f881259d26
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20260715163848/https://github.com/dani-garcia/vaultwarden/security/advisories
+  ai.public_api:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/wiki
+        quote: This feature is partially added, but only to support the Bitwarden Directory Connector.
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222112106/https://github.com/dani-garcia/vaultwarden/wiki
+      - url: https://github.com/dani-garcia/vaultwarden/wiki
+        quote: >-
+          Bitwarden Public API / Organization API key This feature is partially added, but only to support the Bitwarden
+          Directory Connector.
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261222112106/https://github.com/dani-garcia/vaultwarden/wiki
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/api/core/public.rs
+        quote: pub fn routes() -> Vec<Route> { routes![ldap_import] }
+        found_via: rendered
+        page_sha256: 5b015c427fe02010cd0d72001f6ecef2e4e028d0833c0da1266cd83d616edea3
+        vendor: openai
+  cost.public_pricing:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+        quote: you may not impose a license fee, royalty, or other charge for exercise of rights granted under this License
+        found_via: plain
+        page_sha256: 44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261204101428/https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+        quote: Vaultwarden has no hosted service
+        found_via: plain
+        page_sha256: 9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261023082932/https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+      - url: https://brinolo.com/self-hosting/self-host-vaultwarden/
+        quote: Vaultwarden is AGPL-licensed and costs nothing beyond your VPS.
+        found_via: plain
+        page_sha256: 4f52312c8024552e3855676ef2ac33a5d3df214cb330fdc7e8e17e0b4fc500fa
+        vendor: openai
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'no'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: 'no'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/wiki
+        quote: This feature is partially added, but only to support the Bitwarden Directory Connector.
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222112106/https://github.com/dani-garcia/vaultwarden/wiki
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+        quote: Directory import into its own organization
+        found_via: plain
+        page_sha256: 371a9bf79f1be913b51b862334fa3d4aafff566e440f2186eb1b8802e213debe
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261121061548/https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+      - url: https://github.com/dani-garcia/vaultwarden/discussions/5972
+        quote: Only the Client API, and some very small set of Org API's to make the Directory Connector able to work.
+        found_via: plain
+        page_sha256: b727b5d3025a44cab655595f3c70fca8a694543bc0c2b0c0c34fa0f1ed5772da
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261010225215/https://github.com/dani-garcia/vaultwarden/discussions/5972
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/api/core/public.rs
+        quote: '#[post("/public/organization/import", data = "<data>")]'
+        found_via: rendered
+        page_sha256: 5b015c427fe02010cd0d72001f6ecef2e4e028d0833c0da1266cd83d616edea3
+        vendor: openai
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/api/core/public.rs
+        quote: pub fn routes() -> Vec<Route> { routes![ldap_import] }
+        found_via: rendered
+        page_sha256: 5b015c427fe02010cd0d72001f6ecef2e4e028d0833c0da1266cd83d616edea3
+        vendor: openai
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+        quote: Other collections, write access to read-only collections, Admin-level metadata
+        found_via: plain
+        page_sha256: 371a9bf79f1be913b51b862334fa3d4aafff566e440f2186eb1b8802e213debe
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261121061548/https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+        quote: Enables the Custom member role with granular permissions for organizations.
+        found_via: plain
+        page_sha256: f8c12dd3a3cba7243bfb3bf8410243018fc11b94877372e23ea0c39e8922adb9
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20250303145044/https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/.env.template
+      - url: https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+        quote: >-
+          Members can get the Custom role with any of the permissions "Manage users", "Manage groups", "Manage
+          policies", "Manage account recovery", "Create new collections", "Edit any collection"
+        found_via: plain
+        page_sha256: 60115ebaa706084f6ecdda840c9b97a9f9e8b00b0ee2945816a2f0f6e97905df
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261222083620/https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Home
+        quote: Custom roles (setting an environment variable is required in order to enable it)
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: mistral
+      - url: https://bitwarden.com/help/user-types-access-control/
+        quote: Member roles control what users can do, like configuring SSO or managing device approvals.
+        found_via: plain
+        page_sha256: 040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042545/https://bitwarden.com/help/user-types-access-control/
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+        quote: If you believe you've found a security issue in our application, we encourage you to notify us.
+        found_via: plain
+        page_sha256: 9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261023082932/https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+      - url: https://github.com/dani-garcia/vaultwarden/security/policy
+        quote: You can open a private vulnerability report on GitHub.
+        found_via: plain
+        page_sha256: d57392e426297303168cf9caf4a3739ca8373a27d5cc9d0242f2e8275648bc75
+        vendor: openai
+        archive_url: https://web.archive.org/web/20230628182147/https://github.com/dani-garcia/vaultwarden/security/policy
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+        quote: You can open a private vulnerability report on GitHub.
+        found_via: plain
+        page_sha256: 9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261023082932/https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'no'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: 'no'
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+    evidence:
+      - url: https://vaultwarden.discourse.group/t/enable-event-logging-organization/2080
+        quote: they are only added to the database and viewable via the admin interface per organization
+        found_via: plain
+        page_sha256: c4fd32521696297836cb749bfff51a138b3f7b1b285e73ed9ea470e28596be91
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20250425220938/https://vaultwarden.discourse.group/t/enable-event-logging-organization/2080
+      - url: https://vaultwarden.discourse.group/t/enable-event-logging-organization/2080
+        quote: Nothing like that is send out to logs or whatever.
+        found_via: plain
+        page_sha256: c4fd32521696297836cb749bfff51a138b3f7b1b285e73ed9ea470e28596be91
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20250425220938/https://vaultwarden.discourse.group/t/enable-event-logging-organization/2080
+      - url: https://github.com/dani-garcia/vaultwarden/discussions/6481
+        quote: i would suggest to tap-in into the database or somehow use the vault(client)-api to read the org events
+        found_via: plain
+        page_sha256: 033506ff37d6f63e9b8956c6e9d5007cc8b39db825a64a00d5d9119db858db83
+        vendor: openai
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/api/notifications.rs
+        quote: >-
+          static NOTIFICATIONS_DISABLED: LazyLock<bool> = LazyLock::new(|| !CONFIG.enable_websocket() &&
+          !CONFIG.push_enabled());
+        found_via: rendered
+        page_sha256: 0ee6623251613f3580524cf078ab657a4dc38f0076548c305ecdb6ce2199dd36
+        vendor: openai
+      - url: https://bitwarden.com/help/event-logs/
+        quote: integrations with Security Information and Event Management (SIEM) platforms that leverage event logs
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/public-api/
+        quote: get/public/collections get/public/events get/public/groups get/public/members get/public/policies
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+  ai.official_mcp_server:
+    value: 'no'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'no'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/FAQs
+        quote: The Vaultwarden project does not, and probably will never develop a custom client.
+        found_via: plain
+        page_sha256: cb091801beb4badccb7a2c41e512b08650217da76937f11e94bccb4224e438b5
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261223203632/https://github.com/dani-garcia/vaultwarden/wiki/FAQs
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Home
+        quote: 'Vaultwarden implements the Bitwarden APIs required for most functionality, including:'
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: mistral
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/personal-api-key/
+        quote: This value will always be
+        found_via: plain
+        page_sha256: e379d8bdfdca99142f7bb57a5f9f4abce790e483472871c323d5580c0d1336d5
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225043035/https://bitwarden.com/help/personal-api-key/
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+        quote: Directory import into its own organization
+        found_via: plain
+        page_sha256: 371a9bf79f1be913b51b862334fa3d4aafff566e440f2186eb1b8802e213debe
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261121061548/https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/auth.rs
+        quote: Self::OrgApiKey => "api.organization".to_owned(), Self::UserApiKey => "api".to_owned(),
+        found_via: plain
+        page_sha256: 48361e18878b115ff74b8fdad5a15f003ba17bf016650d93dd9ee5104d04f7b6
+        vendor: openai
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/api/identity.rs
+        quote: let access_claims = auth::LoginJwtClaims::default(&device, &user, &AuthMethod::UserApiKey, data.client_id);
+        found_via: plain
+        page_sha256: 21a7fd2fdc6b8445a99e064c23f90b75c3af50904558bddadff426984d364637
+        vendor: openai
+      - url: https://bitwarden.com/help/personal-api-key/
+        quote: 'scope: "api" (This value will always be "api" )'
+        found_via: plain
+        page_sha256: e379d8bdfdca99142f7bb57a5f9f4abce790e483472871c323d5580c0d1336d5
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225043035/https://bitwarden.com/help/personal-api-key/
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/api/identity.rs
+        quote: Set the user_id here to be passed back used for event logging.
+        found_via: plain
+        page_sha256: 21a7fd2fdc6b8445a99e064c23f90b75c3af50904558bddadff426984d364637
+        vendor: openai
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/src/api/core/ciphers.rs
+        quote: log_event(event_type, &cipher.uuid, org_id, &headers.user.uuid, headers.device.atype, &headers.ip.ip, conn)
+        found_via: plain
+        page_sha256: b7a12ebe4787b884431d7739f7966731b9a61283772b2f31419b5fa7fc4b8118
+        vendor: openai
+      - url: https://bitwarden.com/help/event-logs/
+        quote: Client application and IP address
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+        quote: Vaultwarden is an unofficial, self-hosted server for the Bitwarden clients
+        found_via: plain
+        page_sha256: 371a9bf79f1be913b51b862334fa3d4aafff566e440f2186eb1b8802e213debe
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261121061548/https://github.com/dani-garcia/vaultwarden/blob/main/THREAT_MODEL.md
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+        quote: you may not impose a license fee, royalty, or other charge for exercise of rights granted under this License
+        found_via: plain
+        page_sha256: 44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261204101428/https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+      - url: https://github.com/dani-garcia/vaultwarden/wiki
+        quote: Vaultwarden is targeted towards individuals, families, and smaller organizations.
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222112106/https://github.com/dani-garcia/vaultwarden/wiki
+      - url: https://brinolo.com/self-hosting/self-host-vaultwarden/
+        quote: It supports unlimited users at zero license cost, including organizations
+        found_via: plain
+        page_sha256: 4f52312c8024552e3855676ef2ac33a5d3df214cb330fdc7e8e17e0b4fc500fa
+        vendor: openai
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/Disable-registration-of-new-users
+        quote: By default, anyone who can access your instance can register for a new account.
+        found_via: plain
+        page_sha256: c31d0d4781b4676f5059fac9b5a5a370c0e7cbcd797e972c77fa9337ec2b4e1b
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261221063545/https://github.com/dani-garcia/vaultwarden/wiki/Disable-registration-of-new-users
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: unknown
+    status: no_evidence
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: unknown
+        supported: false
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden
+        quote: This project is not associated with
+        found_via: plain
+        page_sha256: 3f23606db6dc640efa7e3cfc1840b0ebfd9497cdc3fb0d7475b00982fe464837
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222112022/https://github.com/dani-garcia/vaultwarden
+      - url: https://github.com/dani-garcia/vaultwarden
+        quote: The maintainers work together to set the direction for the project
+        found_via: plain
+        page_sha256: 3f23606db6dc640efa7e3cfc1840b0ebfd9497cdc3fb0d7475b00982fe464837
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222112022/https://github.com/dani-garcia/vaultwarden
+      - url: https://github.com/dani-garcia/vaultwarden/wiki
+        quote: Vaultwarden is an unofficial, community-driven Bitwarden-compatible server.
+        found_via: plain
+        page_sha256: 8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261222112106/https://github.com/dani-garcia/vaultwarden/wiki
+      - url: https://github.com/dani-garcia/vaultwarden/wiki/FAQs
+        quote: Is Vaultwarden associated with the Bitwarden project or Bitwarden, Inc?
+        found_via: plain
+        page_sha256: cb091801beb4badccb7a2c41e512b08650217da76937f11e94bccb4224e438b5
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261223203632/https://github.com/dani-garcia/vaultwarden/wiki/FAQs
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-only
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-only
+        supported: true
+      openai:
+        value: AGPL-3.0-only
+        supported: true
+      mistral:
+        value: AGPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE
+        found_via: plain
+        page_sha256: 44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261204101428/https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/Cargo.toml
+        quote: license = "AGPL-3.0-only"
+        found_via: plain
+        page_sha256: 02c0ae469b268142641de778fd6e99d686f052cac04a7389362d2efdafd1163c
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20220724225105/https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/Cargo.toml
+      - url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.38.0/Cargo.toml
+        quote: license = "AGPL-3.0-only"
+        found_via: plain
+        page_sha256: 3142f58bff10b5c9f8eeb09ea11e8e7034e4d68f0f40a36d3ebb9c0dcb6288e5
+        vendor: openai
+      - url: https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261204101428/https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

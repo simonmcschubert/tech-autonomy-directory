@@ -1,0 +1,1234 @@
+offering: bitwarden--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-password-managers-s1iv
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/configure-push-relay/
+        quote: >-
+          For each self-hosted server that uses the Bitwarden push relay service, Bitwarden collects a record including
+          a timestamp for the most recent connection to the service and the initiating server's installation ID.
+        found_via: plain
+        page_sha256: 0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042706/https://bitwarden.com/help/configure-push-relay/
+      - url: https://bitwarden.com/help/configure-push-relay/
+        quote: 'Change the push_notifications: true attribute to false.'
+        found_via: plain
+        page_sha256: 0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042706/https://bitwarden.com/help/configure-push-relay/
+      - url: https://bitwarden.com/help/hosting-faqs/
+        quote: >-
+          deploy with one of the offline guides so that the server does not make any outbound connections outside your
+          infrastructure
+        found_via: plain
+        page_sha256: 7d2b29a5fe0b8f8bd89b4a92c4e144e0e8df378027898d241340c630da95bd06
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042720/https://bitwarden.com/help/hosting-faqs/
+      - url: https://bitwarden.com/help/configure-push-relay/
+        quote: By default, your self-hosted Bitwarden server is configured to communicate
+        found_via: plain
+        page_sha256: 0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042706/https://bitwarden.com/help/configure-push-relay/
+      - url: https://bitwarden.com/help/configure-push-relay/
+        quote: timestamp for the most recent connection
+        found_via: plain
+        page_sha256: 0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042706/https://bitwarden.com/help/configure-push-relay/
+      - url: https://bitwarden.com/help/configure-push-relay/
+        quote: or disable push relay entirely.
+        found_via: plain
+        page_sha256: 0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042706/https://bitwarden.com/help/configure-push-relay/
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/export-shared-vaults/
+        quote: Admins, owners, and custom users with the correct permissions can export all shared vault data
+        found_via: plain
+        page_sha256: a5150de2d403f1c803c3932d1c80914b8e863cf9b46cf57436188567bf1407f4
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225041927/https://bitwarden.com/help/export-shared-vaults/
+      - url: https://bitwarden.com/help/export-shared-vaults/
+        quote: For a complete list of all the items and fields included in an organizations vault export
+        found_via: plain
+        page_sha256: a5150de2d403f1c803c3932d1c80914b8e863cf9b46cf57436188567bf1407f4
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225041927/https://bitwarden.com/help/export-shared-vaults/
+      - url: https://bitwarden.com/help/export-organization-items/
+        quote: Admins, owners, and custom users with the correct permissions can export all shared vault data
+        found_via: plain
+        page_sha256: a5150de2d403f1c803c3932d1c80914b8e863cf9b46cf57436188567bf1407f4
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042822/https://bitwarden.com/help/export-shared-vaults/
+      - url: https://bitwarden.com/help/export-organization-items/
+        quote: >-
+          Exports can be made in a few different formats, however Bitwarden recommends using an encrypted .json option
+          for best security and a more complete export
+        found_via: plain
+        page_sha256: a5150de2d403f1c803c3932d1c80914b8e863cf9b46cf57436188567bf1407f4
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042822/https://bitwarden.com/help/export-shared-vaults/
+      - url: https://bitwarden.com/help/export-your-data/
+        quote: >-
+          Export your vault data, including logins and notes, to back up important information or transfer to a new
+          Bitwarden vault
+        found_via: plain
+        page_sha256: 6ad6dedb94a91f57b5935c595ce849b0c5c9f1322545069f582a864328e9e2a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261217064004/https://bitwarden.com/help/export-your-data/
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE.txt
+        quote: default license throughout the repository is AGPL v3.0 unless the header
+        found_via: plain
+        page_sha256: a5ac4681955c957f447057a0a8e853a4d12bc4ed281ea3042788cf7df1c41c82
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261207211546/https://github.com/bitwarden/server/blob/main/LICENSE.txt
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+        quote: The Bitwarden License does not qualify as an open source license under the OSI definition
+        found_via: plain
+        page_sha256: f57818585cf082c403c8eec2a4421a0855de3be6c0d507b2df046cc514ad2ee5
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042042/https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+        quote: Code for certain new modules that are designed and developed for use by larger
+        found_via: plain
+        page_sha256: f57818585cf082c403c8eec2a4421a0855de3be6c0d507b2df046cc514ad2ee5
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042042/https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+        quote: 'Commercial.Core and SSO integration: Code for certain new modules'
+        found_via: plain
+        page_sha256: f57818585cf082c403c8eec2a4421a0855de3be6c0d507b2df046cc514ad2ee5
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042042/https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+        quote: released under the Bitwarden License, a "source available" license.
+        found_via: plain
+        page_sha256: f57818585cf082c403c8eec2a4421a0855de3be6c0d507b2df046cc514ad2ee5
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042042/https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE.txt
+        quote: >-
+          Source code in this repository is covered by one of two licenses: (i) the GNU Affero General Public License
+          (AGPL) v3.0 (ii) the Bitwarden License v1.0 ... Bitwarden Licensed code is found only in the
+          /bitwarden_license directory
+        found_via: plain
+        page_sha256: a5ac4681955c957f447057a0a8e853a4d12bc4ed281ea3042788cf7df1c41c82
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261207211546/https://github.com/bitwarden/server/blob/main/LICENSE.txt
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/about-sso/
+        quote: >-
+          Using single sign-on (SSO), Enterprise organizations can leverage their existing Identity Provider (IdP) to
+          authenticate members with Bitwarden.
+        found_via: plain
+        page_sha256: 559ec255defe1e61b5498c3922e061c7731e2a2df6f38baf5fe1253024bd8549
+        vendor: claude
+      - url: https://bitwarden.com/help/about-sso/
+        quote: SAML 2.0 and OIDC configuration options that support integration with a wide variety of IdPs.
+        found_via: plain
+        page_sha256: 559ec255defe1e61b5498c3922e061c7731e2a2df6f38baf5fe1253024bd8549
+        vendor: claude
+      - url: https://bitwarden.com/help/password-manager-plans/
+        quote: enterprise-only tools like SSO authentication, enterprise policy enforcement, and a self-host option.
+        found_via: plain
+        page_sha256: fd0308224470cc46fe11a4a4c31d863d520db834dff306223aa2a600978c420d
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042112/https://bitwarden.com/help/password-manager-plans/
+      - url: https://bitwarden.com/help/about-sso/
+        quote: >-
+          Using single sign-on (SSO), Enterprise organizations can leverage their existing Identity Provider (IdP) to
+          authenticate members with Bitwarden
+        found_via: plain
+        page_sha256: 559ec255defe1e61b5498c3922e061c7731e2a2df6f38baf5fe1253024bd8549
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/policies/
+        quote: >-
+          Turn on the Require two-step login policy to require members to use any two-step login method to access their
+          vaults.
+        found_via: plain
+        page_sha256: b7adc1c76ee5693164fca723b7846c422f92459fb45a2fae42db7f481d1fbe6a
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042300/https://bitwarden.com/help/policies/
+      - url: https://bitwarden.com/help/password-manager-plans/
+        quote: enterprise-only tools like SSO authentication, enterprise policy enforcement, and a self-host option
+        found_via: plain
+        page_sha256: fd0308224470cc46fe11a4a4c31d863d520db834dff306223aa2a600978c420d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042112/https://bitwarden.com/help/password-manager-plans/
+      - url: https://bitwarden.com/help/policies/
+        quote: >-
+          Enterprise policies allow Enterprise organizations to enforce security rules and default settings for all
+          members, like mandating the use of a two-step login.
+        found_via: plain
+        page_sha256: b7adc1c76ee5693164fca723b7846c422f92459fb45a2fae42db7f481d1fbe6a
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042300/https://bitwarden.com/help/policies/
+      - url: https://bitwarden.com/help/policies/
+        quote: >-
+          Enterprise policies allow Enterprise organizations to enforce security rules and default settings for all
+          members, like mandating the use of a two-step login
+        found_via: plain
+        page_sha256: b7adc1c76ee5693164fca723b7846c422f92459fb45a2fae42db7f481d1fbe6a
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042300/https://bitwarden.com/help/policies/
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/event-logs/
+        quote: timestamped records that capture changes and usage across your Teams or Enterprise organization
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: Bitwarden records over 60 event types, and each is listed below with their type codes.
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: timestamped records that capture changes and usage across your Teams or Enterprise organization.
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: Logged in ( 1000)
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: Edited item item-identifier.
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: Invited user user-identifier.
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: >-
+          Track your organization's activity and investigate incidents with event logs, timestamped records that capture
+          changes and usage across your Teams or Enterprise organization
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+      - url: https://bitwarden.com/help/event-logs/
+        quote: Bitwarden records over 60 event types, and each is listed below with their type codes
+        found_via: plain
+        page_sha256: 58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042227/https://bitwarden.com/help/event-logs/
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/managing-items/
+        quote: Deleted items are sent to the trash, where they remain for 30 days after deletion.
+        found_via: plain
+        page_sha256: f8f29fb00b0e8923f62ac71081cfe02e05e1e4c2115c7421917c61bd04fc5600
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042312/https://bitwarden.com/help/managing-items/
+      - url: https://bitwarden.com/help/backup-on-premise/
+        quote: Bitwarden will automatically take nightly backups of the mssql database container
+        found_via: plain
+        page_sha256: b569b3e249d90fd00e9f26c2717ea72388e2033cb6ab6c84f421c63ac660428b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261207210106/https://bitwarden.com/help/backup-on-premise/
+      - url: https://bitwarden.com/help/backup-on-premise/
+        quote: In the event of data loss, you can use ./bwdata/mssql/backups to restore a nightly backup.
+        found_via: plain
+        page_sha256: b569b3e249d90fd00e9f26c2717ea72388e2033cb6ab6c84f421c63ac660428b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261207210106/https://bitwarden.com/help/backup-on-premise/
+      - url: https://bitwarden.com/help/backup-on-premise/
+        quote: stored in the ./bwdata/mssql/backups directory for 30 days.
+        found_via: plain
+        page_sha256: b569b3e249d90fd00e9f26c2717ea72388e2033cb6ab6c84f421c63ac660428b
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261207210106/https://bitwarden.com/help/backup-on-premise/
+      - url: https://bitwarden.com/help/backup-on-premise/
+        quote: you can use ./bwdata/mssql/backups to restore a nightly backup.
+        found_via: plain
+        page_sha256: b569b3e249d90fd00e9f26c2717ea72388e2033cb6ab6c84f421c63ac660428b
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261207210106/https://bitwarden.com/help/backup-on-premise/
+      - url: https://bitwarden.com/help/managing-items/
+        quote: >-
+          Deleted items are sent to the trash, where they remain for 30 days after deletion. Once 30 days have elapsed,
+          the item will be permanently deleted and not recoverable. In the trash, you can Restore
+        found_via: plain
+        page_sha256: f8f29fb00b0e8923f62ac71081cfe02e05e1e4c2115c7421917c61bd04fc5600
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042312/https://bitwarden.com/help/managing-items/
+      - url: https://bitwarden.com/help/hosting-faqs/
+        quote: >-
+          Bitwarden takes automated nightly backups of the bitwarden-mssql database container in order to protect your
+          stored credentials. For help with manual backups, or help restoring a backup, see Backup your Hosted Data
+        found_via: plain
+        page_sha256: 7d2b29a5fe0b8f8bd89b4a92c4e144e0e8df378027898d241340c630da95bd06
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042720/https://bitwarden.com/help/hosting-faqs/
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/bitwarden/server/releases
+        quote: Cherry-pick version bump to 2026.11.4 to hotfix-rc
+        found_via: plain
+        page_sha256: c0a7838d83f5d66c04872f81f9071d20d3fc11f642be4dce95bdbf7bd6724b2a
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042807/https://github.com/bitwarden/server/releases
+      - url: https://www.cyber.gc.ca/en/alerts-advisories/bitwarden-security-advisory-av26-683
+        quote: On July 8, 2026, BitWarden published security advisories to address a vulnerability in the following product
+        found_via: plain
+        page_sha256: 10313cbffdfda88e792d5e6c164254da084a38823388735cb5b460242803ba65
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261225042821/https://www.cyber.gc.ca/en/alerts-advisories/bitwarden-security-advisory-av26-683
+      - url: https://github.com/bitwarden/self-host/releases/tag/v2026.11.0
+        quote: Update Core version to v2026.11.0
+        found_via: plain
+        page_sha256: 028af2bb37422462487b150f59a26c55f451c10c1f1398de4e2e75e66505219e
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042835/https://github.com/bitwarden/self-host/releases/tag/v2026.11.0
+      - url: >-
+          https://community.bitwarden.com/t/bitwarden-self-host-patch-available-for-nginx-cve-2026-123007-and-cve-2026-123633/104165
+        quote: This Bitwarden patch is specifically to address nginx CVEs CVE-2026-123007 and CVE-2026-123633.
+        found_via: plain
+        page_sha256: 11d94e642a6f5e57b23ecc63b66048e2b3312dd1c9b111f4f5f981f3285a49e0
+        vendor: openai
+      - url: https://github.com/bitwarden/server/releases
+        quote: Version 2026.11.4 Latest
+        found_via: plain
+        page_sha256: c0a7838d83f5d66c04872f81f9071d20d3fc11f642be4dce95bdbf7bd6724b2a
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042807/https://github.com/bitwarden/server/releases
+      - url: https://github.com/bitwarden/server/releases
+        quote: 15 Dec 22:35 v2026.11.4
+        found_via: plain
+        page_sha256: c0a7838d83f5d66c04872f81f9071d20d3fc11f642be4dce95bdbf7bd6724b2a
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042807/https://github.com/bitwarden/server/releases
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/public-api/
+        quote: Access to the Bitwarden Public API is available for all Enterprise and Teams organizations.
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+      - url: https://bitwarden.com/help/public-api/
+        quote: >-
+          The Bitwarden Public API provides organizations a suite of tools for managing members, shared folders
+          (collections), groups, event logs, and policies.
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+      - url: https://bitwarden.com/help/bitwarden-apis/
+        quote: >-
+          The Vault Management API provides Bitwarden users with a suite of tools for managing vault items, including
+          those owned by organizations provided you have the appropriate permissions.
+        found_via: plain
+        page_sha256: 7ecbdf9a36354129b35fd1b1d777306ba28e0cd0eb6d2b05ffb7aa3579beb4b7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042427/https://bitwarden.com/help/bitwarden-apis/
+      - url: https://bitwarden.com/help/bitwarden-apis/
+        quote: >-
+          The Vault Management API allows most actions that can be taken by the Bitwarden CLI to be taken in the form of
+          RESTful API calls
+        found_via: plain
+        page_sha256: 7ecbdf9a36354129b35fd1b1d777306ba28e0cd0eb6d2b05ffb7aa3579beb4b7
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042427/https://bitwarden.com/help/bitwarden-apis/
+      - url: https://bitwarden.com/help/cli/
+        quote: The create command creates a new object
+        found_via: plain
+        page_sha256: 77e25be505ccb606597ef98c8a7d62c4322c588ab479ee269dd67c303ef3c215
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042344/https://bitwarden.com/help/cli/
+      - url: https://bitwarden.com/help/vault-management-api/
+        quote: Add a new item to your vault.
+        found_via: rendered
+        page_sha256: 647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042905/https://bitwarden.com/help/vault-management-api/
+      - url: https://bitwarden.com/help/vault-management-api/
+        quote: Retrieve an item from your vault.
+        found_via: rendered
+        page_sha256: 647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042905/https://bitwarden.com/help/vault-management-api/
+      - url: https://bitwarden.com/help/public-api/
+        quote: >-
+          The Bitwarden Public API provides organizations a suite of tools for managing members, shared folders
+          (collections), groups, event logs, and policies
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+      - url: https://bitwarden.com/help/public-api/
+        quote: >-
+          The Public API is a RESTful API with predictable resource-oriented URLs, accepts JSON-encoded request bodies,
+          returns JSON-encoded responses, and uses standard HTTP response codes, authentication, and verbs
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+      - url: https://bitwarden.com/help/public-api/
+        quote: Access to the Bitwarden Public API is available for all Enterprise and Teams organizations
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+  cost.public_pricing:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/ai-instructions/
+        quote: Teams is $4/user/month and Enterprise is $6/user/month, billed annually
+        found_via: plain
+        page_sha256: 48188f613629133d2e2ceec907b1396218cd605f776d0239060c2d317c0a017b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261106205737/https://bitwarden.com/ai-instructions/
+      - url: https://bitwarden.com/pricing/business/
+        quote: For businesses needing advanced protection and control. $6 per month / per user billed annually
+        found_via: plain
+        page_sha256: f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225041912/https://bitwarden.com/pricing/business/
+      - url: https://bitwarden.com/pricing/business/
+        quote: Families $3.99 per month Up to 6 users Billed annually at $47.88
+        found_via: plain
+        page_sha256: f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225041912/https://bitwarden.com/pricing/business/
+      - url: https://bitwarden.com/help/password-manager-plans/
+        quote: Only Families and Enterprise plans can be imported to self-hosted servers.
+        found_via: plain
+        page_sha256: fd0308224470cc46fe11a4a4c31d863d520db834dff306223aa2a600978c420d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042112/https://bitwarden.com/help/password-manager-plans/
+      - url: https://bitwarden.com/pricing/business/
+        quote: Premium $1.65 per month
+        found_via: plain
+        page_sha256: f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225041912/https://bitwarden.com/pricing/business/
+      - url: https://bitwarden.com/pricing/business/
+        quote: Families $3.99 per month
+        found_via: plain
+        page_sha256: f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225041912/https://bitwarden.com/pricing/business/
+      - url: https://bitwarden.com/pricing/business/
+        quote: Enterprise For businesses needing advanced protection and control. $6 per month / per user billed annually
+        found_via: plain
+        page_sha256: f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225041912/https://bitwarden.com/pricing/business/
+      - url: https://bitwarden.com/help/self-host-an-organization/
+        quote: Only Families and Enterprise organizations can be imported to self-hosted servers.
+        found_via: plain
+        page_sha256: f507a0d7e0cb87b4fe3896fc53d36fabff5ae79e7ed94b661783efc4b6c5e6ee
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042202/https://bitwarden.com/help/self-host-an-organization/
+      - url: https://bitwarden.com/pricing/
+        quote: Get basic password management today. Always free
+        found_via: plain
+        page_sha256: e22300f7e2221dc01609d81f242729f95a290be5a5178b5ff9081712c34cb8d3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041956/https://bitwarden.com/pricing/
+      - url: https://bitwarden.com/pricing/
+        quote: per month / per user billed annually
+        found_via: plain
+        page_sha256: e22300f7e2221dc01609d81f242729f95a290be5a5178b5ff9081712c34cb8d3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041956/https://bitwarden.com/pricing/
+      - url: https://bitwarden.com/pricing/
+        quote: Pricing shown in USD and based on an annual subscription. Taxes not included.
+        found_via: plain
+        page_sha256: e22300f7e2221dc01609d81f242729f95a290be5a5178b5ff9081712c34cb8d3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041956/https://bitwarden.com/pricing/
+      - url: https://bitwarden.com/pricing/
+        quote: Billed annually at $19.80
+        found_via: plain
+        page_sha256: e22300f7e2221dc01609d81f242729f95a290be5a5178b5ff9081712c34cb8d3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041956/https://bitwarden.com/pricing/
+      - url: https://bitwarden.com/pricing/
+        quote: Billed annually at $47.88
+        found_via: plain
+        page_sha256: e22300f7e2221dc01609d81f242729f95a290be5a5178b5ff9081712c34cb8d3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041956/https://bitwarden.com/pricing/
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/bitwarden-apis/
+        quote: >-
+          The Bitwarden Public API provides organizations with a suite of tools for managing members, shared folders,
+          groups, event logs, and policies.
+        found_via: plain
+        page_sha256: 7ecbdf9a36354129b35fd1b1d777306ba28e0cd0eb6d2b05ffb7aa3579beb4b7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042427/https://bitwarden.com/help/bitwarden-apis/
+      - url: https://bitwarden.com/help/bitwarden-apis/
+        quote: >-
+          The Vault Management API allows most actions that can be taken by the Bitwarden CLI to be taken in the form of
+          RESTful API calls from an HTTP interface.
+        found_via: plain
+        page_sha256: 7ecbdf9a36354129b35fd1b1d777306ba28e0cd0eb6d2b05ffb7aa3579beb4b7
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042427/https://bitwarden.com/help/bitwarden-apis/
+      - url: https://bitwarden.com/help/vault-management-api/
+        quote: Retrieve a list of items in your vault.
+        found_via: rendered
+        page_sha256: 647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042905/https://bitwarden.com/help/vault-management-api/
+      - url: https://bitwarden.com/help/vault-management-api/
+        quote: Retrieve an attachment.
+        found_via: rendered
+        page_sha256: 647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042905/https://bitwarden.com/help/vault-management-api/
+      - url: https://bitwarden.com/help/cli/
+        quote: 'The list command retrieves an array of objects ( items, folders, collections, and more) from your vault:'
+        found_via: plain
+        page_sha256: 77e25be505ccb606597ef98c8a7d62c4322c588ab479ee269dd67c303ef3c215
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042344/https://bitwarden.com/help/cli/
+      - url: https://bitwarden.com/help/public-api/
+        quote: >-
+          This API does not allow for management of individual vault items. If this is what you need to accomplish, use
+          the Vault Management API instead
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/user-types-access-control/
+        quote: Enterprise teams can build custom roles tailored to their needs, ideal for least-privileged security models.
+        found_via: plain
+        page_sha256: 040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042545/https://bitwarden.com/help/user-types-access-control/
+      - url: https://bitwarden.com/help/user-types-access-control/
+        quote: >-
+          Shared folder permissions control what actions a specific user or group can take within a single shared
+          folder.
+        found_via: plain
+        page_sha256: 040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042545/https://bitwarden.com/help/user-types-access-control/
+      - url: https://bitwarden.com/help/user-types-access-control/
+        quote: 'When assigning a custom role to a new or existing member, check the additional permissions you want to grant:'
+        found_via: plain
+        page_sha256: 040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042545/https://bitwarden.com/help/user-types-access-control/
+      - url: https://bitwarden.com/help/user-types-access-control/
+        quote: Member roles control what users can do, like configuring SSO or managing device approvals
+        found_via: plain
+        page_sha256: 040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042545/https://bitwarden.com/help/user-types-access-control/
+      - url: https://bitwarden.com/help/user-types-access-control/
+        quote: Enterprise teams can build custom roles tailored to their needs, ideal for least-privileged security models
+        found_via: plain
+        page_sha256: 040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042545/https://bitwarden.com/help/user-types-access-control/
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/bitwarden/server/blob/main/SECURITY.md
+        quote: >-
+          If you believe you've found a security issue in our product or service, we encourage you to please submit a
+          report through our HackerOne Program.
+        found_via: plain
+        page_sha256: ced0ee1c4b84f24b03db1e1e75301f319a7ca14e942a48d0d0c0e735c3eecf9b
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042921/https://github.com/bitwarden/server/blob/main/SECURITY.md
+      - url: https://bitwarden.com/help/bitwarden-security-white-paper/
+        quote: >-
+          the Bitwarden Vulnerability Disclosure Program enlists the help of the hacker community at HackerOne to make
+          Bitwarden more secure.
+        found_via: plain
+        page_sha256: 0020cd97ecd90fccf629e817778cb519b473bf3a049b8d8ff811d2ad4e92f16b
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042934/https://bitwarden.com/help/bitwarden-security-white-paper/
+      - url: https://github.com/bitwarden/server/blob/main/SECURITY.md
+        quote: >-
+          If you believe you've found a security issue in our product or service, we encourage you to please submit a
+          report through our HackerOne Program
+        found_via: plain
+        page_sha256: ced0ee1c4b84f24b03db1e1e75301f319a7ca14e942a48d0d0c0e735c3eecf9b
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042921/https://github.com/bitwarden/server/blob/main/SECURITY.md
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://github.com/bitwarden/server/blob/main/src/Core/Dirt/EventIntegrations/README.md
+        quote: RabbitMQ provides a lightweight way for self-hosted instances to tie into the event system
+        found_via: plain
+        page_sha256: 206ee9e5b53790f9302b74b51fcbb8956df8cb246aedc2b8608a39897652b515
+        vendor: claude
+      - url: https://github.com/bitwarden/server/blob/main/src/Core/Dirt/EventIntegrations/README.md
+        quote: Currently, there are integrations / handlers for Slack, webhooks, and HTTP Event Collector (HEC).
+        found_via: plain
+        page_sha256: 206ee9e5b53790f9302b74b51fcbb8956df8cb246aedc2b8608a39897652b515
+        vendor: claude
+      - url: https://bitwarden.com/help/http-event-collector/
+        quote: Have a Bitwarden Teams or Enterprise plan.
+        found_via: plain
+        page_sha256: 7b13ffbac1e9aab02d945dacbdcfb6052323fbd5536e2e651e4a70b2bae3d0a2
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225043100/https://bitwarden.com/help/http-event-collector/
+      - url: https://bitwarden.com/help/http-event-collector/
+        quote: the generic HEC integration works with any HTTP ingestion compatible SIEM platform
+        found_via: plain
+        page_sha256: 7b13ffbac1e9aab02d945dacbdcfb6052323fbd5536e2e651e4a70b2bae3d0a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225043100/https://bitwarden.com/help/http-event-collector/
+      - url: https://bitwarden.com/help/http-event-collector/
+        quote: generate the credentials that Bitwarden will use to send events to your SIEM monitoring platform
+        found_via: plain
+        page_sha256: 7b13ffbac1e9aab02d945dacbdcfb6052323fbd5536e2e651e4a70b2bae3d0a2
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225043100/https://bitwarden.com/help/http-event-collector/
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/bitwarden/mcp-server
+        quote: >-
+          A Model Context Protocol (MCP) server that provides AI assistants with secure access to Bitwarden password
+          manager functionality through two complementary interfaces
+        found_via: plain
+        page_sha256: 2b53ce7c22cc820dfcb8a2ce7f69663e1e935142175ae2a2c97c571d771a590a
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042549/https://github.com/bitwarden/mcp-server
+      - url: https://github.com/bitwarden/mcp-server
+        quote: For self-hosted Bitwarden instances, set BW_API_BASE_URL and BW_IDENTITY_URL to your server URLs.
+        found_via: plain
+        page_sha256: 2b53ce7c22cc820dfcb8a2ce7f69663e1e935142175ae2a2c97c571d771a590a
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042549/https://github.com/bitwarden/mcp-server
+      - url: https://github.com/bitwarden/mcp-server
+        quote: A Model Context Protocol (MCP) server that provides AI assistants with secure access
+        found_via: plain
+        page_sha256: 2b53ce7c22cc820dfcb8a2ce7f69663e1e935142175ae2a2c97c571d771a590a
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042549/https://github.com/bitwarden/mcp-server
+      - url: https://github.com/bitwarden/mcp-server/releases/tag/v2026.7.0
+        quote: Includes the latest Bitwarden CLI and dependency updates.
+        found_via: plain
+        page_sha256: a8351f8a2c639d5a6947039df2b6dabb9aa9f20d4ddafe01567c0a8ea28fdaa5
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225043020/https://github.com/bitwarden/mcp-server/releases/tag/v2026.7.0
+      - url: https://bitwarden.com/blog/bitwarden-mcp-server/
+        quote: >-
+          Bitwarden introduces its Model Context Protocol (MCP) server, which provides the infrastructure for secure AI
+          agent integration with password management
+        found_via: plain
+        page_sha256: 01330ec81004b2edd89099d81a458c740bd039d0c797d5b4e7fbae2efb5d3d7c
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042611/https://bitwarden.com/blog/bitwarden-mcp-server/
+      - url: https://github.com/bitwarden/mcp-server
+        quote: MCP server for interaction with Bitwarden.
+        found_via: plain
+        page_sha256: 2b53ce7c22cc820dfcb8a2ce7f69663e1e935142175ae2a2c97c571d771a590a
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042549/https://github.com/bitwarden/mcp-server
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/public-api/
+        quote: Your organization API key enables full access to your organization.
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+      - url: https://bitwarden.com/help/public-api/
+        quote: you will always use grant_type=client_credentials and scope=api.organization
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+      - url: https://bitwarden.com/help/public-api/
+        quote: >-
+          When using the API for organization management, you will always use grant_type=client_credentials and
+          scope=api.organization.
+        found_via: plain
+        page_sha256: 3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042327/https://bitwarden.com/help/public-api/
+      - url: https://bitwarden.com/help/personal-api-key/
+        quote: 'scope: "api" (This value will always be "api").'
+        found_via: plain
+        page_sha256: e379d8bdfdca99142f7bb57a5f9f4abce790e483472871c323d5580c0d1336d5
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225043035/https://bitwarden.com/help/personal-api-key/
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://github.com/bitwarden/mcp-server
+        quote: Monitor API usage through your organization's audit logs
+        found_via: plain
+        page_sha256: 2b53ce7c22cc820dfcb8a2ce7f69663e1e935142175ae2a2c97c571d771a590a
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042549/https://github.com/bitwarden/mcp-server
+      - url: https://github.com/bitwarden/server/blob/main/src/Api/AdminConsole/Public/Controllers/MembersController.cs
+        quote: await _restoreOrganizationUserCommand.RestoreUserAsync(organizationUser, EventSystemUser.PublicApi)
+        found_via: plain
+        page_sha256: cb1b838c2311ce7ea916db1a9620a9caa5db6bab60d519a0e232f31d02f9e444
+        vendor: claude
+      - url: https://github.com/bitwarden/clients/pull/10660
+        quote: Enable event logs to show events logged by the Public API
+        found_via: plain
+        page_sha256: 39355bfcee3f9ab47831c0d579aa1a113c7ce46242b6d2ed5c9a0bbbf587bf0f
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225043145/https://github.com/bitwarden/clients/pull/10660
+  cost.free_option:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/help/licensing-on-premise/
+        quote: >-
+          Self-hosting Bitwarden is free, however some features must be unlocked in your self-hosted instance with a
+          registered license file.
+        found_via: plain
+        page_sha256: 3c5e4be5eea8f392cbac18387a49cdaa957fa8ce339dccd59542c47c0286d82c
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225043210/https://bitwarden.com/help/licensing-on-premise/
+      - url: https://bitwarden.com/help/password-manager-plans/
+        quote: Start a free 2-person shared vault to store and securely share data with one other user.
+        found_via: plain
+        page_sha256: fd0308224470cc46fe11a4a4c31d863d520db834dff306223aa2a600978c420d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042112/https://bitwarden.com/help/password-manager-plans/
+      - url: https://bitwarden.com/help/password-manager-plans/
+        quote: Only Families and Enterprise plans can be imported to self-hosted servers.
+        found_via: plain
+        page_sha256: fd0308224470cc46fe11a4a4c31d863d520db834dff306223aa2a600978c420d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042112/https://bitwarden.com/help/password-manager-plans/
+      - url: https://bitwarden.com/help/self-host-an-organization/
+        quote: Only Families and Enterprise organizations can be imported to self-hosted servers.
+        found_via: plain
+        page_sha256: f507a0d7e0cb87b4fe3896fc53d36fabff5ae79e7ed94b661783efc4b6c5e6ee
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042202/https://bitwarden.com/help/self-host-an-organization/
+      - url: https://bitwarden.com/pricing/
+        quote: Get basic password management today. Always free
+        found_via: plain
+        page_sha256: e22300f7e2221dc01609d81f242729f95a290be5a5178b5ff9081712c34cb8d3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041956/https://bitwarden.com/pricing/
+      - url: https://bitwarden.com/pricing/
+        quote: Share vault items with one other user
+        found_via: plain
+        page_sha256: e22300f7e2221dc01609d81f242729f95a290be5a5178b5ff9081712c34cb8d3
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225041956/https://bitwarden.com/pricing/
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: US
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: US
+        supported: true
+      openai:
+        value: US
+        supported: true
+      mistral:
+        value: US
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/about/
+        quote: Bitwarden is a corporation headquartered in Santa Barbara, California
+        found_via: plain
+        page_sha256: 201e65165068ec01dd743a00c674c0cfc62ee0039b59cd11097f25965afb8af1
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042412/https://bitwarden.com/about/
+      - url: https://bitwarden.com/about/
+        quote: >-
+          Bitwarden is a corporation headquartered in Santa Barbara, California with employees located in the U.S. and
+          around the world.
+        found_via: plain
+        page_sha256: 201e65165068ec01dd743a00c674c0cfc62ee0039b59cd11097f25965afb8af1
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261225042412/https://bitwarden.com/about/
+      - url: https://bitwarden.com/about/
+        quote: 1 North Calle Cesar Chavez, Suite 102 Santa Barbara, CA 93103 USA
+        found_via: plain
+        page_sha256: 201e65165068ec01dd743a00c674c0cfc62ee0039b59cd11097f25965afb8af1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042412/https://bitwarden.com/about/
+      - url: https://bitwarden.com/about/
+        quote: The company is headquartered in Santa Barbara, California
+        found_via: plain
+        page_sha256: 201e65165068ec01dd743a00c674c0cfc62ee0039b59cd11097f25965afb8af1
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261225042412/https://bitwarden.com/about/
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://bitwarden.com/blog/accelerating-value-for-bitwarden-users-bitwarden-raises-usd100-million/
+        quote: PSG, the lead investor, has taken a minority position in the Company and will join the board of directors.
+        found_via: plain
+        page_sha256: cedd921026ba8a65b3052a7b3373ae9a9c2f43d0f34eccf390badb2968dffb68
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261225042634/https://bitwarden.com/blog/accelerating-value-for-bitwarden-users-bitwarden-raises-usd100-million/
+      - url: https://bitwarden.com/about/
+        quote: Bitwarden, Inc. is the parent company of 8bit Solutions LLC
+        found_via: plain
+        page_sha256: 201e65165068ec01dd743a00c674c0cfc62ee0039b59cd11097f25965afb8af1
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042412/https://bitwarden.com/about/
+      - url: https://techcrunch.com/2022/09/06/open-source-password-manager-bitwarden-raises-100m/
+        quote: has raised $100 million in a round of funding led by PSG, with participation from Battery Ventures
+        found_via: plain
+        page_sha256: 6643dcc2722e38d4b9ad3f00627a1588b5dab196d22ca69f0ae1e267936ca7b4
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261225043221/https://techcrunch.com/2022/09/06/open-source-password-manager-bitwarden-raises-100m/
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-only
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-only
+        supported: true
+      openai:
+        value: AGPL-3.0-only
+        supported: true
+      mistral:
+        value: AGPL-3.0-only
+        supported: true
+    evidence:
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE.txt
+        quote: default license throughout the repository is AGPL v3.0 unless the header
+        found_via: plain
+        page_sha256: a5ac4681955c957f447057a0a8e853a4d12bc4ed281ea3042788cf7df1c41c82
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261207211546/https://github.com/bitwarden/server/blob/main/LICENSE.txt
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+        quote: The main Bitwarden server code is licensed under the AGPL 3.0 license.
+        found_via: plain
+        page_sha256: f57818585cf082c403c8eec2a4421a0855de3be6c0d507b2df046cc514ad2ee5
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225042042/https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE.txt
+        quote: The default license throughout the repository is AGPL v3.0 unless the header specifies another license.
+        found_via: plain
+        page_sha256: a5ac4681955c957f447057a0a8e853a4d12bc4ed281ea3042788cf7df1c41c82
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261207211546/https://github.com/bitwarden/server/blob/main/LICENSE.txt
+      - url: https://github.com/bitwarden/server/blob/main/LICENSE.txt
+        quote: >-
+          The default license throughout the repository is AGPL v3.0 unless the header specifies another license.
+          Bitwarden Licensed code is found only in the /bitwarden_license directory.
+        found_via: plain
+        page_sha256: a5ac4681955c957f447057a0a8e853a4d12bc4ed281ea3042788cf7df1c41c82
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261207211546/https://github.com/bitwarden/server/blob/main/LICENSE.txt
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

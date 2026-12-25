@@ -1,0 +1,764 @@
+{
+  "offering": "slack--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:55:00Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/terms-of-service/data-processing",
+          "quote": "Slack offers a Data Processing Addendum that supplements the Customer Terms of Service or any main online subscription agreement. This addendum reflects our requirements as a processor of Customer Data. Please have an authorized individual execute this agreement using the link below.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "77d0deb53598191458cb223db3a5aaea420b6fc7ba00edb9e22007a908615c28",
+            "final_url": "https://slack.com/terms-of-service/data-processing"
+          }
+        },
+        {
+          "url": "https://slack.com/trust/compliance/gdpr",
+          "quote": "executing Standard Contractual Clauses through our updated Data Processing Addendum, which is available to all customers regardless of the Slack plan they are using.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f9383b5bed76fa8830989c206d212d5efb822a17ede5939cd3add9035729ab43",
+            "final_url": "https://slack.com/trust/compliance/gdpr"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.salesforce.com/en/trust-and-compliance-documentation/",
+          "quote": "Lists the sub-processors and certain other entities material to Salesforce's provision of these services, and Lists the countries where customer data is stored and processed for these services.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"lists the sub-processors and certain other entities material to salesforce's pro\""
+          }
+        },
+        {
+          "url": "https://slack.com/slack-subprocessors",
+          "quote": "Purpose of Processing Sub-processors Locations Additional Details ... Amazon Web Services, Inc. (AWS) United States",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "1211ed11829286c0485d0ce891f4781d970af8d48bb6bf694765a32a5d728f94",
+            "final_url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf?bc=DB"
+          }
+        }
+      ],
+      "note": "Public Infrastructure & Sub-processors document (linked from slack.com as 'Slack Subprocessors') lists each sub-processor with purpose of processing and locations, per service including Slack."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/360035633934-Data-residency-for-Slack",
+          "quote": "If you're using the free version of Slack or the Pro plan, you’ll need to upgrade to the Business+ plan first. Contact our Sales team to set up data residency for your organization.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "07c4750cb74b45ff168472d505adfd4f32df96690f3da66852e2c3eca0449a2a",
+            "final_url": "https://slack.com/help/articles/360035633934-Data-residency-for-Slack"
+          }
+        },
+        {
+          "url": "https://slack.com/help/articles/360035633934-Data-residency-for-Slack",
+          "quote": "Available on Business+ and Enterprise plans ... Zurich, Switzerland Frankfurt, Germany ... Stockholm, Sweden",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "EU/CH storage (Frankfurt, Paris, Stockholm, Zurich) can be chosen, but only on Business+ and Enterprise plans; without data residency data is stored in the US."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/slack-supplemental-terms",
+          "quote": "Rest of World (Except Japan) Slack Technologies Limited Salesforce Tower, 60 R801, North Dock, Dublin, Ireland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e448c644b41636869ce9ef49e3635bc0c7f1d25e7615dc7a5c7e618b05ea278b",
+            "final_url": "https://slack.com/slack-supplemental-terms"
+          }
+        },
+        {
+          "url": "https://slack.com/terms-of-service/api",
+          "quote": "Rest of World Slack Technologies Limited Ireland Dublin, Ireland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "993d36255aa8790ae810b76e5fd5ffd77fdd8bee60c5db7b76a97608c804a6b8",
+            "final_url": "https://slack.com/terms-of-service/api"
+          }
+        }
+      ],
+      "note": "EU/EEA customers fall under 'Rest of World' and contract with Slack Technologies Limited, Dublin, Ireland."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/trust/data-management/privacy-principles",
+          "quote": "We do not develop generative AI models using Customer Data. ... Slack will not use Customer Data to train generative AI models unless Customer provides affirmative opt-in consent.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dfd9caf875a7b8ce6816123e0d9ad111d26bc0b68a7fde3286d74f4458bcff7a",
+            "final_url": "https://slack.com/trust/data-management/privacy-principles"
+          }
+        }
+      ],
+      "note": "Generative AI is never trained on Customer Data without opt-in; predictive (non-generative) models may use Customer Data but customers can opt out."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
+          "quote": "Export messages and file links from public channels, private channels, and direct messages (including Slackbot conversations)** ... **Workspace Owners and Org Owners must apply to use these export types.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69e55bbb6dbe2c0103340c2b0ff7ab38f4a4b94e18cfe1aa82f237cdecfe0161",
+            "final_url": "https://slack.com/help/articles/201658943-Export-your-workspace-data"
+          }
+        },
+        {
+          "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
+          "quote": "Workspace Owners and Admins can export messages and file links from public channels in JSON format.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69e55bbb6dbe2c0103340c2b0ff7ab38f4a4b94e18cfe1aa82f237cdecfe0161",
+            "final_url": "https://slack.com/help/articles/201658943-Export-your-workspace-data"
+          }
+        }
+      ],
+      "note": "Self-service JSON export is documented, but on Free/Pro it covers public channels only; private channels, DMs and all-conversation exports require an application or Business+/Enterprise."
+    },
+    "exit.export_on_all_plans": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
+          "quote": "Depending on your Slack plan, you may also have additional export options available.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69e55bbb6dbe2c0103340c2b0ff7ab38f4a4b94e18cfe1aa82f237cdecfe0161",
+            "final_url": "https://slack.com/help/articles/201658943-Export-your-workspace-data"
+          }
+        },
+        {
+          "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
+          "quote": "Note: Workspaces on the Free plan can only export links to files from the last 90 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69e55bbb6dbe2c0103340c2b0ff7ab38f4a4b94e18cfe1aa82f237cdecfe0161",
+            "final_url": "https://slack.com/help/articles/201658943-Export-your-workspace-data"
+          }
+        }
+      ],
+      "note": "A basic export exists on every plan, but it misses core objects (private channels, DMs) on Free/Pro and is size-limited on Free."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/204067366-Delete-a-workspace",
+          "quote": "Deleting a workspace is permanent, so make sure to proceed with care. Messages and files cannot be retrieved after your workspace is deleted, so we recommend exporting your workspace data first.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"deleting a workspace is permanent, so make sure to proceed with care. messages a\""
+          }
+        },
+        {
+          "url": "https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces",
+          "quote": "Messages and files more than one year old will be permanently deleted.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "3c9e8547f30764fd5a09874bae79ff8a635bb4b057f0e084804cd6b2a197c2d9",
+            "final_url": "https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces"
+          }
+        }
+      ],
+      "note": "The DPA requires delete/return of Personal Data on termination at the Customer's election without a fixed number of days; the only explicit time frame is the rolling one-year deletion after downgrade to the free plan."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://slack.com/terms-of-service/api",
+          "quote": "You retain your ownership rights in your Application and we own and will continue to own our APIs and Services, including all related intellectual property rights therein.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "993d36255aa8790ae810b76e5fd5ffd77fdd8bee60c5db7b76a97608c804a6b8",
+            "final_url": "https://slack.com/terms-of-service/api"
+          }
+        }
+      ],
+      "note": "The core product is proprietary SaaS; no OSI-licensed source of the core product is published."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://slack.com/downloads",
+          "quote": "Download Slack Desktop & Mobile App for Linux ... Take teamwork to go with the Slack apps for Android and iOS.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"download slack desktop & mobile app for linux\""
+          }
+        }
+      ],
+      "note": "Only cloud subscription plans are sold (pricing page); the downloads page offers desktop/mobile clients only, no server or on-premises edition."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/203772216-Set-up-SAML-single-sign-on-for-Slack",
+          "quote": "Available on the Business+ and Enterprise plans ... Available on the Free and Pro plans if you've connected a Salesforce org to Slack",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9e571065aee453a3fe5caac0820facb30cc072264e7382c02fca53515eefdd30",
+            "final_url": "https://slack.com/help/articles/203772216-Set-up-SAML-single-sign-on-for-Slack"
+          }
+        }
+      ],
+      "note": "SAML SSO is not included on the cheapest paid plan (Pro) by default; it requires Business+ or Enterprise+ (Free/Pro only when a Salesforce org is connected)."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication-",
+          "quote": "Check the box next to Require members to have 2FA set up ... Who can use this feature? Org Owners, Org Admins, and Workspace Owners Available on all plans",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"who can use this feature? org owners, org admins, and workspace owners available\""
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/360000394286-Audit-logs-in-Slack",
+          "quote": "You can view audit logs right in Slack, export them as a CSV, and use the Audit Logs API to create custom monitoring tools. ... Available on Enterprise plans",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"available on enterprise plans\""
+          }
+        },
+        {
+          "url": "https://slack.com/pricing",
+          "quote": "Access logs track sign-ins, dates, devices, and IPs to detect suspicious activity.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cf880a499eaebe5a21d04da4abf5ee5875a29c0d071db978aed6a2dfdeb109d4",
+            "final_url": "https://slack.com/pricing"
+          }
+        }
+      ],
+      "note": "The full audit log of user and admin actions is Enterprise-only; admin access logs (sign-ins) are available on all paid plans."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.slack.com",
+          "quote": "Slack System Status Status Dashboard History Contact ... You will receive email notifications whenever Slack creates or updates an incident. ... Uptime for the current quarter:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "df0252710d2edc08f04ebad8de73dbfbc8f30d63227d06b7715d55f52ee7ee9a",
+            "final_url": "https://slack-status.com/"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/27452748828179-Use-lists-in-Slack",
+          "quote": "You can delete lists that you created or that you own, and restore them if you deleted them within the last 24 hours.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9d1a6b21ad009cc9365ca0623c6bf0b4f3421c22c37a9c5089a32ee8b9972eea",
+            "final_url": "https://slack.com/help/articles/27452748828179-Use-lists-in-Slack"
+          }
+        },
+        {
+          "url": "https://slack.com/help/articles/203457187-Customize-data-retention-in-Slack",
+          "quote": "Files with no shares have a 30-day grace period and then they are permanently deleted.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "1b51484cdb8a0a20e477f465bd3fd7a6e0b5564c888f997d8511a3110003da9b",
+            "final_url": "https://slack.com/help/articles/203457187-Customize-data-retention-in-Slack"
+          }
+        }
+      ],
+      "note": "Self-service restore exists only for short windows (24 hours for lists/canvases, 30-day grace for unshared files); deleted messages are permanent."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://a.slack-edge.com/d6f09/marketing/downloads/legal/slack-data-processing-addendum.pdf",
+          "quote": "Slack shall notify Customer without undue delay of any breach relating to Personal Data (within the meaning of applicable Data Protection Law) of which Slack becomes aware",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "70a37fd4961cd498f0b68f6babacf97087534271fcd5f26fba444a520ae9760f",
+            "final_url": "https://a.slack-edge.com/d6f09/marketing/downloads/legal/slack-data-processing-addendum.pdf"
+          }
+        }
+      ],
+      "note": "The Slack DPA commits to notification 'without undue delay' for Personal Data Incidents."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://api.slack.com/apis",
+          "quote": "Every Slack app and workflow has access to a range of APIs that provide access to read, write, and update many types of data in Slack.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e5f34ca351d8aadb879be023c34104b8e9a353a7b4e8fed4f3c4fc68b0bd7ef5",
+            "final_url": "https://docs.slack.dev/apis/"
+          }
+        },
+        {
+          "url": "https://api.slack.com/apis",
+          "quote": "The Web API supplies a collection of HTTP methods that underpin the majority of Slack app functionality.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e5f34ca351d8aadb879be023c34104b8e9a353a7b4e8fed4f3c4fc68b0bd7ef5",
+            "final_url": "https://docs.slack.dev/apis/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/pricing",
+          "quote": "Enterprise+ Maximize performance on the most comprehensive work OS Contact sales for pricing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cf880a499eaebe5a21d04da4abf5ee5875a29c0d071db978aed6a2dfdeb109d4",
+            "final_url": "https://slack.com/pricing"
+          }
+        },
+        {
+          "url": "https://slack.com/intl/en-gb/pricing",
+          "quote": "Pro Drive productivity in one place ... €6.75 per user/month, when paying annually",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "d8d00fc13de46867868e873f789e3eafc567de0a9d24d7568e139b340d980f10",
+            "final_url": "https://slack.com/intl/en-gb/pricing"
+          }
+        }
+      ],
+      "note": "Free, Pro and Business+ prices are public; Enterprise+ requires contacting sales."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.salesforce.com/company/locations/",
+          "quote": "Worldwide Corporate Headquarters ... San Francisco, CA 94105",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cca4cc2bb18a601d59d45f475808c90bcb7a3e4d1c024a3525f450a7625bd2f1",
+            "final_url": "https://www.salesforce.com/company/locations/?bc=DB"
+          }
+        }
+      ],
+      "note": "Vendor Salesforce (ultimate parent) is headquartered in San Francisco, United States."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.slack.dev/reference/methods/conversations.history/",
+          "quote": "conversations.history ... Description Fetches a conversation's history of messages and events.",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        },
+        {
+          "url": "https://api.slack.com/apis",
+          "quote": "Every Slack app and workflow has access to a range of APIs that provide access to read, write, and update many types of data in Slack.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e5f34ca351d8aadb879be023c34104b8e9a353a7b4e8fed4f3c4fc68b0bd7ef5",
+            "final_url": "https://docs.slack.dev/apis/"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/29800891169939-Create-custom-roles",
+          "quote": "Who can use this feature? The Org Primary Owner and organization-level Roles Admins Available on Enterprise plans",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "45d314f1e8754141b3914eb28fc9e9a41a9e5aa2870b250782266b9f0919f9fd",
+            "final_url": "https://slack.com/help/articles/29800891169939-Create-custom-roles"
+          }
+        }
+      ],
+      "note": "Configurable custom roles are Enterprise-only; lower paid plans have fixed owner/admin/member roles plus select fixed system roles."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/trust/compliance",
+          "quote": "Compliance certifications and attestations ISO/IEC 27001 Information Security Management System (ISMS) Download certificate ... SOC 2 (Type Ⅱ) Trust Services Principles ... Slack completed its attestation for the Cloud Computing Compliance Criteria Catalog (C5), a standard created by the Federal Office for Information Security (BSI) in Germany.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"compliance certifications and attestations iso/iec 27001 information security ma\""
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/.well-known/security.txt",
+          "quote": "Contact: https://hackerone.com/slack/ Acknowledgements: https://hackerone.com/slack/thanks Policy: https://hackerone.com/slack/",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4e4138fea0ac9b97abf5e46a903e7dd1b32fbb7c0701f87ae4a4720ae7ce69bc",
+            "final_url": "https://slack.com/.well-known/security.txt"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/intl/en-ca/terms/service-level-agreement",
+          "quote": "Effective: July 11, 2024 Salesforce uses commercially reasonable efforts to make the online Slack Services available 24 hours a day, 7 days a week, except for: (i) planned downtime (of which SFDC shall give advance electronic notice)",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"effective: july 11, 2024 salesforce uses commercially reasonable efforts to make\""
+          }
+        }
+      ],
+      "note": "A public SLA page commits to 24/7 availability of the online services; a 99.99% quarterly uptime commitment with service credits applies to Business+ and Enterprise plans."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.slack.dev/apis/events-api/",
+          "quote": "The Events API is a streamlined way to build apps and bots that respond to activities in Slack. When you use the Events API, Slack calls you.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "228bdc3d56bce6f1493a72918fce96d75b0acf30745faacfc0077729af61bce3",
+            "final_url": "https://docs.slack.dev/apis/events-api/"
+          }
+        },
+        {
+          "url": "https://docs.slack.dev/apis/events-api/",
+          "quote": "you can either use Socket Mode or you can designate a public HTTP endpoint that your app listens on. Then, choose what events to subscribe to",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "228bdc3d56bce6f1493a72918fce96d75b0acf30745faacfc0077729af61bce3",
+            "final_url": "https://docs.slack.dev/apis/events-api/"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/blog/news/mcp-real-time-search-api-now-available",
+          "quote": "The Slack MCP server and Real-Time Search API are now generally available.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1aa457894e299aa5b32a004dfba6cff188c1de80db559f6b304dbecd0021c2d0",
+            "final_url": "https://slack.com/blog/news/mcp-real-time-search-api-now-available"
+          }
+        }
+      ],
+      "note": "Official Slack MCP server (mcp.slack.com) reached general availability on February 17, 2026."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://api.slack.com/scopes",
+          "quote": "Scopes are the permissions your Slack app requests in order to act. Each scope grants access to a specific set of actions or data, such as reading messages in a channel or viewing a user's profile. An app has no access by default.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8358fb8ebd65a89f9325e7a90c0e68dbf4b1cc6b8db963aa1032ec47d855c556",
+            "final_url": "https://docs.slack.dev/reference/scopes/"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/",
+          "quote": "app_scopes_expanded An app has been granted additional access to resources on a workspace or organization, via OAuth scopes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2643f1a34d155014700a27db0a6f4ac3d6d8bc9dfb9af71959e39ba0dd4288ea",
+            "final_url": "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/"
+          }
+        },
+        {
+          "url": "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/",
+          "quote": "This action is recorded on the work_object_record entity, which carries the connector's app_id and the message object_id",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2643f1a34d155014700a27db0a6f4ac3d6d8bc9dfb9af71959e39ba0dd4288ea",
+            "final_url": "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/"
+          }
+        },
+        {
+          "url": "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/",
+          "quote": "actor String User ID who initiated the action.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2643f1a34d155014700a27db0a6f4ac3d6d8bc9dfb9af71959e39ba0dd4288ea",
+            "final_url": "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/"
+          }
+        }
+      ],
+      "note": "Audit log records app/API actions with actor and app_id attribution; the audit log feature itself is available on Enterprise plans."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/pricing",
+          "quote": "Or start with the basics for free, and upgrade at any time. ... Free A simpler way to chat and collaborate €0 free forever",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cf880a499eaebe5a21d04da4abf5ee5875a29c0d071db978aed6a2dfdeb109d4",
+            "final_url": "https://slack.com/pricing"
+          }
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/204368833-Apply-for-the-Slack-for-Nonprofits-discount",
+          "quote": "The Slack for Nonprofits program offers free or discounted plan upgrades to eligible organizations. ... Business+ Plan: We offer workspaces of any size an 85% discount.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "569a28bf392c2bd2c650b0fef18197f9fae576c88f9770fefb62be39fce7e894",
+            "final_url": "https://slack.com/help/articles/204368833-Apply-for-the-Slack-for-Nonprofits-discount"
+          }
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/intl/en-gb/pricing",
+          "quote": "per user/month, when paying monthly €6.75 per user/month, when paying annually",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "d8d00fc13de46867868e873f789e3eafc567de0a9d24d7568e139b340d980f10",
+            "final_url": "https://slack.com/intl/en-gb/pricing"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.salesforce.com/company/locations/",
+          "quote": "Worldwide Corporate Headquarters ... San Francisco, CA 94105",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cca4cc2bb18a601d59d45f475808c90bcb7a3e4d1c024a3525f450a7625bd2f1",
+            "final_url": "https://www.salesforce.com/company/locations/?bc=DB"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Salesforce (US)",
+      "evidence": [
+        {
+          "url": "https://www.salesforce.com/news/press-releases/2021/07/21/salesforce-slack-deal-close/",
+          "quote": "Salesforce (NYSE: CRM), the global leader in CRM, today announced it has completed its acquisition of Slack Technologies, Inc.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b48c852f773dedb8f3da130417a9b67e0dd22496b0da2134dd39973115b6efdd",
+            "final_url": "https://www.salesforce.com/news/press-releases/2021/07/21/salesforce-slack-deal-close/?bc=DB"
+          }
+        },
+        {
+          "url": "https://slack.com/main-services-agreement",
+          "quote": "©2026 Slack Technologies, LLC, a Salesforce company. All rights reserved.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "22c415a5ed5f0bcde1f620c059609bb0c40c2756b7168f4bede08157f9e25856",
+            "final_url": "https://slack.com/main-services-agreement"
+          }
+        }
+      ]
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "CH",
+        "US",
+        "UK",
+        "CA",
+        "AU",
+        "JP",
+        "IN",
+        "SG",
+        "KR",
+        "BR"
+      ],
+      "evidence": [
+        {
+          "url": "https://slack.com/help/articles/360035633934-Data-residency-for-Slack",
+          "quote": "If you're not using data residency, your data will be stored in the US.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "07c4750cb74b45ff168472d505adfd4f32df96690f3da66852e2c3eca0449a2a",
+            "final_url": "https://slack.com/help/articles/360035633934-Data-residency-for-Slack"
+          }
+        },
+        {
+          "url": "https://slack.com/help/articles/360035633934-Data-residency-for-Slack",
+          "quote": "Frankfurt, Germany Paris, France ... Stockholm, Sweden ... Zurich, Switzerland ... Tokyo, Japan Osaka, Japan Mumbai, India Hyderabad, India Singapore, Singapore Seoul, South Korea Sydney, Australia London, United Kingdom Montreal, Canada São Paulo, Brazil",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "EU = Frankfurt/Paris/Stockholm (DE/FR/SE); CH = Zurich; US is the default without data residency; data residency regions require Business+/Enterprise."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://slack.com/terms-of-service/api",
+          "quote": "we own and will continue to own our APIs and Services, including all related intellectual property rights therein.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "993d36255aa8790ae810b76e5fd5ffd77fdd8bee60c5db7b76a97608c804a6b8",
+            "final_url": "https://slack.com/terms-of-service/api"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6.75,
+        "currency": "EUR",
+        "plan": "Pro"
+      },
+      "evidence": [
+        {
+          "url": "https://slack.com/intl/en-gb/pricing",
+          "quote": "Pro Drive productivity in one place ... €6.75 per user/month, when paying annually",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "d8d00fc13de46867868e873f789e3eafc567de0a9d24d7568e139b340d980f10",
+            "final_url": "https://slack.com/intl/en-gb/pricing"
+          }
+        }
+      ]
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 15,
+        "currency": "EUR",
+        "plan": "Business+"
+      },
+      "evidence": [
+        {
+          "url": "https://slack.com/intl/en-gb/pricing",
+          "quote": "Business+ Best value ... €15 per user/month, when paying annually",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "d8d00fc13de46867868e873f789e3eafc567de0a9d24d7568e139b340d980f10",
+            "final_url": "https://slack.com/intl/en-gb/pricing"
+          }
+        },
+        {
+          "url": "https://slack.com/help/articles/203772216-Set-up-SAML-single-sign-on-for-Slack",
+          "quote": "Available on the Business+ and Enterprise plans",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9e571065aee453a3fe5caac0820facb30cc072264e7382c02fca53515eefdd30",
+            "final_url": "https://slack.com/help/articles/203772216-Set-up-SAML-single-sign-on-for-Slack"
+          }
+        }
+      ]
+    }
+  }
+}

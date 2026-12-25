@@ -1,0 +1,505 @@
+{
+  "offering": "vaultwarden--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:50:59Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "Vaultwarden has no hosted service. Test only on instances you run yourself",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md"
+          }
+        }
+      ],
+      "note": "The server source contains no telemetry or usage-reporting code, and with no vendor-hosted service there is nothing that phones home; no usage data is sent unless the operator opts in."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": "Exports can be downloaded in a few formats: .json (plaintext) .csv (plaintext) .json (Encrypted) .zip (with attachments)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ad6dedb94a91f57b5935c595ce849b0c5c9f1322545069f582a864328e9e2a2",
+            "final_url": "https://bitwarden.com/help/export-your-data/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/export-shared-vaults/",
+          "quote": "Admins, owners, and custom users with the correct permissions can export all shared vault data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5150de2d403f1c803c3932d1c80914b8e863cf9b46cf57436188567bf1407f4",
+            "final_url": "https://bitwarden.com/help/export-shared-vaults/"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault",
+          "quote": "vaultwarden data should be backed up regularly, preferably via an automated process (e.g., cron job).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "04c0cc09d29743a25881c979fab2d92824715c22b9a68e2647f0eeb940de1917",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault"
+          }
+        }
+      ],
+      "note": "Self-service export of personal and organization vaults in .json/.csv/encrypted .json via the bundled web vault, plus documented admin backup of the whole data directory."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt"
+          }
+        }
+      ],
+      "note": "The full source code is published in the repository under AGPL-3.0, an OSI-approved open-source licence."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect",
+          "quote": "To use an external source of authentication your SSO will need to support OpenID Connect",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d965ed19ebc12d503d953e6adc477f5159a849b5adb0c28435c2cce35667386b",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect",
+          "quote": "SSO_ENABLED : Activate the SSO",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d965ed19ebc12d503d953e6adc477f5159a849b5adb0c28435c2cce35667386b",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect"
+          }
+        }
+      ],
+      "note": "OIDC-based SSO ships with the self-hosted server (SSO_ENABLED) at no extra charge; there is no enterprise plan gating it."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Home",
+          "quote": "Certain enterprise policies: Require two-step login",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/policies/",
+          "quote": "like mandating the use of a two-step login",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b7adc1c76ee5693164fca723b7846c422f92459fb45a2fae42db7f481d1fbe6a",
+            "final_url": "https://bitwarden.com/help/policies/"
+          }
+        }
+      ],
+      "note": "Organization admins can enforce the \"Require two-step login\" policy for all members on self-hosted Vaultwarden; no paid plan is required."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Track your organization's activity and investigate incidents with event logs, timestamped records that capture changes and usage",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Bitwarden records over 60 event types",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/.env.template",
+          "quote": "This setting applies to organizations.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d0ee146a49dc522ab45ed33cf1da6d62a64da41dded1ce00aa53e009bd89d325",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/blob/main/.env.template"
+          }
+        }
+      ],
+      "note": "Org event logs (60+ event types incl. logins, cipher and admin actions) are supported on self-hosted Vaultwarden once ORG_EVENTS_ENABLED=true; no paid plan restriction."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/managing-items/",
+          "quote": "Deleted items are sent to the trash, where they remain for 30 days after deletion.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8f29fb00b0e8923f62ac71081cfe02e05e1e4c2115c7421917c61bd04fc5600",
+            "final_url": "https://bitwarden.com/help/managing-items/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/managing-items/",
+          "quote": "you can Restore an item to your vault",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8f29fb00b0e8923f62ac71081cfe02e05e1e4c2115c7421917c61bd04fc5600",
+            "final_url": "https://bitwarden.com/help/managing-items/"
+          }
+        }
+      ],
+      "note": "Self-service restore from trash for 30 days (Vaultwarden retention configurable via TRASH_AUTO_DELETE_DAYS, default 30)."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/releases",
+          "quote": "1.38.0 Latest",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0",
+          "quote": "released this 20 Dec 21:12",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "60115ebaa706084f6ecdda840c9b97a9f9e8b00b0ee2945816a2f0f6e97905df",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/security/advisories",
+          "quote": "GHSA-x9cq-f669-vrr4 published Dec 20, 2026 by dani-garcia",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2d477912b2ab776ef52a428016979b852b10c6d1dabde3a8727941f881259d26",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/security/advisories"
+          }
+        }
+      ],
+      "note": "Latest release 1.38.0 was published 2026-12-20, five days before today, and security advisories were published on Dec 20, 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "A nearly complete implementation of the Bitwarden Client API is provided, including:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3f23606db6dc640efa7e3cfc1840b0ebfd9497cdc3fb0d7475b00982fe464837",
+            "final_url": "https://github.com/dani-garcia/vaultwarden"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "For self-hosted instances: https://your.domain.com/api/docs/",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2",
+            "final_url": "https://bitwarden.com/help/public-api/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/personal-api-key/",
+          "quote": "scope: \"api\" (This value will always be \"api\" )",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e379d8bdfdca99142f7bb57a5f9f4abce790e483472871c323d5580c0d1336d5",
+            "final_url": "https://bitwarden.com/help/personal-api-key/"
+          }
+        }
+      ],
+      "note": "A documented REST API (Swagger UI at /api/docs/ on the self-hosted instance, plus the personal API key) offers read and write access at no charge on self-hosted."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "AGPL-3.0 Licensed",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "The self-hosted software has a single licence, AGPL-3.0, which is explicitly free — a published price of zero; there are no paid tiers."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "For self-hosted instances: https://your.domain.com/api/docs/",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2",
+            "final_url": "https://bitwarden.com/help/public-api/"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "A nearly complete implementation of the Bitwarden Client API is provided, including:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3f23606db6dc640efa7e3cfc1840b0ebfd9497cdc3fb0d7475b00982fe464837",
+            "final_url": "https://github.com/dani-garcia/vaultwarden"
+          }
+        }
+      ],
+      "note": "The documented client API (Swagger at /api/docs/) exposes read endpoints for all core objects: ciphers, folders, collections, sends, attachments and organization objects."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Home",
+          "quote": "Custom roles (setting an environment variable is required in order to enable it)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/user-types-access-control/",
+          "quote": "Member roles control what users can do, like configuring SSO or managing device approvals.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8",
+            "final_url": "https://bitwarden.com/help/user-types-access-control/"
+          }
+        }
+      ],
+      "note": "Configurable custom roles with granular permissions (EXPERIMENTAL_CUSTOM_ROLES) plus fixed owner/admin/user/manager roles control access to data and actions."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "You can open a private vulnerability report on GitHub.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md"
+          }
+        }
+      ],
+      "note": "SECURITY.md publishes a vulnerability disclosure policy with private GitHub advisories and an encrypted security contact."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "integrations with Security Information and Event Management (SIEM) platforms that leverage event logs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "get/public/collections get/public/events get/public/groups get/public/members get/public/policies",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2",
+            "final_url": "https://bitwarden.com/help/public-api/"
+          }
+        }
+      ],
+      "note": "Neither Vaultwarden nor the documented Bitwarden API offers webhooks or event subscriptions; external systems consume the /events endpoint or SIEM integrations instead."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Home",
+          "quote": "Vaultwarden implements the Bitwarden APIs required for most functionality, including:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8a6be841570602b74a31f4e3ae14ae920b790d57f5f2583cdb7aa783178bc131",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki"
+          }
+        }
+      ],
+      "note": "The Vaultwarden project publishes no official MCP server; only community/third-party MCP servers exist, which do not count."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/personal-api-key/",
+          "quote": "scope: \"api\" (This value will always be \"api\" )",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e379d8bdfdca99142f7bb57a5f9f4abce790e483472871c323d5580c0d1336d5",
+            "final_url": "https://bitwarden.com/help/personal-api-key/"
+          }
+        }
+      ],
+      "note": "The only API scope is the full \"api\" scope, so API keys inherit the complete rights of the user; no narrower scopes exist."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Client application and IP address",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/src/db/models/event.rs",
+          "quote": "pub device_type: Option<i32>, pub ip_address: Option<String>, pub act_user_uuid: Option<UserId>",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"pub device_type: option<i32>, pub ip_address: option<string>, pub act_user_uuid:\""
+          }
+        }
+      ],
+      "note": "API actions appear in the org event log with acting user, device type and IP, but are not attributed to a specific API token or integration."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/Disable-registration-of-new-users",
+          "quote": "By default, anyone who can access your instance can register for a new account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c31d0d4781b4676f5059fac9b5a5a370c0e7cbcd797e972c77fa9337ec2b4e1b",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki/Disable-registration-of-new-users"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "AGPL-3.0 Licensed",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "The free AGPL self-hosted edition has no user limit and no time limit, so a team of any size can use it for free."
+    },
+    "info.hq_country": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md",
+          "quote": "Vaultwarden has no hosted service.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9284388a9957b31dc308a99f0e9ac776cc3b37aba611571ed5ce2220d678ddcc",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/blob/main/SECURITY.md"
+          }
+        }
+      ],
+      "note": "Vaultwarden is a volunteer-run community open-source project with no legal entity, imprint or published headquarters, so no HQ country can be evidenced."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/wiki/FAQs",
+          "quote": "Is Vaultwarden associated with the Bitwarden project or Bitwarden, Inc?",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cb091801beb4badccb7a2c41e512b08650217da76937f11e94bccb4224e438b5",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/wiki/FAQs"
+          }
+        }
+      ],
+      "note": "Independent community project: the FAQ answers \"Short answer, No\" — no other company controls the vendor."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "44ce33c67c1d16eba4f59e8268711c99fd7621ddc5fe22040436b5d6df3d4d0d",
+            "final_url": "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE.txt"
+          }
+        },
+        {
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "quote": "AGPL-3.0 Licensed",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "The LICENSE.txt contains the plain AGPL v3 text with no \"or later version\" program notice, i.e. AGPL-3.0-only."
+    }
+  }
+}

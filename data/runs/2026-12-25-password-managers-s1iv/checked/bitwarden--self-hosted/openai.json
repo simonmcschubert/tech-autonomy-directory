@@ -1,0 +1,579 @@
+{
+  "offering": "bitwarden--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:42:50Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/configure-push-relay/",
+          "quote": "By default, your self-hosted Bitwarden server is configured to communicate",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72",
+            "final_url": "https://bitwarden.com/help/configure-push-relay/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/configure-push-relay/",
+          "quote": "timestamp for the most recent connection",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72",
+            "final_url": "https://bitwarden.com/help/configure-push-relay/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/configure-push-relay/",
+          "quote": "or disable push relay entirely.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0392eba420091d0a389489bb19ecd0a86e411c3f244ab46592ea69e541f2dd72",
+            "final_url": "https://bitwarden.com/help/configure-push-relay/"
+          }
+        }
+      ],
+      "note": "The default push relay records the installation ID and last connection time, which I counted as service usage metadata."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": "can export shared vault items via the web app or CLI.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ad6dedb94a91f57b5935c595ce849b0c5c9f1322545069f582a864328e9e2a2",
+            "final_url": "https://bitwarden.com/help/export-your-data/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/export-your-data/",
+          "quote": ".zip exports are currently only available for individual vault data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6ad6dedb94a91f57b5935c595ce849b0c5c9f1322545069f582a864328e9e2a2",
+            "final_url": "https://bitwarden.com/help/export-your-data/"
+          }
+        }
+      ],
+      "note": "The ZIP export with attachments is limited to individual vaults."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md",
+          "quote": "Commercial.Core and SSO integration: Code for certain new modules",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f57818585cf082c403c8eec2a4421a0855de3be6c0d507b2df046cc514ad2ee5",
+            "final_url": "https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md"
+          }
+        },
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md",
+          "quote": "released under the Bitwarden License, a \"source available\" license.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f57818585cf082c403c8eec2a4421a0855de3be6c0d507b2df046cc514ad2ee5",
+            "final_url": "https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md"
+          }
+        }
+      ],
+      "note": "The core server uses AGPLv3, but commercial modules including SSO have separate production licensing."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/password-manager-plans/",
+          "quote": "enterprise-only tools like SSO authentication, enterprise policy enforcement, and a self-host option.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd0308224470cc46fe11a4a4c31d863d520db834dff306223aa2a600978c420d",
+            "final_url": "https://bitwarden.com/help/password-manager-plans/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/about-sso/",
+          "quote": "SAML 2.0 and OIDC configuration options that support integration with a wide variety of IdPs.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "559ec255defe1e61b5498c3922e061c7731e2a2df6f38baf5fe1253024bd8549",
+            "final_url": "https://bitwarden.com/help/about-sso/"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/policies/",
+          "quote": "Enterprise policies allow Enterprise organizations to enforce security rules and default settings for all members, like mandating the use of a two-step login.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b7adc1c76ee5693164fca723b7846c422f92459fb45a2fae42db7f481d1fbe6a",
+            "final_url": "https://bitwarden.com/help/policies/"
+          }
+        }
+      ],
+      "note": "Enforcement requires Enterprise."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "timestamped records that capture changes and usage across your Teams or Enterprise organization.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Logged in ( 1000)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Edited item item-identifier.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/event-logs/",
+          "quote": "Invited user user-identifier.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "58f69effe373a49f8525fdefd54bd1e50ceeda2604e7321668bcaac3c7e031b1",
+            "final_url": "https://bitwarden.com/help/event-logs/"
+          }
+        }
+      ],
+      "note": "Enterprise includes the Teams event log for sign-ins, item changes and administrative activity."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/backup-on-premise/",
+          "quote": "stored in the ./bwdata/mssql/backups directory for 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b569b3e249d90fd00e9f26c2717ea72388e2033cb6ab6c84f421c63ac660428b",
+            "final_url": "https://bitwarden.com/help/backup-on-premise/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/backup-on-premise/",
+          "quote": "you can use ./bwdata/mssql/backups to restore a nightly backup.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b569b3e249d90fd00e9f26c2717ea72388e2033cb6ab6c84f421c63ac660428b",
+            "final_url": "https://bitwarden.com/help/backup-on-premise/"
+          }
+        }
+      ],
+      "note": "The built-in Docker database has nightly backups, while Lite operators manage their own backups."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/self-host/releases/tag/v2026.11.0",
+          "quote": "Update Core version to v2026.11.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "028af2bb37422462487b150f59a26c55f451c10c1f1398de4e2e75e66505219e",
+            "final_url": "https://github.com/bitwarden/self-host/releases/tag/v2026.11.0"
+          }
+        },
+        {
+          "url": "https://community.bitwarden.com/t/bitwarden-self-host-patch-available-for-nginx-cve-2026-123007-and-cve-2026-123633/104165",
+          "quote": "This Bitwarden patch is specifically to address nginx CVEs CVE-2026-123007 and CVE-2026-123633.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "11d94e642a6f5e57b23ecc63b66048e2b3312dd1c9b111f4f5f981f3285a49e0",
+            "final_url": "https://community.bitwarden.com/t/bitwarden-self-host-patch-available-for-nginx-cve-2026-123007-and-cve-2026-123633/104165"
+          }
+        }
+      ],
+      "note": "Bitwarden published the self-hosted security update in November 2026."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/bitwarden-apis/",
+          "quote": "The Vault Management API allows most actions that can be taken by the Bitwarden CLI to be taken in the form of RESTful API calls",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7ecbdf9a36354129b35fd1b1d777306ba28e0cd0eb6d2b05ffb7aa3579beb4b7",
+            "final_url": "https://bitwarden.com/help/bitwarden-apis/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/cli/",
+          "quote": "The create command creates a new object",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "77e25be505ccb606597ef98c8a7d62c4322c588ab479ee269dd67c303ef3c215",
+            "final_url": "https://bitwarden.com/help/cli/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Add a new item to your vault.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73",
+            "final_url": "https://bitwarden.com/help/vault-management-api/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Retrieve an item from your vault.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73",
+            "final_url": "https://bitwarden.com/help/vault-management-api/"
+          }
+        }
+      ],
+      "note": "Vault reads and writes use the documented local REST API through bw serve, while the separate Public API handles organization administration."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/pricing/business/",
+          "quote": "Premium $1.65 per month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5",
+            "final_url": "https://bitwarden.com/pricing/business/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/pricing/business/",
+          "quote": "Families $3.99 per month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5",
+            "final_url": "https://bitwarden.com/pricing/business/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/pricing/business/",
+          "quote": "Enterprise For businesses needing advanced protection and control. $6 per month / per user billed annually",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7cae8d6752bf3d4602de1370d1024ecd129382c112b26dbdb46b5cd38218bf5",
+            "final_url": "https://bitwarden.com/pricing/business/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/self-host-an-organization/",
+          "quote": "Only Families and Enterprise organizations can be imported to self-hosted servers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f507a0d7e0cb87b4fe3896fc53d36fabff5ae79e7ed94b661783efc4b6c5e6ee",
+            "final_url": "https://bitwarden.com/help/self-host-an-organization/"
+          }
+        }
+      ],
+      "note": "Bitwarden publishes prices for paid individual, Families and Enterprise licenses."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Retrieve a list of items in your vault.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73",
+            "final_url": "https://bitwarden.com/help/vault-management-api/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/vault-management-api/",
+          "quote": "Retrieve an attachment.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "647d2bb6716b9f39f45b1a78c590467f264a8193b0007af2696341e709296d73",
+            "final_url": "https://bitwarden.com/help/vault-management-api/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/cli/",
+          "quote": "The list command retrieves an array of objects ( items, folders, collections, and more) from your vault:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "77e25be505ccb606597ef98c8a7d62c4322c588ab479ee269dd67c303ef3c215",
+            "final_url": "https://bitwarden.com/help/cli/"
+          }
+        }
+      ],
+      "note": "The Vault Management API runs through the CLI and reads the signed-in user's accessible vault data."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/user-types-access-control/",
+          "quote": "When assigning a custom role to a new or existing member, check the additional permissions you want to grant:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "040816d419eaa3778ff35e9ce855726cdf57b92a986dd647f83819e376202ea8",
+            "final_url": "https://bitwarden.com/help/user-types-access-control/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/bitwarden-security-white-paper/",
+          "quote": "the Bitwarden Vulnerability Disclosure Program enlists the help of the hacker community at HackerOne to make Bitwarden more secure.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0020cd97ecd90fccf629e817778cb519b473bf3a049b8d8ff811d2ad4e92f16b",
+            "final_url": "https://bitwarden.com/help/bitwarden-security-white-paper/"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/http-event-collector/",
+          "quote": "Bitwarden will use to send events to your SIEM monitoring platform.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b13ffbac1e9aab02d945dacbdcfb6052323fbd5536e2e651e4a70b2bae3d0a2",
+            "final_url": "https://bitwarden.com/help/http-event-collector/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/http-event-collector/",
+          "quote": "Enter your HTTP Event Collector URL and HTTP Event Collector Token.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7b13ffbac1e9aab02d945dacbdcfb6052323fbd5536e2e651e4a70b2bae3d0a2",
+            "final_url": "https://bitwarden.com/help/http-event-collector/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/releasenotes/",
+          "quote": "Bitwarden Teams and Enterprise organizations can now integrate with any HTTP event collector compatible platform",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "934f98cef5216ecb76bb76fb016d8800ab1f283e12d411c1668e5baa8729f9b6",
+            "final_url": "https://bitwarden.com/help/releasenotes/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/self-host-an-organization/",
+          "quote": "utilize all paid features provided by their chosen plan.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f507a0d7e0cb87b4fe3896fc53d36fabff5ae79e7ed94b661783efc4b6c5e6ee",
+            "final_url": "https://bitwarden.com/help/self-host-an-organization/"
+          }
+        }
+      ],
+      "note": "The generic HTTP Event Collector integration forwards event logs, including vault item changes, to a configured endpoint."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/mcp-server",
+          "quote": "A Model Context Protocol (MCP) server that provides AI assistants with secure access",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2b53ce7c22cc820dfcb8a2ce7f69663e1e935142175ae2a2c97c571d771a590a",
+            "final_url": "https://github.com/bitwarden/mcp-server"
+          }
+        },
+        {
+          "url": "https://github.com/bitwarden/mcp-server",
+          "quote": "For self-hosted Bitwarden instances, set BW_API_BASE_URL and BW_IDENTITY_URL to your server URLs.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2b53ce7c22cc820dfcb8a2ce7f69663e1e935142175ae2a2c97c571d771a590a",
+            "final_url": "https://github.com/bitwarden/mcp-server"
+          }
+        },
+        {
+          "url": "https://github.com/bitwarden/mcp-server/releases/tag/v2026.7.0",
+          "quote": "Includes the latest Bitwarden CLI and dependency updates.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a8351f8a2c639d5a6947039df2b6dabb9aa9f20d4ddafe01567c0a8ea28fdaa5",
+            "final_url": "https://github.com/bitwarden/mcp-server/releases/tag/v2026.7.0"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/public-api/",
+          "quote": "When using the API for organization management, you will always use grant_type=client_credentials and scope=api.organization.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3a99e1d1f46a280841a2dc24d617d6c0899ce9b447338240a72fb0ca3ee781a2",
+            "final_url": "https://bitwarden.com/help/public-api/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/personal-api-key/",
+          "quote": "scope: \"api\" (This value will always be \"api\").",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e379d8bdfdca99142f7bb57a5f9f4abce790e483472871c323d5580c0d1336d5",
+            "final_url": "https://bitwarden.com/help/personal-api-key/"
+          }
+        }
+      ],
+      "note": "The organization and personal credentials each have a fixed scope."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The event log documentation describes reading events through the API but does not confirm how API writes are logged or attributed."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/help/licensing-on-premise/",
+          "quote": "Self-hosting Bitwarden is free, however some features must be unlocked in your self-hosted instance with a registered license file.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3c5e4be5eea8f392cbac18387a49cdaa957fa8ce339dccd59542c47c0286d82c",
+            "final_url": "https://bitwarden.com/help/licensing-on-premise/"
+          }
+        },
+        {
+          "url": "https://bitwarden.com/help/self-host-an-organization/",
+          "quote": "Only Families and Enterprise organizations can be imported to self-hosted servers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f507a0d7e0cb87b4fe3896fc53d36fabff5ae79e7ed94b661783efc4b6c5e6ee",
+            "final_url": "https://bitwarden.com/help/self-host-an-organization/"
+          }
+        }
+      ],
+      "note": "Individual vaults are free, but sharing a self-hosted organization vault requires a paid license."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/about/",
+          "quote": "Bitwarden is a corporation headquartered in Santa Barbara, California with employees located in the U.S. and around the world.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "201e65165068ec01dd743a00c674c0cfc62ee0039b59cd11097f25965afb8af1",
+            "final_url": "https://bitwarden.com/about/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://bitwarden.com/blog/accelerating-value-for-bitwarden-users-bitwarden-raises-usd100-million/",
+          "quote": "PSG, the lead investor, has taken a minority position in the Company",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cedd921026ba8a65b3052a7b3373ae9a9c2f43d0f34eccf390badb2968dffb68",
+            "final_url": "https://bitwarden.com/blog/accelerating-value-for-bitwarden-users-bitwarden-raises-usd100-million/"
+          }
+        }
+      ],
+      "note": "The investment announcement identifies a minority investor but does not establish current ultimate control."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/bitwarden/server/blob/main/LICENSE.txt",
+          "quote": "The default license throughout the repository is AGPL v3.0 unless the header specifies another license.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5ac4681955c957f447057a0a8e853a4d12bc4ed281ea3042788cf7df1c41c82",
+            "final_url": "https://github.com/bitwarden/server/blob/main/LICENSE.txt"
+          }
+        }
+      ],
+      "note": "This applies to the core server, excluding separately licensed commercial modules."
+    }
+  }
+}

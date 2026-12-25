@@ -1,0 +1,876 @@
+{
+  "offering": "google-gemini--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:24:06+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+          "quote": "User prompts are considered customer data under the Cloud Data Processing Addendum.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a2a9d91f8c900d1b1842e0b312645bb618be4314d971572a925e99ea38a77b9",
+            "final_url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub"
+          }
+        },
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "quote": "Google will notify Customer promptly and without undue delay after becoming aware of a Data Incident",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "48e7a9643830f1407f166ed774e9519e185f00a777b591804443ceb579f5defb",
+            "final_url": "https://cloud.google.com/terms/data-processing-addendum"
+          }
+        }
+      ],
+      "note": "The Cloud Data Processing Addendum is published and covers prompts in Gemini for Workspace."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/subprocessors/",
+          "quote": "Country where processing is performed",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "317eb533bd80dc666e75723c6aefef2a2924bd47b9128140b82be059e0ad16dd",
+            "final_url": "https://workspace.google.com/intl/en/terms/subprocessors/"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/intl/en/terms/subprocessors/",
+          "quote": "Bulgaria, Canada, India, Israel, Japan, Malaysia, Mexico, Philippines, Romania and United States of America",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "317eb533bd80dc666e75723c6aefef2a2924bd47b9128140b82be059e0ad16dd",
+            "final_url": "https://workspace.google.com/intl/en/terms/subprocessors/"
+          }
+        }
+      ],
+      "note": "The public list gives entity, activity and country of processing for each subprocessor."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "to process that data in a specific geographic location (the United States or Europe)",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "62714842d16329b885e13e8db7e66810f4a8edaf5158bd043e0f9eab748ba9af",
+            "final_url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "Business Standard Fundamental Data Regions",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "62714842d16329b885e13e8db7e66810f4a8edaf5158bd043e0f9eab748ba9af",
+            "final_url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions"
+          }
+        },
+        {
+          "url": "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
+          "quote": "Google Vault, Data Regions, and self-serve Google Takeout do not apply at launch",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "668a0be697ed329f3fc7a2de79a2fa3066218e92e3244890ccf20ebdd621fd76",
+            "final_url": "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html"
+          }
+        }
+      ],
+      "note": "Gemini prompts and responses can be stored in Europe from Business Standard up; Business Starter is not among the supported editions, and data regions do not apply to the bundled Gemini for business."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/google-entity",
+          "quote": "EMEA except France, Italy and Poland Google Cloud EMEA Limited",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "02e5b1fb3f4f97c648dea8453ba13cfe86484f8ee309aecacee940fab578d618",
+            "final_url": "https://cloud.google.com/terms/google-entity"
+          }
+        },
+        {
+          "url": "https://cloud.google.com/terms/google-entity",
+          "quote": "70 Sir John Rogerson’s Quay, Dublin 2, Ireland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "02e5b1fb3f4f97c648dea8453ba13cfe86484f8ee309aecacee940fab578d618",
+            "final_url": "https://cloud.google.com/terms/google-entity"
+          }
+        }
+      ],
+      "note": "Google Cloud EMEA Limited is in Dublin; France, Italy and Poland have their own local Google Cloud entities."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/service-terms/",
+          "quote": "Google will not use Customer Data to train or fine-tune any of its generative artificial intelligence models supporting the Google Workspace Generative AI Services without Customer's prior permission or instruction.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74cd7489e7da503755c7b6906589a5c8beafc4bc5198137377bcd7ca28260754",
+            "final_url": "https://workspace.google.com/intl/en/terms/service-terms/"
+          }
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-google-workspace-with-gemini-data",
+          "quote": "You can export and download your organization's Google Workspace with Gemini data using the Data Export tool.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "46e8cf382ebe61e4466c1c7d164feb28342597cd2518db04b37aa43c593d08be",
+            "final_url": "https://knowledge.workspace.google.com/admin/migrate/export-google-workspace-with-gemini-data"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-gemini-data",
+          "quote": "The data exported using the Data Export tool includes a user's conversations with Gemini.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "7919c15f41e6a6d370435cd8ce5da04bccfe0f7bfe1d9c50f0b1d040bafd6819",
+            "final_url": "https://knowledge.workspace.google.com/admin/migrate/export-gemini-data"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+          "quote": "The Admin console Data Export tool also doesn't cover this data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a2a9d91f8c900d1b1842e0b312645bb618be4314d971572a925e99ea38a77b9",
+            "final_url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub"
+          }
+        }
+      ],
+      "note": "Admins can export Gemini prompts, responses and attachments themselves, but the export format of Gemini data is not documented, Gems are not mentioned, and chats in the bundled Gemini for business are not covered."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "These steps initiate a full export of your organization's data and are available in all Google Workspace editions.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "84488d167a22c7ee89c52590490a1f81cc7a6b709f47106ae9266bd1c4972550",
+            "final_url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data"
+          }
+        }
+      ],
+      "note": "The full Data Export is available in every edition; filtered exports need a higher edition."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "quote": "After a recovery period of up to 30 days from that date, Google will comply with this Instruction as soon as reasonably practicable and within a maximum period of 180 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "48e7a9643830f1407f166ed774e9519e185f00a777b591804443ceb579f5defb",
+            "final_url": "https://cloud.google.com/terms/data-processing-addendum"
+          }
+        }
+      ],
+      "note": "Deletion after the term ends: up to 30 days recovery period, then at most 180 days."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/premier_terms/",
+          "quote": "reverse engineer, decompile, translate, disassemble, or otherwise attempt to extract any or all of the source code of, the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a80b7d0c1c8c41fd6202de9f98218265c2bf20e84db253045c63b2d3f19089c",
+            "final_url": "https://workspace.google.com/intl/en/terms/premier_terms/"
+          }
+        }
+      ],
+      "note": "The terms forbid extracting the source code; the service is proprietary."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/premier_terms/",
+          "quote": "During the Term, Google will provide the Services in accordance with this Agreement",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a80b7d0c1c8c41fd6202de9f98218265c2bf20e84db253045c63b2d3f19089c",
+            "final_url": "https://workspace.google.com/intl/en/terms/premier_terms/"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/intl/en/terms/premier_terms/",
+          "quote": "sell, resell, sublicense, transfer, or distribute any or all of the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a80b7d0c1c8c41fd6202de9f98218265c2bf20e84db253045c63b2d3f19089c",
+            "final_url": "https://workspace.google.com/intl/en/terms/premier_terms/"
+          }
+        }
+      ],
+      "note": "Google provides Gemini in Workspace only as its own online service; no self-hosted edition is offered on the plan page, and the terms forbid copying or distributing the services."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/apps/about-sso",
+          "quote": "Workspace supports both SAML and OIDC SSO protocols.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f4c572dab47710ef89f475f3dc0d408333ce0eee0394add6d5e9f78f1752d23d",
+            "final_url": "https://knowledge.workspace.google.com/admin/apps/about-sso"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Single Sign On (SSO) using a 3rd-party IdP ✔* ✔* ✔*",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "34cc2b6ca99b83dbbc8e4a2f84f01157721df916152ffb9810192eceb4ec3ecc",
+            "final_url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions"
+          }
+        }
+      ],
+      "note": "The edition comparison shows SSO with a third-party identity provider for Business Starter, Standard and Plus (domain verification needed)."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+          "quote": "Your users can choose their 2SV method, or you can enforce a method for certain users or groups in your organization.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d95e55c9b05ae6f241b09a6985cba3a8cfa79210e81c07dae342b0bfd1cc788a",
+            "final_url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+          "quote": "Step 5: Enforce 2-Step Verification",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d95e55c9b05ae6f241b09a6985cba3a8cfa79210e81c07dae342b0bfd1cc788a",
+            "final_url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification"
+          }
+        }
+      ],
+      "note": "2-Step Verification is included in all Business editions."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/about-the-audit-and-investigation-tool",
+          "quote": "you can use the audit and investigation tool to review user and administrator activity in your organization",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "ca81b2e86462a3eecb41ff5e71db4562e92c0cc36d2225ce085ce494a86b743b",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/about-the-audit-and-investigation-tool"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/gemini-app-log-events",
+          "quote": "you can run searches and take action on Gemini App log events",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c0329908dca803a2076046e8be06b9d2b6a62a1a4f98af2a802b080a8c647ca8",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/gemini-app-log-events"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Admin log events ✔* ✔* ✔*",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "34cc2b6ca99b83dbbc8e4a2f84f01157721df916152ffb9810192eceb4ec3ecc",
+            "final_url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions"
+          }
+        }
+      ],
+      "note": "Admin, user and login log events are included from Business Starter; the Gemini app has its own log events."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/appsstatus/dashboard/summary",
+          "quote": "This page provides status information on the services that are part of Google Workspace.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e81a9d4a243123dff7317879aeb83f33147caf0516953aa5822fb9a7aad182ef",
+            "final_url": "https://www.google.com/appsstatus/dashboard/summary"
+          }
+        },
+        {
+          "url": "https://www.google.com/appsstatus/dashboard/summary",
+          "quote": "Incidents reported in the last 365 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e81a9d4a243123dff7317879aeb83f33147caf0516953aa5822fb9a7aad182ef",
+            "final_url": "https://www.google.com/appsstatus/dashboard/summary"
+          }
+        }
+      ],
+      "note": "The Google Workspace Status Dashboard lists incidents of the last 365 days."
+    },
+    "res.restore": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://support.google.com/docs/answer/16880047",
+          "quote": "After you delete a conversation, it’s permanent and can’t be undone.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ef01fdf94be256bb562a36f52dbefb34f13c9ff3b2b08809a7d76d437087ae69",
+            "final_url": "https://support.google.com/docs/answer/16880047"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/enable-temporary-chats-in-gemini-app",
+          "quote": "Users can delete their conversations. Gemini deletes this data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f6e2f72077482a5f818e8c7a8351db5b3e2f23f91d5ac9ba600c44115119d6a",
+            "final_url": "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/enable-temporary-chats-in-gemini-app"
+          }
+        }
+      ],
+      "note": "Deleted Gemini conversations cannot be restored; Vault (Business Plus and higher) can retain Gemini app chats for admins, but this is not a restore function."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "quote": "Google will notify Customer promptly and without undue delay after becoming aware of a Data Incident",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "48e7a9643830f1407f166ed774e9519e185f00a777b591804443ceb579f5defb",
+            "final_url": "https://cloud.google.com/terms/data-processing-addendum"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://workspaceupdates.googleblog.com/2026/10/google-vault-now-supports-filtered-exports-for-Gemini-in-Workspace.html",
+          "quote": "Export matching conversation histories via the Vault UI or API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "05601810f6fbe65c2912563ea0738232b6f31ba599dcaa8f0e529170476652cc",
+            "final_url": "https://workspaceupdates.googleblog.com/2026/10/google-vault-now-supports-filtered-exports-for-Gemini-in-Workspace.html"
+          }
+        },
+        {
+          "url": "https://developers.google.com/workspace/vault/reference/rest/v1/matters.exports",
+          "quote": "Option available for Gemini app export.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "d6a6fad712f265baac06a2b508aa18cd0febcb14cf7f07195a3e62de7d4d32aa",
+            "final_url": "https://developers.google.com/workspace/vault/reference/rest/v1/matters.exports"
+          }
+        }
+      ],
+      "note": "Gemini conversations can only be exported (not written) through the Vault API, which needs Business Plus, a higher edition or the Vault add-on; the read and write Workspace APIs cover other data such as Drive and Gmail."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "Enterprise Let's talk Contact sales",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b52763670bbb523dc73de45743b97310840f5e4b473eb8b06546c44f519f1ffb",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "Price is per user/month and does not include tax",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "6fbe0129124d7004d19b6ac64ff6a1693e9a53aad25a26305a98f9197fc252aa",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        }
+      ],
+      "note": "Starter, Standard and Plus have public prices; Enterprise requires contacting sales."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+          "quote": "Alphabet Inc. is an American multinational technology conglomerate holding company headquartered in Mountain View, California.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8808d4f69058ac0bfb771d6d2e3c2a226068f251a428877242aed22e411da91d",
+            "final_url": "https://en.wikipedia.org/wiki/Alphabet_Inc."
+          }
+        },
+        {
+          "url": "https://workspace.google.com/intl/en/terms/subprocessors/",
+          "quote": "Google LLC, which is itself a subsidiary of Alphabet Inc.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "317eb533bd80dc666e75723c6aefef2a2924bd47b9128140b82be059e0ad16dd",
+            "final_url": "https://workspace.google.com/intl/en/terms/subprocessors/"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://workspaceupdates.googleblog.com/2025/02/google-vault-now-supports-gemini.html",
+          "quote": "Export conversations in an XML format for the above searches via the UI or API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "492bc83e4eced90eca220b26bdcb793614b1928ad1cb5de814492dcc49d58f03",
+            "final_url": "https://workspaceupdates.googleblog.com/2025/02/google-vault-now-supports-gemini.html"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types",
+          "quote": "Vault doesn't retain, hold, search, and export any media files or Gems that users attach to Gemini app prompts",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "43cd76d2449aa4906104e4f6fc991fc7d2d43463f4fbbda028add6e0ab315496",
+            "final_url": "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types"
+          }
+        }
+      ],
+      "note": "The Vault API exports Gemini prompts and responses, only on editions with Vault, and leaves out Gems and media files of the Gemini app."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles",
+          "quote": "If the pre-built roles don't meet your needs, create your own custom roles.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "f9c04c701fe5cfc1d88326f2611d75230d24fe0b6f2c82306bafe16ede5d20cc",
+            "final_url": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles",
+          "quote": "assign a role that limits which tasks the administrator can perform",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "f9c04c701fe5cfc1d88326f2611d75230d24fe0b6f2c82306bafe16ede5d20cc",
+            "final_url": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles"
+          }
+        }
+      ],
+      "note": "Custom admin roles are available, and Gemini can be switched on or off by organizational unit or group."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+          "quote": "Gemini has attained SOC 1/2/3, ISO 9001, ISO/IEC 27001, 27701, 27017, 27018, and 42001 certifications.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a2a9d91f8c900d1b1842e0b312645bb618be4314d971572a925e99ea38a77b9",
+            "final_url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub"
+          }
+        }
+      ],
+      "note": "Applies to Gemini in Workspace and the Gemini app, not to the bundled Gemini for business team plan."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/.well-known/security.txt",
+          "quote": "Contact: https://g.co/vulnz Contact: mailto:security@google.com",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8cdc5106eefbd57bb992491c02c55dff0e52899b2d302074fb84062d7a3f243b",
+            "final_url": "https://www.google.com/.well-known/security.txt"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/sla/",
+          "quote": "\"Google Workspace Covered Services\" means the Gmail, Google Calendar, Google Chat, Google Cloud Search, Google Docs, Google Drive",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cf5d657c857d0d9e9323f16b075dac80569037c8bce7615bdabaaae30592445",
+            "final_url": "https://workspace.google.com/intl/en/terms/sla/"
+          }
+        }
+      ],
+      "note": "The 99.9% Google Workspace SLA does not list the Gemini app among its covered services, while a separate Google Cloud SLA covers Gemini for business, so it is unclear which commitment applies to this offering."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/events/guides/events-meet",
+          "quote": "A smart note file is generated for a conference in the meeting",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "fc835dd34beaaa4304244f6205413d34c9185381cb657d51a51cc4734eeee0ef",
+            "final_url": "https://developers.google.com/workspace/events/guides/events-meet"
+          }
+        }
+      ],
+      "note": "The Workspace Events API offers subscriptions for Chat, Drive and Meet, including Meet smart notes, but no events for Gemini conversations were found."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+          "quote": "We are making Workspace Model Context Protocol (MCP) servers and the official Workspace CLI generally available",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "534996d2fa82a71b4dc8376822eb7e35e3ba34eddcb065c860d4f1ae1bbfe71c",
+            "final_url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html"
+          }
+        }
+      ],
+      "note": "Generally available since 24 November 2026; the servers give agents access to Workspace data such as Gmail and Drive, not to Gemini chats."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/scopes",
+          "quote": "https://www.googleapis.com/auth/ediscovery.readonly View your eDiscovery data",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "afbf8c3698e862ed14d6a2ea45cd83de95314d4af2bee92d98f5d268ed498e8b",
+            "final_url": "https://developers.google.com/identity/protocols/oauth2/scopes"
+          }
+        }
+      ],
+      "note": "OAuth scopes are set per API, for example read-only Vault access."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/gemini-app-log-events",
+          "quote": "Identifier for the third-party app that performed the action",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c0329908dca803a2076046e8be06b9d2b6a62a1a4f98af2a802b080a8c647ca8",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/gemini-app-log-events"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events",
+          "quote": "Name of the API method that was called using the OAuth token",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47dcb4768c1250b2d56d08c64189779e1eec2b45b58cf15bfd20fe577e04a07a",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events",
+          "quote": "API call events are available only for Enterprise Plus, Education Plus, Enterprise Standard, Education Standard, and Cloud Identity Premium.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47dcb4768c1250b2d56d08c64189779e1eec2b45b58cf15bfd20fe577e04a07a",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events"
+          }
+        }
+      ],
+      "note": "Logs name the app and its OAuth client ID; the detailed API call events in the OAuth log are limited to Enterprise and some other higher editions."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "Try Google Workspace for 14 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b52763670bbb523dc73de45743b97310840f5e4b473eb8b06546c44f519f1ffb",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "No cost for 14 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b52763670bbb523dc73de45743b97310840f5e4b473eb8b06546c44f519f1ffb",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        }
+      ],
+      "note": "General customers only get a 14-day trial; eligible nonprofits get a free Workspace edition that includes the Gemini app, and the free consumer Gemini app is a different offering."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/nonprofits/find-solutions/workspace/",
+          "quote": "get 70% to 75% off of advanced Workspace Business and Enterprise plans",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "99752cdced29c6810aab8f537d0ca7a6a041d6af38ddc974a170c9f1a35e66ec",
+            "final_url": "https://www.google.com/nonprofits/find-solutions/workspace/"
+          }
+        }
+      ],
+      "note": "Eligible nonprofits also get a free edition with the Gemini app."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/flexible-plan",
+          "quote": "With the Flexible Plan, you're billed monthly for the number of user accounts you have that month.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "852c92957af3dd6d530347ad37bd170154d3eceb4db1d3040adc58f4ae58f01d",
+            "final_url": "https://knowledge.workspace.google.com/admin/billing/flexible-plan"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "All plans billed monthly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b52763670bbb523dc73de45743b97310840f5e4b473eb8b06546c44f519f1ffb",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        }
+      ],
+      "note": "The Flexible Plan has no annual commitment and costs more per user."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "1600 Amphitheatre Parkway Mountain View",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "489b61abf111639134f9a9eac7d68ab71cd15b5eef963001819c3c5b6c46c53e",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+          "quote": "headquartered in Mountain View, California",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8808d4f69058ac0bfb771d6d2e3c2a226068f251a428877242aed22e411da91d",
+            "final_url": "https://en.wikipedia.org/wiki/Alphabet_Inc."
+          }
+        }
+      ],
+      "note": "Google LLC and Alphabet are at 1600 Amphitheatre Parkway, Mountain View, California."
+    },
+    "info.ultimate_parent": {
+      "value": "Alphabet (US)",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/subprocessors/",
+          "quote": "The ultimate parent company for all Google Group Subprocessors listed below is Google LLC, which is itself a subsidiary of Alphabet Inc.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "317eb533bd80dc666e75723c6aefef2a2924bd47b9128140b82be059e0ad16dd",
+            "final_url": "https://workspace.google.com/intl/en/terms/subprocessors/"
+          }
+        }
+      ]
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "to process that data in a specific geographic location (the United States or Europe)",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "62714842d16329b885e13e8db7e66810f4a8edaf5158bd043e0f9eab748ba9af",
+            "final_url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions"
+          }
+        }
+      ],
+      "note": "Google calls the regions Europe and United States; without a data region policy, data can be stored wherever Google or its subprocessors have facilities."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/premier_terms/",
+          "quote": "Google retains all Intellectual Property Rights in the Services and Software",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2a80b7d0c1c8c41fd6202de9f98218265c2bf20e84db253045c63b2d3f19089c",
+            "final_url": "https://workspace.google.com/intl/en/terms/premier_terms/"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "€6.80 • Price is per user/month and does not include tax",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "6fbe0129124d7004d19b6ac64ff6a1693e9a53aad25a26305a98f9197fc252aa",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "Annual (Save 16% with 1 year commitment)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b52763670bbb523dc73de45743b97310840f5e4b473eb8b06546c44f519f1ffb",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "Chat with AI in Gemini, your company data is not used to train models",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b52763670bbb523dc73de45743b97310840f5e4b473eb8b06546c44f519f1ffb",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        }
+      ],
+      "note": "Regular price with a one-year commitment; new customers currently see a temporary 50% discount. Includes the Gemini app and Gemini in Gmail."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing",
+          "quote": "€6.80 • Price is per user/month and does not include tax",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "6fbe0129124d7004d19b6ac64ff6a1693e9a53aad25a26305a98f9197fc252aa",
+            "final_url": "https://workspace.google.com/pricing"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Single Sign On (SSO) using a 3rd-party IdP ✔* ✔* ✔*",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "34cc2b6ca99b83dbbc8e4a2f84f01157721df916152ffb9810192eceb4ec3ecc",
+            "final_url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions"
+          }
+        }
+      ],
+      "note": "Regular price with a one-year commitment; new customers currently see a temporary 50% discount. SSO is included in all Business editions."
+    }
+  }
+}

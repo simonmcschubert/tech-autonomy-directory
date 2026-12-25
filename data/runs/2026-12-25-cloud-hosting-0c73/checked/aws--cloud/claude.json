@@ -1,0 +1,843 @@
+{
+  "offering": "aws--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:48:00+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/service-terms/",
+          "quote": "These Service Terms incorporate the AWS Data Processing Addendum",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cd411826a1bd8c3c7e8458406bdda589175dcf031543f398bfad92fab68b153",
+            "final_url": "https://aws.amazon.com/service-terms/"
+          }
+        },
+        {
+          "url": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf",
+          "quote": "This DPA applies when Customer Data is processed by AWS.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "6ea96efacb9704ecb5155f2404d1c0f2aebcfdef80bca86c4448a05a99b22b0a",
+            "final_url": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf"
+          }
+        }
+      ],
+      "note": "The DPA is published as a PDF and is part of the Service Terms, so no signature or negotiation is needed."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compliance/sub-processors/",
+          "quote": "This page provides information about the sub-processors that AWS has engaged",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69f87f8629528fee7036684dfc4e4b57633d056bae3452674f7df49bd74b369e",
+            "final_url": "https://aws.amazon.com/compliance/sub-processors/"
+          }
+        },
+        {
+          "url": "https://aws.amazon.com/compliance/sub-processors/",
+          "quote": "AWS entity Processing location and associated AWS Region (if applicable)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69f87f8629528fee7036684dfc4e4b57633d056bae3452674f7df49bd74b369e",
+            "final_url": "https://aws.amazon.com/compliance/sub-processors/"
+          }
+        },
+        {
+          "url": "https://aws.amazon.com/compliance/sub-processors/",
+          "quote": "Service provider Processing activity",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69f87f8629528fee7036684dfc4e4b57633d056bae3452674f7df49bd74b369e",
+            "final_url": "https://aws.amazon.com/compliance/sub-processors/"
+          }
+        }
+      ],
+      "note": "Names AWS entities and third parties by role, with processing locations."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compliance/data-privacy-faq/",
+          "quote": "You choose the AWS Region(s) in which your content is stored.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "86db9189ef3fa974ad4a2fea2f390021711772c130d799142aafcd72231e9ff9",
+            "final_url": "https://aws.amazon.com/compliance/data-privacy-faq/"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+          "quote": "eu-central-1 Europe (Frankfurt) 3 Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ca1b62f6cae9033a8418395d9e0521dc03771dec82fd09f548bf7ae5e271443c",
+            "final_url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+          }
+        }
+      ],
+      "note": "Some AI services may store content in other regions for service improvement unless the customer opts out."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "Amazon Web Services EMEA SARL 352 2789 0057 38 Avenue John F. Kennedy, L-1855, Luxembourg",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3b738628ec0f79f1b2181c0a6f900e324882dd7b4d7b3f7eb84eba9002b8e8d",
+            "final_url": "https://aws.amazon.com/agreement/"
+          }
+        }
+      ],
+      "note": "Applies to accounts in Europe, the Middle East and Africa except those with a separately listed entity; a few products such as Kiro bought via Stripe use Amazon Web Services, Inc."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html",
+          "quote": "AWS AI services may use and store customer content for service improvement, such as fixing operational issues, evaluating service performance, debugging, or model training.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "80a65fee8782e99eb689441ad8f9763ddfd8c215df641ac6052bf83f6ac7cb15",
+            "final_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html",
+          "quote": "You can opt out of use of your content for service improvement by using the AWS Organizations opt-out policy.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "80a65fee8782e99eb689441ad8f9763ddfd8c215df641ac6052bf83f6ac7cb15",
+            "final_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+          }
+        }
+      ],
+      "note": "The default use concerns certain AI services and features, not general storage or compute; customers can opt out."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html",
+          "quote": "You can download a single object by using the Amazon S3 console, AWS Command Line Interface (AWS CLI), AWS SDKs, or Amazon S3 REST API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3bd040398e954ee3fcf7f492ae0f88932f6f9f6d9954ab351f5203ffe8f9dae1",
+            "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ExportSnapshot.html",
+          "quote": "The data is stored in an Apache Parquet format that is compressed and consistent.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "655cfd34fc19232e6dffadc226129b5112e4e325139b1991e1d896f45f0c8168",
+            "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ExportSnapshot.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport.html",
+          "quote": "You can export most EC2 instances to Citrix Xen, Microsoft Hyper-V, or VMware vSphere.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5c3f342cd731c79528b9b3765165259fc9bc618829dfe5e651ab1e615e50295e",
+            "final_url": "https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport.html"
+          }
+        }
+      ],
+      "note": "Export is per service (files, databases, virtual machines); there is no single whole-account export and a few EC2 instances cannot be exported."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/",
+          "quote": "is available to all AWS customers around the world and from any AWS Region",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c16c6b7797459f51fc2f91f3388a0fc9ba07d14f67351a33f8f983a900598099",
+            "final_url": "https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html",
+          "quote": "You can download a single object by using the Amazon S3 console",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3bd040398e954ee3fcf7f492ae0f88932f6f9f6d9954ab351f5203ffe8f9dae1",
+            "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html"
+          }
+        }
+      ],
+      "note": "AWS is pay-as-you-go without feature plans, so the per-service exports are not tied to a tier; the first quote is about free transfer out when leaving AWS."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html",
+          "quote": "Your account will permanently close in 90 days, after which you will not be able to reopen your account and AWS will delete the content remaining in your account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e3ea7480590f6185dd78cb50eea20503a25599703bbfa8d5ba7aec3ce8fc77cf",
+            "final_url": "https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html"
+          }
+        }
+      ],
+      "note": "CloudTrail trails are excepted from the deletion."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/legal/aws-ip-license-terms/",
+          "quote": "AWS Licensor or its licensors own all right, title, and interest in and to the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cdfe6e7a4bd71d849da47fceaf31ecb12e208084a6f6067d72e02f2ada014458",
+            "final_url": "https://aws.amazon.com/legal/aws-ip-license-terms/"
+          }
+        }
+      ],
+      "note": "AWS publishes some tools and SDKs as open source, but the cloud services themselves are proprietary."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/outposts/rack/faqs/",
+          "quote": "Is there a software-only version of AWS Outposts racks? No, AWS Outposts racks are a fully managed service that provides you with native access to AWS services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd5b404869fa4312b993a3ac2f57bd352588cd2fccac91c2073ecbbc597c4a9e",
+            "final_url": "https://aws.amazon.com/outposts/rack/faqs/"
+          }
+        }
+      ],
+      "note": "Outposts puts AWS-managed hardware on site and depends on an AWS Region, so it is not self-hosting."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+          "quote": "AWS Identity and Access Management (IAM), AWS IAM Identity Center and AWS Security Token Service (AWS STS) are features of your AWS account offered at no additional charge.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f90abe05146a489c94a7070e1a1f11d2fb5e109abd45842b84202aa4a9d3afc9",
+            "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+          "quote": "you can use IAM with an external IdP that provides identity information to AWS using either OpenID Connect (OIDC) or SAML 2.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2b4f7e396b0f61503d39615446cbe7fbc086172d73e389c3f293054bab914939",
+            "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-configure-mfa-device-enforcement.html",
+          "quote": "Use this option when you want to require users who do not yet have a registered MFA device, to self-enroll a device during sign-in",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "69c9385144802b3db2808f597bc7ba392d673539f8a14ba0870034308a707be5",
+            "final_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-configure-mfa-device-enforcement.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-getting-started.html",
+          "quote": "requires that users with a registered MFA device will be prompted every time they sign in",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "189016cb7eb1207d75b2a26f145a07d9e4226a3552caef316691d3345368f468",
+            "final_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-getting-started.html"
+          }
+        }
+      ],
+      "note": "Applies to IAM Identity Center users; with an external identity provider, that provider enforces MFA."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+          "quote": "Actions taken by a user, role, or an AWS service are recorded as events in CloudTrail.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fdaa6e412c695c9d92cc60f3620607cc504e3fd3a55a183ec75d40eda792e50f",
+            "final_url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+          "quote": "You automatically have access to the Event history when you create your account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fdaa6e412c695c9d92cc60f3620607cc504e3fd3a55a183ec75d40eda792e50f",
+            "final_url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+          }
+        }
+      ],
+      "note": "The free event history covers 90 days of management events; longer retention and data events need a trail."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/premiumsupport/technology/pes/",
+          "quote": "The AWS Health Dashboard provides the latest health information for AWS services across the globe, as well as the Service History for the preceding 12 months.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ad7912193c7f7ff573b6bcd76670b4d92b93d85bdf5f0f53ef1b1a4fd2ab609b",
+            "final_url": "https://aws.amazon.com/premiumsupport/technology/pes/"
+          }
+        }
+      ],
+      "note": "The dashboard is at health.aws.amazon.com/health/status and is rendered with JavaScript."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+          "quote": "You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "755253592367cf541e92c75dca3e6072efff697eb0c3c3e8847059424db705f1",
+            "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-a-backup.html",
+          "quote": "To restore a backup programmatically, use the StartRestoreJob API operation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f4e477f30c142eec56c231e8537086194ad40b348cc8aafa3903ef0d9459af20",
+            "final_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-a-backup.html"
+          }
+        }
+      ],
+      "note": "Versioning and AWS Backup must be enabled by the customer and cost extra storage."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf",
+          "quote": "notify Customer of a Security Incident without undue delay after becoming aware of the Security Incident",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "6ea96efacb9704ecb5155f2404d1c0f2aebcfdef80bca86c4448a05a99b22b0a",
+            "final_url": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+          "quote": "The AWS CLI provides direct access to the public APIs of AWS services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c5e3d45351d1ade335951282f3e4c4b4f7adb93ffd7db552b6aeac7038aa71c8",
+            "final_url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+          "quote": "All IaaS (infrastructure as a service) AWS administration, management, and access functions in the AWS Management Console are available in the AWS API and AWS CLI.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c5e3d45351d1ade335951282f3e4c4b4f7adb93ffd7db552b6aeac7038aa71c8",
+            "final_url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "You will pay us the applicable fees and charges for use of the Services as described on the AWS Site",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3b738628ec0f79f1b2181c0a6f900e324882dd7b4d7b3f7eb84eba9002b8e8d",
+            "final_url": "https://aws.amazon.com/agreement/"
+          }
+        },
+        {
+          "url": "https://aws.amazon.com/pricing/",
+          "quote": "AWS offers you a pay-as-you-go approach for pricing for the vast majority of our cloud services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d0f3864b3a2d97a45d05138b2c885fda86593710b207f2ef64eeaff2c80c45b1",
+            "final_url": "https://aws.amazon.com/pricing/"
+          }
+        },
+        {
+          "url": "https://aws.amazon.com/premiumsupport/pricing/",
+          "quote": "Minimum spend $29/month per account $5k/month $50k/month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d2229fe2376315e6fcbf06612746ce60884d9e01f0b1ec62ca6477a89bde2f5a",
+            "final_url": "https://aws.amazon.com/premiumsupport/pricing/"
+          }
+        }
+      ],
+      "note": "Service rates and all support plans, including the highest, have public prices; individually negotiated discounts exist in addition."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/privacy/",
+          "quote": "Amazon Web Services, Inc., 410 Terry Avenue North, Seattle, WA 98109-5210",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "67ae92ea4877ded4e89292a546132a2c82222b2cc13516bd0b69ee12a9179cf7",
+            "final_url": "https://aws.amazon.com/privacy/"
+          }
+        },
+        {
+          "url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf",
+          "quote": "Amazon Web Services, Inc. Delaware 100 %",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "a0701c420337aa9dd6aa4e8ef551002b3daa792f08370c31b893ee009dd3fafb",
+            "final_url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf"
+          }
+        }
+      ],
+      "note": "Amazon Web Services, Inc. and its parent Amazon.com, Inc. are both based in Seattle."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+          "quote": "All IaaS (infrastructure as a service) AWS administration, management, and access functions in the AWS Management Console are available in the AWS API and AWS CLI.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c5e3d45351d1ade335951282f3e4c4b4f7adb93ffd7db552b6aeac7038aa71c8",
+            "final_url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html",
+          "quote": "You can download an object by using the Amazon S3 console, AWS CLI, AWS SDKs, or REST API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3bd040398e954ee3fcf7f492ae0f88932f6f9f6d9954ab351f5203ffe8f9dae1",
+            "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+          "quote": "Manage access in AWS by creating policies and attaching them to IAM identities (users, groups of users, or roles) or AWS resources.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2560b8014818bd7dea5ff5373bdaa8b7c9feb9502533b8ad14cd324eddeb0ca1",
+            "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compliance/iso-27001-faqs/",
+          "quote": "AWS has certification for compliance with ISO/IEC 27001:2022, 27017:2015, and 27018:2019. These certifications are performed by independent third-party auditors.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "13e068a7ad10e682ed604b2cce77a64931be1c26fb67bcf359bc6d89734b62d0",
+            "final_url": "https://aws.amazon.com/compliance/iso-27001-faqs/"
+          }
+        }
+      ],
+      "note": "AWS also publishes SOC 2 reports and a BSI C5 attestation."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/security/vulnerability-reporting/",
+          "quote": "So that we may more effectively respond to your report, please provide any supporting material",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25759b36d1a402ecf09adbc880f9f5292e46a2104b7f7359e9ec477814e80007",
+            "final_url": "https://aws.amazon.com/security/vulnerability-reporting/"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/compute/sla/",
+          "quote": "AWS will use commercially reasonable efforts to make Amazon EC2 available for each AWS region with a Monthly Uptime Percentage of at least 99.99%",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "14523bfc573e505f4e7c8056daea74938a0ed750e183dfd8dc8c7af1b0c349c6",
+            "final_url": "https://aws.amazon.com/compute/sla/"
+          }
+        }
+      ],
+      "note": "SLAs are per service; this one covers EC2 deployed across several Availability Zones, single instances have 99.5%."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html",
+          "quote": "Many AWS services generate events that EventBridge receives.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "232998e7eddc1e90062d491f5fad60c3dd2db6c9fa8754d290991b4daae6c7ed",
+            "final_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-events.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html",
+          "quote": "EventBridge API destinations are HTTPS endpoints. You can invoke one as the target of an event bus rule or pipe",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "52a81b1f45a546cb5833cfbc912abf0d92364486aba250e7bff2bd890fc2b9b8",
+            "final_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/05/aws-mcp-server/",
+          "quote": "AWS announces the general availability of the AWS MCP Server, a managed server that gives AI coding agents secure, auditable access to AWS services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8a4be180fb0cbeaa972ff004e34f4cc339dcb3bf36657896d56d33f2135240f9",
+            "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/05/aws-mcp-server/"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "quote": "You do this by defining the actions that can be taken on specific resources under specific conditions, also known as least-privilege permissions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "980da5fbcfd632b0c89db652d27e9245acaa0e545b52be6a98d1755a6e50e76f",
+            "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+          "quote": "Events include actions taken in the AWS Management Console, AWS Command Line Interface, and AWS SDKs and APIs.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fdaa6e412c695c9d92cc60f3620607cc504e3fd3a55a183ec75d40eda792e50f",
+            "final_url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html",
+          "quote": "The access key ID that was used to sign the request.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ed24621ee5bee53082292fe3d501da63612a849f3d289b28643b88c65f812d0b",
+            "final_url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html"
+          }
+        }
+      ],
+      "note": "Data events such as reading single S3 objects are only logged when the customer turns them on."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/free/",
+          "quote": "The account closes on its own 6 months after you open it or when your credits run out, whichever comes first.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c6a8d362f5c09f86d5c9461606a06bb52c666d6b67d5889900c514fa369d0ff4",
+            "final_url": "https://aws.amazon.com/free/"
+          }
+        },
+        {
+          "url": "https://aws.amazon.com/free/",
+          "quote": "30+ AWS services are always free within monthly usage limits on both the Free and Paid plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c6a8d362f5c09f86d5c9461606a06bb52c666d6b67d5889900c514fa369d0ff4",
+            "final_url": "https://aws.amazon.com/free/"
+          }
+        }
+      ],
+      "note": "The free plan ends after 6 months at most; some services stay free within limits, but core services such as virtual servers do not."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/government-education/nonprofits/nonprofit-credit-program/",
+          "quote": "The AWS Nonprofit Credit Program provides access to up to $5,000 USD in AWS Promotional Credit",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "341ac24f40a29feaa5c75d7afa3aa4a0974ca0777fe9dabc4467acef8bc72e67",
+            "final_url": "https://aws.amazon.com/government-education/nonprofits/nonprofit-credit-program/"
+          }
+        }
+      ],
+      "note": "Credits rather than a percentage discount, distributed through TechSoup and partner NGOs."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/agreement/",
+          "quote": "We calculate and bill fees and charges monthly.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3b738628ec0f79f1b2181c0a6f900e324882dd7b4d7b3f7eb84eba9002b8e8d",
+            "final_url": "https://aws.amazon.com/agreement/"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/privacy/",
+          "quote": "Amazon Web Services, Inc., 410 Terry Avenue North, Seattle, WA 98109-5210",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "67ae92ea4877ded4e89292a546132a2c82222b2cc13516bd0b69ee12a9179cf7",
+            "final_url": "https://aws.amazon.com/privacy/"
+          }
+        }
+      ],
+      "note": "Seattle, Washington."
+    },
+    "info.ultimate_parent": {
+      "value": "Amazon (US)",
+      "evidence": [
+        {
+          "url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf",
+          "quote": "Amazon Web Services, Inc. Delaware 100 %",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "a0701c420337aa9dd6aa4e8ef551002b3daa792f08370c31b893ee009dd3fafb",
+            "final_url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf"
+          }
+        },
+        {
+          "url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf",
+          "quote": "410 Terry Avenue North Seattle, Washington 98109-5210",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "a0701c420337aa9dd6aa4e8ef551002b3daa792f08370c31b893ee009dd3fafb",
+            "final_url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf"
+          }
+        }
+      ],
+      "note": "Source is the Amazon.com, Inc. annual report (Form 10-K) for 2025, which lists AWS as a wholly owned subsidiary."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "UK",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "JP",
+        "IN",
+        "SG",
+        "BR",
+        "ZA",
+        "HK",
+        "ID",
+        "MY",
+        "NZ",
+        "KR",
+        "TW",
+        "TH",
+        "IL",
+        "MX",
+        "BH",
+        "AE"
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+          "quote": "There are currently 34 Regions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ca1b62f6cae9033a8418395d9e0521dc03771dec82fd09f548bf7ae5e271443c",
+            "final_url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+          "quote": "eu-west-1 Europe (Ireland) 3 Ireland Not required eu-west-2 Europe (London) 3 United Kingdom Not required",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ca1b62f6cae9033a8418395d9e0521dc03771dec82fd09f548bf7ae5e271443c",
+            "final_url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+          }
+        },
+        {
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+          "quote": "eu-central-2 Europe (Zurich) 3 Switzerland Required",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ca1b62f6cae9033a8418395d9e0521dc03771dec82fd09f548bf7ae5e271443c",
+            "final_url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"
+          }
+        }
+      ],
+      "note": "EU regions are Frankfurt, Ireland, Milan, Paris, Spain and Stockholm; China, GovCloud and the European Sovereign Cloud need separate accounts and are not counted."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/legal/aws-ip-license-terms/",
+          "quote": "AWS Licensor or its licensors own all right, title, and interest in and to the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cdfe6e7a4bd71d849da47fceaf31ecb12e208084a6f6067d72e02f2ada014458",
+            "final_url": "https://aws.amazon.com/legal/aws-ip-license-terms/"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/pricing/",
+          "quote": "With AWS you pay only for the individual services you need, for as long as you use them, and without requiring long-term contracts or complex licensing.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d0f3864b3a2d97a45d05138b2c885fda86593710b207f2ef64eeaff2c80c45b1",
+            "final_url": "https://aws.amazon.com/pricing/"
+          }
+        }
+      ],
+      "note": "Usage-based pricing without a per-user plan."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+          "quote": "are features of your AWS account offered at no additional charge",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f90abe05146a489c94a7070e1a1f11d2fb5e109abd45842b84202aa4a9d3afc9",
+            "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+          }
+        }
+      ],
+      "note": "No per-user plan exists; SSO is included at no extra charge in every account."
+    }
+  }
+}

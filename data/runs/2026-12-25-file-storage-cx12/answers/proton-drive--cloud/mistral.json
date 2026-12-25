@@ -1,0 +1,498 @@
+{
+  "offering": "proton-drive--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:15:46Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "The Parties seek to implement a data processing agreement that complies with the requirements of the current legal framework in relation to data processing and with the Regulation (EU) 2016/679"
+        },
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "This Data Processing Agreement (\"Agreement\") forms part of the Contract for Services under Proton AG"
+        }
+      ],
+      "note": "A GDPR Art. 28 DPA is published self-service on Proton's legal page and forms part of the contract automatically; no negotiation required."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "To provide the Services, we rely on different data processors, which process different categories of data. Processors never store data outside of the scope of their specific purpose."
+        },
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "Purpose: Provide services in relation with the processing of customer support data (section 2.6)"
+        },
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "Data processing location: United States"
+        }
+      ],
+      "note": "Section 4 of the privacy policy lists each subprocessor (ProtonLabs entities, Zendesk, Stripe, PayPal, Chargebee, Atlassian) with its purpose and data processing location; the DPA section 5 incorporates this list."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "We securely store your data on servers in Switzerland or Germany, under strict privacy laws, and our infrastructure is ISO 27001 certified."
+        },
+        {
+          "url": "https://proton.me/business/faq",
+          "quote": "Your business data is stored on Proton's end-to-end encrypted servers, which are based in Europe and subject to stringent Swiss privacy laws."
+        }
+      ],
+      "note": "Customer content is stored in Switzerland (CH) and Germany (EU) by default on all plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "between Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Switzerland, Company identification number CHE-354.686.492 (referred to as the \"Processor\")"
+        }
+      ],
+      "note": "The DPA (and terms) name Proton AG, Plan-les-Ouates, Switzerland (CH) as the contracting party; the EU representative is Proton Europe sàrl, Luxembourg."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/faq",
+          "quote": "It makes AI training on your data impossible and prevents us from sharing your files with third parties or the government."
+        },
+        {
+          "url": "https://proton.me/business/drive/notion-alternative",
+          "quote": "Because Proton Drive is zero-access, Proton cannot read your business documents, scan your files, or use any of your proprietary content to train AI models."
+        }
+      ],
+      "note": "Zero-access encryption means Proton states it cannot and does not use Drive content to train AI models."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/drive-web-guide",
+          "quote": "Select the files or folders you wish to download and click the Download button. If you select multiple items, they will be downloaded as a ZIP archive."
+        },
+        {
+          "url": "https://proton.me/support/drive-cli",
+          "quote": "Download your folder with ./proton-drive filesystem download /my-files/Documents ./"
+        }
+      ],
+      "note": "Self-service export of all files/folders is documented: select-all download as ZIP in the web/desktop app, and scripted bulk download via the documented Proton Drive CLI."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/drive-web-guide",
+          "quote": "Select the files or folders you wish to download and click the Download button. If you select multiple items, they will be downloaded as a ZIP archive."
+        },
+        {
+          "url": "https://proton.me/drive/pricing",
+          "quote": "Proton Free 5 GB Sign up free No credit card required ... 5 GB of storage Proton Drive: Cloud storage"
+        }
+      ],
+      "note": "Download/export is not plan-gated in the documentation and works on every plan, including the free plan and the cheapest paid Drive Professional plan."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/delete-account",
+          "quote": "When you delete your Proton Account, there is no way to recover it. Your account and all its data will be permanently deleted from our systems."
+        },
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "We may delete Accounts in a delinquent restricted state, and/or part or all of the data they contain after 12 months in that state."
+        },
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "In case of cessation of any Service involving the Processing of Company Personal Data, the Processor shall delete all Company Personal Data to the extent permitted by applicable laws"
+        }
+      ],
+      "note": "Deletion after account deletion/cancellation is documented as permanent (immediate), with explicit time frames in the terms (12 months delinquent state; 24 months inactive free accounts)."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/ProtonDriveApps/windows-drive",
+          "quote": "GPL-3.0, MIT licenses found"
+        },
+        {
+          "url": "https://proton.me/business/faq",
+          "quote": "All Proton apps are open source and independently audited."
+        }
+      ],
+      "note": "The Drive client apps (Windows/macOS/Linux/iOS/Android) are GPL-3.0 and the Drive SDK is MIT (both OSI-approved), but the web app and the server-side code of the cloud service are not published (open core)."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Collaborate securely with a Proton Drive plan ... Drive Professional 1 TB $7.99 /user per month ... Billed at $95.88 every 12 months."
+        }
+      ],
+      "note": "Proton Drive for Business is offered only as the vendor's cloud subscription; no self-hosted or on-premise edition is documented on the pricing, download or docs pages."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "SSO and SCIM Not included Included"
+        }
+      ],
+      "note": "The plan comparison on the Drive for Business pricing page marks SSO and SCIM as 'Not included' on the cheapest paid plan (Drive Professional) and 'Included' on Workspace Standard and Workspace Premium."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/two-factor-authentication-organization",
+          "quote": "Enforce 2FA for admins or all organization members"
+        },
+        {
+          "url": "https://proton.me/support/two-factor-authentication-organization",
+          "quote": "Switch on either Require 2FA for administrators or Require 2FA for all."
+        },
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Enforce two-factor authentication (2FA) Included"
+        }
+      ],
+      "note": "Admins can enforce 2FA for all organization members, and this feature is included on all plans including Drive Professional."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/organization-monitor",
+          "quote": "With organization monitor, administrators can audit changes to organization settings made by themselves or other admins. This feature is available for Proton Workspace and all Proton for Business plans at the Professional tier."
+        },
+        {
+          "url": "https://proton.me/support/organization-monitor",
+          "quote": "Organization monitor shows actions that administrators have taken within your Proton organization. It helps admins see what changes were made, who made them, and when."
+        }
+      ],
+      "note": "Drive Professional is a Professional-tier Proton for Business plan, so the organization monitor (permanent audit trail of admin/user actions; account/activity monitor covers sign-in events) is available on the cheapest paid plan."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.proton.me/history",
+          "quote": "Proton Services Status - Incident History"
+        },
+        {
+          "url": "https://status.proton.me",
+          "quote": "All Systems Operational ... Proton Drive Operational"
+        }
+      ],
+      "note": "Public status page at status.proton.me shows current component status (including Proton Drive) and a public incident history at /history."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "File version history 365 days 10 years 10 years"
+        },
+        {
+          "url": "https://proton.me/support/version-history",
+          "quote": "Click Confirm to complete the restore."
+        },
+        {
+          "url": "https://proton.me/support/proton-drive-delete-restore-synced-files",
+          "quote": "You can restore the file from either location, but restoring it from your computer's recycle bin / trash will re-upload it as a new file."
+        }
+      ],
+      "note": "Self-service restore from trash and of earlier file versions is documented; version history keeps at least 365 days even on the cheapest paid plan (10 years on Workspace plans)."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "In the event of a Personal Data Breach affecting company Personal Data, the Processor shall notify the Company without delay, providing sufficient information to enable the Company to fulfill its obligations under Data Protection Laws"
+        }
+      ],
+      "note": "The published DPA section 7 commits Proton to notify the customer of personal data breaches without delay."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developer.proton.me/",
+          "quote": "Add end-to-end encrypted Proton Drive storage to your app with the SDK behind every Proton Drive app: files, folders, sharing and sync."
+        },
+        {
+          "url": "https://developer.proton.me/drive-sdk",
+          "quote": "Upload files and new revisions, handle name conflicts ... Download and verify files, stream parts of a file"
+        }
+      ],
+      "note": "Documented public Drive SDK and Drive CLI (developer.proton.me) provide read and write access to files and folders for any account, not gated to higher plans."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Drive Professional 1 TB $7.99 /user per month ... Billed at $95.88 every 12 months."
+        },
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "To get started, contact our sales team and we'll work with you to create a custom Enterprise plan that fits the size and needs of your organization"
+        }
+      ],
+      "note": "Prices for Drive Professional, Workspace Standard and Workspace Premium are public, but the highest Enterprise tier requires a quote via sales."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/about",
+          "quote": "Proton services are operated by Proton AG, a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland."
+        }
+      ],
+      "note": "Both the vendor (Proton AG, Plan-les-Ouates, CH) and its ultimate parent (Proton Foundation, Geneva, CH) are headquartered in Switzerland, outside the US."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developer.proton.me/drive-sdk",
+          "quote": "Download and verify files, stream parts of a file"
+        },
+        {
+          "url": "https://developer.proton.me/drive-sdk",
+          "quote": "Files and folders Files and folders, Trash, Revisions"
+        }
+      ],
+      "note": "The documented Drive SDK/API reference covers read access to all core Drive objects (files, folders, trash, revisions, sharing)."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/admin-roles",
+          "quote": "If you have a subscription for any Proton Professional or Workspace plan, you can assign admin roles to members of your organization."
+        },
+        {
+          "url": "https://proton.me/support/admin-roles",
+          "quote": "Admin roles are available on the following plans: Mail Professional Drive Professional Pass Professional VPN Professional VPN and Pass Professional bundle Workspace bundles"
+        }
+      ],
+      "note": "Configurable admin roles (Organization Admin, User Admin, Security Admin) with granular permissions are available on Drive Professional, the cheapest paid plan; Drive also offers per-file/folder access control."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "We securely store your data on servers in Switzerland or Germany, under strict privacy laws, and our infrastructure is ISO 27001 certified."
+        },
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "ISO 27001-certified security Included"
+        }
+      ],
+      "note": "Proton states its infrastructure is ISO 27001 certified and lists ISO 27001-certified security as included on all Drive for Business plans."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/.well-known/security.txt",
+          "quote": "Contact: mailto:security@proton.me ... Policy: https://proton.me/security/bug-bounty"
+        },
+        {
+          "url": "https://proton.me/security/bug-bounty",
+          "quote": "Our vulnerability disclosure policy describes the program's accepted testing methods."
+        }
+      ],
+      "note": "Published security.txt plus a public bug bounty program and vulnerability disclosure policy."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "The Company aims to provide Service availability of 99.95% or better. If downtime in any month exceeds 0.05% of that month, the Company will credit the user's Account."
+        },
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Guaranteed 99.95% uptime via our Service Level Agreement (SLA) Included"
+        }
+      ],
+      "note": "A 99.95% uptime SLA with service credits is published in the terms and shown as included on all Drive for Business plans, including the cheapest."
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://developer.proton.me/drive-sdk",
+          "quote": "Sync with events Keep local data up to date with remote changes"
+        },
+        {
+          "url": "https://developer.proton.me/",
+          "quote": "Products Lumo API Lumo Code Pass CLI Drive CLI Drive SDK Translate API"
+        }
+      ],
+      "note": "The developer portal documents no webhook or event-subscription endpoint for Proton Drive; the only 'events' are SDK-internal sync events for local clients."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://developer.proton.me/",
+          "quote": "Products Lumo API Lumo Code Pass CLI Drive CLI Drive SDK Translate API"
+        }
+      ],
+      "note": "The official developer portal lists no MCP server product; only community-built MCP servers for Proton services exist, which do not count."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developer.proton.me/drive-cli/guides/get-started",
+          "quote": "The CLI opens the Proton sign-in page in your browser. Sign in there and keep the terminal open until it prints Authentication successful."
+        }
+      ],
+      "note": "Drive CLI/SDK access uses the user's full browser-authenticated session (stored in the OS keychain); no narrower configurable token scopes or OAuth permission sets are documented for Drive, so API access inherits the user's full rights."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Organization/activity monitors document logging of admin actions and sign-in events, but I found no documentation stating that Drive API/CLI actions are recorded in an audit log or attributed to a token."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/drive/pricing",
+          "quote": "Proton Free 5 GB Sign up free No credit card required"
+        },
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Buy nowTry free for 14 days"
+        }
+      ],
+      "note": "A permanent free plan exists (Proton Free, 5 GB) but it is a single-user personal plan, i.e. limited to fewer than 3 users; business plans only offer a 14-day trial."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/nonprofit-discount",
+          "quote": "Special discounts for nonprofit organizations"
+        },
+        {
+          "url": "https://proton.me/business/nonprofit-discount",
+          "quote": "Proton's encrypted tools and nonprofit discounts help you protect sensitive data, collaborate securely, and drive impact — affordably."
+        }
+      ],
+      "note": "A dedicated nonprofit discount page is published for Proton for Business products including Drive."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "Subscriptions for the Services are charged on a monthly, yearly or bi-yearly billing cycle, depending on your selection."
+        },
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Monthly Yearly 20% off"
+        }
+      ],
+      "note": "All paid plans can be billed monthly (monthly/yearly toggle on the pricing page; monthly prices exist for every plan, e.g. Drive Professional at $9.99/user/month)."
+    },
+    "info.hq_country": {
+      "value": "CH",
+      "evidence": [
+        {
+          "url": "https://proton.me/about",
+          "quote": "Proton services are operated by Proton AG, a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland."
+        },
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Switzerland"
+        }
+      ],
+      "note": "Proton AG is headquartered in Plan-les-Ouates, Geneva, Switzerland."
+    },
+    "info.ultimate_parent": {
+      "value": "Proton Foundation (CH)",
+      "evidence": [
+        {
+          "url": "https://proton.me/about",
+          "quote": "Proton services are operated by Proton AG, a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland."
+        }
+      ],
+      "note": "The non-profit Proton Foundation (Geneva, CH) is the primary shareholder controlling Proton AG; there is no for-profit parent company and no venture capital investor."
+    },
+    "info.data_regions": {
+      "value": "[\"EU\", \"CH\"]",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "We securely store your data on servers in Switzerland or Germany, under strict privacy laws"
+        },
+        {
+          "url": "https://proton.me/business/faq",
+          "quote": "Your business data is stored on Proton's end-to-end encrypted servers, which are based in Europe and subject to stringent Swiss privacy laws."
+        }
+      ],
+      "note": "Customer content is stored on Proton-owned servers in Switzerland (Zurich, CH) and Germany (EU); no US storage for Drive content."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://github.com/ProtonDriveApps/windows-drive",
+          "quote": "GPL-3.0, MIT licenses found"
+        },
+        {
+          "url": "https://api.github.com/repos/ProtonDriveApps/windows-drive/license",
+          "quote": "\"spdx_id\": \"GPL-3.0\", \"name\": \"GNU General Public License v3.0\""
+        }
+      ],
+      "note": "The open-source Drive client apps (Windows/macOS/Linux/iOS/Android) are GPL-3.0 and the Drive SDK is MIT; the web app and server code of the cloud service are closed-source, so the offering overall is open core."
+    },
+    "info.cheapest_paid_price": {
+      "value": "{\"amount\": 7.99, \"currency\": \"EUR\", \"plan\": \"Drive Professional\"}",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Drive Professional 1 TB $7.99 /user per month ... Billed at $95.88 every 12 months."
+        }
+      ],
+      "note": "Cheapest paid plan is Drive Professional (1 TB/user, min. 2 users) at 7.99 per user/month billed annually excluding VAT; the page shows EUR €7.99 (€95.88/12 months) when EUR is selected (Proton plans API Currency=EUR: drivebiz2024 \"12\": 9588 cents) — the fetched rendering showed the identical USD amount."
+    },
+    "info.sso_plan_price": {
+      "value": "{\"amount\": 12.99, \"currency\": \"EUR\", \"plan\": \"Workspace Standard\"}",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "Workspace Standard 1 TB $12.99 /user per month ... Billed at $155.88 every 12 months."
+        },
+        {
+          "url": "https://proton.me/business/drive/pricing",
+          "quote": "SSO and SCIM Not included Included"
+        }
+      ],
+      "note": "SSO/SCIM is not included on Drive Professional; the cheapest plan with SAML SSO is Workspace Standard at 12.99 per user/month billed annually excluding VAT (EUR €12.99, €155.88/12 months per Proton plans API Currency=EUR: bundlepro2024 \"12\": 15588 cents)."
+    }
+  }
+}

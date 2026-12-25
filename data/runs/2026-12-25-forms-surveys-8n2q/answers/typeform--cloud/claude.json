@@ -1,0 +1,460 @@
+{
+  "offering": "typeform--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:31:08+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/legal/data-processing-agreement",
+          "quote": "This Data Processing Agreement entered into between you and TYPEFORM SL"
+        },
+        {
+          "url": "https://community.typeform.com/typeform-guides-19/compliance-security-101-gdpr-data-protection-and-hipaa-4147",
+          "quote": "Customers on our prepaid subscriptions can access the DPA they agree to when signing up to Typeform"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/legal/data-processing-agreement",
+          "quote": "Said page includes a current list of approved subprocessors for purposes of this Section."
+        },
+        {
+          "url": "https://community.typeform.com/typeform-guides-19/compliance-security-101-gdpr-data-protection-and-hipaa-4147",
+          "quote": "On this page you can see all third parties we share data with, what and why."
+        }
+      ],
+      "note": "The list is on help.typeform.com (article 360029617191); that site refuses automated access, so purpose and location columns were confirmed only through search-index content, not read directly."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "Choose your preferred data center (US or EU) Choose the physical location of your cloud server to comply with any relevant policies and regulations. Enterprise only"
+        },
+        {
+          "url": "https://www.typeform.com/developers/mcp/core-concepts/",
+          "quote": "EU data residency is an Enterprise plan feature."
+        }
+      ],
+      "note": "EU storage only on the Enterprise plan."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/legal/service-terms-and-conditions",
+          "quote": "If you are not residing in the U.S.: The Typeform Contracting Party is TYPEFORM SL, a Spanish entity with registered address at Via Augusta 29 - 31, 08006 – Barcelona (Spain)"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://slack.com/marketplace/AD6SC3RT6",
+          "quote": "LLM providers do not use this data for model training."
+        }
+      ],
+      "note": "Readable sources only commit that third-party LLM providers do not train on the data; the AI Services terms are silent on training and no clear commitment covering Typeform's own models was found (help.typeform.com refuses automated access, so its article could not be read directly)."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "Download responses in XLSX or CSV format."
+        },
+        {
+          "url": "https://www.typeform.com/developers/get-started/data-portability/",
+          "quote": "all of your typeforms’ organization members, workspaces, workspace members, and form data such as questions, answer options, and logic jumps in a ZIP file."
+        }
+      ],
+      "note": "Responses export as CSV/XLSX; the account owner can request a ZIP with form definitions, workspaces and members; form definitions are also available as JSON through the API."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "embedding, response exports, basic reports, integrations, API access, and Typeform AI for building forms"
+        }
+      ],
+      "note": "Response exports and API access are already included in the free plan; no plan limit is stated for the ZIP export."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/legal/data-processing-agreement",
+          "quote": "deletion of the account provided as part of the Services will always result in deletion of personal data"
+        },
+        {
+          "url": "https://www.typeform.com/legal/data-processing-agreement",
+          "quote": "Canceling your paid subscription shall not result in a termination of the Services"
+        }
+      ],
+      "note": "Cancelling only downgrades to the free plan; data is deleted when the customer deletes the account, with no time frame given (inactive free accounts are deleted after 24 months)."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/legal/service-terms-and-conditions",
+          "quote": "The proprietary platform (the “Platform”) accessible through the www.typeform.com and www.videoask.com domain names"
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "SaaS. Self-service signup, with a sales-assisted path for Enterprise."
+        },
+        {
+          "url": "https://slack.com/marketplace/AD6SC3RT6",
+          "quote": "Data is stored in AWS Data Centers."
+        }
+      ],
+      "note": "Offered only as Typeform's own SaaS; no self-hosted edition appears on the pricing or platform pages."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "identity provider can be Okta, OneLogin, Azure, PingFederate or other providers that support SAML, OAuth or OpenID. Enterprise only"
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "Set up two-factor authentication (2FA) Set up an extra layer of security with two-factor authentication."
+        },
+        {
+          "url": "https://community.typeform.com/typeform-updates-24/two-factor-authentication-now-available-2844",
+          "quote": "You can enable the feature through the Settings menu on the top right-hand corner of your Workspace"
+        }
+      ],
+      "note": "2FA is switched on per user; no documentation of admin enforcement was found."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "Download team activity Download user activity reports to track what’s happening within your organization. Enterprise only"
+        }
+      ],
+      "note": "The downloadable organization activity log is an Enterprise feature; other plans only show last login dates."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.typeform.com/",
+          "quote": "All Systems Operational"
+        },
+        {
+          "url": "https://status.typeform.com/",
+          "quote": "No incidents reported"
+        }
+      ],
+      "note": "Past incidents are listed on the status page and in the archive at https://status.typeform.com/history."
+    },
+    "res.restore": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://slack.com/marketplace/AD6SC3RT6",
+          "quote": "It’s either active (online) or deleted data and it is not restored."
+        }
+      ],
+      "note": "Vendor-supplied statement in Typeform's Slack Marketplace listing; no trash or version history was found."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/legal/data-processing-agreement",
+          "quote": "we will notify you without undue delay upon we becoming aware of a personal data breach affecting personal data"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "Access Typeform’s APIs Create, update, delete, and customize forms, themes, and images on the fly, without using the Typeform builder."
+        },
+        {
+          "url": "https://www.typeform.com/developers/responses/",
+          "quote": "The Responses API lets you access the data your typeforms collect"
+        }
+      ],
+      "note": "API access is included even in the free plan according to the pricing FAQ."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Enterprise is custom priced and adds unlimited responses, SSO, dedicated account management"
+        },
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Paid plans in USD, per month billed monthly: Basic $39, Plus $79, Business $129, Talent $169, Growth Flow $379."
+        }
+      ]
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Headquarters: Barcelona, Spain. Remote-first."
+        },
+        {
+          "url": "https://dealroom.co/charts/bending-spoons",
+          "quote": "Bending Spoons was reported to have bid $255M for Typeform in October 2025. No deal was announced."
+        }
+      ],
+      "note": "Typeform SL is a Spanish, investor-backed company with no known parent; the 2025 bid came from an Italian company and no deal was announced."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/developers/get-started/scopes/",
+          "quote": "Return form responses and landing and submission information."
+        },
+        {
+          "url": "https://www.typeform.com/developers/get-started/scopes/",
+          "quote": "Retrieve a list of forms from your Typeform account."
+        },
+        {
+          "url": "https://www.typeform.com/developers/get-started/scopes/",
+          "quote": "Retrieve all workspaces in your account."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "Assign user roles and permissions Invite and manage multiple users’ access to the organization and its workspaces."
+        },
+        {
+          "url": "https://community.typeform.com/typeform-updates-24/new-workspace-viewer-role-7006",
+          "quote": "Next, choose the option, “can view” to assign the corresponding role."
+        }
+      ],
+      "note": "Predefined organization and workspace roles (for example can view, can edit); no custom roles were found."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/blog/typeform-achieves-iso-iec-42001-certification",
+          "quote": "SOC 2 Type II, ISO 27001, ISO 27017, ISO 27018, HIPAA, and PCI DSS compliance"
+        },
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "SOC 2 Type II ISO 27001, ISO 27017, and ISO 27018"
+        }
+      ],
+      "note": "Certificates are available through trust.typeform.com, which needs JavaScript and was not read directly."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://slack.com/marketplace/AD6SC3RT6",
+          "quote": "Contact for security issues security@typeform.com Has a vulnerability disclosure program yes"
+        },
+        {
+          "url": "https://slack.com/marketplace/AD6SC3RT6",
+          "quote": "Has a bug bounty program yes"
+        }
+      ],
+      "note": "The policy itself is on help.typeform.com (article 360029314532), which refuses automated access."
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No published uptime SLA was found, but no source states whether Enterprise contracts include one."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/developers/webhooks/",
+          "quote": "With the Typeform Webhooks API, the event is a new response submission."
+        }
+      ],
+      "note": "Webhooks are configurable on all paid plans but cover response submissions only, not changes to forms or workspaces."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/developers/mcp/",
+          "quote": "The Typeform MCP server lets you build an integration that works with Typeform accounts from an LLM client."
+        },
+        {
+          "url": "https://www.cmswire.com/the-wire/typeform-brings-form-creation-customer-insights-and-automated-workflows-to-chatgpt-and-claude/",
+          "quote": "Typeform's MCP server is available on all Typeform plans."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/developers/get-started/personal-access-token/",
+          "quote": "Choose needed scopes (API actions this token can perform - or permissions it has)."
+        },
+        {
+          "url": "https://www.typeform.com/developers/get-started/scopes/",
+          "quote": "you'll use OAuth 2.0 scopes to define the extent of your application's access to app users' data"
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The activity log article is on help.typeform.com, which refuses automated access; no readable source says whether API actions are logged."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "unlock features that aren't available on Free, such as removing Typeform branding, payment and file upload questions, partial responses, and additional team members"
+        },
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "It includes unlimited forms, 10 responses per month across all your forms combined"
+        }
+      ],
+      "note": "The free plan has no time limit but does not include additional team members."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "Does Typeform offer discounts for nonprofits, NGOs or students? Yes, you can find more information here."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Paid plans in USD, per month billed monthly: Basic $39, Plus $79, Business $129, Talent $169, Growth Flow $379."
+        },
+        {
+          "url": "https://www.typeform.com/legal/service-terms-and-conditions",
+          "quote": "for example, a monthly or annual period"
+        }
+      ],
+      "note": "Applies to all self-service paid plans; Enterprise terms are negotiated."
+    },
+    "info.hq_country": {
+      "value": "ES",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Headquarters: Barcelona, Spain. Remote-first."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://dealroom.co/charts/bending-spoons",
+          "quote": "Bending Spoons was reported to have bid $255M for Typeform in October 2025. No deal was announced."
+        },
+        {
+          "url": "https://dealroom.co/charts/bending-spoons",
+          "quote": "six private companies that have not raised a venture round since 2021 or 2022: Automattic, Calendly, ClickUp, Lightricks, Webflow and Typeform"
+        }
+      ],
+      "note": "Private, venture-backed company (Series C led by Sofina) with no known controlling parent; one auto-generated news page claims a Bending Spoons takeover, which Dealroom's November 2026 analysis contradicts."
+    },
+    "info.data_regions": {
+      "value": [
+        "US",
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/developers/get-started/responses-data-center/",
+          "quote": "the Typeform API is available in multiple regions"
+        },
+        {
+          "url": "https://slack.com/marketplace/AD6SC3RT6",
+          "quote": "Data center location(s) United States, Germany"
+        },
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Data centers in both the US and the EU."
+        }
+      ],
+      "note": "Default is the US; EU (Germany) only on the Enterprise plan."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/legal/service-terms-and-conditions",
+          "quote": "The proprietary platform (the “Platform”) accessible through the www.typeform.com and www.videoask.com domain names"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 28,
+        "currency": "USD",
+        "plan": "Basic"
+      },
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Per-month equivalents billed annually: Basic $28, Plus $56, Business $91, Talent $119, Growth Flow $266."
+        },
+        {
+          "url": "https://www.typeform.com/pricing",
+          "quote": "100 responses/mo included 1 user"
+        }
+      ],
+      "note": "Flat plan price that includes one user; shown in USD only."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.typeform.com/ai-info",
+          "quote": "Enterprise is custom priced and adds unlimited responses, SSO, dedicated account management"
+        }
+      ],
+      "note": "SSO needs the Enterprise plan, whose price is not public."
+    }
+  }
+}

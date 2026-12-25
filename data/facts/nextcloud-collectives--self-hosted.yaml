@@ -1,0 +1,1072 @@
+offering: nextcloud-collectives--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-knowledge-base-yd2o
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/survey_client/master/templates/admin.php
+        quote: Sending data is disabled by default, and should you choose to turn it on, it will be anonymized first
+        found_via: plain
+        page_sha256: 0ecf6606529b0c4887c3ac178a69b8f53def5abd327e98c3b8e109043e6fa89d
+        vendor: claude
+      - url: https://nextcloud.com/privacy/
+        quote: You have the option of checking and authorising this data before it is transmitted.
+        found_via: plain
+        page_sha256: 35e322e15361430ee59c7738c250ce370d24bcab442b8915dded6a7f1933324e
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261225023717/https://nextcloud.com/privacy/
+      - url: https://raw.githubusercontent.com/nextcloud/survey_client/master/templates/admin.php
+        quote: >-
+          We take your privacy seriously. Sending data is disabled by default, and should you choose to turn it on, it
+          will be anonymized first, and you are given the option of what things to share.
+        found_via: plain
+        page_sha256: 0ecf6606529b0c4887c3ac178a69b8f53def5abd327e98c3b8e109043e6fa89d
+        vendor: mistral
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html
+        quote: >-
+          surveyserver.nextcloud.com optional if the admin has agreed to share anonymized server data submitted data:
+          statistical data.
+        found_via: plain
+        page_sha256: eb418eb725ae9b4bd4d7037fb5a2c72a4f7ccc13920ef6819620bf9345bdde17
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261201091217/https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/user_manual/en/collectives/markdown_files.html
+        quote: The pages of your collectives are stored in Markdown files. You can access them via the Files app.
+        found_via: plain
+        page_sha256: 248f0445b791c1310c235b5ce8a0016e8362b6ed9ae743e8384c3174e40b902e
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/maintenance/backup.html
+        quote: Copy your config, data, and theme directories to a location outside your Nextcloud environment.
+        found_via: plain
+        page_sha256: 5e2d5505e53d24bf96ff1e7232f6761589f3bca88c2d61c7cb49793cbae08663
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261205064616/https://docs.nextcloud.com/server/latest/admin_manual/maintenance/backup.html
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/collectives/markdown_files.html
+        quote: The pages of your collectives are stored in Markdown files. You can access them via the Files app.
+        found_via: plain
+        page_sha256: 58f822b8e8ae964cbf1ed68542e91a64d4429fb67ef9c454a929f56a1c2182e8
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html
+        quote: A folder can be downloaded as an archive by sending a GET request to the WebDAV URL of the folder.
+        found_via: plain
+        page_sha256: f6b60b767caab5f9fd6947050ef559dfb7326c1db1bafe4295b7a307cdcf42c0
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261204011036/https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+        quote: Alternatively, copy your entire Nextcloud installation directory (including the data directory).
+        found_via: plain
+        page_sha256: 74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261022111220/https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+        quote: To backup MariaDB using mariadb-dump
+        found_via: plain
+        page_sha256: 74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261022111220/https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+        quote: >-
+          To backup a Nextcloud installation there are five main things you need to retain: The config folder ... The
+          data folder ... The theme folder The database
+        found_via: plain
+        page_sha256: 74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261022111220/https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/nextcloud/collectives
+        quote: AGPL v3 or later. See COPYING for the full license text.
+        found_via: plain
+        page_sha256: 757f7900d0b0b23e7a6ee7a10adf2dd2b1cf51ef2a0e690a298fb9c9fb0f9709
+        vendor: claude
+      - url: https://nextcloud.com/faq/
+        quote: Nextcloud and Nextcloud Enterprise are licensed under the GNU AGPLv3
+        found_via: plain
+        page_sha256: 0b248d28b030b5ea360ada6eee1b698d84b54a57e5c58cbe9d3d50c4605d6f2d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261121140121/https://nextcloud.com/faq/
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/README.md
+        quote: AGPL v3 or later.
+        found_via: plain
+        page_sha256: 9b516d9b8f72a53f15475c48fdcca647450dd13d0bc1cae7a73a9368c5ca90da
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/COPYING
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 28dcfd4d91948e294f00512530cd53ef32ba4d190682ad34e92dcd32e28722ad
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/user_auth_oidc.html
+        quote: >-
+          The OpenID Connect user backend app makes it possible for users to authenticate using external Oidc identity
+          providers.
+        found_via: plain
+        page_sha256: c8c561dacfb5179fbe8f142ee684020ab2656216bddb48542036d346749123ae
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261027083230/https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/user_auth_oidc.html
+      - url: https://raw.githubusercontent.com/nextcloud/user_oidc/main/appinfo/info.xml
+        quote: Use an OpenID Connect backend to login to your Nextcloud
+        found_via: plain
+        page_sha256: 7efdc9002c64c66e3b51cb373c9083d262da87f3b2cf7b9dfc77cae518032498
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/user_oidc/main/README.md
+        quote: |-
+          SPDX-FileCopyrightText: 2021 Nextcloud GmbH and Nextcloud contributors
+            - SPDX-License-Identifier: AGPL-3.0-or-later
+        found_via: rendered
+        page_sha256: 15c31c5f9d1fe9d64d2773a0ec8d3bede84dcdcd859c2a20c18351f75ba107b5
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html
+        quote: >-
+          The OpenID Connect user backend app makes it possible for users to authenticate using external Oidc identity
+          providers.
+        found_via: plain
+        page_sha256: 73304cbc0e231f3cd29d240c7e308127ab8cf3f04aa9051fc95ad93d993a967e
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261221134521/https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html
+      - url: https://github.com/nextcloud/user_saml
+        quote: App for authenticating Nextcloud users using SAML
+        found_via: plain
+        page_sha256: 8f1f69736de733ad3e7ab0256a80164c5a2d59a59359468b9adecf638da49745
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261008181050/https://github.com/nextcloud/user_saml
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/two_factor-auth.html
+        quote: >-
+          Admins may, however, enforce the use of 2FA. Enforcement is possible system-wide (all users) or for selected
+          groups only.
+        found_via: plain
+        page_sha256: 01e338d0b3aa9ca8d5b6f074fc85fcce589dafab84ae07e36980efa983b1889f
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261221150235/https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/two_factor-auth.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html
+        quote: Enforcement is possible system-wide (all users) or for selected groups only.
+        found_via: plain
+        page_sha256: ee8988122b04fb3ecf608facc663cab6a500634b6fb23a7e06a591fa4bdeb992
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261202183721/https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html
+        quote: >-
+          Admins may, however, enforce the use of 2FA. Enforcement is possible system-wide (all users) or for selected
+          groups only.
+        found_via: plain
+        page_sha256: ee8988122b04fb3ecf608facc663cab6a500634b6fb23a7e06a591fa4bdeb992
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261202183721/https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html
+        quote: >-
+          The admin_audit app records security and compliance relevant actions, for example logins, file access,
+          sharing, and user and group management.
+        found_via: plain
+        page_sha256: 86efbccedec3fc2c0ea52adde1bceef01c5664f5b1ab2aa6089bd877a2d77090
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/CHANGELOG.md
+        quote: Log collective lifecycle, permission changes and page deletions to the admin audit log.
+        found_via: plain
+        page_sha256: 001066fdbf73c4a9b6bb9b98f4d3c91691e2e9c37f68fbb2fdc7d67d670afdea
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+        quote: If additional event logging is required, you can optionally activate the admin_audit app.
+        found_via: plain
+        page_sha256: ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261216174523/https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+        quote: Activity such as user logins and file activities, plus warnings, errors, and fatal errors.
+        found_via: plain
+        page_sha256: ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261216174523/https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html
+        quote: In the default configuration, items are retained for at least 30 days.
+        found_via: plain
+        page_sha256: f1d580606ca10e3c6a39ae9b80633e7cec39899309761accd95805cb51e9470d
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/src/components/Nav/CollectiveSettings.vue
+        quote: Deleted collectives can be restored from the collectives trash.
+        found_via: rendered
+        page_sha256: f1e344e831f654ca2b278eb3773a8db3dda69dd386506e3cd694d96e2be72013
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/maintenance/backup.html
+        quote: To backup a Nextcloud installation there are five main things you need to retain
+        found_via: plain
+        page_sha256: 5e2d5505e53d24bf96ff1e7232f6761589f3bca88c2d61c7cb49793cbae08663
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261205064616/https://docs.nextcloud.com/server/latest/admin_manual/maintenance/backup.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+        quote: Copy your config, data, and theme directories to a location outside your Nextcloud environment.
+        found_via: plain
+        page_sha256: 74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261022111220/https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html
+        quote: >-
+          You must have the database, data directory, and configuration files. You cannot complete restoration without
+          all three.
+        found_via: plain
+        page_sha256: b02e56e47b834c785719cb1511050e3f8e01fe6255c63a46fce51a69c39f9826
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Restore a page from trash
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html
+        quote: By default, deleted files are retained for at least 30 days.
+        found_via: plain
+        page_sha256: 269e1ebb657f73ea40d827c5a51ad257cbec0d242eb962182b416857c33598b7
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261013094437/https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html
+        quote: From there, you can restore items, download them to your device, or delete them permanently.
+        found_via: plain
+        page_sha256: 269e1ebb657f73ea40d827c5a51ad257cbec0d242eb962182b416857c33598b7
+        vendor: mistral
+        archive_url: >-
+          https://web.archive.org/web/20261013094437/https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/CHANGELOG.md
+        quote: '## 4.9.0 - 2026.12.17'
+        found_via: plain
+        page_sha256: 001066fdbf73c4a9b6bb9b98f4d3c91691e2e9c37f68fbb2fdc7d67d670afdea
+        vendor: claude
+      - url: https://github.com/nextcloud/security-advisories/security/advisories
+        quote: Public collectives allow to create pages
+        found_via: plain
+        page_sha256: 955efe07260c529b9aee2d4f28c3c2dcdb15f4f27a0a763c4c965ae4f520d713
+        vendor: claude
+        archive_url: >-
+          https://web.archive.org/web/20261027170900/https://github.com/nextcloud/security-advisories/security/advisories
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/CHANGELOG.md
+        quote: |-
+          4.9.0 - 2026.12.17
+
+          ### ✨New
+          * 🔒 Shares: allow to name share links with a label. (#1188)
+        found_via: plain
+        page_sha256: 001066fdbf73c4a9b6bb9b98f4d3c91691e2e9c37f68fbb2fdc7d67d670afdea
+        vendor: openai
+      - url: https://github.com/nextcloud/security-advisories/security/advisories/GHSA-qwm4-h3xh-gmvc
+        quote: It is recommended that the Nextcloud Collectives app is upgraded to 4.4.0
+        found_via: plain
+        page_sha256: d6846ce98d4a27dd0c28735dd391c58ea995d507d2fcc4eece658602f3e5a42f
+        vendor: openai
+      - url: https://apps.nextcloud.com/apps/collectives
+        quote: Last updated 1 week ago ... 4.9.0 - 35
+        found_via: plain
+        page_sha256: 93baa483efc42409eb0c52cf1be08023f71cfa37f53d2ac10bfec82d62e0744c
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261210003853/https://apps.nextcloud.com/apps/collectives
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Get pages of a collective
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Create a new page
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html
+        quote: This document provides a quick overview of the WebDAV operations supported in Nextcloud
+        found_via: plain
+        page_sha256: ef443e60fddcc443c0e6b1df690f587baafffda72ec7498426f8b1ab900feadf
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Update an existing collective
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: openai
+      - url: https://github.com/nextcloud/collectives/blob/main/openapi.json
+        quote: '"title": "collectives", "version": "0.0.1", "description": "Your space to collaboratively write and organize"'
+        found_via: rendered
+        page_sha256: 8d285b4fb3cce3a96ed34ba591857358f0a3433cddb62469fae05e52e9f3767e
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261025093003/https://github.com/nextcloud/collectives/blob/main/openapi.json
+      - url: https://github.com/nextcloud/collectives/blob/main/openapi.json
+        quote: >-
+          "summary": "Set edit level for an existing collective" ... "summary": "Set share level for an existing
+          collective"
+        found_via: rendered
+        page_sha256: 8d285b4fb3cce3a96ed34ba591857358f0a3433cddb62469fae05e52e9f3767e
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261025093003/https://github.com/nextcloud/collectives/blob/main/openapi.json
+  cost.public_pricing:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://nextcloud.com/all-in-one/
+        quote: For very small installations (<100 users) this is 100% free, though without any service or guarantees.
+        found_via: plain
+        page_sha256: 867765fcac01fd20df3ca86bb04d8b149b90a5ca7a9ad9304833326b87254896
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261122192317/https://nextcloud.com/all-in-one/
+      - url: https://nextcloud.com/pricing/
+        quote: Starting at 100 users for 71.29€/user/year
+        found_via: plain
+        page_sha256: 5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222130405/https://nextcloud.com/pricing/
+      - url: https://nextcloud.com/pricing/
+        quote: Starting at 100 users for 104.99€/user/year
+        found_via: plain
+        page_sha256: 5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222130405/https://nextcloud.com/pricing/
+      - url: https://nextcloud.com/pricing/
+        quote: Starting at 100 users for 204.75€/user/year
+        found_via: plain
+        page_sha256: 5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261222130405/https://nextcloud.com/pricing/
+      - url: https://collectives.cloud/
+        quote: Transparent, free and open source. Hosted by your geeky friend, your local tech collective or yourself.
+        found_via: plain
+        page_sha256: 64b67d938ed43e3addd84aeb717897f0a6121290a3296a92b29ab557b3a597aa
+        vendor: openai
+        archive_url: https://web.archive.org/web/20260929134017/https://collectives.cloud/
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/README.md
+        quote: AGPL v3 or later.
+        found_via: plain
+        page_sha256: 9b516d9b8f72a53f15475c48fdcca647450dd13d0bc1cae7a73a9368c5ca90da
+        vendor: openai
+      - url: https://nextcloud.com/home-users/
+        quote: Is Nextcloud free for home use? Nextcloud is free and open source software that you can host yourself.
+        found_via: plain
+        page_sha256: 4d547e3b77982b53c872c94ae939989a569971041f3f2cede9b852b4bcbc9e65
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Get pages of a collective
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Get attachments of a page
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html
+        quote: Downloads file content.
+        found_via: plain
+        page_sha256: ef443e60fddcc443c0e6b1df690f587baafffda72ec7498426f8b1ab900feadf
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Get collective and page shares of a collective
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/collectives/markdown_files.html
+        quote: The pages of your collectives are stored in Markdown files. You can access them via the Files app.
+        found_via: plain
+        page_sha256: 58f822b8e8ae964cbf1ed68542e91a64d4429fb67ef9c454a929f56a1c2182e8
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html
+        quote: A file can be downloaded by sending a GET request to the WebDAV url of the file.
+        found_via: plain
+        page_sha256: f6b60b767caab5f9fd6947050ef559dfb7326c1db1bafe4295b7a307cdcf42c0
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261204011036/https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html
+      - url: https://github.com/nextcloud/collectives/blob/main/openapi.json
+        quote: >-
+          "summary": "Get collectives" ... "summary": "Get pages of a collective" ... "summary": "Get one page" ...
+          "summary": "Get trashed pages of a collective"
+        found_via: rendered
+        page_sha256: 8d285b4fb3cce3a96ed34ba591857358f0a3433cddb62469fae05e52e9f3767e
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261025093003/https://github.com/nextcloud/collectives/blob/main/openapi.json
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/src/components/Nav/CollectiveSettings.vue
+        quote: t('collectives', 'Allow editing for')
+        found_via: rendered
+        page_sha256: f1e344e831f654ca2b278eb3773a8db3dda69dd386506e3cd694d96e2be72013
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/src/components/Nav/CollectiveSettings.vue
+        quote: t('collectives', 'Admins and moderators')
+        found_via: rendered
+        page_sha256: f1e344e831f654ca2b278eb3773a8db3dda69dd386506e3cd694d96e2be72013
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/admin_delegation_configuration.html
+        quote: grant these groups access to specific settings
+        found_via: plain
+        page_sha256: 62ac324eff09b5715488b436c7ef91fe3f7146403d239abeb6a8fd02db6b7b8c
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Set edit level for an existing collective
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/openapi.json
+        quote: Set share level for an existing collective
+        found_via: plain
+        page_sha256: dc69fb7866dd48226c9b64b80fc65df4cdef9358eac34655ffa5981d94c83688
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/l10n/en_GB.json
+        quote: Editing this collective is limited to admins and moderators. Share links are view only.
+        found_via: plain
+        page_sha256: 606c42fae066d366a849ab0d4367547b2bb34d71d3969f83dcbd9f21eca4c748
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/groupware/contacts.html
+        quote: >-
+          Teams support 4 types of roles: Member Moderator Admin can configure team options (+moderator permissions)
+          Owner
+        found_via: plain
+        page_sha256: 04d5c12215146aacec6a25c6c5c40649c8d2d06f8f26458cfb08d95a99d217ab
+        vendor: mistral
+      - url: https://github.com/nextcloud/collectives/blob/main/openapi.json
+        quote: >-
+          "summary": "Set edit level for an existing collective" ... "summary": "Set share level for an existing
+          collective" ... "summary": "Set page mode for an existing collective"
+        found_via: rendered
+        page_sha256: 8d285b4fb3cce3a96ed34ba591857358f0a3433cddb62469fae05e52e9f3767e
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261025093003/https://github.com/nextcloud/collectives/blob/main/openapi.json
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/nextcloud/collectives/security
+        quote: Report security issues at hackerone.com/nextcloud
+        found_via: plain
+        page_sha256: 271574cdbaa5a6a67670ff351adf8ffb283b20e94b596f7f59334eec86bb1659
+        vendor: claude
+      - url: https://nextcloud.com/security/
+        quote: >-
+          If you have discovered a security issue with Nextcloud, please read our responsible disclosure guidelines and
+          contact us at hackerone.com/nextcloud
+        found_via: plain
+        page_sha256: a2723e8f15d4439b06c0d33b10e0c64b3d9b927b176570bd4cc52d607e2f3047
+        vendor: openai
+        archive_url: https://web.archive.org/web/20261101081816/https://nextcloud.com/security/
+      - url: https://nextcloud.com/security/
+        quote: >-
+          If you have discovered a security issue with Nextcloud, please read our responsible disclosure guidelines and
+          contact us at hackerone.com/nextcloud.
+        found_via: plain
+        page_sha256: a2723e8f15d4439b06c0d33b10e0c64b3d9b927b176570bd4cc52d607e2f3047
+        vendor: mistral
+        archive_url: https://web.archive.org/web/20261101081816/https://nextcloud.com/security/
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/webhook_listeners/index.html
+        quote: >-
+          Nextcloud supports sending notifications to external services whenever something important happens, such as
+          when files are changed or updated.
+        found_via: plain
+        page_sha256: d76310449ea135f9eff2a71ba1c2fd7a7ef75e0cffaf7bac905a898048182cd7
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html
+        quote: >-
+          The Webhook Listeners app enables your Nextcloud server to automatically notify external services whenever
+          important events - such as file changes, uploads, or deletions - occur in your instance.
+        found_via: plain
+        page_sha256: 99d68a8db581622279d1be423df02a15384e4e44763f86ee0d56a1b9e90dfe1d
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/collectives/markdown_files.html
+        quote: The pages of your collectives are stored in Markdown files. You can access them via the Files app.
+        found_via: plain
+        page_sha256: 58f822b8e8ae964cbf1ed68542e91a64d4429fb67ef9c454a929f56a1c2182e8
+        vendor: openai
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_agent.html
+        quote: >-
+          Context Agent exposes an MCP server that can be used by other large language models or applications to access
+          the tools provided by Context Agent.
+        found_via: plain
+        page_sha256: c81c1f8c6b33f8ec14bf76294d2ba17caf84bd6c349fb087deb09ba118d91219
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_agent.html
+        quote: List the pages in a collective
+        found_via: plain
+        page_sha256: c81c1f8c6b33f8ec14bf76294d2ba17caf84bd6c349fb087deb09ba118d91219
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/stable/user_manual/en/ai_assistant.html
+        quote: The Context Agent app exposes your Nextcloud as a Model Context Protocol (MCP) server.
+        found_via: plain
+        page_sha256: 8263619b1247de73653813ff428592649094cd31fe69309a03b9ab2525ec71bc
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/context_agent/main/CHANGELOG.md
+        quote: add Collectives support for page management
+        found_via: plain
+        page_sha256: aa563dbae165c22349764423e44911a20152f0f5fe5038cbbf3c5df8ab58fe35
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html
+        quote: >-
+          Context Agent exposes an MCP server that can be used by other large language models or applications to access
+          the tools provided by Context Agent.
+        found_via: plain
+        page_sha256: b9a451a4599b793b5c832176e4f350a0fcdf650ca6ad2a9a262970b80e12dc5b
+        vendor: mistral
+  ai.scoped_access:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: false
+    evidence:
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html
+        quote: ID of the user who performed the action
+        found_via: plain
+        page_sha256: 86efbccedec3fc2c0ea52adde1bceef01c5664f5b1ab2aa6089bd877a2d77090
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html
+        quote: HTTP method, for example GET, POST or PROPFIND.
+        found_via: plain
+        page_sha256: 86efbccedec3fc2c0ea52adde1bceef01c5664f5b1ab2aa6089bd877a2d77090
+        vendor: claude
+      - url: https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html
+        quote: Only actions that an app explicitly reports are recorded.
+        found_via: plain
+        page_sha256: 86efbccedec3fc2c0ea52adde1bceef01c5664f5b1ab2aa6089bd877a2d77090
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/CHANGELOG.md
+        quote: Log collective lifecycle, permission changes and page deletions to the admin audit log.
+        found_via: plain
+        page_sha256: 001066fdbf73c4a9b6bb9b98f4d3c91691e2e9c37f68fbb2fdc7d67d670afdea
+        vendor: openai
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+        quote: acting user’s id (if applicable)
+        found_via: plain
+        page_sha256: ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261216174523/https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+        quote: affected app (always admin_audit in audit.log)
+        found_via: plain
+        page_sha256: ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261216174523/https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+      - url: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+        quote: HTTP method, for example GET, POST, PROPFIND, etc.
+        found_via: plain
+        page_sha256: ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad
+        vendor: openai
+        archive_url: >-
+          https://web.archive.org/web/20261216174523/https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/lib/Service/CollectiveService.php
+        quote: Collective %s permission %s was set to level %s
+        found_via: plain
+        page_sha256: 17043d0c174f8fc846e1989d5438a95ce8a676b8c7083c3666f49bde9dde5353
+        vendor: openai
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://nextcloud.com/all-in-one/
+        quote: For very small installations (<100 users) this is 100% free, though without any service or guarantees.
+        found_via: plain
+        page_sha256: 867765fcac01fd20df3ca86bb04d8b149b90a5ca7a9ad9304833326b87254896
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261122192317/https://nextcloud.com/all-in-one/
+      - url: https://nextcloud.com/faq/
+        quote: Nextcloud should continue to be equally suitable for private or small business use
+        found_via: plain
+        page_sha256: 0b248d28b030b5ea360ada6eee1b698d84b54a57e5c58cbe9d3d50c4605d6f2d
+        vendor: claude
+        archive_url: https://web.archive.org/web/20261121140121/https://nextcloud.com/faq/
+      - url: https://collectives.cloud/
+        quote: Transparent, free and open source. Hosted by your geeky friend, your local tech collective or yourself.
+        found_via: plain
+        page_sha256: 64b67d938ed43e3addd84aeb717897f0a6121290a3296a92b29ab557b3a597aa
+        vendor: openai
+        archive_url: https://web.archive.org/web/20260929134017/https://collectives.cloud/
+      - url: https://nextcloud.com/home-users/
+        quote: Nextcloud is free and open source software that you can host yourself.
+        found_via: plain
+        page_sha256: 4d547e3b77982b53c872c94ae939989a569971041f3f2cede9b852b4bcbc9e65
+        vendor: mistral
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/REUSE.toml
+        quote: 'SPDX-License-Identifier: AGPL-3.0-or-later'
+        found_via: plain
+        page_sha256: 51924246de113cd0af79d07bfc2c86b13e55ffc3bd5d00a8c68e336e87f0b701
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: DE
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: DE
+        supported: true
+      openai:
+        value: DE
+        supported: true
+      mistral:
+        value: DE
+        supported: true
+    evidence:
+      - url: https://nextcloud.com/impressum/
+        quote: 70192 Stuttgart Germany
+        found_via: plain
+        page_sha256: 4255384a8bbb8fedcac515cd55dac1129a74f1ccc2875eed9c761441c8222ce5
+        vendor: claude
+      - url: https://nextcloud.com/impressum/
+        quote: Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany
+        found_via: plain
+        page_sha256: 4255384a8bbb8fedcac515cd55dac1129a74f1ccc2875eed9c761441c8222ce5
+        vendor: openai
+      - url: https://nextcloud.com/impressum/
+        quote: Legal address Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany
+        found_via: plain
+        page_sha256: 4255384a8bbb8fedcac515cd55dac1129a74f1ccc2875eed9c761441c8222ce5
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: >-
+          https://nextcloud.com/blog/armira-growth-teams-up-with-nextcloud-frank-karlitschek-on-what-it-means-for-the-community/
+        quote: The founders keep the majority of the company, while Armira Growth holds a minority share.
+        found_via: plain
+        page_sha256: ed47ef52eaa9f66d6c358f1a1905aa3254c14fc234e2b9b3fbe29385435d6a19
+        vendor: claude
+      - url: >-
+          https://nextcloud.com/blog/armira-growth-teams-up-with-nextcloud-frank-karlitschek-on-what-it-means-for-the-community/
+        quote: >-
+          The founders keep the majority of the company, while Armira Growth holds a minority share. This means nothing
+          changes in how we make decisions in Nextcloud.
+        found_via: plain
+        page_sha256: ed47ef52eaa9f66d6c358f1a1905aa3254c14fc234e2b9b3fbe29385435d6a19
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-or-later
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: AGPL-3.0-or-later
+        supported: true
+      openai:
+        value: AGPL-3.0-or-later
+        supported: true
+      mistral:
+        value: AGPL-3.0-or-later
+        supported: true
+    evidence:
+      - url: https://github.com/nextcloud/collectives
+        quote: AGPL v3 or later. See COPYING for the full license text.
+        found_via: plain
+        page_sha256: 757f7900d0b0b23e7a6ee7a10adf2dd2b1cf51ef2a0e690a298fb9c9fb0f9709
+        vendor: claude
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/README.md
+        quote: AGPL v3 or later.
+        found_via: plain
+        page_sha256: 9b516d9b8f72a53f15475c48fdcca647450dd13d0bc1cae7a73a9368c5ca90da
+        vendor: openai
+      - url: https://raw.githubusercontent.com/nextcloud/collectives/main/COPYING
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 28dcfd4d91948e294f00512530cd53ef32ba4d190682ad34e92dcd32e28722ad
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

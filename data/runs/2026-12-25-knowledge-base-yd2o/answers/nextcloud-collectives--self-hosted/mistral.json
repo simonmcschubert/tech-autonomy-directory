@@ -1,0 +1,276 @@
+{
+  "offering": "nextcloud-collectives--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:03:59Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/survey_client/master/templates/admin.php",
+          "quote": "We take your privacy seriously. Sending data is disabled by default, and should you choose to turn it on, it will be anonymized first, and you are given the option of what things to share."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html",
+          "quote": "surveyserver.nextcloud.com optional if the admin has agreed to share anonymized server data submitted data: statistical data."
+        }
+      ],
+      "note": "Usage statistics (survey) are opt-in; the update check contacts updates.nextcloud.com with server version and instance id by default, but no usage data is sent unless the admin agrees."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "To backup a Nextcloud installation there are five main things you need to retain: The config folder ... The data folder ... The theme folder The database"
+        }
+      ],
+      "note": "Self-service backup/export of the complete instance (all files in the data folder plus a database dump) is documented in the admin manual; admins can also restore from it."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/REUSE.toml",
+          "quote": "SPDX-PackageName = \"collectives\" ... SPDX-License-Identifier: AGPL-3.0-or-later"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/COPYING",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html",
+          "quote": "The OpenID Connect user backend app makes it possible for users to authenticate using external Oidc identity providers."
+        },
+        {
+          "url": "https://github.com/nextcloud/user_saml",
+          "quote": "App for authenticating Nextcloud users using SAML"
+        }
+      ],
+      "note": "SAML (user_saml) and OpenID Connect (user_oidc) apps ship with the self-hosted server at no extra charge; no enterprise plan required."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html",
+          "quote": "Admins may, however, enforce the use of 2FA. Enforcement is possible system-wide (all users) or for selected groups only."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_monitoring/audit_log.html",
+          "quote": "The admin_audit app records security and compliance relevant actions, for example logins, file access, sharing, and user and group management. It answers the question who did what, and when."
+        }
+      ],
+      "note": "admin_audit ships with the self-hosted server (no enterprise plan) and writes a JSON-lines audit log of logins and admin/user actions."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html",
+          "quote": "By default, deleted files are retained for at least 30 days."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html",
+          "quote": "From there, you can restore items, download them to your device, or delete them permanently."
+        }
+      ],
+      "note": "Self-service restore from the trash bin for at least 30 days; the Versions app additionally keeps earlier file versions."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://api.github.com/repos/nextcloud/collectives/releases?per_page=3",
+          "quote": "\"tag_name\": \"v4.9.0\", \"name\": \"v4.9.0\", \"published_at\": \"2026-12-17T13:40:43Z\""
+        },
+        {
+          "url": "https://apps.nextcloud.com/apps/collectives",
+          "quote": "Last updated 1 week ago ... 4.9.0 - 35"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/collectives/blob/main/openapi.json",
+          "quote": "\"title\": \"collectives\", \"version\": \"0.0.1\", \"description\": \"Your space to collaboratively write and organize\""
+        },
+        {
+          "url": "https://github.com/nextcloud/collectives/blob/main/openapi.json",
+          "quote": "\"summary\": \"Set edit level for an existing collective\" ... \"summary\": \"Set share level for an existing collective\""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/README.md",
+          "quote": "OCS API (openapi.json) - best viewed with the OCS API Viewer app"
+        }
+      ],
+      "note": "The Collectives app publishes an OpenAPI/OCS REST specification covering collectives and pages with get/post/put/patch/delete operations (read and write), on top of Nextcloud's general WebDAV/OCS APIs."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/home-users/",
+          "quote": "Is Nextcloud free for home use? Nextcloud is free and open source software that you can host yourself."
+        },
+        {
+          "url": "https://apps.nextcloud.com/apps/collectives",
+          "quote": "Collectives ... Last updated 1 week ago ... Releases ... 4.9.0 - 35"
+        }
+      ],
+      "note": "The self-hosted licence (AGPL-3.0-or-later) is explicitly free, i.e. a published price of zero; the app store lists no price for any release. Only optional hosting/support services are paid and are excluded per the criterion."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/collectives/blob/main/openapi.json",
+          "quote": "\"summary\": \"Get collectives\" ... \"summary\": \"Get pages of a collective\" ... \"summary\": \"Get one page\" ... \"summary\": \"Get trashed pages of a collective\""
+        }
+      ],
+      "note": "The documented OCS API covers read access to collectives, pages, shares, trash and search, and Nextcloud additionally exposes all files via the WebDAV API."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/README.md",
+          "quote": "Each collective is backed by a Nextcloud Team - its content is owned by the group, not a single user."
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/groupware/contacts.html",
+          "quote": "Teams support 4 types of roles: Member Moderator Admin can configure team options (+moderator permissions) Owner"
+        },
+        {
+          "url": "https://github.com/nextcloud/collectives/blob/main/openapi.json",
+          "quote": "\"summary\": \"Set edit level for an existing collective\" ... \"summary\": \"Set share level for an existing collective\" ... \"summary\": \"Set page mode for an existing collective\""
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/security/",
+          "quote": "If you have discovered a security issue with Nextcloud, please read our responsible disclosure guidelines and contact us at hackerone.com/nextcloud."
+        },
+        {
+          "url": "https://hackerone.com/nextcloud",
+          "quote": "Nextcloud on HackerOne - bug bounty program"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "The Webhook Listeners app enables your Nextcloud server to automatically notify external services whenever important events - such as file changes, uploads, or deletions - occur in your instance."
+        }
+      ],
+      "note": "The webhook_listeners app ships with the server; admins register configurable webhooks for events via the OCS API or the orchestration gateway UI."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html",
+          "quote": "Context Agent exposes an MCP server that can be used by other large language models or applications to access the tools provided by Context Agent."
+        },
+        {
+          "url": "https://github.com/nextcloud/context_agent",
+          "quote": "nextcloud/context_agent - official Nextcloud app providing the MCP server endpoint /apps/app_api/proxy/context_agent/mcp/"
+        }
+      ],
+      "note": "The Context Agent app is developed by Nextcloud itself (nextcloud org on GitHub, available in the App Store) and exposes an MCP server generally available on self-hosted instances."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_monitoring/audit_log_actions.html",
+          "quote": "Change app password access auth.app_password.scope_changed The filesystem access of an app password was allowed or denied."
+        },
+        {
+          "url": "https://github.com/nextcloud/server/pull/65268",
+          "quote": "feat(auth): store scopes on app passwords - scoped app passwords can be limited to selected apps and routes (default deny)"
+        }
+      ],
+      "note": "Current Nextcloud server supports scoped app passwords (API tokens limited to selected apps/scopes); OAuth2 tokens remain full-account, but scoped tokens exist for least-privilege API access."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_monitoring/audit_log.html",
+          "quote": "\"user\": \"alice\", \"app\": \"admin_audit\", \"method\": \"POST\", \"url\": \"/ocs/v2.php/cloud/groups\""
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_monitoring/audit_log_actions.html",
+          "quote": "Create app password auth.app_password.created An app password was created, in the personal security settings or by a client logging in with the login flow."
+        }
+      ],
+      "note": "API/OCS calls are recorded in the audit log with user, method and URL, and app-password lifecycle events are logged, but the individual token that performed a request is not identified in the entry."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/home-users/",
+          "quote": "Nextcloud is free and open source software that you can host yourself."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/REUSE.toml",
+          "quote": "SPDX-License-Identifier: AGPL-3.0-or-later"
+        }
+      ],
+      "note": "The self-hosted edition under AGPL has no user limit and no time limit, so a team of any size (including 3+) can use it for free."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/impressum/",
+          "quote": "Legal address Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/blog/armira-growth-teams-up-with-nextcloud-frank-karlitschek-on-what-it-means-for-the-community/",
+          "quote": "The founders keep the majority of the company, while Armira Growth holds a minority share. This means nothing changes in how we make decisions in Nextcloud."
+        }
+      ],
+      "note": "Nextcloud GmbH is independent and founder-controlled; Armira Growth is only a minority shareholder, so no other company controls the vendor."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/REUSE.toml",
+          "quote": "SPDX-PackageName = \"collectives\" ... SPDX-License-Identifier: AGPL-3.0-or-later"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/collectives/main/COPYING",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        }
+      ]
+    }
+  }
+}

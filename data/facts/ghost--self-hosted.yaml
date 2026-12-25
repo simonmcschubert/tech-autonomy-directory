@@ -1,0 +1,1018 @@
+offering: ghost--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-email-marketing-8zho
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.ghost.org/config
+        quote: Update check is enabled by default.
+        found_via: plain
+        page_sha256: e34eb106af5f80eaff65c12874ebc1bf361b2f55519278295fdb3fd3fc3c1155
+        vendor: claude
+      - url: https://docs.ghost.org/config
+        quote: schedule the check and doesn’t contact the update service.
+        found_via: plain
+        page_sha256: e34eb106af5f80eaff65c12874ebc1bf361b2f55519278295fdb3fd3fc3c1155
+        vendor: claude
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/services/explore-ping/index.ts
+        quote: The explore ping is a background "phone home" request.
+        found_via: plain
+        page_sha256: 245885ad65d184fdab7fe1124d7f217fd96614fd8946313b499bc02a1c849666
+        vendor: claude
+      - url: >-
+          https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/services/explore-ping/explore-ping-service.ts
+        quote: this.logging.info('Explore ping disabled');
+        found_via: plain
+        page_sha256: d2ea4148e736e27ce317eac593b981821dcf2f99f3af0fbfdaad59b581825b33
+        vendor: claude
+      - url: https://ghost.org/docs/config/
+        quote: >-
+          Ghost regularly contacts https://updates.ghost.org to check for new releases and security notices. Ghost shows
+          these notices in Ghost Admin and can email important alerts to Owner and Administrator users. Update check is
+          enabled by default.
+        found_via: plain
+        page_sha256: e34eb106af5f80eaff65c12874ebc1bf361b2f55519278295fdb3fd3fc3c1155
+        vendor: mistral
+      - url: https://ghost.org/docs/config/
+        quote: To turn off update check, set enabled to false
+        found_via: plain
+        page_sha256: e34eb106af5f80eaff65c12874ebc1bf361b2f55519278295fdb3fd3fc3c1155
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://ghost.org/help/exports/
+        quote: >-
+          Publishing with Ghost gives you full ownership of your content and data, with JSON and CSV exports available
+          at any time from Ghost Admin.
+        found_via: plain
+        page_sha256: 58746e26509fd0019c2222ae0ebbf99833b2cfe4c2506daee32bfda34acc12f0
+        vendor: claude
+      - url: https://ghost.org/help/exports/
+        quote: all members with their labels, custom field data, and subscription status (CSV)
+        found_via: plain
+        page_sha256: 58746e26509fd0019c2222ae0ebbf99833b2cfe4c2506daee32bfda34acc12f0
+        vendor: claude
+      - url: https://docs.ghost.org/ghost-cli
+        quote: full backup of your site data
+        found_via: plain
+        page_sha256: 4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1
+        vendor: openai
+      - url: https://docs.ghost.org/ghost-cli
+        quote: Your content in JSON format
+        found_via: plain
+        page_sha256: 4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1
+        vendor: openai
+      - url: https://docs.ghost.org/ghost-cli
+        quote: A full member CSV export
+        found_via: plain
+        page_sha256: 4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1
+        vendor: openai
+      - url: https://ghost.org/help/exports/
+        quote: >-
+          Content & settings — posts, pages, tags, tiers, and settings (JSON) ... Members — all members with their
+          labels, custom field data, and subscription status (CSV)
+        found_via: plain
+        page_sha256: 58746e26509fd0019c2222ae0ebbf99833b2cfe4c2506daee32bfda34acc12f0
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/TryGhost/Ghost/blob/main/LICENSE
+        quote: Permission is hereby granted, free of charge, to any person
+        found_via: plain
+        page_sha256: d5a8b3735c5b90d724e78e744c77f383648c98a71bab81b388c27e59bcd6a028
+        vendor: claude
+      - url: https://github.com/TryGhost/Ghost
+        quote: Released under the MIT license
+        found_via: plain
+        page_sha256: 02cec831d45e8a586dec346bca54da254a768424fcc08633a49e16245a257f11
+        vendor: claude
+      - url: https://github.com/TryGhost/Ghost/blob/main/LICENSE
+        quote: >-
+          Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+          documentation files (the "Software"), to deal in the Software without restriction
+        found_via: plain
+        page_sha256: d5a8b3735c5b90d724e78e744c77f383648c98a71bab81b388c27e59bcd6a028
+        vendor: mistral
+      - url: https://docs.ghost.org/license/
+        quote: >-
+          Ghost is free software released under the MIT License, which pretty much means you can do anything you want
+          with it.
+        found_via: plain
+        page_sha256: 6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'no'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: 'no'
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+    evidence:
+      - url: https://forum.ghost.org/t/lets-do-it-sso-for-ghost/28976?page=2
+        quote: Currently, self-hosted Ghost only supports email+password (+ 2FA) for staff/admin login.
+        found_via: plain
+        page_sha256: b2726aedc98d1e6822357cf8219810a96bb79fe6c9addc5cdfddda6bc1da6ab0
+        vendor: claude
+      - url: https://forum.ghost.org/t/oidc-for-staff-members/58334
+        quote: Ghost does password-based login backed up with 2FA.
+        found_via: plain
+        page_sha256: 58a266db8a6ac51301128d3cf9bb8ed98ac8035aecab8317e6b22465ae0cd7fc
+        vendor: claude
+      - url: https://forum.ghost.org/t/ghost-keycloak-oidc-integration-member-staff/61532
+        quote: Native SSO is only available on Ghost(Pro) hosted plans
+        found_via: plain
+        page_sha256: 0a42721489dee8d5ea77b33bad7d67d271147d4f234121b5a5f6e5fc87a801e5
+        vendor: openai
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/packages/adapters/sso-base/README.md
+        quote: 'Extend `SSOBase` and implement every method listed in `requiredFns`:'
+        found_via: plain
+        page_sha256: 3a3fc7d321e82f9a4df83ca7a059c326de640dcb39119af6c7edfa83cccec88f
+        vendor: openai
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/adapters/sso/DefaultSSOAdapter.ts
+        quote: async getIdentityFromCredentials() { return null; }
+        found_via: plain
+        page_sha256: 4f02fcddc6760ee05ca12f6f78fb1a3af2137fc20f5adfe88d5ef177c858917b
+        vendor: openai
+      - url: https://ghost.org/pricing/
+        quote: >-
+          SSO (Single Sign-On) Single Sign-On Enable enterprise-grade authentication with SSO support for SAML, OAuth,
+          and other identity providers.
+        found_via: plain
+        page_sha256: 3bf2406120d469ea7321472ebda4f4b0e45139918acaf60fcf24456746d605a8
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://ghost.org/changelog/2fa/
+        quote: >-
+          site administrators can now also configure Ghost to send email 2FA codes as part of every staff user login,
+          regardless of device.
+        found_via: plain
+        page_sha256: 8aa08a5d756991fdd853bc09717e9207c53f4553cfa157b30406c46276cd9fd2
+        vendor: claude
+      - url: https://docs.ghost.org/security
+        quote: Ghost can be configured to send two-factor authentication codes by email on all staff user logins.
+        found_via: plain
+        page_sha256: 82bef615d58275e153dc5b257cf8a96125d9e702cba4c2948bc010c86e1a1559
+        vendor: claude
+      - url: https://ghost.org/help/does-ghost-use-2fa/
+        quote: >-
+          Site administrators can also configure Ghost to send email 2FA codes to staff users, as part of every staff
+          user login, regardless of device.
+        found_via: plain
+        page_sha256: 3760923353803154f6a1723186b8b978b9bd9f7c4fc76ed6ee30754a3165f99d
+        vendor: openai
+  sec.audit_log:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://ghost.org/help/history/
+        quote: >-
+          The history log allows you to view staff user events that take place on your site, so you can keep track of
+          when changes are made to posts, pages, tags, integrations, tiers & offers, as well as settings and staff
+          member profiles.
+        found_via: plain
+        page_sha256: 8345e0d8f1f25f9ae43e2b0b6227726b365d7b4b8090e14a770ae0a50f3d6e55
+        vendor: claude
+      - url: https://ghost.org/help/history/
+        quote: The history log allows you to view staff user events
+        found_via: plain
+        page_sha256: 8345e0d8f1f25f9ae43e2b0b6227726b365d7b4b8090e14a770ae0a50f3d6e55
+        vendor: openai
+      - url: https://ghost.org/help/history/
+        quote: changes are made to posts, pages, tags, integrations
+        found_via: plain
+        page_sha256: 8345e0d8f1f25f9ae43e2b0b6227726b365d7b4b8090e14a770ae0a50f3d6e55
+        vendor: openai
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.ghost.org/faq/manual-backup
+        quote: >-
+          The fastest way to perform a backup is to use Ghost CLI to automatically generate a zip file containing all of
+          your site data
+        found_via: plain
+        page_sha256: cd35d2c4f2dc1aa5abddb0c319042c2804f7a5d0183705ecb50cb93a2ed1bbc0
+        vendor: claude
+      - url: https://docs.ghost.org/faq/manual-backup
+        quote: 'If you backed up your MySQL database and content folder, follow these steps to restore them:'
+        found_via: plain
+        page_sha256: cd35d2c4f2dc1aa5abddb0c319042c2804f7a5d0183705ecb50cb93a2ed1bbc0
+        vendor: claude
+      - url: https://ghost.org/changelog/post-history/
+        quote: restore any version with a single click
+        found_via: plain
+        page_sha256: b5548d65affdeda7f504a76d14bde812c13ba617623ec49bf4d5eb07f8d96613
+        vendor: claude
+      - url: https://docs.ghost.org/ghost-cli
+        quote: a zip file backup of your site data
+        found_via: plain
+        page_sha256: 4dd02f5d420ace57a343aa86b61795100c5796801c3bc900299cf5a4079dc7d1
+        vendor: openai
+      - url: https://docs.ghost.org/faq/manual-backup
+        quote: >-
+          The fastest way to perform a backup is to use Ghost CLI to automatically generate a zip file containing all of
+          your site data using the ghost backup command.
+        found_via: plain
+        page_sha256: cd35d2c4f2dc1aa5abddb0c319042c2804f7a5d0183705ecb50cb93a2ed1bbc0
+        vendor: mistral
+      - url: https://docs.ghost.org/faq/manual-backup
+        quote: >-
+          Restoring your data from a manual backup ... If you backed up your MySQL database and content folder, follow
+          these steps to restore them
+        found_via: plain
+        page_sha256: cd35d2c4f2dc1aa5abddb0c319042c2804f7a5d0183705ecb50cb93a2ed1bbc0
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/TryGhost/Ghost/releases
+        quote: This release contains fixes for minor bugs and issues reported by Ghost users.
+        found_via: plain
+        page_sha256: 019475b108606b1ca72cef08c09eb5926e2d21a29ea34328cf83eeded0509129
+        vendor: claude
+      - url: https://github.com/TryGhost/Ghost/security/advisories
+        quote: Owner Account Takeover via Staff Profile Update
+        found_via: plain
+        page_sha256: 0540035274900383537912b392109a8f6c8d73d3c34e33b48548d391a0ed59a3
+        vendor: claude
+      - url: https://github.com/TryGhost/Ghost/releases/tag/v6.85.1
+        quote: This release contains fixes for minor bugs and issues reported by Ghost users.
+        found_via: plain
+        page_sha256: bc27e2b1ae2d9ea0553da47166bfe589f8e2e97c7797b9323b3dc3b82e78985a
+        vendor: openai
+      - url: https://github.com/TryGhost/Ghost/security/advisories/GHSA-rcx7-6m7p-xw5c
+        quote: published GHSA-rcx7-6m7p-xw5c Sep 11, 2026
+        found_via: plain
+        page_sha256: 3343cafe0277a3fa39036ff9c4c9af6887ca4085f892b5e6f45660ac790e34ba
+        vendor: openai
+      - url: https://github.com/TryGhost/Ghost/security/advisories/GHSA-rcx7-6m7p-xw5c
+        quote: v6.63.0 contains a fix for this issue.
+        found_via: plain
+        page_sha256: 3343cafe0277a3fa39036ff9c4c9af6887ca4085f892b5e6f45660ac790e34ba
+        vendor: openai
+      - url: https://github.com/TryGhost/Ghost/releases
+        quote: Releases · TryGhost/Ghost v6.85.1 v6.85.1 Latest
+        found_via: plain
+        page_sha256: 019475b108606b1ca72cef08c09eb5926e2d21a29ea34328cf83eeded0509129
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.ghost.org/admin-api
+        quote: >-
+          The API is RESTful with predictable resource URLs, standard HTTP verbs, response codes and authentication used
+          throughout.
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: claude
+      - url: https://docs.ghost.org/admin-api
+        quote: everything Ghost Admin can do is also possible with the API
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: claude
+      - url: https://docs.ghost.org/introduction
+        quote: Ghost is a self-consuming, RESTful JSON API
+        found_via: plain
+        page_sha256: ad7135bd6bd36d936c1fd07a8569f0b3285de412ca83b33eeaf33b912ba93748
+        vendor: openai
+      - url: https://docs.ghost.org/admin-api/members/overview
+        quote: endpoints for fetching, creating, and updating member data
+        found_via: plain
+        page_sha256: 15d30bb8ce6251f5dad13270408035e6c07ed829917ed381b1d5dfdbed577053
+        vendor: openai
+      - url: https://docs.ghost.org/admin-api
+        quote: >-
+          It’s possible to create and manage your content using the Ghost Admin API. Our content management interface,
+          Ghost Admin, uses the admin API - which means that everything Ghost Admin can do is also possible with the
+          API, and a whole lot more!
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: mistral
+  cost.public_pricing:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/TryGhost/Ghost/blob/main/LICENSE
+        quote: Permission is hereby granted, free of charge, to any person
+        found_via: plain
+        page_sha256: d5a8b3735c5b90d724e78e744c77f383648c98a71bab81b388c27e59bcd6a028
+        vendor: claude
+      - url: https://docs.ghost.org/hosting
+        quote: Self-hosting on your own server
+        found_via: plain
+        page_sha256: 98e3c8627eac3fa41bdf243f814757e6e42bf89d26b57269d22a20dffb97e07f
+        vendor: claude
+      - url: https://docs.ghost.org/license
+        quote: Ghost is free software released under the MIT License
+        found_via: plain
+        page_sha256: 6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5
+        vendor: openai
+      - url: https://docs.ghost.org/license/
+        quote: >-
+          Ghost is free software released under the MIT License, which pretty much means you can do anything you want
+          with it.
+        found_via: plain
+        page_sha256: 6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.ghost.org/admin-api
+        quote: everything Ghost Admin can do is also possible with the API
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: claude
+      - url: https://docs.ghost.org/admin-api/members/overview
+        quote: endpoints for fetching, creating, and updating member data
+        found_via: plain
+        page_sha256: 15d30bb8ce6251f5dad13270408035e6c07ed829917ed381b1d5dfdbed577053
+        vendor: claude
+      - url: https://docs.ghost.org/admin-api/members/overview
+        quote: The Admin API members resource provides endpoints for fetching, creating, and updating member data
+        found_via: plain
+        page_sha256: 15d30bb8ce6251f5dad13270408035e6c07ed829917ed381b1d5dfdbed577053
+        vendor: openai
+      - url: https://docs.ghost.org/admin-api/posts/overview
+        quote: the parameters available when retrieving posts from a Ghost site.
+        found_via: plain
+        page_sha256: 959f2a8284e06dcc72a0525f5cb440c84a5ad4035f6dec82b1c9b34b733da350
+        vendor: openai
+      - url: https://docs.ghost.org/admin-api/newsletters/overview
+        quote: The newsletter object ... // GET admin/newsletters/?limit=50
+        found_via: plain
+        page_sha256: d2ecd6724173dbef8c13e0c68a5ac8aad2ce0be083bd2be2ca8bcf5e3c0651d6
+        vendor: openai
+      - url: https://docs.ghost.org/admin-api/segments/overview
+        quote: The Admin API segments resource manages saved member filters
+        found_via: plain
+        page_sha256: e5112b5eeba4656487d1a69505c639e40527386aded27e1689104a294d3ba21f
+        vendor: openai
+      - url: https://docs.ghost.org/admin-api
+        quote: everything Ghost Admin can do is also possible with the API, and a whole lot more!
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: mistral
+  sec.role_permissions:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://docs.ghost.org/staff
+        quote: There are five different staff user roles within Ghost
+        found_via: plain
+        page_sha256: facc1a41469563b97f2b48f821578aef1797449911f961cb36e5d6691b79c045
+        vendor: claude
+      - url: https://docs.ghost.org/staff
+        quote: 'Contributors: Can log in and write posts, but cannot publish'
+        found_via: plain
+        page_sha256: facc1a41469563b97f2b48f821578aef1797449911f961cb36e5d6691b79c045
+        vendor: openai
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.ghost.org/security
+        quote: Potential security vulnerabilities can be reported directly to us at
+        found_via: plain
+        page_sha256: 82bef615d58275e153dc5b257cf8a96125d9e702cba4c2948bc010c86e1a1559
+        vendor: claude
+      - url: https://github.com/TryGhost/Ghost/security
+        quote: >-
+          The Ghost Security Team communicates privately and works in a secured, isolated repository for tracking,
+          testing, and resolving security-related issues.
+        found_via: plain
+        page_sha256: 0a21ca3a64e48e1aa693aa5eb2742057950b12a7aaa4c5e0b6b72c7650e4a898
+        vendor: claude
+      - url: https://github.com/TryGhost/Ghost/security/policy
+        quote: Potential security vulnerabilities can be reported directly us at security@ghost.org
+        found_via: plain
+        page_sha256: 3018f12ffcf62a31c5be7ea2f22461bcd812b245b1a24ae16c58dec8872950db
+        vendor: openai
+      - url: https://docs.ghost.org/security/
+        quote: Potential security vulnerabilities can be reported directly to us at security@ghost.org.
+        found_via: plain
+        page_sha256: 82bef615d58275e153dc5b257cf8a96125d9e702cba4c2948bc010c86e1a1559
+        vendor: mistral
+      - url: https://github.com/TryGhost/Ghost/blob/main/SECURITY.md
+        quote: >-
+          Reporting Security Vulnerabilities ... Potential security vulnerabilities can be reported directly us at
+          security@ghost.org.
+        found_via: plain
+        page_sha256: ddc358430101dbec919b67874619a56f70f5261719742fd2f1fcdcd2ca706f78
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.ghost.org/webhooks
+        quote: >-
+          Webhooks allows Ghost to send POST requests to user-configured URLs in order to send them a notification about
+          it.
+        found_via: plain
+        page_sha256: 5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c
+        vendor: claude
+      - url: https://docs.ghost.org/webhooks
+        quote: Triggered whenever a member is added to Ghost
+        found_via: plain
+        page_sha256: 5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c
+        vendor: claude
+      - url: https://docs.ghost.org/webhooks
+        quote: when something happens in Ghost, like publishing a new post or receiving a new member
+        found_via: plain
+        page_sha256: 5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c
+        vendor: openai
+      - url: https://docs.ghost.org/webhooks
+        quote: send POST requests to user-configured URLs
+        found_via: plain
+        page_sha256: 5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c
+        vendor: openai
+      - url: https://ghost.org/docs/webhooks/
+        quote: >-
+          Webhooks are specific events triggered when something happens in Ghost, like publishing a new post or
+          receiving a new member
+        found_via: plain
+        page_sha256: 5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c
+        vendor: mistral
+      - url: https://ghost.org/docs/webhooks/
+        quote: >-
+          Webhooks allows Ghost to send POST requests to user-configured URLs in order to send them a notification about
+          it.
+        found_via: plain
+        page_sha256: 5f1b3a4c9d2fe102e1f53a649844414eb0791dfbee30027ee2309e375923d51c
+        vendor: mistral
+  ai.official_mcp_server:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'no'
+        supported: true
+    evidence:
+      - url: https://github.com/TryGhost/ghst
+        quote: Built-in MCP server mode for editor/agent integration
+        found_via: plain
+        page_sha256: b8abb366b8fc25987055537b1456717e3a8bb1b7dfe947c9abf95b004616712b
+        vendor: claude
+      - url: https://github.com/TryGhost/ghst
+        quote: This tool is pre-1.0 and not yet stable.
+        found_via: plain
+        page_sha256: b8abb366b8fc25987055537b1456717e3a8bb1b7dfe947c9abf95b004616712b
+        vendor: claude
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.ghost.org/admin-api
+        quote: Integrations have a restricted set of fixed permissions allowing access to certain endpoints
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: claude
+      - url: https://docs.ghost.org/admin-api
+        quote: User permissions (whether using staff tokens or user authentication) are dependent entirely on their role.
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: claude
+      - url: https://docs.ghost.org/admin-api
+        quote: Integrations have a restricted set of fixed permissions
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: openai
+      - url: https://docs.ghost.org/admin-api
+        quote: >-
+          Secure authentication is available either as a user with role-based permissions, or as an integration with a
+          single standard set of permissions designed to support common publishing workflows.
+        found_via: plain
+        page_sha256: a7b54894f0682fa27f40dd8332abcf2c0045516a9526992fc9bc6e6f6cad719e
+        vendor: mistral
+  ai.api_actions_audited:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/lib/actor.ts
+        quote: 'Who made a change: a staff user, or an integration through its API key.'
+        found_via: plain
+        page_sha256: bfd5e6f823943ec2ea2e347689e1cf8b241ef6b4418bede9809cb6cc25004378
+        vendor: claude
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/main/ghost/core/server/models/base/plugins/actions.js
+        quote: This plugin is used to add actions to the database. It backs the "audit log" feature we have in Ghost.
+        found_via: plain
+        page_sha256: 94c8516d15c8febd92046f9b3240a9aa290f9e7e27ca274acefd7c0910455a8c
+        vendor: claude
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/lib/actor.ts
+        quote: 'Who made a change: a staff user, or an integration through its API key.'
+        found_via: plain
+        page_sha256: bfd5e6f823943ec2ea2e347689e1cf8b241ef6b4418bede9809cb6cc25004378
+        vendor: openai
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/core/server/lib/action-log/action-log.ts
+        quote: Logs staff actions to the `actions` table, which Admin's History page reads.
+        found_via: plain
+        page_sha256: 5329fcbe52cf5df942becf0d655748c981ba64cd97710a62120c2a50ca986056
+        vendor: openai
+      - url: https://raw.githubusercontent.com/TryGhost/Ghost/v6.85.1/ghost/test/e2e-api/admin/actions.test.js
+        quote: >-
+          assert.equal(res5.body.actions[0].actor_type, 'integration'); assert.equal(res5.body.actions[0].event,
+          'edited'); assert.equal(Object.keys(res5.body.actions[0].actor).length, 4);
+          assert.equal(res5.body.actions[0].actor.id, testUtils.DataGenerator.Content.integrations[0].id);
+        found_via: plain
+        page_sha256: 0919d6185e18bd9b3e80710b1673a587829c5c70da1e4f1ce901cdcdbedcbcf6
+        vendor: openai
+      - url: https://ghost.org/help/history/
+        quote: You can also view events tied to specific staff users by entering the staff user name in the search bar.
+        found_via: plain
+        page_sha256: 8345e0d8f1f25f9ae43e2b0b6227726b365d7b4b8090e14a770ae0a50f3d6e55
+        vendor: mistral
+      - url: https://github.com/TryGhost/Ghost/pull/33323
+        quote: Fixed the shared action log dropping which app made a change
+        found_via: plain
+        page_sha256: 9ad77a652cd062fcf550cce775320d589ff12cb84257d803c4890edfff262b81
+        vendor: mistral
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/TryGhost/Ghost/blob/main/LICENSE
+        quote: Permission is hereby granted, free of charge, to any person
+        found_via: plain
+        page_sha256: d5a8b3735c5b90d724e78e744c77f383648c98a71bab81b388c27e59bcd6a028
+        vendor: claude
+      - url: https://forum.ghost.org/t/staff-member-limit-when-self-hosting-ghost/26189
+        quote: There are no limits to self-hosted Ghost instances
+        found_via: plain
+        page_sha256: cd913b559f871e693a9b32b67954126811b223fea599b10f4dfa593a484030d4
+        vendor: claude
+      - url: https://docs.ghost.org/license
+        quote: Ghost is free software
+        found_via: plain
+        page_sha256: 6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5
+        vendor: openai
+      - url: https://docs.ghost.org/license/
+        quote: >-
+          Ghost is free software released under the MIT License, which pretty much means you can do anything you want
+          with it.
+        found_via: plain
+        page_sha256: 6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5
+        vendor: mistral
+      - url: https://forum.ghost.org/t/how-many-staff-users-does-ghost-support-in-theory-if-self-hosting/4168
+        quote: There are no limits on the number of users (theoretical or otherwise) that you can have.
+        found_via: plain
+        page_sha256: 24ed183fac7eebe4de0b4b00a414d2004ef2d802745c662c706bd38727ce34a7
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: SG
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: SG
+        supported: true
+      openai:
+        value: SG
+        supported: true
+      mistral:
+        value: SG
+        supported: true
+    evidence:
+      - url: https://ghost.org/contact/
+        quote: >-
+          Ghost is a fully distributed non-profit organisation registered in Singapore, with team members spread all
+          over the world.
+        found_via: plain
+        page_sha256: 6d95a468ad616e93d393165284f796b09712d9176938f549b884de6fd5b81a46
+        vendor: claude
+      - url: https://ghost.org/contact/
+        quote: Ghost is a fully distributed non-profit organisation registered in Singapore
+        found_via: plain
+        page_sha256: 6d95a468ad616e93d393165284f796b09712d9176938f549b884de6fd5b81a46
+        vendor: openai
+      - url: https://ghost.org/contact/
+        quote: 'Ghost Foundation 160 Robinson Road #14-04 SBF Center Singapore, 068914'
+        found_via: plain
+        page_sha256: 6d95a468ad616e93d393165284f796b09712d9176938f549b884de6fd5b81a46
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://ghost.org/about/
+        quote: >-
+          Our legal constitution ensures that the company can never be bought or sold, and one hundred percent of our
+          revenue is reinvested into the product and the community.
+        found_via: plain
+        page_sha256: 1727183000076da440247656493f4ee623c8b28ef101c7cc0c17596c49a4683c
+        vendor: claude
+      - url: https://docs.ghost.org/introduction
+        quote: it can legally never be sold and will always remain independent
+        found_via: plain
+        page_sha256: ad7135bd6bd36d936c1fd07a8569f0b3285de412ca83b33eeaf33b912ba93748
+        vendor: openai
+      - url: https://ghost.org/about/
+        quote: >-
+          We set Ghost up as non-profit foundation so that it would always be true to its users, rather than
+          shareholders or investors. Our legal constitution ensures that the company can never be bought or sold, and
+          one hundred percent of our revenue is reinvested into the product and the community.
+        found_via: plain
+        page_sha256: 1727183000076da440247656493f4ee623c8b28ef101c7cc0c17596c49a4683c
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: MIT
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: MIT
+        supported: true
+      openai:
+        value: MIT
+        supported: true
+      mistral:
+        value: MIT
+        supported: true
+    evidence:
+      - url: https://github.com/TryGhost/Ghost
+        quote: Released under the MIT license
+        found_via: plain
+        page_sha256: 02cec831d45e8a586dec346bca54da254a768424fcc08633a49e16245a257f11
+        vendor: claude
+      - url: https://github.com/TryGhost/Ghost/blob/main/LICENSE
+        quote: Permission is hereby granted, free of charge, to any person
+        found_via: plain
+        page_sha256: d5a8b3735c5b90d724e78e744c77f383648c98a71bab81b388c27e59bcd6a028
+        vendor: claude
+      - url: https://docs.ghost.org/license
+        quote: Ghost is free software released under the MIT License
+        found_via: plain
+        page_sha256: 6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5
+        vendor: openai
+      - url: https://github.com/TryGhost/Ghost/blob/main/LICENSE
+        quote: >-
+          Copyright (c) 2013-2026 Ghost Foundation ... Permission is hereby granted, free of charge, to any person
+          obtaining a copy of this software
+        found_via: plain
+        page_sha256: d5a8b3735c5b90d724e78e744c77f383648c98a71bab81b388c27e59bcd6a028
+        vendor: mistral
+      - url: https://docs.ghost.org/license/
+        quote: Ghost is free software released under the MIT License
+        found_via: plain
+        page_sha256: 6b0faba949875716fbd1e75d5c1e09a03208c4c80ef22b9da6524ad1c5e443c5
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

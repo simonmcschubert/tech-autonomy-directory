@@ -1,0 +1,482 @@
+{
+  "offering": "microsoft-exchange-online--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:39:21Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "quote": "When you subscribe to a Product under the terms of the Product Terms site, the data processing and security terms are defined in Microsoft Online Services Data Protection Addendum (DPA). ... The current and archived editions of the DPA are available for download."
+        }
+      ],
+      "note": "The Microsoft Products and Services DPA (Art. 28 GDPR terms) is published on the licensing docs site and applies automatically to online service subscriptions; no negotiation needed."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access",
+          "quote": "The Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data in Microsoft Online Services."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-supplier-management",
+          "quote": "Microsoft provides notice by updating the Microsoft Online Services Subprocessor List"
+        }
+      ],
+      "note": "The public Service Trust Portal list names each subprocessor with its purpose, location and processing location; publicly downloadable without login."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide",
+          "quote": "The EU Data Boundary is a geographically defined boundary within which Microsoft stores and processes Customer Data and personal data for enterprise online services, including Microsoft 365."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide",
+          "quote": "Microsoft 365 customers with a sign-up location in a country or region in the EU or EFTA are in scope for the EU Data Boundary"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide",
+          "quote": "Countries or regions in EFTA : Iceland, Liechtenstein, Norway, and Switzerland. ... Austria, Belgium, Denmark, Finland, France, Germany, Greece, Ireland, Italy, Netherlands, Norway, Poland, Spain, Sweden, and Switzerland."
+        }
+      ],
+      "note": "EU/EEA/CH storage is the default for EU/EFTA tenants (EU Data Boundary, incl. Switzerland) and can also be chosen via Advanced Data Residency / Multi-Geo on paid plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-gb/servicesagreement",
+          "quote": "... you are contracting with Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland ..."
+        }
+      ],
+      "note": "MSA section 10: customers in the EU, Iceland, Liechtenstein, Norway, Switzerland or the UK contract with Microsoft Ireland Operations Limited (Dublin, Ireland)."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy",
+          "quote": "Prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation LLMs, including those used by Microsoft Copilot."
+        }
+      ],
+      "note": "Microsoft Learn Copilot privacy page; also states personal data from connected experiences in Microsoft 365 isn't used to train LLMs."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "Microsoft Corporation One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ],
+      "note": "Microsoft is headquartered in Redmond, Washington, USA."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/ediscovery-export-search-results",
+          "quote": "After a Content search is successfully run, you can export the search results to a local computer. When you export email results, they're downloaded to your computer as PST files."
+        }
+      ],
+      "note": "Admins self-service export all mailbox content (mail, plus reports) via eDiscovery/Content search in the Purview portal to PST, a documented standard format; Graph API also allows programmatic export."
+    },
+    "exit.export_on_all_plans": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+          "quote": "Placing a shared mailbox on hold using Microsoft Purview eDiscovery (standard or premium) is subject to the same licensing requirements as placing a hold directly in Exchange Online"
+        }
+      ],
+      "note": "Admin eDiscovery export of mailboxes requires Exchange Online Plan 2 (or Plan 1 + Archiving add-on) or a Microsoft 365 plan that includes eDiscovery; not on the cheapest standalone plan."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-data-retention-deletion-and-destruction-overview",
+          "quote": "If a paid subscription ends or is terminated, Microsoft retains customer data stored in Microsoft 365 in a limited-function account for 90 days ... No more than 180 days after expiration or termination of a subscription to Microsoft 365, Microsoft disables the account and deletes all customer data"
+        }
+      ],
+      "note": "Documented time frame: 90 days limited-function access, deletion no later than 180 days after subscription end."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/legal/information-protection/software-license-terms",
+          "quote": "The software is licensed, not sold. Microsoft reserves all other rights."
+        }
+      ],
+      "note": "Exchange Online / Outlook is proprietary Microsoft software licensed by subscription; no OSI-approved open-source edition or published source exists."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/microsoft-exchange-licensing-faq-email-for-business",
+          "quote": "Exchange Server SE is the latest version of Exchange Server, designed to provide a perpetually updated on-premises email solution."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/microsoft-exchange-licensing-faq-email-for-business",
+          "quote": "Exchange Online Plan 1 and Plan 2 licenses provide Client Access License (CAL) equivalency for Exchange Server SE on-premises servers."
+        }
+      ],
+      "note": "Microsoft offers Exchange Server Subscription Edition, a self-hosted edition with core email/calendar features, available to all customers (downloadable from the Microsoft Download Center)."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview",
+          "quote": "The data can be calendar, mail, or personal contacts stored in a mailbox in the cloud on Exchange Online as part of Microsoft 365, or on Exchange on-premises in a hybrid deployment ."
+        }
+      ],
+      "note": "Microsoft Graph documents read access to all core objects (mail, calendar, contacts) of Exchange Online."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+          "quote": "Microsoft Entra ID has a free edition that provides user and group management, on-premises directory synchronization, basic reports, self-service password change for cloud users, and single sign-on (SSO) across Azure, Microsoft 365, and many popular SaaS apps."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+          "quote": "The free edition is included with a subscription of a commercial online service such as Azure, Microsoft 365, Dynamics 365, Intune, or Power Platform."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sso-faq",
+          "quote": "Seamless SSO is a free feature and you don't need any paid editions of Microsoft Entra ID to use it."
+        }
+      ],
+      "note": "Every Microsoft 365/Exchange Online plan includes Microsoft Entra ID Free, which provides SSO (seamless SSO and SAML/WS-Fed federation with a corporate IdP) at no extra charge, including on Exchange Online Plan 1."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "After this setting is enabled, all users in the organization will need to register for multifactor authentication."
+        }
+      ],
+      "note": "Admins can enforce MFA for all users via security defaults (available in every tenant with Entra ID Free, included in all plans) or Conditional Access with Entra ID P1."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-log-enable-disable",
+          "quote": "Audit logging is on by default for Microsoft 365 organizations."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+          "quote": "Audit (Standard) is enabled by default for all organizations with the appropriate subscription."
+        }
+      ],
+      "note": "Unified audit log of user and admin actions is on by default; Audit (Standard) is included in Microsoft 365 Business Basic/Standard/Premium and E-plans."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/permissions-exo",
+          "quote": "Exchange Online includes a large set of predefined permissions, based on the Role Based Access Control (RBAC) permissions model, which you can use right away to easily grant permissions to your admins and users."
+        }
+      ],
+      "note": "Configurable admin role groups and Entra RBAC roles control what users and admins can see and do."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001",
+          "quote": "Auditors review Office 365 cloud services at least annually against the ISO 27001:2013 standard."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001",
+          "quote": "Access Online, Azure Communications Service, Compliance Manager, Customer Lockbox, Delve, Exchange Online, Exchange Online Protection, Forms, Griffin, Identity Manager, Lockbox (Torus), Microsoft Defender for Office 365, Microsoft Entra ID"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2",
+          "quote": "Microsoft Azure, Dynamics 365, and other Microsoft cloud services undergo rigorous independent third-party SOC 2 Type 2 audits conducted by a reputable certified public accountant (CPA) firm."
+        }
+      ],
+      "note": "Exchange Online is explicitly listed in scope of the Office 365 ISO/IEC 27001 certificate; SOC 2 Type 2 reports also cover Microsoft cloud services via the Service Trust Portal."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/.well-known/security.txt",
+          "quote": "# Our Researcher Portal Contact: https://msrc.microsoft.com/report/vulnerability/new"
+        },
+        {
+          "url": "https://www.microsoft.com/.well-known/security.txt",
+          "quote": "# Our Bounty policy Policy: https://www.microsoft.com/en-us/msrc/bounty/ # Our Coordinated Vulnerability Disclosure Policy Policy: https://www.microsoft.com/en-us/msrc/cvd"
+        }
+      ],
+      "note": "security.txt at microsoft.com points to the MSRC researcher portal, bug bounty program and coordinated vulnerability disclosure policy."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.cloud.microsoft/en-us",
+          "quote": "All products are operational. ## Microsoft 365 (Business or Enterprise)"
+        }
+      ],
+      "note": "Public status page status.cloud.microsoft shows current Microsoft 365 status; incident history is published at status.cloud.microsoft/history."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+          "quote": "If you've permanently deleted an item in Microsoft Outlook or Outlook on the web (formerly known as Outlook Web App), the item is moved to a folder ( Recoverable Items > Deletions ) and kept there for 14 days, by default. You can change how long items are kept, up to a maximum of 30 days."
+        }
+      ],
+      "note": "Self-service 'Recover Deleted Items' in Outlook works for 14 days by default, configurable up to a maximum of 30 days; deleted mailboxes can be restored by an admin within 30 days."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-breach-office365",
+          "quote": "Notify customers of a personal data breach within 72 hours of a breach being declared."
+        }
+      ],
+      "note": "Microsoft commits (DPA) to notify customers of personal data breaches within 72 hours of declaration, i.e. without undue delay."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services",
+          "quote": "The Service Level Agreements (SLA) describe Microsoft ... commitments for uptime and connectivity for Microsoft Online Services. The current and archived editions of the SLA are available for download and they cover Azure, Dynamics 365, Office 365, and Intune."
+        }
+      ],
+      "note": "Exchange Online SLA is 99.9% monthly uptime with service credits (25% below 99.9%, 50% below 99%, 100% below 95%), published for standard paid plans."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/overview",
+          "quote": "The Microsoft Graph API offers a single endpoint, https://graph.microsoft.com , to provide access to rich, people-centric data and insights in the Microsoft cloud ... Use REST APIs or SDKs to access the endpoint and build apps for Microsoft 365 scenarios."
+        }
+      ],
+      "note": "Documented REST API (Microsoft Graph) with read and write access to mail, calendar, contacts and more on standard paid plans."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks",
+          "quote": "A webhook is an HTTP-based user-defined callback API that you can set up in your infrastructure to receive change notifications and events from a service, such as Microsoft Graph."
+        }
+      ],
+      "note": "Microsoft Graph change notifications via webhooks can subscribe to changes on core objects (messages, events, contacts)."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/mcp",
+          "quote": "Microsoft 365 Mail ... Email tools for creating, sending, replying, updating, deleting, and searching messages. Integrates with Microsoft Graph Mail APIs."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/mcp-server/overview",
+          "quote": "Microsoft MCP Server for IT Admins ( https://mcp.svc.cloud.microsoft/admin ) lets AI agents read and manage data in your Microsoft Entra tenant, and read Microsoft Intune data, by using natural language. The server is built on the Model Context Protocol (MCP) ..."
+        }
+      ],
+      "note": "Microsoft publishes official MCP servers in the microsoft/mcp catalog (Microsoft 365 Mail, Calendar, User, Copilot Chat) and the Microsoft MCP Server for IT Admins on Microsoft Learn."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-overview",
+          "quote": "Delegated permissions , also called scopes , work in the delegated access scenario. ... These permissions let the application act on behalf of a signed-in user."
+        }
+      ],
+      "note": "Graph offers granular OAuth scopes (e.g. Mail.ReadBasic vs Mail.Read) and application permissions, enabling least-privilege API access."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-log-detailed-properties",
+          "quote": "Application An audit event triggered by a Microsoft Entra application. Microsoft Entra Application Name or Application ID (when available)."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+          "quote": "Audit records generated by non-user entities (such as service principal actions, system events, and application activities) are retained for a fixed period of one year."
+        }
+      ],
+      "note": "The unified audit log records API/app actions and identifies the application via ApplicationId/Application Name."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "### Exchange Online (Plan 2) $8.00 user/month, paid yearly (Annual subscription—auto renews)1 Buy now | ### Exchange Online (Plan 1) $4.00 user/month, paid yearly (Annual subscription—auto renews)1 Buy now"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/exchange-online-business-plans-and-pricing",
+          "quote": "### Microsoft 365 Business Basic $7.00 user/month, paid yearly ... ### Exchange Online (Plan 2) $8.00 ... ### Exchange Online (Plan 1) $4.00 ..."
+        }
+      ],
+      "note": "All plans on the official Exchange/Microsoft 365 pricing pages show public per-user prices (Plan 1 $4.00, Plan 2 $8.00, Business Basic $7.00, etc.), including the highest tiers."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/exchange-online-business-plans-and-pricing",
+          "quote": "### Exchange Online (Plan 1) Hosted email service and messaging solution for business users $4.00 user/month, paid yearly (Annual subscription—auto renews)1 Buy now"
+        }
+      ],
+      "note": "No free plan for teams: every Exchange Online plan is paid; only time-limited free trials ('Try for free') are offered."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/nonprofits/offers-for-nonprofits",
+          "quote": "Free technology grants and discounts available for nonprofits."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/nonprofits/offers-for-nonprofits",
+          "quote": "Productivity suite with web and mobile versions of Microsoft 365 apps (Outlook, Teams, Word, Excel, PowerPoint, and more), Microsoft Copilot Chat, essential security features, 1TB of cloud storage per user, and support for free up to 300 users ..."
+        }
+      ],
+      "note": "Microsoft Nonprofits page publishes free grants (e.g. Microsoft 365 Business Premium free up to 300 users) and discounted prices for nonprofits."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/billing-and-payments/change-payment-frequency?view=o365-worldwide",
+          "quote": "In the Edit billing frequency pane, choose either Pay monthly or Pay yearly , then select Change ."
+        }
+      ],
+      "note": "Paid Microsoft 365/Exchange plans can be billed monthly (month-to-month at a premium) or yearly."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "Microsoft Corporation One Microsoft Way Redmond, WA 98052-7329 USA"
+        }
+      ],
+      "note": "Microsoft Corporation is headquartered in Redmond, Washington, USA."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "March 13, 1986 | Microsoft stock goes public"
+        }
+      ],
+      "note": "Microsoft Corporation is itself the publicly listed top company (NASDAQ: MSFT); no other company controls it."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "UK",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "JP",
+        "IN",
+        "SG",
+        "BR",
+        "HK",
+        "ID",
+        "MY",
+        "NZ",
+        "KR",
+        "CL",
+        "MX",
+        "IL",
+        "QA",
+        "ZA",
+        "TW",
+        "AE"
+      ],
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations?view=o365-worldwide",
+          "quote": "The following table displays the various Geographies and the corresponding datacenter location(s) where Microsoft 365 Customer Data can be stored at rest."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations?view=o365-worldwide",
+          "quote": "Europe (Macro Region 1) Austria (Vienna), Denmark (Copenhagen), Finland (Helsinki), France (Marseille, Paris), Germany (Berlin, Frankfurt), Ireland (Dublin), ... Switzerland (Geneva, Zurich)"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations?view=o365-worldwide",
+          "quote": "Asia Pacific (Macro Region 2) Australia (Melbourne, Sydney), Hong Kong Special Administrative Region, India (Chennai, Mumbai, Pune), Indonesia (Jakarta), Japan (Osaka, Tokyo), Malaysia (Kuala Lumpur), New Zealand (Auckland), Singapore, South Korea (Busan, Seoul)"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations?view=o365-worldwide",
+          "quote": "Americas (Macro Region 3) Brazil (Campinas, Rio de Janeiro), Canada (Quebec City, Toronto), Chile (Santiago), Mexico (Querétaro), United States (Boydton, Cheyenne, Chicago, Des Moines, Quincy, San Antonio, San Jose, Santa Clara)"
+        }
+      ],
+      "note": "EU covers all EU/EEA countries incl. Norway; other local geographies: UK, CH, US, CA, AU, JP, IN, SG, BR, HK, ID, MY, NZ, KR, CL, MX, IL, QA, ZA, TW, AE (Asia Pacific macro also includes HK, ID, MY, NZ, KR)."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/legal/information-protection/software-license-terms",
+          "quote": "The software is licensed, not sold. Microsoft reserves all other rights."
+        }
+      ],
+      "note": "Exchange Online is proprietary Microsoft software provided under subscription licence terms; no open-source licence."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 3.5,
+        "currency": "EUR",
+        "plan": "Exchange Online Plan 1"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "### Exchange Online (Plan 1) €3.50 user/month, paid yearly (Annual subscription—auto renews)1 Price does not include VAT. Buy now"
+        }
+      ],
+      "note": "Cheapest plan on the official Exchange Online pricing page; en-us page shows $4.00 user/month, paid yearly for the same plan."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 3.5,
+        "currency": "EUR",
+        "plan": "Exchange Online Plan 1"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "### Exchange Online (Plan 1) €3.50 user/month, paid yearly (Annual subscription—auto renews)1 Price does not include VAT. Buy now"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+          "quote": "Microsoft Entra ID has a free edition that provides ... single sign-on (SSO) across Azure, Microsoft 365, and many popular SaaS apps. ... included with a subscription of a commercial online service such as Azure, Microsoft 365, Dynamics 365, Intune, or Power Platform."
+        }
+      ],
+      "note": "SSO (SAML/WS-Fed federation, seamless SSO) is included via Microsoft Entra ID Free in every plan, so the cheapest plan with SSO is the cheapest paid plan."
+    }
+  }
+}

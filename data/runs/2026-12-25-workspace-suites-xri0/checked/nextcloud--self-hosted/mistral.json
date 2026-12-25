@@ -1,0 +1,474 @@
+{
+  "offering": "nextcloud--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:21:51Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html",
+          "quote": "surveyserver.nextcloud.com optional if the admin has agreed to share anonymized server data submitted data: statistical data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "eb418eb725ae9b4bd4d7037fb5a2c72a4f7ccc13920ef6819620bf9345bdde17",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/installation/harden_server.html"
+          }
+        }
+      ],
+      "note": "The only vendor-bound data transmission documented (usage survey to surveyserver.nextcloud.com) is optional and only happens if the admin agreed; update lookups are likewise listed as optional."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/gdpr/subject_rights.html",
+          "quote": "Users can export their own data directly from Nextcloud",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "889989218fcd6f756cecd8b87a61b18a22866f5701e1d6a1a8c437b07982dbb5",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/gdpr/subject_rights.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/gdpr/subject_rights.html",
+          "quote": "downloadable as a ZIP from the Files app, or accessible in full via WebDAV",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "889989218fcd6f756cecd8b87a61b18a22866f5701e1d6a1a8c437b07982dbb5",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/gdpr/subject_rights.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/gdpr/subject_rights.html",
+          "quote": "This produces a ZIP archive containing files, contacts, and calendar data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "889989218fcd6f756cecd8b87a61b18a22866f5701e1d6a1a8c437b07982dbb5",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/gdpr/subject_rights.html"
+          }
+        }
+      ],
+      "note": "Self-service export documented: files as ZIP/WebDAV, contacts as .vcf, calendar as .ics, plus a full personal data export ZIP via Download your data."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/master/README.md",
+          "quote": "licensed under the AGPLv3 or any later version.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c58c0848145330696e7c1f106ba60772263f16ef2f684517597222399c48a59e",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/server/master/README.md"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/master/COPYING",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28dcfd4d91948e294f00512530cd53ef32ba4d190682ad34e92dcd32e28722ad",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/server/master/COPYING"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html",
+          "quote": "Nextcloud users can authenticate via an external identity provider.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "73304cbc0e231f3cd29d240c7e308127ab8cf3f04aa9051fc95ad93d993a967e",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/user_saml/master/README.md",
+          "quote": "Using the SSO & SAML app of your Nextcloud you can make it easily possible to integrate your existing Single-Sign-On solution with Nextcloud.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "54b268096991cb1f47a0a6d29210441ea324d7112316fbf5c2c8a045e529d661",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/user_saml/master/README.md"
+          }
+        }
+      ],
+      "note": "SAML (user_saml) and OpenID Connect (user_oidc) are free AGPL apps shipped for the community edition, no enterprise plan required."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html",
+          "quote": "Enforcement is possible system-wide (all users) or for selected groups only",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ee8988122b04fb3ecf608facc663cab6a500634b6fb23a7e06a591fa4bdeb992",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "By enabling the admin_audit app, additional information about various events can be logged.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "When using the default file backend, the audit log is written to audit.log inside the directory configured by datadirectory",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html"
+          }
+        }
+      ],
+      "note": "The bundled admin_audit app writes an audit log of user logins, file and admin actions to audit.log."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html",
+          "quote": "By default, deleted files are retained for at least 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "269e1ebb657f73ea40d827c5a51ad257cbec0d242eb962182b416857c33598b7",
+            "final_url": "https://docs.nextcloud.com/server/stable/user_manual/en/files/deleted_file_management.html"
+          }
+        }
+      ],
+      "note": "Users self-restore from the trash bin (default retention at least 30 days); the Versions app additionally keeps earlier file versions."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/install/",
+          "quote": "Latest release: 35.0.4 on December 10, 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0af8942bdeaec66cb01b9e5c4fe09d59a1614f05850f7daeda3880137e98bd6b",
+            "final_url": "https://nextcloud.com/install/"
+          }
+        },
+        {
+          "url": "https://api.github.com/repos/nextcloud/server/releases/latest",
+          "quote": "\"tag_name\": \"v35.0.4\", \"name\": \"v35.0.4\", \"published_at\": \"2026-12-10T14:07:22Z\"",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"tag_name\": \"v35.0.4\", \"name\": \"v35.0.4\", \"published_at\": \"2026-12-10t14:07:22z\""
+          }
+        }
+      ],
+      "note": "Release v35.0.4 published 2026-12-10, 15 days before today (2026-12-25), with parallel security releases for v33/v34."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-api-overview.html",
+          "quote": "This document provides a quick overview of the OCS API endpoints supported in Nextcloud.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0397a0fea97ec82bfa5875bbc510733a368ab3f2443a51d3398c4d33c201bc97",
+            "final_url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-api-overview.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-api-overview.html",
+          "quote": "All OCS requests can be easily tested out using curl by specifying the request method ( GET , PUT , etc) and setting a request body where needed.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0397a0fea97ec82bfa5875bbc510733a368ab3f2443a51d3398c4d33c201bc97",
+            "final_url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-api-overview.html"
+          }
+        }
+      ],
+      "note": "Documented OCS REST API and WebDAV API support GET/PUT/POST/DELETE, i.e. read and write access, on the free self-hosted edition."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/pricing/",
+          "quote": "Standard Starting at 100 users for 71.29€/user/year",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa",
+            "final_url": "https://nextcloud.com/pricing/"
+          }
+        },
+        {
+          "url": "https://nextcloud.com/pricing/",
+          "quote": "Premium Starting at 100 users for 104.99€/user/year",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa",
+            "final_url": "https://nextcloud.com/pricing/"
+          }
+        },
+        {
+          "url": "https://nextcloud.com/pricing/",
+          "quote": "Ultimate Starting at 100 users for 204.75€/user/year",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa",
+            "final_url": "https://nextcloud.com/pricing/"
+          }
+        }
+      ],
+      "note": "All self-hosted licence tiers (Enterprise Standard/Premium/Ultimate) have public per-user prices including the highest tier; the community edition itself is free (AGPL, price zero)."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-api-overview.html",
+          "quote": "This document provides a quick overview of the OCS API endpoints supported in Nextcloud.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0397a0fea97ec82bfa5875bbc510733a368ab3f2443a51d3398c4d33c201bc97",
+            "final_url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/OCS/ocs-api-overview.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/index.html",
+          "quote": "Basic File & Folder Operations Downloading files Uploading files Listing folders",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"basic file & folder operations downloading files uploading files listing folders\""
+          }
+        }
+      ],
+      "note": "Documented read APIs cover files (WebDAV), users/groups/shares/capabilities (OCS) and calendar/contacts (CalDAV/CardDAV), i.e. all core objects."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_configuration.html",
+          "quote": "Group administrators have the rights to create, edit, and delete users in their assigned groups",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c5eb049f8732934aca061e62777e03ee3dbd23640ddcfbd11d9d9b65f0f4b039",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_configuration.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/apps_management.html",
+          "quote": "Enable only for specific groups",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "48e67c42f6eec27837b46bb0e5fd92c4912866a4e80c32cd88ef2fb689b93c96",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/apps_management.html"
+          }
+        }
+      ],
+      "note": "Configurable permission sets exist: super vs group admins, per-group app enablement, per-share read/write/share permissions and quotas."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/security/",
+          "quote": "disclosure guidelines and contact us at hackerone.com/nextcloud",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a2723e8f15d4439b06c0d33b10e0c64b3d9b927b176570bd4cc52d607e2f3047",
+            "final_url": "https://nextcloud.com/security/"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/master/README.md",
+          "quote": "HackerOne bounty program and two-factor authentication",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"hackerone bounty program and two-factor authentication\""
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "The app works by monitoring Nextcloud's event system and dispatching HTTP requests to defined endpoints whenever a matching event takes place.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "99d68a8db581622279d1be423df02a15384e4e44763f86ee0d56a1b9e90dfe1d",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html"
+          }
+        }
+      ],
+      "note": "The bundled webhook_listeners app dispatches HTTP requests for core events (files/folders nodes, system tags, calendar objects, etc.), manageable via OCS API or occ."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html",
+          "quote": "Context Agent exposes an MCP server that can be used by other large language models or applications to access the tools provided by Context Agent.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b9a451a4599b793b5c832176e4f350a0fcdf650ca6ad2a9a262970b80e12dc5b",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html"
+          }
+        }
+      ],
+      "note": "Official vendor app (nextcloud/context_agent on GitHub, in the App Store) exposing an MCP endpoint at /index.php/apps/app_api/proxy/context_agent/mcp/."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html",
+          "quote": "Nextcloud does not support OAuth scope negotiation. A newly authorized client initially receives broad access to the user's account, including read and write access to files.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "31f452ed0c9f0de6921595f795df6b428896edd428c590091435033a5b6a2e5f",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html"
+          }
+        }
+      ],
+      "note": "On the current stable (35), OAuth tokens and app passwords inherit the full rights of the user without narrower scopes; per-token restriction via Edit access is only announced for the upcoming version 36."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html",
+          "quote": "app : affected app (always admin_audit in audit.log)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ab19c1d9d93b4b7e7b2c0c94503d1de8aaf75d0d868f3bbf953f91998a69f9ad",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/logging_configuration.html"
+          }
+        }
+      ],
+      "note": "The audit log records API requests with acting user, HTTP method and request URL, but the app field is always admin_audit, so actions are not attributed to the specific token, app or integration."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/hub/",
+          "quote": "Secure and 100% open source ... 100% copyleft licensing, no open core tricks",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6701325d5ce14d212aece4b0297153085717a782a31e51f47f11863de057f93f",
+            "final_url": "https://nextcloud.com/hub/"
+          }
+        },
+        {
+          "url": "https://nextcloud.com/install/",
+          "quote": "Download and install Nextcloud Latest release: 35.0.4 on December 10, 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0af8942bdeaec66cb01b9e5c4fe09d59a1614f05850f7daeda3880137e98bd6b",
+            "final_url": "https://nextcloud.com/install/"
+          }
+        }
+      ],
+      "note": "The self-hosted community edition is free (AGPL) to download with no user limit and no time limit, usable by any team size."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/de/impressum/",
+          "quote": "Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany Registereintrag Handelsregister: HRB 227086 Registergericht: AG München",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e93cd1ea90b7ef697b3d152ffec775373af126147b92de2c6c7ded2765a51225",
+            "final_url": "https://nextcloud.com/de/impressum/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/blog/press_releases/nextcloud-and-armira-growth-team-up-to-build-digital-sovereignty-champion/",
+          "quote": "with Armira Growth joining as a minority shareholder",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "777457209df92a4091ccde369a69346ba2c70537520256820a6cde519f3d77a3",
+            "final_url": "https://nextcloud.com/blog/press_releases/nextcloud-and-armira-growth-team-up-to-build-digital-sovereignty-champion/"
+          }
+        }
+      ],
+      "note": "Nextcloud GmbH is founder-led; Armira Growth joined in 2026 only as a minority shareholder, so no other company controls the vendor."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/master/README.md",
+          "quote": "licensed under the AGPLv3 or any later version.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c58c0848145330696e7c1f106ba60772263f16ef2f684517597222399c48a59e",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/server/master/README.md"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/master/COPYING-README",
+          "quote": "SPDX-License-Identifier: AGPL-3.0-or-later",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "0267f50527b6d2ca96296620ee253f2a93b5d7c7c90134a91a53540765619fd6",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/server/master/COPYING-README"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "offering": "passbolt--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:53:44Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/solutions/for-security-teams",
+          "quote": "Passbolt is self-hosted and supports isolated or air-gapped deployments, without telemetry or mandatory external dependencies"
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/",
+          "quote": "Database - All user data, resources, and configuration"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/from-packages/",
+          "quote": "Under the hood, it uses the dump tool that matches your database engine and version (mariadb-dump, mysqldump, or pg_dump)"
+        }
+      ],
+      "note": "The operator can export the whole database as SQL, with secrets still encrypted."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/README.md",
+          "quote": "under the terms of the GNU Affero General Public License (AGPL) as published by the Free Software Foundation version 3."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/sso/okta/",
+          "quote": "passbolt Pro Edition supports SSO with Okta through OpenID Connect."
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/authentication/mfa-policy/",
+          "quote": "Prompt does not block sign-in and does not restrict access: a user can postpone the invitation indefinitely, one session at a time."
+        }
+      ],
+      "note": "Passbolt uses a private key and passphrase by default, but its admin policy only prompts users to add another factor."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "The whole action log Administrators only"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "permission changes, folders created and updated, and user accounts created, updated and deleted."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/",
+          "quote": "password_delete, user_login, user_logout and share"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/backup/",
+          "quote": "The database is restored with the mysql_import command, the counterpart of the sql_export used for backups."
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/changelog/web/superstylin-browser-extension-api",
+          "quote": "Release date November 12th, 2026"
+        },
+        {
+          "url": "https://www.passbolt.com/changelog/web/superstylin-browser-extension-api",
+          "quote": "This release also drives performance improvements on sharing operations, updates dependencies, and brings in essential security fixes."
+        }
+      ],
+      "note": "The release covers both the API and browser extension in version 5.18.0."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/getting-started/",
+          "quote": "The API works over HTTPS in a REST fashion"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get a resource."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Create a resource."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "€4.5 /month per user Billed annually"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Custom Get a quote tailored to your requirements"
+        }
+      ],
+      "note": "Pro lists a per-user price and Enterprise requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/development/resources/viewing/",
+          "quote": "GET /resources.json returns every resource you have access to."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "View user's secret for a resource."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple folders."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple groups."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/api/",
+          "quote": "Get multiple users."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/role-based-access-control/",
+          "quote": "The administrator has only to chose between allow or deny options for the functionalities."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/admin/user-provisioning/roles-and-permissions/",
+          "quote": "Passbolt offers three permissions on the resource level"
+        }
+      ],
+      "note": "Resource permissions control reading, editing and sharing, while some role restrictions apply only in the interface."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/contribute/security/vulnerability/",
+          "quote": "Passbolt SA bug bounty program outlines the scope for security researchers and bug bounty hunters working on the Passbolt product."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Passbolt documents forwarding audit logs to syslog, but I could not verify outbound webhooks or event subscriptions for vault changes."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://security.edebost.com/en/ecosystem/passbolt/",
+          "quote": "no official MCP server, several community ones."
+        }
+      ],
+      "note": "The independent listing matches the absence of an MCP server in Passbolt’s public repositories and developer guides."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-api-jwt",
+          "quote": "You’re officially talking to the passbolt API as an authenticated user."
+        },
+        {
+          "url": "https://www.passbolt.com/docs/development/resources/viewing/",
+          "quote": "GET /resources.json returns every resource you have access to."
+        }
+      ],
+      "note": "JWT access follows the signed-in user's permissions and the login flow documents no narrower token scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/docs/admin/audit-log/",
+          "quote": "one row per authenticated API call"
+        },
+        {
+          "url": "https://www.passbolt.com/docs/hosting/maintenance/diagnostics/forward-action-logs/",
+          "quote": "Action logs record which user performed which action and when. They do not record where the request came from."
+        }
+      ],
+      "note": "The log attributes requests to users, with no token or application identifier."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free forever Community Edition"
+        },
+        {
+          "url": "https://www.passbolt.com/pricing/pro",
+          "quote": "Free With unlimited users"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "LU",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/about",
+          "quote": "our headquarters are conveniently located in Luxembourg"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.passbolt.com/blog/passbolt-raises-8m-series-a-led-by-airbridge",
+          "quote": "Passbolt is and will remain an independent company."
+        }
+      ],
+      "note": "Passbolt confirmed its independence when announcing its Series A funding."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/passbolt/passbolt_api/master/src/Application.php",
+          "quote": "Licensed under GNU Affero General Public License version 3 of the or any later version."
+        }
+      ]
+    }
+  }
+}

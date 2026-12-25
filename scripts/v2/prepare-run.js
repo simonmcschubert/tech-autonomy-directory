@@ -4,6 +4,9 @@
 //
 //   node scripts/v2/prepare-run.js [--vendors claude,openai,mistral] [--category crm] [offering-id ...]
 //
+// --category selects tools by their main category, so a tool that is also listed
+// elsewhere (`also_in`) is researched once.
+//
 // Prints the job list as JSON. The verify-offerings skill dispatches each job
 // to its vendor through T3 Code; see .agents/skills/verify-offerings/SKILL.md.
 const fs = require("fs");

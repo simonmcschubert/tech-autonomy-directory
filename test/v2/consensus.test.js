@@ -39,6 +39,17 @@ test("a later researcher's price quote survives earlier citations and duplicate 
   assert.equal(fact.evidence.at(-1).quote, "Starter costs €7 per month");
 });
 
+test("a list or price written as JSON text counts as the value it spells out", () => {
+  const { byId } = loadMethod();
+  const decide = (id, a, b) => decideField(byId.get(id), "vendor_cloud", {
+    claude: { [id]: { value: a, evidence: found() } }, mistral: { [id]: { value: b, evidence: found() } }
+  });
+  const price = { amount: 9.9, currency: "EUR", plan: "Comfort" };
+  assert.deepEqual(decide("info.cheapest_paid_price", JSON.stringify(price), price).value, price);
+  assert.deepEqual(decide("info.data_regions", '["EU"]', ["EU"]).value, ["EU"]);
+  assert.equal(decide("info.cheapest_paid_price", "{broken", price).status, "unresolved");
+});
+
 test("two vendors that disagree stay unresolved", () => {
   const fact = decideField(criterion, "vendor_cloud", { claude: { "x.c": { value: "yes", evidence: found() } }, openai: { "x.c": { value: "partial", evidence: found() } } });
   assert.equal(fact.status, "unresolved");

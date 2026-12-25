@@ -1,0 +1,278 @@
+{
+  "offering": "element--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:36:01Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html",
+          "quote": "Whether or not to report homeserver usage statistics ... Defaults to false."
+        },
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/configuring/",
+          "quote": "The Telemetry service gets deployed by default (but does not automatically send any data), however it can be disabled with the following values"
+        },
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/configuring/",
+          "quote": "The Telemetry component can also be configured to automatically send the Telemetry data to Element."
+        }
+      ],
+      "note": "Synapse report_stats defaults to false and ESS Pro telemetry only reaches Element when automaticReporting is explicitly enabled, so usage data is opt-in."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Data export The ability to easily migrate your data, protecting against vendor lock-in. Community: included"
+        },
+        {
+          "url": "https://docs.element.io/latest/element-support/matrix-rooms/exporting-messages/",
+          "quote": "Using your Element client you can export your Room's message history in HTML, Plain Text or JSON format - including attachments."
+        }
+      ],
+      "note": "Self-service JSON/HTML export of room history in any Element client, listed as included even in the free Community edition; full-server export via documented database/media backups."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Element Server Suite Community Open source under AGPL Official FOSS distribution from Element Free of charge frontend and backend"
+        },
+        {
+          "url": "https://github.com/element-hq/synapse/blob/develop/LICENSE-AGPL-3.0",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+        }
+      ],
+      "note": "The core homeserver (Synapse) and ESS Community are published under the OSI-approved AGPL-3.0; Pro components are under a commercial licence."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Single Sign-On OIDC authentication to support SSO. Community: included"
+        }
+      ],
+      "note": "OIDC SSO is included at no extra charge even in the free Community edition; Synapse also supports SAML 2.0 natively."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.elements.cloud/en/articles/12095394-setting-up-and-managing-two-factor-authentication-2fa",
+          "quote": "Locate the policy named Enforce 2FA and switch the toggle to ON."
+        },
+        {
+          "url": "https://support.elements.cloud/en/articles/12095394-setting-up-and-managing-two-factor-authentication-2fa",
+          "quote": "Once the grace period expires (or if none was set), users will be blocked from accessing any content."
+        }
+      ],
+      "note": "ESS Pro Corporate Management lets an admin mandate 2FA for all users in the organisation via the Enforce 2FA policy."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Auditing and reporting Visible in-room auditing to capture an official record of discussion and decision-making for regulation and compliance purposes. Community: not included"
+        },
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/auditbot/",
+          "quote": "AuditBot is a bot user that is invited into every room, and will write raw events to configured outputs."
+        }
+      ],
+      "note": "The audit trail captures room events only, and only on paid plans (Host/Enterprise/Sovereign); no documented log of logins or admin actions in the Community edition."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/",
+          "quote": "The procedure described below explains how to do a full backup of your ESS Pro installation, and how to restore it."
+        },
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/",
+          "quote": "Point-in-time backups allow you to restore your data at any point in time on a given retention period."
+        }
+      ],
+      "note": "Self-service backup and restore procedures are documented; restore works from the operator's own database/media backups, as there is no built-in trash or versioning."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/element-hq/synapse/releases/tag/v1.167.1",
+          "quote": "This security release addresses several vulnerabilities."
+        }
+      ],
+      "note": "Synapse v1.167.1, a security release, was published on 2026-12-17, eight days before today; releases and security advisories are frequent."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://spec.matrix.org/latest/client-server-api/",
+          "quote": "The client-server API allows clients to send messages, control rooms and synchronise conversation history."
+        }
+      ],
+      "note": "Documented Matrix Client-Server REST API with read and write access, plus the Synapse Admin API, available on all plans including the free Community edition."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Element Server Suite Community Open source under AGPL Official FOSS distribution from Element Free of charge frontend and backend"
+        },
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Talk to an expert Priced per seat/month"
+        },
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Sovereign. Complete sovereignty with no dependence on the internet. Air-gapped Element Server Suite Pro ... Priced per deployment"
+        }
+      ],
+      "note": "The free Community licence has a published price of zero, but the paid self-hosted licences (Enterprise, Sovereign, Host) show no numbers and say Talk to an expert, so they require a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://spec.matrix.org/latest/client-server-api/",
+          "quote": "The client-server API allows clients to send messages, control rooms and synchronise conversation history."
+        },
+        {
+          "url": "https://spec.matrix.org/latest/client-server-api/",
+          "quote": "GET /_matrix/client/v3/rooms/{roomId}/messages"
+        }
+      ],
+      "note": "The documented Client-Server API covers read access to rooms, message history, membership and state on all plans."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://spec.matrix.org/latest/client-server-api/#mroompower_levels",
+          "quote": "This event specifies the minimum level a user must have in order to perform a certain action. It also specifies the levels of each user in the room."
+        }
+      ],
+      "note": "Per-room power levels give configurable roles controlling what users can do; ESS Pro adds organisation-wide group and role-based access control."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.matrix.org/security-disclosure-policy/",
+          "quote": "If you have found a security vulnerability in Matrix, we ask that you disclose it responsibly by emailing"
+        },
+        {
+          "url": "https://www.matrix.org/security-disclosure-policy/",
+          "quote": "We will respond to security incidents as a priority."
+        }
+      ],
+      "note": "Published security disclosure policy with a reporting address (security@matrix.org), coordinated disclosure and a Security Hall of Fame; Element's site links to it."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://spec.matrix.org/latest/application-service-api/",
+          "quote": "The application service API provides a transaction API for sending a list of events."
+        },
+        {
+          "url": "https://spec.matrix.org/latest/application-service-api/",
+          "quote": "HS ---> AS : Homeserver sends events with transaction ID T."
+        }
+      ],
+      "note": "The homeserver can push events to registered application services over HTTP, but ESS itself has no simple configurable outgoing webhooks; outbound webhooks to arbitrary services require a separate bridge such as matrix-hookshot."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://api.github.com/search/repositories?q=org:element-hq+mcp",
+          "quote": "\"total_count\": 0, \"incomplete_results\": false, \"items\": []"
+        },
+        {
+          "url": "https://github.com/search?q=org%3Aelement-hq+mcp&type=repositories",
+          "quote": "0 results"
+        }
+      ],
+      "note": "No MCP server repository exists in the element-hq GitHub organisation; only community-built servers exist."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://element-hq.github.io/matrix-authentication-service/reference/scopes.html",
+          "quote": "urn:matrix:client:api:* This scope grants access to the full Matrix client-server API."
+        }
+      ],
+      "note": "OAuth scopes exist (client API vs admin API) but no finer-grained scopes are offered; legacy Synapse access tokens carry the full rights of the user."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/auditbot/",
+          "quote": "AuditBot is a bot user that is invited into every room, and will write raw events to configured outputs."
+        }
+      ],
+      "note": "The documented AuditBot records room events only; no documentation found stating that API actions are recorded in an audit log or attributed to a token or app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Community. Non-professional deployments and evaluations. Self-hosted Element Server Suite Community Open source under AGPL Official FOSS distribution from Element Free of charge frontend and backend"
+        },
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Number of users Community: 1-100"
+        }
+      ],
+      "note": "The free AGPL-licensed ESS Community edition supports up to 100 users with no time limit."
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://element.io/en/legal/company-information",
+          "quote": "Element Creations Ltd Registered address 10 Queen Street Place, London, EC4R 1AG, UNITED KINGDOM"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/10873661/persons-with-significant-control",
+          "quote": "The company knows or has reasonable cause to believe that there is no registrable person or registrable relevant legal entity in relation to the company"
+        }
+      ],
+      "note": "UK Companies House lists zero persons with significant control for Element Creations Ltd, so no other company controls the vendor."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://github.com/element-hq/synapse/blob/develop/pyproject.toml",
+          "quote": "license = \"AGPL-3.0-or-later OR LicenseRef-Element-Commercial\""
+        },
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Open source under AGPL"
+        }
+      ],
+      "note": "Synapse / ESS Community is dual-licensed AGPL-3.0-or-later or an Element commercial licence; the open-source core is the AGPL option."
+    }
+  }
+}

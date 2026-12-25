@@ -1,0 +1,550 @@
+{
+  "offering": "owncloud--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:07:21Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/clients/web/getting-started/",
+          "quote": "To enable sending data to a Sentry instance, you can use the following configuration keys",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f5792fc6b8d7d80de10cbf7e292b271cba7973e5783202049877f170fc54dae4",
+            "final_url": "https://owncloud.dev/clients/web/getting-started/"
+          }
+        }
+      ],
+      "note": "The only outbound monitoring found is Sentry error tracking, which the operator must configure with its own DSN; the vendor makes no explicit no-telemetry statement, but a search of the v9.0.0 source and admin docs found no usage reporting to ownCloud."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/backup.html",
+          "quote": "Making a backup of the Infinite Scale instance is an important task that should be done on a regular basis.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7470a6c6344acf17a85ea0ed21d94771a0ec1435f9f8c9bbd4f9d0cc732f35be",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/maintenance/b-r/backup.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/gdpr/gdpr.html",
+          "quote": "A GDPR report is json-based and contains all GDPR-relevant information about a user in Infinite Scale.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "08404d8b376ba92d396095a64cb57bf0e7f8be1a7a8fabd44321d848ecc56fe3",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/gdpr/gdpr.html"
+          }
+        }
+      ],
+      "note": "Full instance backups (internal storage layout), per-user JSON reports and WebDAV file download are documented, but no admin export of all files, users and shares in a standard format was found."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+          "quote": "Infinite Scale releases now ship under Apache 2.0 only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719",
+            "final_url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/"
+          }
+        },
+        {
+          "url": "https://github.com/owncloud/ocis/blob/v9.0.0/LICENSE",
+          "quote": "Licensed under the Apache License, Version 2.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b708d9c59202a3bfbe6ba939b85578505df5aa3896306ed10923bf835a0fac46",
+            "final_url": "https://github.com/owncloud/ocis/blob/v9.0.0/LICENSE"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/external-iam.html",
+          "quote": "Requirements and configuration guidance for replacing the built-in IDM and IDP services with an external LDAP directory and an external OpenID Connect provider.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b5e2c870ecb786df0b50406323f5f0b519b73ea1a50cfcf55937a3d80ebc7838",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/external-iam.html"
+          }
+        },
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "100 % open source",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26",
+            "final_url": "https://owncloud.com/pricing/"
+          }
+        }
+      ],
+      "note": "OIDC single sign-on is documented for the Apache-2.0 product without an edition restriction."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/proxy.html",
+          "quote": "This feature is disabled by default and requires an external Identity Provider (IDP) that supports step-up authentication and the ACR claim.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "52d9e29451b4164a346589168d634251a88a7531c9b462ff6dc14a821fa5efe4",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/proxy.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/proxy.html",
+          "quote": "Enable MFA enforcement. If enabled users need to complete MFA before they can access specific paths",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "52d9e29451b4164a346589168d634251a88a7531c9b462ff6dc14a821fa5efe4",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/proxy.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/index.html",
+          "quote": "No support for 2FA or device management.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2498128e6a540ba358dc327637bac0b5b52da11922d75235aecbc84c35a163f9",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/identity-management/index.html"
+          }
+        }
+      ],
+      "note": "The built-in identity service has no 2FA; the product's own enforcement covers only specific paths, so enforcing it for every login has to be done in an external identity provider such as Keycloak."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "The audit service takes note of actions conducted by users and administrators.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "The audit service does not start automatically and must be started manually.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html"
+          }
+        }
+      ],
+      "note": "File, sharing, space, user and group actions are logged at no extra cost, but logins are not among the documented events or the event types handled in the v9.0.0 source."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/webui/owncloud_web/web_for_users.html",
+          "quote": "Here you can either really delete the file for good or restore it if deletion was a mistake.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bd283c6ee9100df9b2cedc29bdb03ba2c6fef1d4a67cf7da14d190641eb39b2c",
+            "final_url": "https://doc.owncloud.com/webui/owncloud_web/web_for_users.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/webui/owncloud_web/web_for_users.html",
+          "quote": "If you modified a document stored in Infinite Scale, you can always restore older versions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bd283c6ee9100df9b2cedc29bdb03ba2c6fef1d4a67cf7da14d190641eb39b2c",
+            "final_url": "https://doc.owncloud.com/webui/owncloud_web/web_for_users.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/storage-users.html",
+          "quote": "This means, the command will delete all files older than 30 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b13f7183bd6c755356f0d06f54cfac5740554b672c8d03c92f8c37b362a49e7c",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/storage-users.html"
+          }
+        }
+      ],
+      "note": "The 30-day trash limit applies only when the operator runs the purge command and is configurable; self-service backups are also documented."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+          "quote": "is out, with a release date of 9 December 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719",
+            "final_url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/"
+          }
+        },
+        {
+          "url": "https://github.com/owncloud/ocis/releases/tag/v9.0.0",
+          "quote": "Security - Harden public link brute force protection",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "53f3def96d7955fab86cfa686427aa48a3d5bae1e022fcde7ff93c6185ff5b75",
+            "final_url": "https://github.com/owncloud/ocis/releases/tag/v9.0.0"
+          }
+        }
+      ],
+      "note": "v9.0.0 and v8.0.12 were published on GitHub on 22 December 2026, both with security entries."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/apis/http/graph/",
+          "quote": "The LibreGraph API is a REST Api which is inspired by the Microsoft Graph API",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "db3d9f2c5f8e58ee43310485dfd0a34fb0a2268baabce4985ae0bd7ae41ab317",
+            "final_url": "https://owncloud.dev/apis/http/graph/"
+          }
+        },
+        {
+          "url": "https://owncloud.dev/apis/http/graph/",
+          "quote": "The methods POST , PATCH and PUT require a request body, normally in JSON format to provide the needed values.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "db3d9f2c5f8e58ee43310485dfd0a34fb0a2268baabce4985ae0bd7ae41ab317",
+            "final_url": "https://owncloud.dev/apis/http/graph/"
+          }
+        },
+        {
+          "url": "https://owncloud.dev/apis/http/webdav/",
+          "quote": "WebDAV is one of the central APIs that ownCloud uses for handling file resources, metadata and locks.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8af70243de40edeb93cd8c9fd11c829bb68eb4892210dc7337390e54457e1c65",
+            "final_url": "https://owncloud.dev/apis/http/webdav/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "100 % open source",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26",
+            "final_url": "https://owncloud.com/pricing/"
+          }
+        },
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "Get in touch for an individual pricing, starting at €1,85/user/year",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26",
+            "final_url": "https://owncloud.com/pricing/"
+          }
+        },
+        {
+          "url": "https://owncloud.com/faq/",
+          "quote": "The community edition can be deployed everywhere free of charge",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "39d54b860a5783a8323115689209db9cd00ce7d6200d5315bf4ef97463d0c007",
+            "final_url": "https://owncloud.com/faq/"
+          }
+        }
+      ],
+      "note": "The community edition is free, but the Standard and Enterprise subscriptions show no price and need a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.dev/apis/http/webdav/",
+          "quote": "Retrieve properties as XML from a web resource. It is also overloaded to retrieve the collection structure (a.k.a. directory hierarchy) of a remote system.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8af70243de40edeb93cd8c9fd11c829bb68eb4892210dc7337390e54457e1c65",
+            "final_url": "https://owncloud.dev/apis/http/webdav/"
+          }
+        },
+        {
+          "url": "https://owncloud.dev/apis/http/graph/",
+          "quote": "aims to be the Next Generation Api in Infinite Scale where we want to support most of the features of the platform",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "db3d9f2c5f8e58ee43310485dfd0a34fb0a2268baabce4985ae0bd7ae41ab317",
+            "final_url": "https://owncloud.dev/apis/http/graph/"
+          }
+        },
+        {
+          "url": "https://owncloud.dev/apis/http/graph/spaces/",
+          "quote": "The Spaces API is implementing a subset of the functionality of the",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "540207c876f059c2ea8e28792e8eaf946bd2d5056b73ee74bfc7b650caae10c5",
+            "final_url": "https://owncloud.dev/apis/http/graph/spaces/"
+          }
+        }
+      ],
+      "note": "Files are readable over WebDAV; users, groups, spaces and permissions over LibreGraph."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/settings.html",
+          "quote": "with custom roles that contain custom permissions. One can set SETTINGS_BUNDLES_PATH to the path of a json file containing the new role definition.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b718348fb9cad7490e35d079f45933bec90975e3de7a9cc6cb2c7f08e487794d",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/settings.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/architecture/architecture.html",
+          "quote": "Access to a space is granted via roles assigned to users, groups and guests like member, manager etc.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b4f706f1f5512aa6c11a670a7136befdcb6d3a4821d0e64e32ebc8f0f8225ab",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/architecture/architecture.html"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/owncloud/ocis/blob/v9.0.0/SECURITY.md",
+          "quote": "You can also report vulnerabilities through our YesWeHack bug bounty program",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1ee0b8a32425960108dc3e582672e6895900ffa964fb663c33e9487fc35ed217",
+            "final_url": "https://github.com/owncloud/ocis/blob/v9.0.0/SECURITY.md"
+          }
+        },
+        {
+          "url": "https://owncloud.com/.well-known/security.txt",
+          "quote": "This is our policy on responsible disclosure",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "35a5809435bde5e128e22f65bcef8c5a744dfb59e83446ca2e8145b212542edf",
+            "final_url": "https://owncloud.com/.well-known/security.txt"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/sse.html",
+          "quote": "Clients can subscribe to the /sse endpoint to be informed by the server when an event happens.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e4fc32f7d3737bc02e141bc58e213fc09475ef92872e4e3bc28d6274940d207f",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/sse.html"
+          }
+        }
+      ],
+      "note": "Per-user server-sent event subscriptions exist, but no configurable outgoing webhooks were found in the documentation or the v9.0.0 source."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/ocis-mcp-server-v1-0-0-your-ai-assistant-just-got-a-key-to-owncloud/",
+          "quote": "This is the first stable release of an open source Model Context Protocol server that exposes ownCloud Infinite Scale as 80 tools",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "abcf71d86751a36013de61f0965e36eb21a9df41f5d895aca3b43d68d2c5b34c",
+            "final_url": "https://owncloud.com/blogs/ocis-mcp-server-v1-0-0-your-ai-assistant-just-got-a-key-to-owncloud/"
+          }
+        }
+      ],
+      "note": "Published in the vendor's GitHub organisation; v1.1.0 followed in July 2026."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/auth-app.html",
+          "quote": "The active bearer token authenticates the user the token was issued for. Which means that any action taken and any output printed is only valid for the user authenticated.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c36c169098601a0e09311fbc100a6cda39db8156ca4b84b744d096fba0c2c1d2",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/auth-app.html"
+          }
+        }
+      ],
+      "note": "App tokens act as the user and offer only an expiry and a label, no configurable permissions; the v9.0.0 source always assigns the full owner scope."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "(user/group sharing, sharing via link, changing permissions, calls to sharing API from clients)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html"
+          }
+        },
+        {
+          "url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html",
+          "quote": "\"UserAgent\":\"\",\"Time\":\"\",\"App\":\"admin_audit\",\"Message\":\"user 'user_id' trashed file 'item_id'\"",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "30233ad90b49744ae5a2e0e4dec87e3ee25074205fec8079aa443b43fd3aeb32",
+            "final_url": "https://doc.owncloud.com/ocis/9.0/admin/deployment/services/s-list/audit.html"
+          }
+        }
+      ],
+      "note": "Actions are logged with the user regardless of client, but no token or app is identified; the user agent field is empty."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/pricing/",
+          "quote": "Community Unlimited users Self-managed, on-premises",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a688712e0513ca439cd0a71e4340bf5531601156fb532f8fcf4f9b1541545b26",
+            "final_url": "https://owncloud.com/pricing/"
+          }
+        },
+        {
+          "url": "https://owncloud.com/faq/",
+          "quote": "The community edition can be deployed everywhere free of charge",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "39d54b860a5783a8323115689209db9cd00ce7d6200d5315bf4ef97463d0c007",
+            "final_url": "https://owncloud.com/faq/"
+          }
+        }
+      ],
+      "note": "The self-hosted community edition is free with unlimited users."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/imprint/",
+          "quote": "93053 Regensburg Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a55de9fac88d2569f0e5096efd5878e41373aea3a0c207c480dceb0bf715591f",
+            "final_url": "https://owncloud.com/imprint/"
+          }
+        }
+      ],
+      "note": "This is the seat of the vendor ownCloud GmbH; its parent Kiteworks is based in the US."
+    },
+    "info.ultimate_parent": {
+      "value": "Kiteworks (US)",
+      "evidence": [
+        {
+          "url": "https://www.kiteworks.com/company/press-releases/kiteworks-ospo-owncloud-digital-sovereignty/",
+          "quote": "ownCloud is a Kiteworks company.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "684f41d56d9ee54f1f2ab8287609b8421dbbbb668d8dd805fffa9dcb27122e54",
+            "final_url": "https://www.kiteworks.com/company/press-releases/kiteworks-ospo-owncloud-digital-sovereignty/"
+          }
+        },
+        {
+          "url": "https://www.kiteworks.com/company/press-releases/kiteworks-ospo-owncloud-digital-sovereignty/",
+          "quote": "San Mateo, California",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "684f41d56d9ee54f1f2ab8287609b8421dbbbb668d8dd805fffa9dcb27122e54",
+            "final_url": "https://www.kiteworks.com/company/press-releases/kiteworks-ospo-owncloud-digital-sovereignty/"
+          }
+        },
+        {
+          "url": "https://techcrunch.com/2024/08/14/kiteworks-captures-456m-at-a-1b-valuation-to-help-secure-sensitive-data/",
+          "quote": "notable development for the San Mateo-based startup",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba4cb48c254d1e914dde173532fd1da265bda1cdd0f32aa55edfe498ae41cab2",
+            "final_url": "https://techcrunch.com/2024/08/14/kiteworks-captures-456m-at-a-1b-valuation-to-help-secure-sensitive-data/"
+          }
+        }
+      ],
+      "note": "Kiteworks is backed by private equity investors such as Insight Partners and Sixth Street, but no evidence was found that one of them holds a controlling stake."
+    },
+    "info.licence": {
+      "value": "Apache-2.0",
+      "evidence": [
+        {
+          "url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+          "quote": "Infinite Scale releases now ship under Apache 2.0 only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1b09c8b2060fd755138124bc13d7478b1048566bfe1cc88a7a6b36868970b719",
+            "final_url": "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/"
+          }
+        }
+      ]
+    }
+  }
+}

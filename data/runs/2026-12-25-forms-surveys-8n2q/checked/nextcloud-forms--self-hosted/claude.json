@@ -1,0 +1,519 @@
+{
+  "offering": "nextcloud-forms--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:22:17+00:00",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/config_sample_php_parameters.html",
+          "quote": "It sends current version, PHP version, installation and last update time, and release channel to the updater server",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "97dbf5ef7a2b9ac2a14d48acbc88a2ae807d5b4e96cbcbabe47c83dee9090332",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/config_sample_php_parameters.html"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/survey_client/master/README.md",
+          "quote": "You always have full control over the content sent to Nextcloud and can disable it again at any time.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e99799eb2c4731b16a3083248760d0f6d953485c418aba411f867d9b96f06e66",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/survey_client/master/README.md"
+          }
+        }
+      ],
+      "note": "The separate usage survey only sends monthly reports after an admin enables it, but the documented update check sends instance data to Nextcloud by default and is switched off with 'updatechecker' => false."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/main/README.md",
+          "quote": "Results are visualized and can also be exported as CSV in the same format used by Google Forms.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e07e5c0d58831a17411afb3dbc214fb445e3111ffb61285b037ba17603437593",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/forms/main/README.md"
+          }
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md",
+          "quote": "Returns the full-depth object of the requested form (without submissions).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76",
+            "final_url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "To backup a Nextcloud installation there are five main things you need to retain",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html"
+          }
+        }
+      ],
+      "note": "Responses export as CSV, ODS or XLSX, form definitions are readable as JSON through the API, and the operator can dump the full database."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/main/COPYING",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28dcfd4d91948e294f00512530cd53ef32ba4d190682ad34e92dcd32e28722ad",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/forms/main/COPYING"
+          }
+        },
+        {
+          "url": "https://nextcloud.com/faq/",
+          "quote": "Nextcloud and Nextcloud Enterprise are licensed under the GNU AGPLv3",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b248d28b030b5ea360ada6eee1b698d84b54a57e5c58cbe9d3d50c4605d6f2d",
+            "final_url": "https://nextcloud.com/faq/"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html",
+          "quote": "The OpenID Connect user backend app makes it possible for users to authenticate using external Oidc identity providers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "73304cbc0e231f3cd29d240c7e308127ab8cf3f04aa9051fc95ad93d993a967e",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_oidc.html"
+          }
+        },
+        {
+          "url": "https://github.com/nextcloud/user_saml",
+          "quote": "App for authenticating Nextcloud users using SAML",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8f1f69736de733ad3e7ab0256a80164c5a2d59a59359468b9adecf638da49745",
+            "final_url": "https://github.com/nextcloud/user_saml"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html",
+          "quote": "Both editions include all functionality and source code.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html"
+          }
+        }
+      ],
+      "note": "SSO is provided by free Nextcloud server apps, not by Forms itself."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html",
+          "quote": "Enforcement is possible system-wide (all users) or for selected groups only.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ee8988122b04fb3ecf608facc663cab6a500634b6fb23a7e06a591fa4bdeb992",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/two_factor-auth.html"
+          }
+        }
+      ],
+      "note": "Provided by the Nextcloud server that Forms runs on."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html",
+          "quote": "The admin_audit app records security and compliance relevant actions, for example logins, file access, sharing, and user and group management.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "86efbccedec3fc2c0ea52adde1bceef01c5664f5b1ab2aa6089bd877a2d77090",
+            "final_url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html",
+          "quote": "Actions in apps that do not report to the audit log are not recorded at all.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "86efbccedec3fc2c0ea52adde1bceef01c5664f5b1ab2aa6089bd877a2d77090",
+            "final_url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html"
+          }
+        }
+      ],
+      "note": "The free server audit log covers logins and admin actions, but the Forms 5.5.2 source code contains no audit log calls, so actions inside Forms are not covered."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html",
+          "quote": "To backup a Nextcloud installation there are five main things you need to retain",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "74d258220ca843ca318a8276003a5af85c34c44a417f7a186785fa8a315aacb9",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html",
+          "quote": "To restore a Nextcloud installation there are four main things you need to restore",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b02e56e47b834c785719cb1511050e3f8e01fe6255c63a46fce51a69c39f9826",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/maintenance/restore.html"
+          }
+        }
+      ],
+      "note": "Based on operator-run backups; the trash for deleted forms is documented only for the unreleased Forms 6.0, and version 5.5.2 deletes forms permanently."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/releases",
+          "quote": "v5.5.2 - 2026-12-23",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "66fc295f4d97d0ebb332064a8af2469396bf5136712a236e69519306ff54605b",
+            "final_url": "https://github.com/nextcloud/forms/releases"
+          }
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/security/policy",
+          "quote": "Published advisories for Nextcloud Server, Clients, and Apps are available at the",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "211177b1c7290f5afe7f9bfff40efecb741924a97a4fc79167ef3499f8994344",
+            "final_url": "https://github.com/nextcloud/forms/security/policy"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md",
+          "quote": "This file contains the API-Documentation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76",
+            "final_url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md"
+          }
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md",
+          "quote": "Returns the full-depth object of the requested form (without submissions).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76",
+            "final_url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md"
+          }
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md",
+          "quote": "Update a single or multiple properties of a form-object.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76",
+            "final_url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html",
+          "quote": "Community: Community-supported (peer-to-peer help), 100% free.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html"
+          }
+        },
+        {
+          "url": "https://nextcloud.com/pricing/",
+          "quote": "Ultimate Starting at 100 users for 204.75€/user/year",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5c240e9e6d08f18aa82325e3e5e3f39aec50fb321f139ce166ade208448c7cfa",
+            "final_url": "https://nextcloud.com/pricing/"
+          }
+        }
+      ],
+      "note": "The Community edition is free, and list prices are public for all three Enterprise tiers (Forms support is included in Ultimate only)."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md",
+          "quote": "Returns the full-depth object of the requested form (without submissions).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76",
+            "final_url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md"
+          }
+        },
+        {
+          "url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md",
+          "quote": "Get all Submissions to a Form",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2e1e2e51376511539d61728f291190c196dde2780ba937a53ceb2a361c124f76",
+            "final_url": "https://github.com/nextcloud/forms/blob/v5.5.2/docs/API_v3.md"
+          }
+        }
+      ],
+      "note": "Forms, questions, options, shares and submissions can all be read."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/src/FormsSettings.vue",
+          "quote": "Restrict form creation to selected groups",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "09103f32785f0c9fce3dc61e426622a0792520f4940bb0569845e45626c9b798",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/src/FormsSettings.vue"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/DataStructure.md",
+          "quote": "User is allowed to access the form results",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "79a4bf914cc238fb53e408c7c4b825710beb34b9e6b3480be73a1f77ee244041",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/docs/DataStructure.md"
+          }
+        }
+      ],
+      "note": "Admins can limit form creation to groups, and each form share carries separate edit, results, results_delete and submit permissions."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/nextcloud/forms/security/policy",
+          "quote": "Report security issues at hackerone.com/nextcloud",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "211177b1c7290f5afe7f9bfff40efecb741924a97a4fc79167ef3499f8994344",
+            "final_url": "https://github.com/nextcloud/forms/security/policy"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "OCA\\Forms\\Events\\FormSubmittedEvent",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "99d68a8db581622279d1be423df02a15384e4e44763f86ee0d56a1b9e90dfe1d",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html",
+          "quote": "administrators can set up custom HTTP notifications (webhooks) that are triggered by specific internal events",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "99d68a8db581622279d1be423df02a15384e4e44763f86ee0d56a1b9e90dfe1d",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/webhook_listeners/index.html"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/main/README.md",
+          "quote": "to find information on which Forms events are available to be used with webhooks",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e07e5c0d58831a17411afb3dbc214fb445e3111ffb61285b037ba17603437593",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/forms/main/README.md"
+          }
+        }
+      ],
+      "note": "FormSubmittedEvent is the only Forms event documented for webhooks; form creation, changes and deletion are not covered."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html",
+          "quote": "Context Agent exposes an MCP server that can be used by other large language models or applications to access the tools provided by Context Agent.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b9a451a4599b793b5c832176e4f350a0fcdf650ca6ad2a9a262970b80e12dc5b",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html"
+          }
+        },
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html",
+          "quote": "Retrieve all responses of a form",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b9a451a4599b793b5c832176e4f350a0fcdf650ca6ad2a9a262970b80e12dc5b",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/ai/app_context_agent.html"
+          }
+        }
+      ],
+      "note": "Nextcloud's own Context Agent app provides the MCP server, including tools for Forms."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html",
+          "quote": "Nextcloud does not support OAuth scope negotiation. A newly authorized client initially receives broad access to the user’s account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "31f452ed0c9f0de6921595f795df6b428896edd428c590091435033a5b6a2e5f",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/oauth2.html"
+          }
+        }
+      ],
+      "note": "App passwords also act with the rights of the user; the only narrower setting in version 35 is whether they may access files."
+    },
+    "ai.api_actions_audited": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html",
+          "quote": "Only actions that an app explicitly reports are recorded. Actions in apps that do not report to the audit log are not recorded at all.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "86efbccedec3fc2c0ea52adde1bceef01c5664f5b1ab2aa6089bd877a2d77090",
+            "final_url": "https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log.html"
+          }
+        }
+      ],
+      "note": "The Forms 5.5.2 source code contains no audit log calls, so Forms API actions are not recorded; API actions on the Nextcloud server itself are logged with user and user agent but no token field."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html",
+          "quote": "Community: Community-supported (peer-to-peer help), 100% free.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f76c9ae40a1fb7da2058eb6772d644786f6549efb4856c66e864c00d0a244c7b",
+            "final_url": "https://docs.nextcloud.com/server/stable/admin_manual/index.html"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://nextcloud.com/impressum/",
+          "quote": "Nextcloud GmbH Hauptmannsreute 44a 70192 Stuttgart Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4255384a8bbb8fedcac515cd55dac1129a74f1ccc2875eed9c761441c8222ce5",
+            "final_url": "https://nextcloud.com/impressum/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://webhosting.today/2026/10/14/nextcloud-takes-its-first-outside-investor-armira-growth-joins-as-a-minority-shareholder/",
+          "quote": "The founders keep the majority.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ecfca8cd499f6609a78c66bef528ae3ab85bb3edf93a9b0ec2b1c2dce17550a2",
+            "final_url": "https://webhosting.today/2026/10/14/nextcloud-takes-its-first-outside-investor-armira-growth-joins-as-a-minority-shareholder/"
+          }
+        },
+        {
+          "url": "https://nextcloud.com/blog/press_releases/nextcloud-and-armira-growth-team-up-to-build-digital-sovereignty-champion/",
+          "quote": "with Armira Growth joining as a minority shareholder",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "777457209df92a4091ccde369a69346ba2c70537520256820a6cde519f3d77a3",
+            "final_url": "https://nextcloud.com/blog/press_releases/nextcloud-and-armira-growth-team-up-to-build-digital-sovereignty-champion/"
+          }
+        }
+      ],
+      "note": "No company controls Nextcloud GmbH: the founders hold the majority and Armira Growth has held a minority stake since October 2026."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/package.json",
+          "quote": "\"license\": \"AGPL-3.0-or-later\", \"type\": \"module\"",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "256293aae039b5df19269918ec516220dc57a71e6eaa5b254b0577fa4afb56bc",
+            "final_url": "https://raw.githubusercontent.com/nextcloud/forms/v5.5.2/package.json"
+          }
+        }
+      ],
+      "note": "package.json, appinfo/info.xml and 170 source file headers say \"or later\"; the header of the README file itself says AGPL-3.0-only."
+    }
+  }
+}

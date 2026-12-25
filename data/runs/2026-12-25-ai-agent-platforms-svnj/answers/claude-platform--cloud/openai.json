@@ -1,0 +1,441 @@
+{
+  "offering": "claude-platform--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:41:37Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Data submitted through the Services will be processed in accordance with the Anthropic Data Processing Addendum (“DPA”), which is incorporated into these Terms by reference."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.anthropic.com/subprocessors/",
+          "quote": "Google Cloud Platform • Cloud infrastructure Worldwide Products: All Products"
+        },
+        {
+          "url": "https://trust.anthropic.com/subprocessors/",
+          "quote": "WorkOS • Security, Single Sign-On United States Products: Claude for Work, Claude Developer Platform"
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+          "quote": "Currently, \"us\" is the only available workspace geo."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+          "quote": "Controls where data is stored at rest and where endpoint processing (such as image transcoding and code execution) occurs."
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "“Anthropic” means Anthropic Ireland, Limited if Customer resides in the European Economic Area (“EEA”), Switzerland or UK"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Anthropic may not train models on Customer Content from Services."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "quote": "if requested to do so by Customer within that period, return a copy of all Customer Data in its control or possession or provide a self-service functionality allowing Customer to do the same"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "quote": "Downloading a file you uploaded returns a 400 error."
+        }
+      ],
+      "note": "The DPA provides for return on request at termination without specifying a format, and the Files API excludes original uploads."
+    },
+    "exit.export_on_all_plans": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not verify which paid tiers include a self-service export of all core data."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "quote": "Within thirty (30) days of the date of termination or expiration of the Agreement, Anthropic will ... delete all copies of Customer Data (including Customer Personal Data) processed by Anthropic or any Subprocessors"
+        }
+      ],
+      "note": "The DPA allows limited retention for legal requirements, disputes and harmful use."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Customer may not and must not attempt to ... reverse engineer or duplicate the Services"
+        },
+        {
+          "url": "https://www.anthropic.com/legal/self-hosted-managed-agents-license",
+          "quote": "Licensee may not use the Licensed Code for any purpose not expressly authorized in this Agreement."
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted",
+          "quote": "To request access to self-hosted Claude Managed Agents, contact your Anthropic account team."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted",
+          "quote": "Some features exist only on the hosted service"
+        }
+      ],
+      "note": "Customers can host the agent service and sandboxes, with inference handled separately."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso",
+          "quote": "SSO is only available in Console if you've worked with Sales to enable it or completed a merge proposal."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso",
+          "quote": "When your Identity Provider’s X.509 signing certificate (SAML) or client secret (OpenID Connect) expires or is rotated, you’ll need to update it in Claude or Console to maintain SSO functionality."
+        }
+      ],
+      "note": "Console access depends on sales enablement or an organization merge."
+    },
+    "sec.mfa_enforcement": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The Console supports mandatory SSO, but I could not verify an organization-wide MFA setting."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api",
+          "quote": "The Compliance API gives Claude Enterprise and Claude Console customers programmatic access to their organization’s Activity Feed."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api-access",
+          "quote": "Claude Enterprise organizations and eligible standalone Claude Console organizations have self-service access to the Compliance API."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed",
+          "quote": "The Activity Feed records them only for members whose email address is on a domain that your parent organization has verified."
+        }
+      ],
+      "note": "Coverage of sign-ins by email link or social login depends on domain verification."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.claude.com/",
+          "quote": "Claude API (api.anthropic.com) Operational"
+        },
+        {
+          "url": "https://status.claude.com/",
+          "quote": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+          "quote": "Use the version endpoints to audit who changed what and when, to inspect or restore a prior snapshot"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+          "quote": "Each version is kept for 30 days after it’s written."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/session-operations",
+          "quote": "Deleting a session is permanent."
+        }
+      ],
+      "note": "Agent memory supports restoration from earlier versions, while deleted sessions are permanent."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "quote": "Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/session-operations",
+          "quote": "Retrieve, list, update, archive, and delete Claude Managed Agents sessions."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/rate-limits",
+          "quote": "Create endpoints (for example, agents, sessions, and environments)"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/rate-limits",
+          "quote": "Read endpoints (for example, retrieve, list, and stream)"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "quote": "Standard usage tiers use the pricing shown in Model pricing."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "quote": "Enterprise customers can email sales (sales@anthropic.com) for custom pricing."
+        }
+      ]
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/transparency/voluntary-commitments",
+          "quote": "Anthropic is a public benefit corporation (PBC) headquartered in San Francisco, California."
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/session-operations",
+          "quote": "Retrieve, list, update, archive, and delete Claude Managed Agents sessions."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+          "quote": "Downloading a file you uploaded returns a 400 error."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+          "quote": "Claude Console organizations have five organization-level roles."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+          "quote": "Members can have different roles in each workspace, allowing fine-grained access control."
+        }
+      ],
+      "note": "Console admins assign predefined roles at organization and workspace levels."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained",
+          "quote": "This article is about our commercial products such as Claude for Work and the Anthropic API."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained",
+          "quote": "ISO 27001:2022 (Information Security Management) ... SOC 2 Type I & Type II"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/responsible-disclosure-policy",
+          "quote": "If you discover a security vulnerability in an Anthropic system, please promptly report it to us here."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Anthropic mentions customer SLAs, but the published 99.5 percent target concerns a discontinued Priority Tier and I could not verify current contractual coverage."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+          "quote": "An endpoint only receives events it’s subscribed to."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+          "quote": "These events track the lifecycle of the agent resources in your workspace, and are distinct from the agent events delivered on a session’s event stream."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found documentation for connecting external MCP servers but could not verify an official server for accessing Claude Platform."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/wif-reference",
+          "quote": "The oauth_scope you set on a federation rule determines which Claude API endpoints the minted access token can call."
+        }
+      ],
+      "note": "Workload Identity Federation supports separate inference, developer and administration scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed",
+          "quote": "A request called the Claude API or the Compliance API with a customer-issued API key."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed",
+          "quote": "api_key_id, ip_address, user_agent"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed",
+          "quote": "An organization admin used an Admin API key to manage users, invites, workspaces, or API keys."
+        }
+      ],
+      "note": "Activity Feed records identify the API key used for logged actions."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "quote": "The Claude API has no free tier or self-serve trial, and new accounts don’t include free credits."
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program",
+          "quote": "This program provides free API credits for our standard model suite to researchers in academia and nonprofit organizations working on scientific research topics we consider high priority."
+        }
+      ],
+      "note": "The AI for Science program is limited to eligible research projects."
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage",
+          "quote": "Some organizations are billed monthly in arrears instead of buying credits upfront. This applies to Console organizations with an invoicing arrangement set up through our Sales team."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/transparency/voluntary-commitments",
+          "quote": "Anthropic is a public benefit corporation (PBC) headquartered in San Francisco, California."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/ipo-close",
+          "quote": "Anthropic’s Class A common stock began trading on the Nasdaq Global Select Market on November 19, 2026"
+        },
+        {
+          "url": "https://www.anthropic.com/company",
+          "quote": "Our Board of Directors is elected by stockholders and our Long-Term Benefit Trust."
+        }
+      ],
+      "note": "Anthropic is publicly listed and its board is elected by shareholders and the Long-Term Benefit Trust."
+    },
+    "info.data_regions": {
+      "value": [
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+          "quote": "Currently, \"us\" is the only available workspace geo."
+        },
+        {
+          "url": "https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers?trk=public_post_comment-text",
+          "quote": "Note that data is stored in the US."
+        }
+      ]
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Customer may not and must not attempt to ... reverse engineer or duplicate the Services"
+        },
+        {
+          "url": "https://www.anthropic.com/legal/self-hosted-managed-agents-license",
+          "quote": "Anthropic retains all rights not granted under this Agreement."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "quote": "Claude Managed Agents is billed on two dimensions: tokens and session runtime."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "quote": "Billing is based on actual monthly usage."
+        }
+      ],
+      "note": "The standalone platform charges for usage without a per-seat subscription."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso",
+          "quote": "SSO is only available in Console if you've worked with Sales to enable it or completed a merge proposal."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "quote": "Claude Managed Agents is billed on two dimensions: tokens and session runtime."
+        }
+      ],
+      "note": "Console SSO has no separate published annual per-seat plan on the usage-based platform."
+    }
+  }
+}

@@ -46,6 +46,7 @@ function summary(offering, origin, rawFit) {
     id: offering.id,
     label: offering.label,
     category: offering.category,
+    categories: offering.categories,
     deployment: offering.deployment,
     checked: offering.checked,
     checked_at: offering.checked_at,

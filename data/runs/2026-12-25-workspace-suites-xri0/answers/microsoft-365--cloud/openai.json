@@ -1,0 +1,504 @@
+{
+  "offering": "microsoft-365--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:26:41.000Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "quote": "The current and archived editions of the DPA are available for download."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access",
+          "quote": "Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data in Microsoft Online Services."
+        },
+        {
+          "url": "https://thirdpartyindex.com/evidence/3196?view=raw",
+          "quote": "Third-Party Subprocessors That Power Integrated Cloud Technologies ... Online Sub-processing Processing ... Service or Activity Location(s)"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/personnel-loc/m365-personnel-location",
+          "quote": "These third-party organizations are disclosed on our published Online Services subprocessor list"
+        }
+      ],
+      "note": "The public list gives activities and processing locations for service providers and lists staffing providers by headquarters with a separate staff location reference."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-eu-data-boundary?view=o365-worldwide",
+          "quote": "Microsoft 365 customers with a sign-up location in a country or region in the EU or EFTA are in scope for the EU Data Boundary"
+        }
+      ],
+      "note": "The default covers EU and EFTA tenants with limited transfer exceptions and excludes Multi-Geo deployments."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/MCASample_Austria_March2023_en-us.docx",
+          "quote": "“Microsoft” means Microsoft Ireland Operations Limited."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/mca-understand-your-invoice",
+          "quote": "For EMEA, the billing entity is Microsoft Ireland Operations Limited (MIOL)."
+        }
+      ],
+      "note": "Microsoft’s Austrian Customer Agreement names its Irish entity, which also handles EMEA billing."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy",
+          "quote": "Prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation LLMs, including those used by Microsoft Copilot."
+        }
+      ],
+      "note": "The commitment specifically covers foundation models."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-2?view=o365-worldwide",
+          "quote": "Add the former employee's email address to your version of Outlook (desktop app), and then export the data to a .pst file."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-5",
+          "quote": "When you move or copy documents that have version history, only the latest version is moved."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoftteams/export-teams-content",
+          "quote": "Teams Export APIs allow you to export 1:1, group chat, meeting chats, and channel messages from Microsoft Teams."
+        }
+      ],
+      "note": "Separate tools export mail, documents and chats, but the documented OneDrive transfer loses earlier versions."
+    },
+    "exit.export_on_all_plans": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Microsoft 365 Business Basic provides lightweight web and mobile versions of apps"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/outlook/export-emails-contacts-and-calendar-items-to-outlook-using-a-pst-file",
+          "quote": "If the account you want to export isn't already added to the desktop version of classic Outlook"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/edisc-search-export",
+          "quote": "To export content in eDiscovery, assign the eDiscovery user a Microsoft 365 Enterprise E3 or E5 license."
+        }
+      ],
+      "note": "Basic lacks the desktop Outlook app used for PST export, and centralized eDiscovery export requires an enterprise license."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/what-if-my-subscription-expires?view=o365-worldwide",
+          "quote": "Any customer data that you leave behind might be deleted after 90 days and will be deleted no later than 180 days after cancellation."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/All",
+          "quote": "Customer may not download or otherwise remove copies of software or source code from an Online Service except as explicitly authorized."
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/what-is-microsoft-365-for-business",
+          "quote": "Microsoft 365 for business is a subscription service that lets you run your organization in the cloud while Microsoft takes care of the IT"
+        }
+      ],
+      "note": "Desktop clients do not provide a self-hosted version of the suite."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp",
+          "quote": "such as Microsoft 365, with your properly configured SAML 2.0 profile-based IdP."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/azure-integration?view=o365-worldwide",
+          "quote": "With the free subscription you can synchronize with on-premises directories, set up single sign-on"
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userstates",
+          "quote": "When you enable users individually, they perform MFA each time they sign in."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "After this setting is enabled, all users in the organization will need to register for multifactor authentication."
+        }
+      ],
+      "note": "Per-user enforcement is available separately from security defaults, which challenge users according to risk."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+          "quote": "Microsoft 365 Business Basic/Standard/Premium ... Audit (Standard) Included Included Included"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+          "quote": "start recording user and admin activity"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-troubleshooting-scenarios",
+          "quote": "UserLoggedIn activities, which is a Microsoft Entra activity that indicates that someone signed in to a user account."
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide",
+          "quote": "you can use the service status page to check for known issues preventing you from logging into your tenant."
+        },
+        {
+          "url": "https://www.schmidt-pfitzner.de/en/status/",
+          "quote": "AWS and Microsoft 365 publish current events only and no history"
+        }
+      ],
+      "note": "The public page shows current issues and the admin center provides incident history."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.microsoft.com/en-us/onedrive/restore-your-onedrive",
+          "quote": "you can restore your entire OneDrive to an earlier date within the last 30 days."
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/sharepoint/admin/restore-deleted-items-from-the-site-collection-recycle-bin",
+          "quote": "In SharePoint in Microsoft 365, items are retained for 93 days from the time you delete them from their original location."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+          "quote": "default deleted item retention period for Exchange Online is 14 days. You can modify this period for mailboxes up to a maximum of 30 days."
+        }
+      ],
+      "note": "OneDrive offers 30-day rollback and SharePoint retains items for 93 days, while Exchange recovery after emptying Deleted Items defaults to 14 days and can be extended to 30."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-incident-management",
+          "quote": "Whenever Microsoft becomes aware of a breach of security involving unauthorized loss, disclosure, or modification of customer data, Microsoft notifies affected customers within 72 hours"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/overview",
+          "quote": "Microsoft Graph exposes REST APIs and client libraries"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+          "quote": "Allows the app to create, read, update, and delete email in user mailboxes."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic ... €6.07 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-standard",
+          "quote": "Microsoft 365 Business Standard €12.13 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-premium",
+          "quote": "Microsoft 365 Business Premium €19.06 user/month, paid yearly"
+        }
+      ]
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/about/office-locations",
+          "quote": "Microsoft’s global headquarters are located on 500 acres in Redmond, Washington"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/overview",
+          "quote": "Microsoft 365 core services: Bookings, Calendar, Excel ... OneDrive, OneNote, Outlook/Exchange, People (Outlook contacts), Planner, SharePoint, Teams"
+        }
+      ],
+      "note": "Microsoft Graph exposes the suite’s core mail, calendars, contacts, files, sites and collaboration data."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/sharepoint/understanding-permission-levels",
+          "quote": "You can change any of the default permission levels, except Full Control and Limited Access"
+        }
+      ],
+      "note": "SharePoint site owners can customize permissions for shared content."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001",
+          "quote": "Microsoft 365 - ISO 27001:2022 Certificate (2024-2027)"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/msrc/bounty-online-services",
+          "quote": "The Microsoft 365 Bounty Program invites researchers to identify and submit vulnerabilities in specific Microsoft online services."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/service-level-agreements-sla-for-online-services",
+          "quote": "The Service Level Agreements (SLA) describe Microsoft’s commitments for uptime and connectivity for Microsoft Online Services. ... they cover Azure, Dynamics 365, Office 365, and Intune."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/change-notifications-overview",
+          "quote": "Receive change notifications through webhooks ... Changes to all messages in a user's mailbox"
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/",
+          "quote": "Work IQ API endpoints will be generally available June 16, including A2A, a redesigned remote MCP server, and a REST API."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/workiq-overview",
+          "quote": "After the General Availability of Work IQ on June 16, 2026"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/tooling-servers-overview",
+          "quote": "These tools discover supported resource paths and schemas at runtime and work across Microsoft 365 data and agents."
+        }
+      ],
+      "note": "Work IQ MCP is generally available, while some older workload-specific servers remain in preview."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-overview",
+          "quote": "Request the least‑privileged application permissions needed for your connector scenario"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+          "quote": "Does not include permission to send mail."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+          "quote": "for example access via the Microsoft Graph API. ... The Id of the Microsoft Entra app that performed the access on behalf of the user."
+        }
+      ],
+      "note": "The audit schema exposes the API and client app identifiers for supported events as optional fields."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/try-or-buy-microsoft-365",
+          "quote": "sign up for a free 30-day trial or buy a Microsoft 365 for business subscription"
+        }
+      ],
+      "note": "The regular Business offering has a trial, with grants available separately to eligible nonprofits."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/business/nonprofit-plans-and-pricing",
+          "quote": "Microsoft 365 Business Basic (Nonprofit Staff Pricing) ... Free up to 300 users"
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-plans-and-pricing",
+          "quote": "Monthly commitment with monthly payment"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-standard",
+          "quote": "Or buy for €14.56 user/month with a monthly subscription"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-premium",
+          "quote": "Or buy for €22.87 user/month with a monthly subscription"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/about/office-locations",
+          "quote": "Microsoft is based in Redmond, Washington with offices across the US."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/investor/FAQ",
+          "quote": "Microsoft common shares are traded on The Nasdaq Stock Market. The ticker symbol is MSFT."
+        }
+      ],
+      "note": "Microsoft is itself publicly traded on Nasdaq."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "UK",
+        "CH",
+        "US",
+        "CA",
+        "AU",
+        "JP",
+        "IN",
+        "SG",
+        "BR",
+        "CL",
+        "HK",
+        "ID",
+        "IL",
+        "KR",
+        "MY",
+        "MX",
+        "NZ",
+        "QA",
+        "ZA",
+        "TW",
+        "AE"
+      ],
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-adr-overview?view=o365-worldwide",
+          "quote": "Australia, Austria, Brazil, Canada, Chile, Denmark, France, Germany, India, Indonesia, Israel, Italy, Japan, Malaysia, Mexico, New Zealand, Norway, Poland, Qatar, South Africa, South Korea"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-datacenter-locations?view=o365-worldwide",
+          "quote": "Switzerland Geneva, Zurich Taiwan Taipei United Arab Emirates Abu Dhabi, Dubai United Kingdom Cardiff, Durham, London"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-key-terms-definitions?view=o365-worldwide",
+          "quote": "Hong Kong Special Administrative Region ... New Zealand, Singapore, and South Korea. ... Mexico, and the United States."
+        }
+      ],
+      "note": "Locations include regional datacenters and dedicated country geographies, with actual placement depending on the tenant, workload and residency options."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/All",
+          "quote": "Customer may not download or otherwise remove copies of software or source code from an Online Service except as explicitly authorized."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 4.67,
+        "currency": "EUR",
+        "plan": "Microsoft 365 Business Basic EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams) €4.67 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-plans-and-pricing",
+          "quote": "Price does not include VAT."
+        }
+      ],
+      "note": "Irish list price for the EEA version without Teams, excluding VAT."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 4.67,
+        "currency": "EUR",
+        "plan": "Microsoft 365 Business Basic EEA (no Teams)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-business-basic",
+          "quote": "Microsoft 365 Business Basic EEA (no Teams) €4.67 user/month, paid yearly"
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/business/microsoft-365-plans-and-pricing",
+          "quote": "Price does not include VAT."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/azure-integration?view=o365-worldwide",
+          "quote": "Your Microsoft 365 subscription includes a free Microsoft Entra subscription."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp",
+          "quote": "such as Microsoft 365, with your properly configured SAML 2.0 profile-based IdP."
+        }
+      ],
+      "note": "The included Microsoft Entra subscription supports federated sign-on."
+    }
+  }
+}

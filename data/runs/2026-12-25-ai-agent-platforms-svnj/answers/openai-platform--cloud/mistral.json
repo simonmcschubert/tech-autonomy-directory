@@ -1,0 +1,467 @@
+{
+  "offering": "openai-platform--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:50:01Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/enterprise-privacy/",
+          "quote": "Yes, we are able to execute a Data Processing Addendum (DPA) with customers for their use of ChatGPT Business, ChatGPT Enterprise, and the API in support of their compliance with GDPR and other privacy laws."
+        },
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "supplements, and is incorporated into, the OpenAI Services Agreement"
+        }
+      ],
+      "note": "The DPA is published on openai.com and can be executed via a self-service DPA form; it is incorporated into the Services Agreement for API customers."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/sub-processor-list/",
+          "quote": "OpenAI engages the following entities to provide processing activities for Customer Data (as defined in the OpenAI Data Processing Agreement)."
+        },
+        {
+          "url": "https://openai.com/policies/sub-processor-list/",
+          "quote": "Entity Name OpenAI Product or Service Location of Processing Purpose of Processing"
+        }
+      ],
+      "note": "Public list names each subprocessor with the products it supports, the location of processing and the purpose (e.g. web hosting, cloud infrastructure)."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Eligible organizations can enable data residency when creating a project in the API Platform."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Contact sales to discuss your data residency needs and become eligible."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Regional processing is supported in the United States and Europe (EEA + Switzerland)."
+        }
+      ],
+      "note": "EU/EEA+CH storage (eu.api.openai.com) is opt-in for eligible organizations approved via sales, not the default and not available on all paid plans; default processing is in the US."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/eu-terms-of-use/",
+          "quote": "Our Services are provided to you by: OpenAI Ireland Ltd, a company incorporated in the Republic of Ireland with its registered office at 1st Floor, The Liffey Trust Centre, 117-126 Sheriff Street Upper, Dublin 1, D01 YC43, Ireland and company number 737350, if you are resident in the EEA or Switzerland."
+        }
+      ],
+      "note": "EEA/Swiss customers contract with OpenAI Ireland Ltd, an Irish (EU) entity."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/your-data",
+          "quote": "As of March 1, 2023, data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us)."
+        },
+        {
+          "url": "https://openai.com/enterprise-privacy/",
+          "quote": "We do not train our models on your data by default"
+        }
+      ],
+      "note": "API Platform customer content is not used for training by default; only on explicit opt-in."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/20001072-how-do-i-export-monthly-usage-details-from-the-api-usage-dashboard",
+          "quote": "view monthly usage and export detailed usage or cost data as a CSV"
+        }
+      ],
+      "note": "Self-service CSV export is documented for usage/cost data from the dashboard; other core objects (files, fine-tunes, batches) are readable via the API but no self-service bulk export of all core objects is documented."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/20001072-how-do-i-export-monthly-usage-details-from-the-api-usage-dashboard",
+          "quote": "view monthly usage and export detailed usage or cost data as a CSV"
+        }
+      ],
+      "note": "The dashboard usage/cost CSV export has no documented plan restriction and is available to all API Platform accounts."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/6378407-deleting-your-chatgpt-account",
+          "quote": "If you delete your account, we will delete your data within 30 days, except we may retain a limited set of data for longer where required or permitted by law."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "Data is retained internally for no greater than 30 days following a deletion request."
+        }
+      ],
+      "note": "Deletion after account deletion/cancellation is documented with a 30-day time frame."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Customer obtains only a limited right to use the Services, and no ownership rights are transferred to Customer or its End Users under this Agreement."
+        }
+      ],
+      "note": "The API Platform is proprietary SaaS; separate open-weight gpt-oss models are a different offering, not the API Platform product."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/11870455-openai-open-weight-models-gpt-oss",
+          "quote": "These models are not served through the OpenAI API and are not available in ChatGPT."
+        }
+      ],
+      "note": "The API Platform service itself runs only on OpenAI's cloud; self-hosting is possible only for separate open-weight models, not for this product."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9534785-single-sign-on-sso-setup-for-openai-products",
+          "quote": "Check that your subscription or API billing plan includes the relevant SSO capability."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9534785-single-sign-on-sso-setup-for-openai-products",
+          "quote": "SSO availability and identity-provider options depend on the product, plan, tenant, and current setup."
+        }
+      ],
+      "note": "SAML/OIDC SSO for API Platform organizations requires a Custom/Enterprise billing plan, not the cheapest pay-as-you-go plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/7967234-enabling-or-disabling-multi-factor-authentication-mfa",
+          "quote": "Can admins enforce MFA for a workspace or organization? Not at this time. MFA cannot currently be enforced at the ChatGPT workspace or API Platform organization level."
+        }
+      ],
+      "note": "Users can enable MFA individually, but admins cannot enforce 2FA for all users of an API Platform organization."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "The Audit Logs API gives security teams an immutable record of administrative activity in API Platform organizations."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "Login and logout failures. Updates to API Platform organization settings."
+        }
+      ],
+      "note": "Organization owners can enable audit logging in API Platform settings; logs cover logins, API key/user/project lifecycle and admin actions."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.openai.com/",
+          "quote": "We’re fully operational We’re not aware of any issues affecting our systems."
+        },
+        {
+          "url": "https://status.openai.com/",
+          "quote": "Chat Completions 99.995 % uptime"
+        }
+      ],
+      "note": "Public status page shows current status plus per-component uptime/incident history (e.g. Sep 2026 - Dec 2026)."
+    },
+    "res.restore": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "Can I recover data I deleted with the Admin API? Deleted data is not recoverable."
+        }
+      ],
+      "note": "No self-service restore of deleted API Platform data; deletion is permanent (internal retention max 30 days)."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "quote": "OpenAI will notify Customer without undue delay after becoming aware of any Personal Data Breach."
+        }
+      ],
+      "note": "DPA section 2.7 commits to notification without undue delay."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/reference/",
+          "quote": "The OpenAI API accepts bearer credentials from API keys or from short-lived access tokens created with workload identity federation"
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/",
+          "quote": "specify which organization and project to use for an API request: curl https://api.openai.com/v1/models"
+        }
+      ],
+      "note": "Documented public REST API (v1) with read and write access for standard paid (pay-as-you-go) plans."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "quote": "Prices per 1M tokens."
+        },
+        {
+          "url": "https://openai.com/api/",
+          "quote": "Input: $8.00 per 1M tokens Output: $40.00 per 1M tokens"
+        }
+      ],
+      "note": "All model and service-tier prices (Standard/Fast/Ultrafast/Batch/Flex) are published per 1M tokens; usage-tier thresholds are also public."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI OpCo, LLC, 1455 3rd Street, San Francisco, California 94158"
+        }
+      ],
+      "note": "Vendor is headquartered in the United States (San Francisco, CA)."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/reference/",
+          "quote": "Files List files Create a file Retrieve a file Delete a file Retrieve file content"
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/",
+          "quote": "Create a batch Retrieve a batch List batches"
+        }
+      ],
+      "note": "The API reference documents list/retrieve (read) endpoints for all core objects: files, batches, fine-tunes, vector stores, usage, audit logs, etc."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "quote": "Create custom roles with the exact permissions you need"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "quote": "Scope access at the organization or project level"
+        }
+      ],
+      "note": "Admins can create custom roles with granular permissions and assign them at organization or project level."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/security/",
+          "quote": "OpenAI has undergone an independent SOC 2 Type 2 examination of controls relevant to Security, Availability, Confidentiality, and Privacy for its API and ChatGPT business product services."
+        },
+        {
+          "url": "https://openai.com/security/",
+          "quote": "OpenAI maintains ISO/IEC 27001:2022 and ISO/IEC 27701:2019 certifications for the information security and privacy management systems supporting the OpenAI API, ChatGPT Enterprise, and ChatGPT Edu services."
+        }
+      ],
+      "note": "SOC 2 Type 2 and ISO/IEC 27001 certifications explicitly cover the OpenAI API."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://openai.com/.well-known/security.txt",
+          "quote": "Contact: https://bugcrowd.com/openai"
+        },
+        {
+          "url": "https://openai.com/.well-known/security.txt",
+          "quote": "Policy: https://openai.com/policies/coordinated-vulnerability-disclosure-policy"
+        },
+        {
+          "url": "https://openai.com/security/",
+          "quote": "Our Bug Bounty Program provides safe harbor for good-faith testing and offers cash rewards based on the severity and impact of reported issues."
+        }
+      ],
+      "note": "Published security.txt plus bug bounty program and coordinated vulnerability disclosure policy."
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://openai.com/api-scale-tier/",
+          "quote": "Scale Tier traffic offers a 99.9% uptime SLA and prioritized compute."
+        }
+      ],
+      "note": "A 99.9% uptime SLA is published only for the committed-use Scale Tier, not for standard pay-as-you-go plans."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/webhooks",
+          "quote": "OpenAI webhooks allow you to receive real-time notifications about events in the API, such as when a batch completes, a background response is generated, or a fine-tuning job finishes."
+        }
+      ],
+      "note": "Configurable webhook endpoints (Standard Webhooks spec) for batch, response, fine-tuning and other events."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/learn/docs-mcp",
+          "quote": "OpenAI hosts a public Model Context Protocol (MCP) server for documentation on developers.openai.com, platform.openai.com, and learn.chatgpt.com. Server URL (streamable HTTP): https://developers.openai.com/mcp"
+        }
+      ],
+      "note": "Official vendor-hosted MCP server at https://developers.openai.com/mcp, publicly available without authentication (documentation-only, does not call the API)."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "quote": "Create custom roles with the exact permissions you need"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rbac",
+          "quote": "narrowly scoped project roles (for example, read-only access)"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "choose the permissions required for your integration"
+        }
+      ],
+      "note": "API keys are project-scoped and roles/admin keys carry configurable permission scopes (least privilege)."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform",
+          "quote": "All authenticated requests to this API are logged for security and compliance purposes."
+        },
+        {
+          "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs/methods/list/",
+          "quote": "Return only events performed by these actors. Can be a user ID, a service account ID, or an api key tracking ID."
+        }
+      ],
+      "note": "Audit log events are attributed to actors including API keys (actor type api_key with the owning user), so API actions are recorded and attributable."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rate-limits",
+          "quote": "Free User must be in an allowed geography $100 / month"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/rate-limits",
+          "quote": "The three paid usage tiers are Build, Launch, and Grow."
+        }
+      ],
+      "note": "A Free usage tier exists with no time limit and no credit purchase required (allowed geographies, $100/month cap); an API organization can include multiple members."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://openai.com/index/introducing-openai-for-nonprofits/",
+          "quote": "With OpenAI for Nonprofits, nonprofit organizations can now access ChatGPT Business (formerly ChatGPT Team) at a discounted rate of 20% off monthly or annual plans."
+        }
+      ],
+      "note": "The published nonprofit program discounts ChatGPT Business/Enterprise seats only; no nonprofit discount for the API Platform is published."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/6640792-api-billing-and-invoice-timing",
+          "quote": "For automatic credit-card billing, payments are collected at usage thresholds or monthly, depending on your payment method and country."
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6640792-api-billing-and-invoice-timing",
+          "quote": "For Enterprise agreements with token-based billing in USD, usage is billed monthly after the billing period ends."
+        }
+      ],
+      "note": "API usage is billed monthly (calendar-month invoices) for card and enterprise billing; prepaid credits are also accepted."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI OpCo, LLC, 1455 3rd Street, San Francisco, California 94158"
+        }
+      ],
+      "note": "OpenAI is headquartered in San Francisco, California, United States."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://openai.com/our-structure/",
+          "quote": "The OpenAI Foundation continues to control the OpenAI Group."
+        },
+        {
+          "url": "https://openai.com/our-structure/",
+          "quote": "The nonprofit is now the OpenAI Foundation. The for-profit is now a public benefit corporation, called OpenAI Group PBC"
+        }
+      ],
+      "note": "The ultimate controller is the OpenAI Foundation, a nonprofit (US) — not a company — so no corporate ultimate parent exists."
+    },
+    "info.data_regions": {
+      "value": ["US", "EU", "CH"],
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "quote": "Regional processing is supported in the United States and Europe (EEA + Switzerland)."
+        }
+      ],
+      "note": "Default region is the United States (us.api.openai.com); Europe (EEA + Switzerland, eu.api.openai.com) is available to eligible organizations."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "Customer obtains only a limited right to use the Services, and no ownership rights are transferred to Customer or its End Users under this Agreement."
+        }
+      ],
+      "note": "The API Platform is a proprietary hosted service; no source code is published for it."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "quote": "Prices per 1M tokens."
+        }
+      ],
+      "note": "The API Platform has no per-user/seat plans; it is billed per token (pay-as-you-go, paid tiers start at $5 in credit purchases), so no per-user-per-month price exists."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://help.openai.com/en/articles/9534785-single-sign-on-sso-setup-for-openai-products",
+          "quote": "Check that your subscription or API billing plan includes the relevant SSO capability."
+        }
+      ],
+      "note": "SSO for API Platform organizations requires a Custom/Enterprise billing plan whose per-user price is not published (custom quote), so no public per-user price was found."
+    }
+  }
+}

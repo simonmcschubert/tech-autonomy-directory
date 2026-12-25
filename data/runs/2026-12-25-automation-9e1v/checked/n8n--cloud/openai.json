@@ -1,0 +1,784 @@
+{
+  "offering": "n8n--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:01:31Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8n.io/legal/data-processing-agreement/",
+          "quote": "If you would like to sign our Data Processing Agreement, please do so here",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "068651ef4d0ebaf2ddfad2cff9d4ea820f6ac2613db525ae0b225861991be705",
+            "final_url": "https://n8n.io/legal/data-processing-agreement/"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8n.io/legal/sub-processors/",
+          "quote": "Sub-processor name Purpose Contact details Geographic location of processing Microsoft Azure Cloud service provider",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "089e5d22e56f64c8a6708da74df392b400698818086af15cd1b6892ad6314268",
+            "final_url": "https://n8n.io/legal/sub-processors/"
+          }
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8n.io/legal/security/",
+          "quote": "The physical hardware powering n8n, and the data stored by the platform, is currently hosted in the European Union.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6645c67ddc2285763b440c60701853a8ad41192e010b40e82df91e74216f9fa1",
+            "final_url": "https://n8n.io/legal/security/"
+          }
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8n.io/legal/self-serve-terms/",
+          "quote": "We are n8n GmbH",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "197c62d14e0f21175f068b8becc1e0ce6ed64e2d0341ee0b03d051465a261b08",
+            "final_url": "https://n8n.io/legal/self-serve-terms/"
+          }
+        },
+        {
+          "url": "https://n8n.io/imprint/",
+          "quote": "n8n GmbH Novalisstr. 10, 10115, Berlin, Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "972d02dfdbcd139e30d9f8f55a89805826809864f76b49f4082c55496a493a7d",
+            "final_url": "https://n8n.io/imprint/"
+          }
+        },
+        {
+          "url": "https://n8n.io/legal/master-enterprise-terms/",
+          "quote": "by and between n8n GmbH with registered number HRB212509 B",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b6755cd51db5e8c11935569b3ecee72b47a6538ad0f5c2d4cb31bd399fce25d",
+            "final_url": "https://n8n.io/legal/master-enterprise-terms/"
+          }
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8n.io/legal/ai-terms/",
+          "quote": "n8n will not (a) use Customer Content or Output to train any ML models",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "42a131cfc0588ee08321c60b0f8f99e0780770140f573ed427d9e9aafa20fe28",
+            "final_url": "https://n8n.io/legal/ai-terms/"
+          }
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/build/manage-workflows/export-and-import",
+          "quote": "You can export your workflows as JSON files",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "284bcacddc62b5e4c331dc14ba754e368560dc3967a44a25ff2ade7db45c663d",
+            "final_url": "https://docs.n8n.io/build/manage-workflows/export-and-import"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/build/manage-workflows/n8n-packages",
+          "quote": "Credential secrets never travel.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5e6eecff293d2164bd8678411995134c53363e05e40c9d9622cd7b48e13deada",
+            "final_url": "https://docs.n8n.io/build/manage-workflows/n8n-packages"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/build/manage-workflows/n8n-packages",
+          "quote": "Data table rows never travel. Only the schema does.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5e6eecff293d2164bd8678411995134c53363e05e40c9d9622cd7b48e13deada",
+            "final_url": "https://docs.n8n.io/build/manage-workflows/n8n-packages"
+          }
+        }
+      ],
+      "note": "Workflow JSON and project packages are available, but packages omit credential secrets, table rows and execution history."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/build/manage-workflows/n8n-packages/limits-and-permissions",
+          "quote": "The feature is available on n8n Cloud and self-hosted n8n, on all plans and editions, and export needs no license feature at all.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f3e9d3dbd4988b83c61afddfdcfab1ad1a6a114c83eddcb54c5d9626f0ab0960",
+            "final_url": "https://docs.n8n.io/build/manage-workflows/n8n-packages/limits-and-permissions"
+          }
+        }
+      ],
+      "note": "Package export is in preview and available on all plans."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8n.io/legal/self-serve-terms/",
+          "quote": "Your Customer Content is deleted when you delete your account, or otherwise within 100 days after the deactivation of your account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "197c62d14e0f21175f068b8becc1e0ce6ed64e2d0341ee0b03d051465a261b08",
+            "final_url": "https://n8n.io/legal/self-serve-terms/"
+          }
+        }
+      ],
+      "note": "The self-serve terms allow longer retention for legal, accounting or regulatory obligations."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/n8n-io/n8n",
+          "quote": "distributed under the Sustainable Use License and n8n Enterprise License",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d09d3b859834b7b7fdcf106dcb6f7d1d5e1ae88498b128b7a5ba09cc8694ef26",
+            "final_url": "https://github.com/n8n-io/n8n"
+          }
+        },
+        {
+          "url": "https://spdx.org/licenses/SUL-1.0",
+          "quote": "This is a source available license with restrictions on use.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3b8a6ab8c2ce06cb0125e6c22774d4a82032c7c04d54a3293bf57add570255da",
+            "final_url": "https://spdx.org/licenses/SUL-1.0"
+          }
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/choose-how-to-use-n8n",
+          "quote": "Every self-hosted installation runs on the same underlying product. You can stick with the free Community edition indefinitely",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fc95feb694e1700b97b6ae4561c3c65db7c85fb954ab016bd2a43f744f2e02e7",
+            "final_url": "https://docs.n8n.io/choose-how-to-use-n8n"
+          }
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/use-saml",
+          "quote": "SAML is available on: n8n Cloud: Enterprise",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "895b2f444726113190c02b175291f3476b47ad1601ae1a1d47d39cd7e0bc4935",
+            "final_url": "https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/use-saml"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/manage-security-policies",
+          "quote": "Enforcing two-factor authentication is available on: n8n Cloud: Enterprise",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1fb91d160759299cba0d0b12adee6488f9e0b0534a2d7dc490c5fb2005186ae8",
+            "final_url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/manage-security-policies"
+          }
+        }
+      ],
+      "note": "Enterprise can enforce 2FA for password logins, while the identity provider handles SSO."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "Log Streaming is available on: n8n Cloud: Enterprise",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874",
+            "final_url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "Audit User login success",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874",
+            "final_url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "Workflow created Workflow deleted Workflow updated",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874",
+            "final_url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems"
+          }
+        },
+        {
+          "url": "https://n8n.io/vs/copilot-studio/",
+          "quote": "the Enterprise tier includes audit logging for tighter governance.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4abf33ea6e097b92499a9f8a77d6954f30724bee85e06a3825614515bf4cc84d",
+            "final_url": "https://n8n.io/vs/copilot-studio/"
+          }
+        }
+      ],
+      "note": "Enterprise log streaming includes sign-ins, user management and workflow changes."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.n8n.cloud/",
+          "quote": "Uptime Last 90 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3611db338a26ccd94550be3458a8592dc7cc444dc006330980c8d400dc7eae7a",
+            "final_url": "https://status.n8n.cloud/"
+          }
+        },
+        {
+          "url": "https://status.n8n.cloud/",
+          "quote": "Status update history",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3611db338a26ccd94550be3458a8592dc7cc444dc006330980c8d400dc7eae7a",
+            "final_url": "https://status.n8n.cloud/"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/build/manage-workflows/view-change-history",
+          "quote": "Versions from the last 24 hours are available for all users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "85ca01d767169caa53661f633a99975f71d49bf3bfe20bd2bc3cef821ceb2344",
+            "final_url": "https://docs.n8n.io/build/manage-workflows/view-change-history"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/build/manage-workflows/view-change-history",
+          "quote": "Use workflow history to view and restore previous versions of your workflows.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "85ca01d767169caa53661f633a99975f71d49bf3bfe20bd2bc3cef821ceb2344",
+            "final_url": "https://docs.n8n.io/build/manage-workflows/view-change-history"
+          }
+        }
+      ],
+      "note": "Workflow history covers 24 hours on Starter, five days on Pro and full history on Enterprise."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8niostorageaccount.blob.core.windows.net/n8nio-strapi-blobs-prod/assets/Data_Processing_Agreement_n8n_Sample_590c8d703d.pdf",
+          "quote": "n8n will notify the Customer without undue delay and, where feasible, no later than 72 hours after becoming aware of: ... any Personal Data Breach.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "a00076f752d49a1f1ff78189afe7018297cb929e473f6c8c846a8d4dcbc15f93",
+            "final_url": "https://n8niostorageaccount.blob.core.windows.net/n8nio-strapi-blobs-prod/assets/Data_Processing_Agreement_n8n_Sample_590c8d703d.pdf"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api",
+          "quote": "The n8n API is available on: n8n Cloud: Starter, Pro, Enterprise",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1dc97a1087ec4e1fec655b02eb864b8940e5745ad20f46b8c2b3bf7ef7921b36",
+            "final_url": "https://docs.n8n.io/connect/n8n-api"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/authentication",
+          "quote": "Create a workflow. workflow:read Retrieve a workflow and its details.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "67c472dcf57a9a332ccd2f4886491ce84a8085b3c3fc0e5e10fc682e3d8e48b2",
+            "final_url": "https://docs.n8n.io/connect/n8n-api/authentication"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://n8n.io/pricing/",
+          "quote": "Starter Build and run your first workflows and agents. 20€",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39",
+            "final_url": "https://n8n.io/pricing/"
+          }
+        },
+        {
+          "url": "https://n8n.io/vs/copilot-studio/",
+          "quote": "Enterprise: Custom pricing and execution volume.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4abf33ea6e097b92499a9f8a77d6954f30724bee85e06a3825614515bf4cc84d",
+            "final_url": "https://n8n.io/vs/copilot-studio/"
+          }
+        }
+      ],
+      "note": "Starter and Pro have published prices and Enterprise requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://n8n.io/press/",
+          "quote": "n8n is headquartered in Berlin",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b454f4e3deeb0a1745f82ce8caadbcf486011de16d4c7ff6dc4270b730565348",
+            "final_url": "https://n8n.io/press/"
+          }
+        }
+      ],
+      "note": "The vendor is based in Germany but the public funding disclosures do not establish ultimate control."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/build-and-run/workflows",
+          "quote": "Retrieve all workflows from your instance.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1616ffa0957c266e72e0bdf6e8731ca8f361c1c4396d6ecb6ba84e031255e14b",
+            "final_url": "https://docs.n8n.io/connect/n8n-api/build-and-run/workflows"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/build-and-run/credentials",
+          "quote": "Retrieve all credentials from your instance. Only available for the instance owner and admin. Credential data (secrets) is not included.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "388fe2667d6aa80ddca151bd126a8f1c59f4f84e22c3d4dbb0d74157f0ef0e70",
+            "final_url": "https://docs.n8n.io/connect/n8n-api/build-and-run/credentials"
+          }
+        }
+      ],
+      "note": "Credential records can be read but their secret values are excluded."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles",
+          "quote": "A custom project role is a role that you define yourself, with the exact permissions you choose inside a project.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ee95abfbc269709cf2e9787fdab4c296b45743b0cb7fe27c993673c97be81618",
+            "final_url": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles"
+          }
+        }
+      ],
+      "note": "Custom project roles require Cloud Enterprise."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.n8n.io/",
+          "quote": "SOC 2 Type 2",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2d591153ed80190d49cc5a86e06861170567470e10a1e950956bd5fac823a201",
+            "final_url": "https://trust.n8n.io/"
+          }
+        },
+        {
+          "url": "https://n8n.io/legal/security/",
+          "quote": "annual audits by an independent auditor",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6645c67ddc2285763b440c60701853a8ad41192e010b40e82df91e74216f9fa1",
+            "final_url": "https://n8n.io/legal/security/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://n8n.io/report-a-vulnerability/",
+          "quote": "Our Vulnerability Disclosure Program (VDP) provides a safe, formal channel to report it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a792ff1e92b8a47c627fceb8e903c2788e3a1ba7c4f288516763c558743059fc",
+            "final_url": "https://n8n.io/report-a-vulnerability/"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://n8n.io/legal/cloud-enterprise-terms/",
+          "quote": "commercially reasonable endeavours to make the Services available 24 hours a day, seven days a week, at an uptime rate of 99.5%",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3b47143362ea9c5a86aeb6b0b525d3439fca7e195463765a8deba9c1e638122b",
+            "final_url": "https://n8n.io/legal/cloud-enterprise-terms/"
+          }
+        }
+      ],
+      "note": "The published Cloud Enterprise terms specify a 99.5% target with exclusions, while the unified master terms give no numerical target."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://n8n.io/integrations/n8n-trigger/",
+          "quote": "Published Workflow Updated Triggers when workflow version is published from a published state",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ce2e63856910b30dc0192b78712ed2b68930227864d4e9bb98e233e5254b062d",
+            "final_url": "https://n8n.io/integrations/n8n-trigger/"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "A generic webhook",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874",
+            "final_url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems"
+          }
+        }
+      ],
+      "note": "The n8n Trigger covers publication and startup events, while broader webhook log streaming requires Enterprise."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server",
+          "quote": "n8n's built-in MCP server lets supported clients, such as Lovable or Claude Desktop, connect securely to your n8n instance.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6bda2235c8db8618bbb213080736e4b380704b07f732811ef8d7f3bce9a2a744",
+            "final_url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server"
+          }
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/authentication",
+          "quote": "You can limit which resources and actions an API key can access with scopes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "67c472dcf57a9a332ccd2f4886491ce84a8085b3c3fc0e5e10fc682e3d8e48b2",
+            "final_url": "https://docs.n8n.io/connect/n8n-api/authentication"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/rate-limits",
+          "quote": "with the API, n8n sends an audit event to each log streaming destination that subscribes to it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1fe00510102b0e0321eb5f85d1dffa734042d164b0fc2c7670eaff1504d5ee99",
+            "final_url": "https://docs.n8n.io/connect/n8n-api/rate-limits"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "Carries the acting user.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874",
+            "final_url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems"
+          }
+        }
+      ],
+      "note": "The documented API rate limit changes identify the acting user without a token or app identifier."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial",
+          "quote": "Trying n8n Cloud with Pro features for 14 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d38afe7351686402af45832aeddbbd9d61a7a79b5b1d375b92f429a8580f0ae6",
+            "final_url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial"
+          }
+        },
+        {
+          "url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial",
+          "quote": "Your trial automatically expires at the end of the trial period",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d38afe7351686402af45832aeddbbd9d61a7a79b5b1d375b92f429a8580f0ae6",
+            "final_url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial"
+          }
+        }
+      ],
+      "note": "The free Community edition requires self-hosting."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.n8n.io/article/non-profit-pricing",
+          "quote": "We offer a 30% discount code on all n8n cloud plans for verified non-profits, NGOs or registered charitable organizations.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "118db8827ba032bf49c476bd9c9aff4fd1a7df69a9981ee5acea5edefb4b0c5e",
+            "final_url": "https://support.n8n.io/article/non-profit-pricing"
+          }
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial",
+          "quote": "Choose Monthly or Annual billing.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d38afe7351686402af45832aeddbbd9d61a7a79b5b1d375b92f429a8580f0ae6",
+            "final_url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial"
+          }
+        },
+        {
+          "url": "https://n8n.io/legal/master-enterprise-terms/",
+          "quote": "on the Effective Date and then annually in advance.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0b6755cd51db5e8c11935569b3ecee72b47a6538ad0f5c2d4cb31bd399fce25d",
+            "final_url": "https://n8n.io/legal/master-enterprise-terms/"
+          }
+        }
+      ],
+      "note": "Self-serve Cloud plans offer monthly billing and Enterprise defaults to annual payment unless agreed otherwise."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://n8n.io/press/",
+          "quote": "n8n is headquartered in Berlin and was founded by Jan Oberhauser in 2019.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b454f4e3deeb0a1745f82ce8caadbcf486011de16d4c7ff6dc4270b730565348",
+            "final_url": "https://n8n.io/press/"
+          }
+        },
+        {
+          "url": "https://n8n.io/imprint/",
+          "quote": "Novalisstr. 10, 10115, Berlin, Germany",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "972d02dfdbcd139e30d9f8f55a89805826809864f76b49f4082c55496a493a7d",
+            "final_url": "https://n8n.io/imprint/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "n8n lists several investors but does not disclose voting control or identify a controlling parent."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://n8n.io/pricing/",
+          "quote": "For hosted plans, data is stored within the EU, on servers located in Frankfurt, Germany.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39",
+            "final_url": "https://n8n.io/pricing/"
+          }
+        }
+      ]
+    },
+    "info.licence": {
+      "value": "SUL-1.0",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/n8n-io/n8n/master/LICENSE.md",
+          "quote": "Sustainable Use License Version 1.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "01c2e0718a253fcf7f85218bf9836ed684e8a4969471eb4b966ec3cf4af8a754",
+            "final_url": "https://raw.githubusercontent.com/n8n-io/n8n/master/LICENSE.md"
+          }
+        },
+        {
+          "url": "https://spdx.org/licenses/SUL-1.0",
+          "quote": "Sustainable Use License v1.0 Short identifier SUL-1.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3b8a6ab8c2ce06cb0125e6c22774d4a82032c7c04d54a3293bf57add570255da",
+            "final_url": "https://spdx.org/licenses/SUL-1.0"
+          }
+        }
+      ],
+      "note": "The core code uses the Sustainable Use License and the managed service has separate subscription terms."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://support.n8n.io/article/updated-pricing-model-august-2025",
+          "quote": "unlimited users and unlimited steps on all plans. This means you'll now be charged solely based on executions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "395d7a0abb7432e81fb6eb06caf81167e7c16610a07a654ebc679445353fc4a6",
+            "final_url": "https://support.n8n.io/article/updated-pricing-model-august-2025"
+          }
+        }
+      ],
+      "note": "Starter costs €20 per month billed annually for the plan, with no per-user price."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/use-saml",
+          "quote": "SAML is available on: n8n Cloud: Enterprise",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "895b2f444726113190c02b175291f3476b47ad1601ae1a1d47d39cd7e0bc4935",
+            "final_url": "https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/use-saml"
+          }
+        },
+        {
+          "url": "https://n8n.io/vs/copilot-studio/",
+          "quote": "Enterprise: Custom pricing and execution volume.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4abf33ea6e097b92499a9f8a77d6954f30724bee85e06a3825614515bf4cc84d",
+            "final_url": "https://n8n.io/vs/copilot-studio/"
+          }
+        }
+      ],
+      "note": "Cloud SSO requires a custom Enterprise quote and no per-seat rate is published."
+    }
+  }
+}

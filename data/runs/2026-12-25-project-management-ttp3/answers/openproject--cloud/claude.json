@@ -1,0 +1,468 @@
+{
+  "offering": "openproject--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:09:22Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/security-and-privacy/",
+          "quote": "The DPA can be signed directly in your OpenProject Cloud environment."
+        },
+        {
+          "url": "https://www.openproject.org/legal/data-processing-agreement-overview/cloud/",
+          "quote": "Data processing agreement in accordance with the EU standard contractual clauses pursuant to Article 28(7) GDPR"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/data-processing-agreement-overview/cloud/sub-processors/",
+          "quote": "SCALEWAY SAS, 8 rue de la Ville l’Evêque, 75008 Paris, France Infrastructure-as-a-Service No transfer"
+        },
+        {
+          "url": "https://www.openproject.org/legal/data-processing-agreement-overview/cloud/sub-processors/",
+          "quote": "This overview covers the SaaS platform OpenProject Enterprise Cloud operated by the OpenProject GmbH."
+        }
+      ],
+      "note": "The list gives service, address with country, and third-country transfer status for each subprocessor."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/security-and-privacy/",
+          "quote": "With our Enterprise cloud your data is stored on secure servers within the EU."
+        },
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/enterprise-cloud-faq/",
+          "quote": "This infrastructure is hosted at AWS in Frankfurt, Germany."
+        }
+      ],
+      "note": "Both the global shard (AWS, EU) and the EU shard (Scaleway, France) store data in the EU; the global shard sends emails through a US subprocessor."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/terms-of-service/",
+          "quote": "OpenProject GmbH, Zimmerstraße 78, 10117 Berlin, Germany (hereinafter: “OpenProject”) develops and maintains the OpenProject project management software"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No explicit commitment was found: the terms, DPA and privacy policy describe AI features, self-chosen models and self-hosted ManagedAI, but do not say whether customer content is used for AI training."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/gdpr-compliance/",
+          "quote": "This encompasses all user and system data (in the form of an SQL dump) including all uploaded files. This is now possible by controllers on their own using the backup feature of OpenProject."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/backup/",
+          "quote": "After having requested the backup, you will receive an email notification with a link to download your backup."
+        }
+      ],
+      "note": "In the cloud, attachments are only included in the self-service backup if they total less than 1 GB; above that, support provides the full dump."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/terms-of-service/",
+          "quote": "The data shall be made available during the contractual term through the administration interface of the Customer’s Software."
+        },
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/gdpr-compliance/",
+          "quote": "This is now possible by controllers on their own using the backup feature of OpenProject."
+        }
+      ],
+      "note": "The terms apply to every cloud plan, and the backup feature is not listed as an Enterprise add-on or restricted to a plan; the 1 GB attachment limit is stated for the Enterprise cloud in general."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/data-processing-agreement-overview/cloud/",
+          "quote": "the Processor shall set a deadline of 21 days for the Controller by email to the holder of the customer account. After expiry of the deadline, the customer account including the data in the instance"
+        },
+        {
+          "url": "https://www.openproject.org/legal/terms-of-service/",
+          "quote": "The data shall be permanently deleted no later than twelve months after the end of the contract."
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/README.md",
+          "quote": "OpenProject is licensed under the terms of the GNU General Public License version 3."
+        },
+        {
+          "url": "https://www.openproject.org/security-and-privacy/",
+          "quote": "OpenProject is open source software for project management and team collaboration, published under the GNU GPL v3."
+        }
+      ],
+      "note": "Some Enterprise add-ons need a paid plan, but the core product is GPLv3."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/community-edition/",
+          "quote": "The Community version is free of charge with unlimited users and projects."
+        },
+        {
+          "url": "https://www.openproject.org/security-and-privacy/",
+          "quote": "Install and run OpenProject on-premises in your organization’s infrastructure and behind your firewall."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/description-of-services/",
+          "quote": "Single sign-on - included included included Model Context Protocol (MCP)"
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Control and secure access to your projects by supporting the main authentication providers, such as CAS, SAML, OpenID Connect, Kerberos, and Okta."
+        }
+      ],
+      "note": "The table columns are Basic, Professional, Premium and Corporate: SSO is not in Basic and starts with Professional."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/two-factor-authentication/",
+          "quote": "Enforce 2FA (two-factor authentication) for every user. All users will be forced to register a 2FA device on their next login."
+        }
+      ],
+      "note": "The pricing page lists two-factor authentication among the features of every plan."
+    },
+    "sec.audit_log": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No admin-facing audit log is documented for the cloud: the docs describe server application logs (aimed at self-hosted operators) and a project activity history, and no page states whether cloud admins can see login and admin events."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.openproject.com/",
+          "quote": "Status update history"
+        },
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/openproject-cloud-status/",
+          "quote": "The following status page provides updates on outages, maintenance announcements, and service degradations for our Enterprise cloud customers: status.openproject.com."
+        }
+      ],
+      "note": "The page shows current status, daily uptime for the last 90 days and a status update history; its contents load by script."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/backups/",
+          "quote": "Your Enterprise cloud data is continuously backed up and retained for 30 days. Within this period, we can restore your data to any point in time"
+        },
+        {
+          "url": "https://www.openproject.org/docs/user-guide/work-packages/work-packages-faq/",
+          "quote": "There is no easy way to restore a deleted work package. Generally, you have the option to create and restore your own backups."
+        }
+      ],
+      "note": "Admins can create and download backups themselves, but restoring a cloud instance is done by OpenProject and only for the whole instance; there is no trash for deleted work packages."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/data-processing-agreement-overview/cloud/",
+          "quote": "In the event of a personal data breach concerning data processed by the processor, the processor shall notify the controller without undue delay after the processor having become aware of the breach."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/enterprise-cloud-faq/",
+          "quote": "Instead, you can use the OpenProject API to both read and write data (where supported)."
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Our REST API lets you integrate with any system, automates actions or lets you integrate own plugins."
+        }
+      ],
+      "note": "The pricing table lists the API for all plans."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Corporate On request 250 minimum users"
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Professional €10.95 per user per month"
+        }
+      ],
+      "note": "Basic, Professional and Premium have public prices; Corporate, which is also offered in the cloud, requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/imprint/",
+          "quote": "OpenProject GmbH Zimmerstraße 78 10117 Berlin Germany"
+        },
+        {
+          "url": "https://www.openproject.org/de/presse/pressemitteilung-openproject-msg-partnerschaft/",
+          "quote": "Mit msg und OpenProject finden zwei souveräne, in Deutschland ansässige und inhabergeführte Unternehmen zusammen"
+        }
+      ],
+      "note": "The company describes itself as owner-managed and based in Germany; no parent company was found."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/wiki-pages/",
+          "quote": "This resource is currently a stub"
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/endpoints/budgets/",
+          "quote": "Budgets are currently only implemented as a stub."
+        },
+        {
+          "url": "https://www.openproject.org/docs/api/",
+          "quote": "not all resources and actions in OpenProject are yet accessible through the APIs"
+        }
+      ],
+      "note": "Work packages, projects, users, time entries, meetings, documents and more are readable, but wiki page content and budget details are not."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "Permissions control what users can see and do within OpenProject. Permissions are granted to users by assigning one or more roles to the users."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/users-permissions/roles-permissions/",
+          "quote": "Administrators can create new global roles and assign global permissions to those roles"
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/enterprise-cloud-faq/",
+          "quote": "Yes, both data centers AWS and Scaleway are ISO 27001 certified."
+        },
+        {
+          "url": "https://www.openproject.org/legal/data-processing-agreement-overview/cloud/technical-and-organizational-data-security-measures/",
+          "quote": "OpenProject exclusively uses IaaS providers certified according to ISO 27001."
+        }
+      ],
+      "note": "Only the hosting providers are shown as certified; no certificate for OpenProject GmbH or the cloud service itself was found."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/security-and-privacy/statement-on-security/",
+          "quote": "If you want to report a security concern, have remarks, or contributions regarding security at OpenProject, please reach out to us at security@openproject.com."
+        },
+        {
+          "url": "https://www.openproject.org/.well-known/security.txt",
+          "quote": "Contact: mailto:security@openproject.com Contact: mailto:operations@openproject.com"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/description-of-services/",
+          "quote": "OpenProject GmbH will make the Services available 99.9% of the time, excluding any Excused Downtime."
+        }
+      ],
+      "note": "The commitment applies to the cloud service without a plan restriction and includes service credits."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/api-and-webhooks/",
+          "quote": "Set the events for which the webhook should be activate, i.e. webhook for updating or creating projects, work packages, work package comments, time entries and attachments."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/ai/",
+          "quote": "The OpenProject MCP Server is available in all editions, including the free Community edition."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/ai/mcp-server/",
+          "quote": "In your MCP client, you have to configure the endpoint of the OpenProject MCP server, which is available under /mcp"
+        }
+      ],
+      "note": "The service description of August 2026 still lists MCP from Professional upwards, but the newer AI, documentation and pricing pages list it for all editions."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Under Scopes, select what the OAuth client application will be able to access."
+        },
+        {
+          "url": "https://www.openproject.org/docs/system-admin-guide/authentication/oauth-applications/",
+          "quote": "Access to Model Context Protocol (mcp): Access to the MCP Server endpoints, a limited subset of APIv3 tailored for AI agents."
+        }
+      ],
+      "note": "Scopes are coarse: they select an API (api_v3, mcp, BCF), api_v3 grants full read and write access on behalf of the user, and personal API tokens carry the user’s full rights."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No audit log that covers API actions in the cloud is documented; the docs only describe server request logs for operators that record the acting user, without mention of the token or app."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/community-edition/",
+          "quote": "The Community version is free of charge with unlimited users and projects."
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "You can test the OpenProject Enterprise cloud 14 days for free"
+        }
+      ],
+      "note": "The free option is the self-hosted Community edition; the vendor cloud itself only has a 14-day trial."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "We offer special rates for educational institutions and NGOs"
+        },
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Special arrangements exist for NGOs and educational purposes only."
+        }
+      ],
+      "note": "The size of the discount is not published and is given on request."
+    },
+    "cost.monthly_billing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Please note, the 1 month period is available only for Cloud Basic."
+        }
+      ],
+      "note": "Monthly billing costs €1.00 more per user; the other plans need at least one year."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/legal/imprint/",
+          "quote": "OpenProject GmbH Zimmerstraße 78 10117 Berlin Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/de/presse/pressemitteilung-openproject-msg-partnerschaft/",
+          "quote": "Mit msg und OpenProject finden zwei souveräne, in Deutschland ansässige und inhabergeführte Unternehmen zusammen"
+        }
+      ],
+      "note": "The company’s June 2026 press release calls it owner-managed, and no controlling company was found; the shareholder list in the register was not checked."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/docs/enterprise-guide/enterprise-cloud-guide/enterprise-cloud-faq/",
+          "quote": "This infrastructure is hosted at AWS in Frankfurt, Germany."
+        },
+        {
+          "url": "https://www.openproject.org/legal/data-processing-agreement-overview/cloud/sub-processors/",
+          "quote": "For our customers from the EU we operate the OpenProject Enterprise cloud OpenProject.eu. In this SaaS infrastructure, all sub-processors are based in the EU."
+        }
+      ],
+      "note": "Global shard on AWS in Frankfurt, EU shard on Scaleway in France."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT",
+          "quote": "modify it under the terms of the GNU General Public License version 3."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/opf/openproject/dev/README.md",
+          "quote": "OpenProject is licensed under the terms of the GNU General Public License version 3."
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 5.95,
+        "currency": "EUR",
+        "plan": "Basic"
+      },
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Basic €5.95 per user per month"
+        }
+      ],
+      "note": "Price for a 1-year term; the cloud plan starts at 5 users."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 10.95,
+        "currency": "EUR",
+        "plan": "Professional"
+      },
+      "evidence": [
+        {
+          "url": "https://www.openproject.org/pricing/",
+          "quote": "Professional €10.95 per user per month 25 minimum users"
+        },
+        {
+          "url": "https://www.openproject.org/legal/description-of-services/",
+          "quote": "Single sign-on - included included included Model Context Protocol (MCP)"
+        }
+      ],
+      "note": "Price for a 1-year term with at least 25 users."
+    }
+  }
+}

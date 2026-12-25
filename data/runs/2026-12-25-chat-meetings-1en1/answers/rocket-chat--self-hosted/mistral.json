@@ -1,0 +1,303 @@
+{
+  "offering": "rocket-chat--self-hosted",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:49:07.189Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/customer-terms-of-service",
+          "quote": "By default, Self-Hosted Rocket.Chat Services are configured to automatically report usage data to Rocket.Chat."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/privacy-policy",
+          "quote": "Rocket.Chat workspaces are set up to send anonymous and non-personal usage tracking data to Rocket.Chat automatically."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/privacy-policy",
+          "quote": "Disabling this tracking statistics collection may be possible depending on the services and plans purchased."
+        }
+      ],
+      "note": "Telemetry to the vendor is on by default for self-hosted workspaces, but the docs state it can be disabled (plan-dependent), so it is documented opt-out, not opt-in."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/mongodb-backup-and-restore",
+          "quote": "mongodump allows you to create backups from standalone, replica sets or sharded cluster deployments. ... When the backup completes, a /dump directory is created in your current working directory."
+        },
+        {
+          "url": "https://docs.rocket.chat/apidocs/export-room",
+          "quote": "Export room messages to a file or email. When exporting to a file, the ZIP file is stored in the /tmp directory on the Rocket.Chat server"
+        }
+      ],
+      "note": "Admins can self-service dump the entire database with the documented mongodump procedure (all collections in standard BSON format); a per-room export API (rooms.export) also exists."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/RocketChat/Rocket.Chat/blob/master/LICENSE",
+          "quote": "All content that resides under the \"apps/meteor/ee/\" and \"ee/\" directories of this repository ... is licensed under the license defined in \"apps/meteor/ee/LICENSE\". ... Content outside of the above-mentioned directories ... is available under the MIT (Expat) license as defined below."
+        },
+        {
+          "url": "https://github.com/RocketChat/Rocket.Chat/blob/master/apps/meteor/ee/LICENSE",
+          "quote": "it is forbidden to copy, merge, publish, distribute, sublicense, and/or sell the Software."
+        }
+      ],
+      "note": "The core (Community Edition) is published under the OSI-approved MIT licence, but enterprise features are closed under a non-OSI EE licence that requires a paid subscription (open core)."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/security-overview",
+          "quote": "LDAP and SAML authentication | Starter workspaces and the premium plans (Commercial, Government, and Defense). Not available on Community."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/our-plans",
+          "quote": "For most organizations, Starter is the evaluation path. It is free, self-managed, and exposes most premium capabilities, so your technical evaluators can validate Rocket.Chat against your use case directly."
+        }
+      ],
+      "note": "SAML (and custom OAuth/OpenID Connect) is included at no extra charge on the free, self-hosted Starter plan; only the free Community edition lacks it."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/two-factor-authentication-configuration",
+          "quote": "On the premium plans, you can enforce 2FA for specific roles."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/two-factor-authentication-configuration",
+          "quote": "Role-based enforcement is only available on the premium plans."
+        }
+      ],
+      "note": "2FA (TOTP/email) exists and admins can enable it workspace-wide, but actually enforcing 2FA on users (role permission 'Users must use two-factor authentication') requires a premium plan."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://rocketchat.com/plans",
+          "quote": "Audit trails - messages, files, and sessions"
+        },
+        {
+          "url": "https://rocketchat.com/plans",
+          "quote": "Authentication and access logs"
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/audit-workspace-security-logs",
+          "quote": "The Security logs feature allows administrators to track configuration changes across the workspace."
+        }
+      ],
+      "note": "Audit trails, administration security event logging and authentication/access logs are listed as included in the Commercial paid plan (the standard paid tier); the free Community edition does not include them."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/mongodb-backup-and-restore",
+          "quote": "mongorestore restores data from a backup created with mongodump. You can restore an entire database, selected collections, or specific BSON dump files into a MongoDB instance."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/mongodb-backup-and-restore",
+          "quote": "These data backups can act as a safety measure where data can be recovered or restored in case of an emergency."
+        }
+      ],
+      "note": "Self-service backup and restore of the whole workspace is documented (mongodump/mongorestore), which also covers restoring deleted data."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/rocketchat-release-notes",
+          "quote": "Release 9.1.0 Release Date: December 3, 2026 ... Supported until June 30, 2027"
+        },
+        {
+          "url": "https://github.com/RocketChat/Rocket.Chat/blob/master/SECURITY.md",
+          "quote": "We currently provide security updates for the latest versions."
+        }
+      ],
+      "note": "Release 9.1.0 shipped December 3, 2026 (9.1.2 on December 22, 2026 per GitHub releases) and security updates are published for current versions."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developer.rocket.chat/reference/api/rest-api",
+          "quote": "Our APIs enable you to integrate, automate, and extend Rocket.Chat, allowing you to manage workspaces, users, rooms, and applications, and to build rich communication experiences."
+        },
+        {
+          "url": "https://docs.rocket.chat/apidocs/rocketchat-api",
+          "quote": "Follows REST (Representational State Transfer) principles and supports standard HTTP methods, GET, POST, PUT, and DELETE, for performing operations on various resources."
+        },
+        {
+          "url": "https://docs.rocket.chat/apidocs/rocketchat-api",
+          "quote": "All REST API endpoints are relative to your workspace URL: https://<your-workspace-url>/api/v1/"
+        }
+      ],
+      "note": "A documented public REST API with read and write access (JSON over HTTPS) is available on every plan, including the free self-hosted editions."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://rocketchat.com/plans",
+          "quote": "Secure collaboration for commercial enterprises ... Deployment flexibility and compliance across regulatory frameworks. Get pricing"
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/our-plans",
+          "quote": "Rocket.Chat offers three paid plans built around deployment postures: Commercial, Government, and Defense."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/our-plans",
+          "quote": "Two free entry points, Starter and Community, cover evaluation and small or non-production use."
+        }
+      ],
+      "note": "The free self-hosted licences (Community, Starter) have a published price of zero, but all paid self-hosted licences (Commercial/Government/Defense) only show 'Get pricing' with Custom user counts — a quote is required."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/apidocs/rocketchat-api",
+          "quote": "For example, if your workspace runs at https://chat.example.com, the endpoint to list channels is https://chat.example.com/api/v1/channels.list."
+        },
+        {
+          "url": "https://developer.rocket.chat/reference/api/rest-api",
+          "quote": "Our APIs enable you to integrate, automate, and extend Rocket.Chat, allowing you to manage workspaces, users, rooms, and applications, and to build rich communication experiences."
+        }
+      ],
+      "note": "The REST API reference documents read (GET) endpoints for all core objects: channels, private groups, DMs, rooms, users, messages, teams, files, settings, etc."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/roles-in-rocketchat",
+          "quote": "Roles and permissions control what users can do in your workspace. Rocket.Chat uses a role-based system where each role represents a defined set of permissions, and administrators assign roles to users to grant the appropriate level of access."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/roles-in-rocketchat",
+          "quote": "Select or clear checkboxes to grant or revoke permissions for a role."
+        }
+      ],
+      "note": "Admins can configure permission sets per role on the Permissions screen in all editions (custom role creation is premium-only, but granular permission editing is core)."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/RocketChat/Rocket.Chat/blob/master/SECURITY.md",
+          "quote": "If you discover a security vulnerability, please report it privately through one of the channels below: ... Bug Bounty VDP program on HackerOne ... private security advisory on GitHub"
+        }
+      ],
+      "note": "SECURITY.md in the official repository publishes a HackerOne VDP programme and GitHub private security advisories as reporting channels; a Responsible Disclosure Policy doc also exists."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/integrations",
+          "quote": "Outgoing integrations send data from Rocket.Chat to external services when specific events occur. They can be triggered by messages, file uploads, room events, or user events."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/integrations",
+          "quote": "Rocket.Chat integrations let you connect external tools and services to your workspace using webhooks."
+        }
+      ],
+      "note": "Configurable outgoing webhooks exist for core events (Message Sent, File Uploaded, Room Created/Archived, User Joined/Left Room, User Created) with a target URL per integration."
+    },
+    "ai.official_mcp_server": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/mcp-server",
+          "quote": "The Rocket.Chat Model Context Protocol (MCP) server allows external AI clients to interact with your workspace through a defined set of tools."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/mcp-server",
+          "quote": "A workspace license that includes the Rocket.Chat AI add-on. Contact the Sales team to obtain a license."
+        }
+      ],
+      "note": "The vendor ships an official MCP server (endpoint /api/v1/mcp), but the docs page carries an Alpha badge and requires the paid Rocket.Chat AI add-on licence — preview, not generally available."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/manage-personal-access-tokens",
+          "quote": "When calling any endpoint that requires user authentication, you must provide two headers: x-User-Id and x-Auth-Token."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/manage-personal-access-tokens",
+          "quote": "From the Personal Access Token setting, enter the token name. ... From the Two Factor Authentication drop-down, choose how the token handles endpoints that require 2FA"
+        }
+      ],
+      "note": "Personal access tokens are created with only a name and a 2FA-handling option; they act with the full rights of the owning user, and no narrower OAuth scopes or token permissions are documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/audit-workspace-security-logs",
+          "quote": "Actor: The user or system that made the change."
+        }
+      ],
+      "note": "The premium security/audit logs record the acting user for configuration changes, but I found no documentation that API actions are recorded in the audit log or attributed to a specific token/app, so this cannot be confirmed."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/our-plans",
+          "quote": "Starter is a self-managed workspace with many of our paid capabilities, limited to 50 users."
+        },
+        {
+          "url": "https://docs.rocket.chat/docs/our-plans",
+          "quote": "It is free, self-managed, and exposes most premium capabilities, so your technical evaluators can validate Rocket.Chat against your use case directly."
+        }
+      ],
+      "note": "The free self-hosted Starter plan supports up to 50 users with no time limit (Community edition: up to 100 concurrent users), so a small team can use it for free indefinitely."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://docs.rocket.chat/docs/cloud-services-terms",
+          "quote": "Rocket.Chat Technologies Corp. 251 Little Falls Rd Wilmington, DE, 19808 USA"
+        },
+        {
+          "url": "https://tracxn.com/d/companies/rocket.chat/__lTtXBL5WlgoxtTo32c8V7P8e3eUosLag2gubt3kKMr4",
+          "quote": "Rocket.Chat is headquartered in Wilmington, United States. It is registered at Wilmington."
+        }
+      ],
+      "note": "The vendor's own legal terms give a Wilmington, Delaware (USA) address; the company was incorporated in Delaware while engineering remains in Brazil."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://tracxn.com/d/companies/rocket.chat/__lTtXBL5WlgoxtTo32c8V7P8e3eUosLag2gubt3kKMr4",
+          "quote": "Rocket.Chat is a series A company based in Wilmington (United States), founded in 2015 by Gabriel Engel."
+        }
+      ],
+      "note": "Rocket.Chat Technologies Corp. is an independent, venture-backed, privately held company (investors include New Enterprise Associates, Valor Capital Group and Monashees); no parent company, acquirer or public listing exists, so no other company controls it."
+    },
+    "info.licence": {
+      "value": "MIT",
+      "evidence": [
+        {
+          "url": "https://github.com/RocketChat/Rocket.Chat/blob/master/LICENSE",
+          "quote": "Content outside of the above-mentioned directories or restrictions above is available under the MIT (Expat) license as defined below."
+        }
+      ],
+      "note": "The core product (Community Edition, everything outside apps/meteor/ee/ and ee/) is under the MIT (Expat) licence, SPDX 'MIT'; only the enterprise directories use the separate non-OSI EE licence."
+    }
+  }
+}

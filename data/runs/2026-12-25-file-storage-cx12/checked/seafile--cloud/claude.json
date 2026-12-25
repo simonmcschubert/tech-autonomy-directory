@@ -1,0 +1,640 @@
+{
+  "offering": "seafile--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:17:52+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No customer DPA found on the website, terms or privacy policy, and no statement that one is or is not offered."
+    },
+    "dp.subprocessors_published": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/privacy_policy/",
+          "quote": "Third-party services that we currently send your personal information to and the scope of information are listed below.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dda72ba90b7f3d26e391203e32bbee3a8e5753f9817ade080363e2383174e1e9",
+            "final_url": "https://www.seafile.com/en/privacy_policy/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/privacy_policy/",
+          "quote": "The current payment service provider we use is Stripe.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dda72ba90b7f3d26e391203e32bbee3a8e5753f9817ade080363e2383174e1e9",
+            "final_url": "https://www.seafile.com/en/privacy_policy/"
+          }
+        }
+      ],
+      "note": "The privacy policy names only Stripe with its purpose; hosting providers are mentioned but not named."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/privacy_policy/",
+          "quote": "All your personal information we collect is stored by server hosting providers in the European Union.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dda72ba90b7f3d26e391203e32bbee3a8e5753f9817ade080363e2383174e1e9",
+            "final_url": "https://www.seafile.com/en/privacy_policy/"
+          }
+        },
+        {
+          "url": "https://forum.seafile.com/raw/23664",
+          "quote": "The data is stored in a Switzerland datacenter.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1948b662b5482d38d94a8f17f0182edd9d6e7e4a1b881af6e86085d499b35d5e",
+            "final_url": "https://forum.seafile.com/raw/23664"
+          }
+        }
+      ],
+      "note": "The policy says EU, a 2025 vendor forum post says Switzerland; both are within EU/EEA/CH and there is only one hosting location."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/terms_of_service/",
+          "quote": "These Terms are a legally binding contract between you and SEACLOUD LABS PTE. LTD.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c5c2a81b1cf8d47856c87510aa1f0f4af0e950962e80e787f028f63cb0be6b2d",
+            "final_url": "https://www.seafile.com/en/terms_of_service/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/terms_of_service/",
+          "quote": "governed by and construed in accordance with the law of Singapore",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c5c2a81b1cf8d47856c87510aa1f0f4af0e950962e80e787f028f63cb0be6b2d",
+            "final_url": "https://www.seafile.com/en/terms_of_service/"
+          }
+        }
+      ],
+      "note": "The contracting party is a Singapore company."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Terms, privacy policy and product pages do not address AI training on customer content."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/privacy_policy/",
+          "quote": "you can download a copy of Your Stuff in a machine readable format",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dda72ba90b7f3d26e391203e32bbee3a8e5753f9817ade080363e2383174e1e9",
+            "final_url": "https://www.seafile.com/en/privacy_policy/"
+          }
+        }
+      ],
+      "note": "Users can download or sync their files in original format, but no documented admin-wide export covering all libraries, metadata and wikis was found."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "Upload/Download Files & Folders",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "The pricing table ticks file download for the Team Plan, which is the only published paid plan."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/privacy_policy/",
+          "quote": "If you delete your account, we’ll initiate deletion of this information after 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dda72ba90b7f3d26e391203e32bbee3a8e5753f9817ade080363e2383174e1e9",
+            "final_url": "https://www.seafile.com/en/privacy_policy/"
+          }
+        }
+      ],
+      "note": "The policy adds that there may be some latency in deleting data from servers and backups."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt",
+          "quote": "This program is released under Affero GPLv3",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f49993ece5af5e4491b5a98389eba2a1ae60aada582646447926e64862cb22f",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/features/",
+          "quote": "Professional Edition supports audit logs for logins, file access, file updates, and permission changes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28acda77d3552c3062c5677b573a6cc3defbe6500c92be2afaa0324bdc3dd597",
+            "final_url": "https://www.seafile.com/en/features/"
+          }
+        }
+      ],
+      "note": "Open core: the community server is AGPLv3, but features such as audit logs, which the cloud includes, are only in the commercial edition."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/product/seafile_on_premise/",
+          "quote": "Seafile Community Edition is a free, open-source file synchronization and collaboration platform",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "73c97b9511fa60612576d06a1000d70ba1bcaacf7e2334e870006676cde2ca60",
+            "final_url": "https://www.seafile.com/en/product/seafile_on_premise/"
+          }
+        }
+      ],
+      "note": "Community and Professional editions can be self-hosted."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.seafile.com/organization_management/integration_with_ADFS_SAML/",
+          "quote": "Integration with ADFS/SAML single sign-on",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b63c143e81163256e1584b83ad97e5224d55a8567af85122313b64c69be08fcc",
+            "final_url": "https://help.seafile.com/organization_management/integration_with_ADFS_SAML/"
+          }
+        },
+        {
+          "url": "https://help.seafile.com/organization_management/integration_with_ADFS_SAML/",
+          "quote": "The following operations can only be performed by organization administrators.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b63c143e81163256e1584b83ad97e5224d55a8567af85122313b64c69be08fcc",
+            "final_url": "https://help.seafile.com/organization_management/integration_with_ADFS_SAML/"
+          }
+        }
+      ],
+      "note": "The SeafilePlus login page shows a multi-organization Single Sign-On button; the pricing page does not list SSO, and only one paid plan exists."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/v5D5/",
+          "quote": "A new feature introduces team based forced 2FA.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "88c4c82e138d162ccae1e0dd04949cebb58843ba40fe554c8b00af87d5994645",
+            "final_url": "https://plus.seafile.com/wiki/publish/seafile-wiki/v5D5/"
+          }
+        }
+      ],
+      "note": "Added in 14.0.10; plus.seafile.com reports version 14.0.12, but no cloud-specific help page for the setting could be read."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "File Operation Audit Logs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        },
+        {
+          "url": "https://help.seafile.com/organization_management/daily_management/",
+          "quote": "In the Logs page, you can view user's operation logs, such as file access/update log and permission log.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f99fda8f2ac3aeccc7546e6846814dbcd7d35d3a72e2b24c171f1943563fe79f",
+            "final_url": "https://help.seafile.com/organization_management/daily_management/"
+          }
+        }
+      ],
+      "note": "Included in the Team Plan, but team admins are documented to see file and permission logs only, not logins."
+    },
+    "res.status_page": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "Customer Center Status",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae",
+            "final_url": "https://www.seafile.com/en/about/"
+          }
+        }
+      ],
+      "note": "The website footer links to https://plus-status.seafile.com, a public Uptime Kuma page with live status of six services and recent checks; it is rendered by JavaScript, so no quote is taken from it, and no incident history was found."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "File Version Retention",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        },
+        {
+          "url": "https://help.seafile.com/file_folder_managing/restoring_deleted_files/",
+          "quote": "In the deleted files list, you can restore file and folders.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d5cfe673a6588034b993e79c11168528d263da22876dff81c369acd49234744a",
+            "final_url": "https://help.seafile.com/file_folder_managing/restoring_deleted_files/"
+          }
+        }
+      ],
+      "note": "The Team Plan lists 3 months of file version retention."
+    },
+    "res.breach_notification": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/privacy_policy/",
+          "quote": "We implement a variety of security measures when a user places an order",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dda72ba90b7f3d26e391203e32bbee3a8e5753f9817ade080363e2383174e1e9",
+            "final_url": "https://www.seafile.com/en/privacy_policy/"
+          }
+        }
+      ],
+      "note": "Neither the terms nor the privacy policy contains a commitment to notify customers of personal data breaches; the quote is from the policy section on data protection."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "The Seafile API is organized around REST.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9",
+            "final_url": "https://seafile-api.readme.io/reference/introduction"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication",
+          "quote": "Every Repo-Token can have read or write permissions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d763ee9f51245222ae9c8230fd712290f75a488092d44af0406a40142c8ab6a0",
+            "final_url": "https://seafile-api.readme.io/reference/authentication"
+          }
+        }
+      ],
+      "note": "The reference is written for Seafile in general; the cloud runs the same server and its status page monitors an API."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "Team Plan Pricing Free 8 USD/user/month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "The Team Plan is the only published paid cloud plan; a single-user plan was described in the forum as not yet publicly available."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "We're a globally distributed team, with offices in Singapore and China",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae",
+            "final_url": "https://www.seafile.com/en/about/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "A Singaporean entity, SeaCloud Labs Pte. Ltd., was established to operate this SaaS for the global market.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae",
+            "final_url": "https://www.seafile.com/en/about/"
+          }
+        }
+      ],
+      "note": "No US parent was found."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "List items in directory",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9",
+            "final_url": "https://seafile-api.readme.io/reference/introduction"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "List metadata records",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9",
+            "final_url": "https://seafile-api.readme.io/reference/introduction"
+          }
+        },
+        {
+          "url": "https://seafile-api.readme.io/reference/introduction",
+          "quote": "Get wiki page",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "25ebaef106d14be65cca3595983d4507bf8eea60de329e1caee9cb4135d446e9",
+            "final_url": "https://seafile-api.readme.io/reference/introduction"
+          }
+        }
+      ],
+      "note": "The reference covers reading libraries, files, history, metadata, wikis, groups and share links."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.seafile.com/sharing_collaboration/sharing_files_and_folders/",
+          "quote": "user needs to create a custom sharing permission first, then he/she can choose the custom sharing permission when sharing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2266732904ab4038c0ec0c41f2b81eaafbc7285eaed7b9cd9e2baffcff1d4617",
+            "final_url": "https://help.seafile.com/sharing_collaboration/sharing_files_and_folders/"
+          }
+        },
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "Granular Sharing Permissions",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No certification statement for SeafilePlus Cloud, Seafile Ltd. or SeaCloud Labs was found; ISO 27001 mentions relate to third-party hosting partners."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/responsible_disclosure_policy/",
+          "quote": "we appreciate your help in disclosing it to us in a responsible manner",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4ffd7535ae91e0adc5a30ee375e2ea22e3546dcbb3f72def2144eb2a51297059",
+            "final_url": "https://www.seafile.com/en/responsible_disclosure_policy/"
+          }
+        }
+      ],
+      "note": "A security.txt is also published on www.seafile.com."
+    },
+    "res.uptime_sla": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The product comparison lists \"Support with SLA\" for the cloud, but no uptime commitment was found."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://plus.seafile.com/wiki/publish/seafile-wiki/v5D5/",
+          "quote": "Support Webhook, when a library has been changed, a webhook can be configured to receive notification.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "88c4c82e138d162ccae1e0dd04949cebb58843ba40fe554c8b00af87d5994645",
+            "final_url": "https://plus.seafile.com/wiki/publish/seafile-wiki/v5D5/"
+          }
+        }
+      ],
+      "note": "Introduced in version 14.0, which the cloud runs; only a single library-changed event is documented."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/haiwen/seafile-skill",
+          "quote": "Skill for Seafile to work with AI agents",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7bb4d8b054fd486e9b98000d77835e381970b2e8f9b7a19414b401da2b62df17",
+            "final_url": "https://github.com/haiwen/seafile-skill"
+          }
+        }
+      ],
+      "note": "The vendor offers an agent skill instead; its GitHub organisation has no MCP server repository, and only community MCP servers were found."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://seafile-api.readme.io/reference/authentication",
+          "quote": "Every Repo-Token can have read or write permissions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d763ee9f51245222ae9c8230fd712290f75a488092d44af0406a40142c8ab6a0",
+            "final_url": "https://seafile-api.readme.io/reference/authentication"
+          }
+        }
+      ],
+      "note": "Repo-Tokens are limited to one library and to read or write access."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The audit log documentation does not say whether API actions are recorded or attributed to a token."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "For trial plan, the account will be inactivated after 30 days trial and then be deleted within 90 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "The free cloud plan is a 30-day trial; the free self-hosted editions are a different offering."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "We also give 25% discount to public institutions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "Published discounts cover public institutions and education on on-premise licences; none names nonprofits."
+    },
+    "cost.monthly_billing": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The price is stated per user per month, but the billing interval is not published."
+    },
+    "info.hq_country": {
+      "value": "CN",
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/about/",
+          "quote": "HaiDian District, Beijing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2e367d90ca713e3f7372824b1f696a971f5bfbdc3255cb6ff6db56f5ec7d2ae",
+            "final_url": "https://www.seafile.com/en/about/"
+          }
+        }
+      ],
+      "note": "Seafile Ltd. is based in Beijing; the cloud is operated by the Singapore entity SeaCloud Labs Pte. Ltd."
+    },
+    "info.ultimate_parent": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No register extract or official ownership statement could be opened to confirm who controls Seafile Ltd. and SeaCloud Labs."
+    },
+    "info.data_regions": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Sources conflict: the privacy policy says European Union, a 2025 vendor forum post says Switzerland, and the server IP range is registered in Switzerland."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt",
+          "quote": "This program is released under Affero GPLv3",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f49993ece5af5e4491b5a98389eba2a1ae60aada582646447926e64862cb22f",
+            "final_url": "https://raw.githubusercontent.com/haiwen/seafile-server/master/LICENSE.txt"
+          }
+        }
+      ],
+      "note": "Applies to the server core; the web interface is Apache-2.0 and the professional edition used for the cloud has commercial parts."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 8,
+        "currency": "USD",
+        "plan": "Team Plan"
+      },
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "Team Plan Pricing Free 8 USD/user/month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "Starts from 3 users; the page shows USD and does not state the billing interval."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 8,
+        "currency": "USD",
+        "plan": "Team Plan"
+      },
+      "evidence": [
+        {
+          "url": "https://www.seafile.com/en/pricing/",
+          "quote": "Team Plan Pricing Free 8 USD/user/month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d89de6bbc25d5cc0346cea8e32c0adb3d4a7a4e37ebfb8441d0f8a818bbf77",
+            "final_url": "https://www.seafile.com/en/pricing/"
+          }
+        }
+      ],
+      "note": "The only published paid plan; SSO is documented for team admins but not listed on the pricing page."
+    }
+  }
+}

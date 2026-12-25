@@ -1,0 +1,1084 @@
+offering: rocket-chat--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-chat-meetings-1en1
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'no'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/privacy-policy
+        quote: >-
+          Rocket.Chat workspaces are set up to send anonymous and non-personal usage tracking data to Rocket.Chat
+          automatically.
+        found_via: plain
+        page_sha256: 2c819a3acecae06617039ae2f273444a306eb5a6efaded6dc2fa9c254670b590
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/privacy-policy
+        quote: Disabling this tracking statistics collection may be possible depending on the services and plans purchased.
+        found_via: plain
+        page_sha256: 2c819a3acecae06617039ae2f273444a306eb5a6efaded6dc2fa9c254670b590
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/firewall-configuration
+        quote: Community workspaces must allow access to this service or the workspace enters read-only mode.
+        found_via: plain
+        page_sha256: 93209693dd852d7e6a5acf96e39dc41db4f62aa24f906b7e22508dabbae20041
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/customer-terms-of-service
+        quote: By default, Self-Hosted Rocket.Chat Services are configured to automatically report usage data to Rocket.Chat.
+        found_via: plain
+        page_sha256: fbf3622bb1bcdc831e4017ed36d51674bee3b28d226fa4e11d636fcbac6be6d3
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: allows you to create backups from standalone, replica sets or sharded cluster deployments
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: Rocket.Chat uses MongoDB as its database.
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: claude
+      - url: https://docs.rocket.chat/apidocs/schemadefinition
+        quote: This section provides an overview of the structure and fields used in Rocket.Chat schema.
+        found_via: plain
+        page_sha256: 3f636574bb6901f5c1ad87d8bbfc9a88c107ad72003e2e707edb8b94c3c47c99
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: You can restore an entire database, selected collections, or specific BSON dump files
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/deploy-with-docker-docker-compose
+        quote: Run this command to dump the database into a binary file
+        found_via: plain
+        page_sha256: 9c670ea1745f2dce395864aaec5c2aa7a0dc44ca462315cd2162e4d9cecb3651
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/deploy-with-docker-docker-compose
+        quote: Rocket.Chat stores file uploads using GridFS by default.
+        found_via: plain
+        page_sha256: 9c670ea1745f2dce395864aaec5c2aa7a0dc44ca462315cd2162e4d9cecb3651
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: >-
+          mongodump allows you to create backups from standalone, replica sets or sharded cluster deployments. ... When
+          the backup completes, a /dump directory is created in your current working directory.
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: mistral
+      - url: https://docs.rocket.chat/apidocs/export-room
+        quote: >-
+          Export room messages to a file or email. When exporting to a file, the ZIP file is stored in the /tmp
+          directory on the Rocket.Chat server
+        found_via: rendered
+        page_sha256: 8d3eab95f20e9fe53c412d173ecbebfe9e446c9433f44f04fdf5bf316e411fe7
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/RocketChat/Rocket.Chat/develop/LICENSE
+        quote: available under the MIT (Expat) license as defined below
+        found_via: plain
+        page_sha256: c2fbb2b370f3c4e9bcb1b60c3726e4fd6c5257b936533d848dd2abf17bed4f37
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/rocketchat-air-gapped-deployment
+        quote: codebase includes both open-source and commercial components
+        found_via: plain
+        page_sha256: f3a99dde37d06cf2102a1d7fe5033f3ba3b13480b8aeec545284957da593f7e2
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/saml
+        quote: It is not available on Community workspaces.
+        found_via: plain
+        page_sha256: deba8b742ce141fa9f5b5489f747dd542e7150b79a2f95e376cffeef73ceab8b
+        vendor: claude
+      - url: https://raw.githubusercontent.com/RocketChat/Rocket.Chat/9.1.2/LICENSE
+        quote: All content that resides under the "apps/meteor/ee/" and "ee/" directories
+        found_via: plain
+        page_sha256: c2fbb2b370f3c4e9bcb1b60c3726e4fd6c5257b936533d848dd2abf17bed4f37
+        vendor: openai
+      - url: https://raw.githubusercontent.com/RocketChat/Rocket.Chat/9.1.2/apps/meteor/ee/LICENSE
+        quote: have a valid Rocket.Chat Enterprise Edition subscription for the correct number of user seats.
+        found_via: plain
+        page_sha256: f20639e70724f25dd9ea7a5246d76b1455d1e574c73d724569797b2c729488ca
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/two-factor-authentication-configuration
+        quote: Role-based enforcement is only available on the premium plans.
+        found_via: plain
+        page_sha256: e4cd34dae5aa020ce349a47816c0361e5a1ce606be4f1a46a5f52ac669094aa7
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: Community is the open-source (MIT) edition
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: openai
+      - url: https://github.com/RocketChat/Rocket.Chat/blob/master/LICENSE
+        quote: >-
+          All content that resides under the "apps/meteor/ee/" and "ee/" directories of this repository ... is licensed
+          under the license defined in "apps/meteor/ee/LICENSE". ... Content outside of the above-mentioned directories
+          ... is available under the MIT (Expat) license as defined below.
+        found_via: plain
+        page_sha256: 5ca213eae5b92722aee72faa995283e8deb60e12bbbae0c94ab1b2b939a24bbf
+        vendor: mistral
+      - url: https://github.com/RocketChat/Rocket.Chat/blob/master/apps/meteor/ee/LICENSE
+        quote: it is forbidden to copy, merge, publish, distribute, sublicense, and/or sell the Software.
+        found_via: plain
+        page_sha256: 79e5f58014524e25882dfe602334e6c9c0bdb28aba4a5801eeafb1d10a681a1a
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/saml
+        quote: SAML is available on Starter workspaces and on all premium plans (Commercial, Government, and Defense).
+        found_via: plain
+        page_sha256: deba8b742ce141fa9f5b5489f747dd542e7150b79a2f95e376cffeef73ceab8b
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/openid-connect
+        quote: >-
+          Custom OAuth is available on Starter workspaces and on all premium plans (Commercial, Government, and
+          Defense).
+        found_via: plain
+        page_sha256: fd3260665df602d24bad1f03d7aec5d37359c2f415de6e932116225a17bc7b7f
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/saml-configuration
+        quote: SAML is available on Starter workspaces and on all premium plans (Commercial, Government, and Defense).
+        found_via: plain
+        page_sha256: 7d1a94fac4a501f010f4207fbadc8210b23ec08aea9c730ff57ca45eb2b8505b
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: >-
+          For most organizations, Starter is the evaluation path. It is free, self-managed, and exposes most premium
+          capabilities, so your technical evaluators can validate Rocket.Chat against your use case directly.
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/two-factor-authentication-configuration
+        quote: you can enforce 2FA for specific roles
+        found_via: plain
+        page_sha256: e4cd34dae5aa020ce349a47816c0361e5a1ce606be4f1a46a5f52ac669094aa7
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/roles-in-rocketchat
+        quote: users with this role must use 2FA for certain workspace actions, such as logging in or changing settings
+        found_via: plain
+        page_sha256: c08aa4a038dadcd62d6d7c7c6c6510b5fe331999585f10c6d2004e7eff5dc42e
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/two-factor-authentication-configuration
+        quote: On the premium plans, you can enforce 2FA for specific roles.
+        found_via: plain
+        page_sha256: e4cd34dae5aa020ce349a47816c0361e5a1ce606be4f1a46a5f52ac669094aa7
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/roles-in-rocketchat
+        quote: By default, this role is assigned to new users who join the workspace.
+        found_via: plain
+        page_sha256: c08aa4a038dadcd62d6d7c7c6c6510b5fe331999585f10c6d2004e7eff5dc42e
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: The Commercial, Government, and Defense plans are collectively called the premium plans.
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: openai
+  sec.audit_log:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://rocketchat.com/faqs
+        quote: Rocket.Chat keeps audit logs of messages, administrator actions and security settings
+        found_via: plain
+        page_sha256: 1ae1b16506b53b830febedf92de8735c85db25a2da92769fa630e83c95dd00c9
+        vendor: openai
+      - url: https://rocketchat.com/plans
+        quote: Authentication and access logs
+        found_via: plain
+        page_sha256: eee84e3a8c8173b1b3d98bcbdf95071c4c1391e8fc8d0efd055d6b5ecb69dd1c
+        vendor: openai
+      - url: https://rocketchat.com/plans
+        quote: Audit trails - messages, files, and sessions
+        found_via: plain
+        page_sha256: eee84e3a8c8173b1b3d98bcbdf95071c4c1391e8fc8d0efd055d6b5ecb69dd1c
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/audit-workspace-security-logs
+        quote: The Security logs feature allows administrators to track configuration changes across the workspace.
+        found_via: plain
+        page_sha256: 820946fdda8b2dd79d1303fa8e87d057d127602e7c6a5342eccb0ab5f10315a6
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: You can restore an entire database, selected collections, or specific BSON dump files into a MongoDB instance.
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: mongorestore restores data from a backup created with mongodump.
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: >-
+          mongorestore restores data from a backup created with mongodump. You can restore an entire database, selected
+          collections, or specific BSON dump files into a MongoDB instance.
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: mistral
+      - url: https://docs.rocket.chat/docs/mongodb-backup-and-restore
+        quote: >-
+          These data backups can act as a safety measure where data can be recovered or restored in case of an
+          emergency.
+        found_via: plain
+        page_sha256: 4ccdd74ba0d691a9b29cf0151be5c1b7ef063d19e42e3de2f78641b378e2c66b
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/RocketChat/Rocket.Chat/releases
+        quote: Security Hotfix (https://docs.rocket.chat/docs/security-fixes-and-updates)
+        found_via: plain
+        page_sha256: 9de88f7c2922212bba5a72b4ccebb9401e188bd658df3eea16b12c0d3ea39a22
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/rocketchat-security-fixes-updates-and-advisories
+        quote: Rocket.Chat regularly updates and addresses recently patched security issues.
+        found_via: plain
+        page_sha256: 85f6bd68dfbac287caeba1acc93fb922606ae5cad6ebff12bb04b3105679ebe2
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/rocketchat-release-notes
+        quote: 'Release Date: December 3, 2026'
+        found_via: plain
+        page_sha256: 22314d82fe30cadf64f985b1467e3c92ded61fe1a30e6f4e62300718cbce7cec
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/rocketchat-release-notes
+        quote: Included a security hotfix for DM creation and Omnichannel transcripts.
+        found_via: plain
+        page_sha256: 22314d82fe30cadf64f985b1467e3c92ded61fe1a30e6f4e62300718cbce7cec
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/rocketchat-release-notes
+        quote: 'Release 9.1.0 Release Date: December 3, 2026 ... Supported until June 30, 2027'
+        found_via: plain
+        page_sha256: 22314d82fe30cadf64f985b1467e3c92ded61fe1a30e6f4e62300718cbce7cec
+        vendor: mistral
+      - url: https://github.com/RocketChat/Rocket.Chat/blob/master/SECURITY.md
+        quote: We currently provide security updates for the latest versions.
+        found_via: plain
+        page_sha256: a486e6fec90b36392bb966b8d11a644fb1d7c599fcbe246a770f1616a5f28cfd
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/apidocs/which-api-should-i-use
+        quote: >-
+          It is the most complete surface: messaging, rooms, users, teams, settings, and administration are all
+          available.
+        found_via: plain
+        page_sha256: 121f68f7054da2c527bcc404b4f7cb8b26a1a93045c5dcb84661f6c98818825c
+        vendor: claude
+      - url: https://docs.rocket.chat/apidocs/rocketchat-api
+        quote: for performing operations on various resources
+        found_via: plain
+        page_sha256: b6868626e7c976a8ccb8a08a3e7b8331262e98a5116d961f15532d6e96de24e4
+        vendor: claude
+      - url: https://rocketchat.com/plans
+        quote: Open API and custom integrations
+        found_via: plain
+        page_sha256: eee84e3a8c8173b1b3d98bcbdf95071c4c1391e8fc8d0efd055d6b5ecb69dd1c
+        vendor: openai
+      - url: https://docs.rocket.chat/apidocs/which-api-should-i-use
+        quote: The REST API is the more stable surface for write operations.
+        found_via: plain
+        page_sha256: 121f68f7054da2c527bcc404b4f7cb8b26a1a93045c5dcb84661f6c98818825c
+        vendor: openai
+      - url: https://docs.rocket.chat/apidocs/channels-api
+        quote: View information such as members, integrations, messages, and files.
+        found_via: plain
+        page_sha256: 6ccac8c7c2e1e271c526164f89857bd7682824611eb49421c05bf3f71917aeb0
+        vendor: openai
+      - url: https://developer.rocket.chat/reference/api/rest-api
+        quote: >-
+          Our APIs enable you to integrate, automate, and extend Rocket.Chat, allowing you to manage workspaces, users,
+          rooms, and applications, and to build rich communication experiences.
+        found_via: plain
+        page_sha256: b6868626e7c976a8ccb8a08a3e7b8331262e98a5116d961f15532d6e96de24e4
+        vendor: mistral
+      - url: https://docs.rocket.chat/apidocs/rocketchat-api
+        quote: >-
+          Follows REST (Representational State Transfer) principles and supports standard HTTP methods, GET, POST, PUT,
+          and DELETE, for performing operations on various resources.
+        found_via: plain
+        page_sha256: b6868626e7c976a8ccb8a08a3e7b8331262e98a5116d961f15532d6e96de24e4
+        vendor: mistral
+      - url: https://docs.rocket.chat/apidocs/rocketchat-api
+        quote: 'All REST API endpoints are relative to your workspace URL: https://<your-workspace-url>/api/v1/'
+        found_via: plain
+        page_sha256: b6868626e7c976a8ccb8a08a3e7b8331262e98a5116d961f15532d6e96de24e4
+        vendor: mistral
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: cover evaluation and small or non-production use
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: to discuss an upgrade to Commercial, Government, or Defense
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: claude
+      - url: https://rocketchat.com/plans
+        quote: We'll scope the right plan with you.
+        found_via: plain
+        page_sha256: eee84e3a8c8173b1b3d98bcbdf95071c4c1391e8fc8d0efd055d6b5ecb69dd1c
+        vendor: claude
+      - url: https://rocketchat.com/faqs
+        quote: priced to your deployment, users and compliance needs.
+        found_via: plain
+        page_sha256: 1ae1b16506b53b830febedf92de8735c85db25a2da92769fa630e83c95dd00c9
+        vendor: openai
+      - url: https://rocketchat.com/plans
+        quote: Talk to sales →
+        found_via: plain
+        page_sha256: eee84e3a8c8173b1b3d98bcbdf95071c4c1391e8fc8d0efd055d6b5ecb69dd1c
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: Two free entry points, Starter and Community
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: openai
+      - url: https://rocketchat.com/plans
+        quote: >-
+          Secure collaboration for commercial enterprises ... Deployment flexibility and compliance across regulatory
+          frameworks. Get pricing
+        found_via: plain
+        page_sha256: eee84e3a8c8173b1b3d98bcbdf95071c4c1391e8fc8d0efd055d6b5ecb69dd1c
+        vendor: mistral
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: 'Rocket.Chat offers three paid plans built around deployment postures: Commercial, Government, and Defense.'
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: mistral
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: Two free entry points, Starter and Community, cover evaluation and small or non-production use.
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/apidocs/which-api-should-i-use
+        quote: >-
+          It is the most complete surface: messaging, rooms, users, teams, settings, and administration are all
+          available.
+        found_via: plain
+        page_sha256: 121f68f7054da2c527bcc404b4f7cb8b26a1a93045c5dcb84661f6c98818825c
+        vendor: claude
+      - url: https://docs.rocket.chat/apidocs/schemadefinition
+        quote: The schema structure for all Rocket.Chat rooms.
+        found_via: plain
+        page_sha256: 3f636574bb6901f5c1ad87d8bbfc9a88c107ad72003e2e707edb8b94c3c47c99
+        vendor: claude
+      - url: https://docs.rocket.chat/apidocs/rooms-api
+        quote: Use Get Rooms to list the rooms you belong to and find IDs.
+        found_via: plain
+        page_sha256: 27f16eda7746a754ce4982a6fe14fd73453bd64c29b151a77bada10e8751e031
+        vendor: openai
+      - url: https://docs.rocket.chat/apidocs/get-room-history.md
+        quote: Returns the message history of a room of any type, with cursor-based pagination.
+        found_via: plain
+        page_sha256: 2a7daebfa8e37107fba1948b370e00f6c4077f80f42639e2f72ed92b27b325a2
+        vendor: openai
+      - url: https://docs.rocket.chat/apidocs/get-users-list.md
+        quote: Retrieves workspace users and the information the caller is allowed to view.
+        found_via: plain
+        page_sha256: 16358fe10028d649cb1a22ee2cd656ebefd60d1276fae86727b59d21e8b1974e
+        vendor: openai
+      - url: https://docs.rocket.chat/apidocs/get-channel-files.md
+        quote: Retrieves all the media files from a channel.
+        found_via: plain
+        page_sha256: 16db50c142bf75e9f57997b2c51dd31223bba2f3d280a0d2541b44575a31c8fa
+        vendor: openai
+      - url: https://docs.rocket.chat/apidocs/rocketchat-api
+        quote: >-
+          For example, if your workspace runs at https://chat.example.com, the endpoint to list channels is
+          https://chat.example.com/api/v1/channels.list.
+        found_via: plain
+        page_sha256: b6868626e7c976a8ccb8a08a3e7b8331262e98a5116d961f15532d6e96de24e4
+        vendor: mistral
+      - url: https://developer.rocket.chat/reference/api/rest-api
+        quote: >-
+          Our APIs enable you to integrate, automate, and extend Rocket.Chat, allowing you to manage workspaces, users,
+          rooms, and applications, and to build rich communication experiences.
+        found_via: plain
+        page_sha256: b6868626e7c976a8ccb8a08a3e7b8331262e98a5116d961f15532d6e96de24e4
+        vendor: mistral
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/permissions
+        quote: >-
+          You can select and deselect permissions under a role, allowing you to manage the actions that users with a
+          specific role can perform.
+        found_via: plain
+        page_sha256: 879eee53d3ede6f6e592442da69fe89baf8b2afedbf94cf43ce6d2d0544744c8
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/custom-roles
+        quote: workspace administrators can create custom roles and assign specific permissions to them
+        found_via: plain
+        page_sha256: 5bde3d5a79ba8c8fe44be3c31d68fb3d26d184d9c6516983bb36a5d0b4d43ae7
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/permissions
+        quote: >-
+          Workspace administrators and users with the necessary permissions can modify both roles and their associated
+          permissions as needed.
+        found_via: plain
+        page_sha256: 879eee53d3ede6f6e592442da69fe89baf8b2afedbf94cf43ce6d2d0544744c8
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/roles-in-rocketchat
+        quote: >-
+          Roles and permissions control what users can do in your workspace. Rocket.Chat uses a role-based system where
+          each role represents a defined set of permissions, and administrators assign roles to users to grant the
+          appropriate level of access.
+        found_via: plain
+        page_sha256: c08aa4a038dadcd62d6d7c7c6c6510b5fe331999585f10c6d2004e7eff5dc42e
+        vendor: mistral
+      - url: https://docs.rocket.chat/docs/roles-in-rocketchat
+        quote: Select or clear checkboxes to grant or revoke permissions for a role.
+        found_via: plain
+        page_sha256: c08aa4a038dadcd62d6d7c7c6c6510b5fe331999585f10c6d2004e7eff5dc42e
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/RocketChat/Rocket.Chat/blob/develop/SECURITY.md
+        quote: If you discover a security vulnerability, please report it privately through one of the channels below
+        found_via: plain
+        page_sha256: e1f914f0cf17c9f02bdedac9ced6b37a9c532ba30178d8a7a9e4077390d4adbb
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/responsible-disclosure-policy
+        quote: If you prefer, you can also send the details to our security team at security@rocket.chat.
+        found_via: plain
+        page_sha256: 21f67cb91bea632df522f1a488262a73a38c1c8226af5823cc580b5f30ea1361
+        vendor: openai
+      - url: https://github.com/RocketChat/Rocket.Chat/blob/master/SECURITY.md
+        quote: >-
+          If you discover a security vulnerability, please report it privately through one of the channels below: ...
+          Bug Bounty VDP program on HackerOne ... private security advisory on GitHub
+        found_via: plain
+        page_sha256: a486e6fec90b36392bb966b8d11a644fb1d7c599fcbe246a770f1616a5f28cfd
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/integrations
+        quote: Outgoing integrations send data from Rocket.Chat to external services when specific events occur.
+        found_via: plain
+        page_sha256: b4c5cb2fcfaa64c9e4c4d1435e16e38fcd47aa1e51dc357c68788c2e316763a4
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/integrations
+        quote: They can be triggered by messages, file uploads, room events, or user events.
+        found_via: plain
+        page_sha256: b4c5cb2fcfaa64c9e4c4d1435e16e38fcd47aa1e51dc357c68788c2e316763a4
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/integrations
+        quote: >-
+          Select the type of event that triggers this outgoing webhook integration. The options are: Message Sent File
+          Uploaded Room Archived Room Created
+        found_via: plain
+        page_sha256: b4c5cb2fcfaa64c9e4c4d1435e16e38fcd47aa1e51dc357c68788c2e316763a4
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/integrations
+        quote: >-
+          Outgoing integrations send data from Rocket.Chat to external services when specific events occur. They can be
+          triggered by messages, file uploads, room events, or user events.
+        found_via: plain
+        page_sha256: b4c5cb2fcfaa64c9e4c4d1435e16e38fcd47aa1e51dc357c68788c2e316763a4
+        vendor: mistral
+      - url: https://docs.rocket.chat/docs/integrations
+        quote: Rocket.Chat integrations let you connect external tools and services to your workspace using webhooks.
+        found_via: plain
+        page_sha256: b4c5cb2fcfaa64c9e4c4d1435e16e38fcd47aa1e51dc357c68788c2e316763a4
+        vendor: mistral
+  ai.official_mcp_server:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/mcp-server
+        quote: 'Treat it as a preview: its capabilities and its configuration can change in a later release.'
+        found_via: plain
+        page_sha256: 6905e76772a4138de3f54f04d1211b5c4fb91d9a861e6b5b728a1da76ef7f238
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/mcp-server
+        quote: A workspace license that includes the Rocket.Chat AI add-on.
+        found_via: plain
+        page_sha256: 6905e76772a4138de3f54f04d1211b5c4fb91d9a861e6b5b728a1da76ef7f238
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/mcp-server
+        quote: The MCP server ships as Alpha in Rocket.Chat 8.8.0
+        found_via: plain
+        page_sha256: 6905e76772a4138de3f54f04d1211b5c4fb91d9a861e6b5b728a1da76ef7f238
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/mcp-server
+        quote: >-
+          The Rocket.Chat Model Context Protocol (MCP) server allows external AI clients to interact with your workspace
+          through a defined set of tools.
+        found_via: plain
+        page_sha256: 6905e76772a4138de3f54f04d1211b5c4fb91d9a861e6b5b728a1da76ef7f238
+        vendor: mistral
+      - url: https://docs.rocket.chat/docs/mcp-server
+        quote: A workspace license that includes the Rocket.Chat AI add-on. Contact the Sales team to obtain a license.
+        found_via: plain
+        page_sha256: 6905e76772a4138de3f54f04d1211b5c4fb91d9a861e6b5b728a1da76ef7f238
+        vendor: mistral
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/apidocs/authentication-api
+        quote: They confirm the user’s identity and permissions, enabling secure access to API features and resources.
+        found_via: plain
+        page_sha256: bd62d9dc85ab5b3f3042879adba1c9410c5a46558113e87087df7b1e429db456
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/mcp-server
+        quote: are subject to their existing roles and permissions
+        found_via: plain
+        page_sha256: 6905e76772a4138de3f54f04d1211b5c4fb91d9a861e6b5b728a1da76ef7f238
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/mcp-server
+        quote: OAuth access tokens carry no scopes, so OAuth can't limit a client to read-only access.
+        found_via: plain
+        page_sha256: 6905e76772a4138de3f54f04d1211b5c4fb91d9a861e6b5b728a1da76ef7f238
+        vendor: openai
+      - url: https://docs.rocket.chat/apidocs/authenticate-a-rest-client
+        quote: >-
+          Send the token as the X-Auth-Token header and your user ID as the X-User-Id header on every request, exactly
+          like login-issued credentials.
+        found_via: plain
+        page_sha256: cb6c8c78f7878d72453d871292acc1ebc914b1a1be6c2e8ba8bce0be884f1aa6
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/manage-personal-access-tokens
+        quote: >-
+          When calling any endpoint that requires user authentication, you must provide two headers: x-User-Id and
+          x-Auth-Token.
+        found_via: plain
+        page_sha256: 11c22bdf12b947bb11c5192a5614f08bc5c7faf221131f1ec6755fa67020f937
+        vendor: mistral
+      - url: https://docs.rocket.chat/docs/manage-personal-access-tokens
+        quote: >-
+          From the Personal Access Token setting, enter the token name. ... From the Two Factor Authentication
+          drop-down, choose how the token handles endpoints that require 2FA
+        found_via: plain
+        page_sha256: 11c22bdf12b947bb11c5192a5614f08bc5c7faf221131f1ec6755fa67020f937
+        vendor: mistral
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: unknown
+        supported: false
+    evidence:
+      - url: https://github.com/RocketChat/Rocket.Chat/pull/34494
+        quote: 'feat: Audit users.update API endpoint'
+        found_via: plain
+        page_sha256: b69d3cf4301f632517a90f1b28bf59c0510cd0fc1c45ca39c32252f86d5a55bd
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/audit-workspace-security-logs
+        quote: The user or system that made the change.
+        found_via: plain
+        page_sha256: 820946fdda8b2dd79d1303fa8e87d057d127602e7c6a5342eccb0ab5f10315a6
+        vendor: claude
+      - url: https://raw.githubusercontent.com/RocketChat/Rocket.Chat/9.1.2/apps/meteor/server/api/v1/settings.ts
+        quote: 'const auditSettingOperation = updateAuditedByUser({ _id: this.userId, username: this.user.username,'
+        found_via: plain
+        page_sha256: 002800b689b405ce44148ca110e8c4b278753cf0e10634226aaa8ac47450736c
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/audit-workspace-security-logs
+        quote: The Security logs feature allows administrators to track configuration changes across the workspace.
+        found_via: plain
+        page_sha256: 820946fdda8b2dd79d1303fa8e87d057d127602e7c6a5342eccb0ab5f10315a6
+        vendor: openai
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: Self-managed and self-hosted, for up to 50 users.
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: claude
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: >-
+          For most organizations, Starter is the evaluation path. It is free, self-managed, and exposes most premium
+          capabilities
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: claude
+      - url: https://rocketchat.com/company/about-us
+        quote: Every deployment starts on Starter, free for up to 50 users.
+        found_via: plain
+        page_sha256: 5471ccabd3f16c641a391701d1e3e18d93fb3374bbdc4a1280586c41fe1dfe04
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/our-plans
+        quote: >-
+          It is free, self-managed, and exposes most premium capabilities, so your technical evaluators can validate
+          Rocket.Chat against your use case directly.
+        found_via: plain
+        page_sha256: b9074c2f5b73c6e8ea2a8fab535fac646734d7483990ed045c2e2ddf9d25c18e
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: US
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: US
+        supported: true
+      openai:
+        value: US
+        supported: true
+      mistral:
+        value: US
+        supported: true
+    evidence:
+      - url: https://rocketchat.com/company/about-us
+        quote: 251 Little Falls Dr
+        found_via: plain
+        page_sha256: 5471ccabd3f16c641a391701d1e3e18d93fb3374bbdc4a1280586c41fe1dfe04
+        vendor: claude
+      - url: https://www.cbinsights.com/company/rocketchat
+        quote: Rocket.Chat's headquarters is located at 251 Little Falls Drive, Wilmington.
+        found_via: plain
+        page_sha256: 220db0e59d576d94accce93a1c8bea0631b61ab6b7e954d8041eca82a3325de6
+        vendor: claude
+      - url: https://rocketchat.com/company/about-us
+        quote: Registered office Wilmington, DE 251 Little Falls Dr Wilmington, DE, USA
+        found_via: plain
+        page_sha256: 5471ccabd3f16c641a391701d1e3e18d93fb3374bbdc4a1280586c41fe1dfe04
+        vendor: openai
+      - url: https://docs.rocket.chat/docs/cloud-services-terms
+        quote: Rocket.Chat Technologies Corp. 251 Little Falls Rd Wilmington, DE, 19808 USA
+        found_via: plain
+        page_sha256: 564290b6ea3c0d1470e378fad562744e50facb7ba6e40c3700ec6dec7b86691c
+        vendor: mistral
+      - url: https://tracxn.com/d/companies/rocket.chat/__lTtXBL5WlgoxtTo32c8V7P8e3eUosLag2gubt3kKMr4
+        quote: Rocket.Chat is headquartered in Wilmington, United States. It is registered at Wilmington.
+        found_via: plain
+        page_sha256: 8c9166eb1aa55bbacad3c24227eb880d0c9f6c868fe21498c0b0db3a0034bc2a
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: false
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://settervc.com/company/rocket-chat
+        quote: Its shares are generally held by founders, employees, investors, and other private shareholders.
+        found_via: plain
+        page_sha256: 0cdac20b9d62c201284f5b0be1061bb6c88d4e45d2be246d33b73f592f2620ac
+        vendor: claude
+      - url: https://tracxn.com/d/companies/rocketchat/__lTtXBL5WlgoxtTo32c8V7P8e3eUosLag2gubt3kKMr4
+        quote: has raised $37M in funding from investors like New Enterprise Associates, Valor Capital Group and Monashees
+        found_via: plain
+        page_sha256: 8c9166eb1aa55bbacad3c24227eb880d0c9f6c868fe21498c0b0db3a0034bc2a
+        vendor: claude
+      - url: https://tracxn.com/d/companies/rocket.chat/__lTtXBL5WlgoxtTo32c8V7P8e3eUosLag2gubt3kKMr4
+        quote: Rocket.Chat is a series A company based in Wilmington (United States), founded in 2015 by Gabriel Engel.
+        found_via: plain
+        page_sha256: 8c9166eb1aa55bbacad3c24227eb880d0c9f6c868fe21498c0b0db3a0034bc2a
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: MIT
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: MIT
+        supported: true
+      openai:
+        value: MIT
+        supported: true
+      mistral:
+        value: MIT
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/RocketChat/Rocket.Chat/develop/LICENSE
+        quote: available under the MIT (Expat) license as defined below
+        found_via: plain
+        page_sha256: c2fbb2b370f3c4e9bcb1b60c3726e4fd6c5257b936533d848dd2abf17bed4f37
+        vendor: claude
+      - url: https://raw.githubusercontent.com/RocketChat/Rocket.Chat/9.1.2/LICENSE
+        quote: available under the MIT (Expat) license as defined below.
+        found_via: plain
+        page_sha256: c2fbb2b370f3c4e9bcb1b60c3726e4fd6c5257b936533d848dd2abf17bed4f37
+        vendor: openai
+      - url: https://github.com/RocketChat/Rocket.Chat/blob/master/LICENSE
+        quote: >-
+          Content outside of the above-mentioned directories or restrictions above is available under the MIT (Expat)
+          license as defined below.
+        found_via: plain
+        page_sha256: 5ca213eae5b92722aee72faa995283e8deb60e12bbbae0c94ab1b2b939a24bbf
+        vendor: mistral
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

@@ -1,0 +1,891 @@
+{
+  "offering": "claude-platform--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:47:53Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal",
+          "quote": "Terms governing Anthropic's processing of personal data on behalf of commercial customers, including EU SCCs, the UK Addendum, and the Swiss Addendum.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e962ac9fc6d6af32f843ebf0e7a98a255bf97f7072cf430c9f778f8da584af65",
+            "final_url": "https://www.anthropic.com/legal"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Data submitted through the Services will be processed in accordance with the Anthropic Data Processing Addendum (“ DPA ”), which is incorporated into these Terms by reference.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "41917cde5cbd8098331a59fa9fc9e7cdfe1d80c07cca285f595144c6eff4433f",
+            "final_url": "https://www.anthropic.com/legal/commercial-terms"
+          }
+        }
+      ],
+      "note": "The DPA is published on the legal page and incorporated by reference into the Commercial Terms of Service, so it applies self-service to commercial (API/Work) customers."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "quote": "Anthropic’s list of subprocessors is available at https://www.anthropic.com/subprocessors .",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d1f60fcc9b4bf0dbe88732d52b7ec52740d51f930bf2ac3ff5b4077affd0489f",
+            "final_url": "https://www.anthropic.com/legal/data-processing-addendum"
+          }
+        },
+        {
+          "url": "https://trust.anthropic.com/subprocessors",
+          "quote": "Amazon Web Services\n\nProducts: All Products\n\nCloud Infrastructure\n\nWorldwide\n\naws.amazon.com",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "78fa4cc2ec3cd8d52a1aff18c8793fe6a59e564c3f3cd00c8504355ae51aa639",
+            "final_url": "https://trust.anthropic.com/subprocessors"
+          }
+        },
+        {
+          "url": "https://trust.anthropic.com/subprocessors",
+          "quote": "Stripe\n\nProducts: Claude Pro/Max, Claude Developer Platform, Claude for Work\n\nBilling\n\nUnited States\n\nwww.stripe.com",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "78fa4cc2ec3cd8d52a1aff18c8793fe6a59e564c3f3cd00c8504355ae51aa639",
+            "final_url": "https://trust.anthropic.com/subprocessors"
+          }
+        }
+      ],
+      "note": "Public list names each subprocessor with purpose and location (e.g. Amazon Web Services, Cloud Infrastructure, Worldwide; Stripe, Billing, United States)."
+    },
+    "dp.eu_data_residency": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+          "quote": "Workspace geo is set when you create a workspace and can’t be changed afterward. Currently, \"us\" is the only available workspace geo.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "935d772c8a039ad4632127064e49627177a1c3c378bac7e452ebf6166df78eca",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/data-residency"
+          }
+        }
+      ],
+      "note": "On the first-party vendor cloud (Claude API / Console) the only workspace geo is \"us\" (US-based storage and processing); EU endpoints exist only on the separate Google Cloud (Google-managed) variant, not this offering."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "means Anthropic Ireland, Limited if Customer resides in the European Economic Area (“ EEA ”), Switzerland or UK, and Anthropic, PBC if Customer resides anywhere else.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "41917cde5cbd8098331a59fa9fc9e7cdfe1d80c07cca285f595144c6eff4433f",
+            "final_url": "https://www.anthropic.com/legal/commercial-terms"
+          }
+        }
+      ],
+      "note": "EEA/Switzerland/UK customers contract with Anthropic Ireland, Limited, an EU entity."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Anthropic may not train models on Customer Content from Services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "41917cde5cbd8098331a59fa9fc9e7cdfe1d80c07cca285f595144c6eff4433f",
+            "final_url": "https://www.anthropic.com/legal/commercial-terms"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "No model training on your content by default",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "Commercial Terms prohibit training on Customer Content from the Services; the Team plan card also states no model training on your content by default."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data",
+          "quote": "Data exports include conversation data and the user data for your organization. Exports list artifacts as links.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "05f6fe19026c19c39b98458ef5003895126a9499de25c6c9ed790f8edf3da0ab",
+            "final_url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data"
+          }
+        },
+        {
+          "url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data",
+          "quote": "Data exports don’t include the Word, Excel, PowerPoint, or PDF files that Claude creates.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "05f6fe19026c19c39b98458ef5003895126a9499de25c6c9ed790f8edf3da0ab",
+            "final_url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data"
+          }
+        }
+      ],
+      "note": "Self-service export (ZIP/JSON via email link) covers conversation data and user data, but misses uploaded-file contents, artifact text and created Office/PDF files, so it does not cover all core objects."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data",
+          "quote": "If you're an individual Claude user on a Free, Pro, Max, or Ultra plan looking to export your data, see **[Export your Claude data",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"if you're an individual claude user on a free, pro, max, or ultra plan looking t\""
+          }
+        },
+        {
+          "url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data",
+          "quote": "Organization data exports are only available to Team and Enterprise plan Primary Owners and, on Enterprise plans, to users with a **[custom role](https://support.claude.com/en/articles/13930452)** that has the Privacy permission set to \"Can manage.\"",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"organization data exports are only available to team and enterprise plan primary\""
+          }
+        }
+      ],
+      "note": "Individual export exists on every individual plan (Free through Ultra) and organization export on Team and Enterprise, so all paid plans have self-service export."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "quote": "Within thirty (30) days of the date of termination or expiration of the Agreement, Anthropic will:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d1f60fcc9b4bf0dbe88732d52b7ec52740d51f930bf2ac3ff5b4077affd0489f",
+            "final_url": "https://www.anthropic.com/legal/data-processing-addendum"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "quote": "delete all copies of Customer Data (including Customer Personal Data) processed by Anthropic or any Subprocessors",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d1f60fcc9b4bf0dbe88732d52b7ec52740d51f930bf2ac3ff5b4077affd0489f",
+            "final_url": "https://www.anthropic.com/legal/data-processing-addendum"
+          }
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation",
+          "quote": "When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "720b4185a7703718e0ece72f0e0e99c1de226b4044a14d66c7af8486027b1585",
+            "final_url": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation"
+          }
+        }
+      ],
+      "note": "DPA commits to deletion of all Customer Data within 30 days of termination/expiration of the Agreement; help pages state deleted conversations are removed from back-end systems within 30 days."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Subject to these Terms, Anthropic gives Customer permission to use the Services, including to power products and services Customer makes available to its own customers and end users (“ Users ”).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "41917cde5cbd8098331a59fa9fc9e7cdfe1d80c07cca285f595144c6eff4433f",
+            "final_url": "https://www.anthropic.com/legal/commercial-terms"
+          }
+        }
+      ],
+      "note": "The core product is proprietary SaaS accessed under the Terms; no source code of the core product is published under an OSI licence (only SDKs/MCP tooling are open source)."
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://claude.com/changelog/claude-via-aws-ai-factories",
+          "quote": "Enterprises can now run Claude in their own data center, on a dedicated deployment that AWS builds and operates.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "859099d8101ca8ea3c1ad378a9988a7c932e78a503fa7d2e09640ecb99b50841",
+            "final_url": "https://claude.com/changelog/claude-via-aws-ai-factories"
+          }
+        }
+      ],
+      "note": "The first-party platform is vendor-cloud only; on-premises/hyperscaler deployments (AWS AI Factories, Claude Platform on AWS) are available only to enterprises in approved geographies via the account team, not to all customers."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso",
+          "quote": "Single sign-on is available for Team plans, Enterprise plans, and Console organizations.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a36da957d1df863126990d155fb092d7f6c834587c69ee8cbec90b614ea41040",
+            "final_url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Single sign-on (SSO)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "SAML SSO is included on the Team plan (cheapest paid seat plan) and on Console organizations, not only Enterprise."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso",
+          "quote": "u can now choose to toggle on **Require SSO for Console** and/or **Require SSO for Claude,*",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"u can now choose to toggle on **require sso for console** and/or **require sso f\""
+          }
+        },
+        {
+          "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso",
+          "quote": "en SSO is required, users must use the “Continue with SSO” option to log in to their Claude/Console accounts. W",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a36da957d1df863126990d155fb092d7f6c834587c69ee8cbec90b614ea41040",
+            "final_url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso"
+          }
+        }
+      ],
+      "note": "Per-user 2FA (SMS phone codes) exists and admins can require SSO for all members from the Team plan, with MFA then enforced at the identity provider; there is no native admin toggle that directly forces 2FA on every account inside Claude."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Enterprise is billed annually and includes everything in Team plus advanced security and admin controls, including SCIM, audit logs, custom data retention, and role-based access.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        },
+        {
+          "url": "https://support.claude.com/en/articles/9970975-access-audit-logs",
+          "quote": "all audit logs for the organization within the date range you select will be aggregated. You can select 30, 90, or 180 days, or custom dates within the past 180 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de3ade323ab82c897bbc16efb8a0b578cf3d0a347083685b1ff9ceda8f7adf25",
+            "final_url": "https://support.claude.com/en/articles/9970975-access-audit-logs"
+          }
+        }
+      ],
+      "note": "An audit log of sign-ins and admin/user actions exists (CSV export, 180-day lookback) but the pricing comparison lists audit logs only for Enterprise plans, not Team."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.anthropic.com/",
+          "quote": "All Systems Operational\n Uptime over the past 90 days. View historical uptime.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b37d304d70d1e30971d18525c25d44f5e0192479725df3280fb2ebc9a76e7fd1",
+            "final_url": "https://status.claude.com/"
+          }
+        }
+      ],
+      "note": "Public status page shows current status per component plus 90-day uptime history and incident notifications."
+    },
+    "res.restore": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation",
+          "quote": "When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "720b4185a7703718e0ece72f0e0e99c1de226b4044a14d66c7af8486027b1585",
+            "final_url": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation"
+          }
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation",
+          "quote": "Account deletion is permanent, and you won't be able to recover your account or conversation data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "720b4185a7703718e0ece72f0e0e99c1de226b4044a14d66c7af8486027b1585",
+            "final_url": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation"
+          }
+        }
+      ],
+      "note": "No trash or self-service restore: deleted conversations are removed immediately and purged from back-end systems within 30 days; only a prior manual export could recover data."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "quote": "Anthropic will notify Customer in writing without undue delay, but in any event within 48 hours, after becoming aware of any Security Breach",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d1f60fcc9b4bf0dbe88732d52b7ec52740d51f930bf2ac3ff5b4077affd0489f",
+            "final_url": "https://www.anthropic.com/legal/data-processing-addendum"
+          }
+        }
+      ],
+      "note": "DPA section G commits to written notification without undue delay and in any event within 48 hours of becoming aware of a Security Breach."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/api/overview",
+          "quote": "The Claude API is a RESTful API at https://api.anthropic.com that lets your own code use Claude models and Claude Managed Agents.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ba2ba018790e47b80b34982c17367cd00c308514d279e42731de4282889cc79a",
+            "final_url": "https://platform.claude.com/docs/en/api/overview"
+          }
+        }
+      ],
+      "note": "Documented REST API (Messages, Models, Files, Batches, Admin API, etc.) with read and write access, available pay-as-you-go on standard plans."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "US$20/seat/month + tax, billed annually, 20 seat minimum. Usage cost scales with model and task.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Claude Enterprise and Claude API pricing can be customized for your organization with volume and committed-spend discounts through our sales team. We don't publish discount rates, so figures you see elsewhere may not reflect our pricing. Contact sales to learn more.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "Prices are public for Free/Pro/Max/Ultra, Team seats, self-serve Enterprise and API token rates, but the sales-assisted Enterprise plan and custom volume/committed-spend discounts require a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+          "quote": "548 Market Street PMB 90375 San Francisco, California 94104 (415) 326-6303 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d2ee92fde08dd0bae6e07e2ade83f79f451d0e3c03b2e4ebbee23abb4d2c06e3",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm"
+          }
+        }
+      ],
+      "note": "Anthropic, PBC is headquartered in San Francisco, California, USA, so the vendor is US-headquartered."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api",
+          "quote": "The content endpoints (chats, files, projects, project attachments, and sessions) serve Claude Enterprise data only",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e421db1c021fee20be9972cd3905dae2d2af7248c668eb0100815304cf3de42d",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/compliance-api"
+          }
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api",
+          "quote": "Any key with the read:compliance_activities scope can make it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e421db1c021fee20be9972cd3905dae2d2af7248c668eb0100815304cf3de42d",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/compliance-api"
+          }
+        }
+      ],
+      "note": "The documented API covers reads of platform objects (models, files, batches, usage/cost, orgs, workspaces, users, API keys, activity feed), but chat/file/project content endpoints serve Enterprise data only; on other plans content is only via self-service export."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+          "quote": "Members can have different roles in each workspace, allowing fine-grained access control.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ac3c27097c52125e7745f3ff837c0ec8edf48448a272cbd1ecf6cc809be2c4a0",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/workspaces"
+          }
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+          "quote": "Workspace Admin Manage workspace settings and members (adding service accounts also requires the organization developer or admin role",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ac3c27097c52125e7745f3ff837c0ec8edf48448a272cbd1ecf6cc809be2c4a0",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/workspaces"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Role-based access with fine grained permissioning",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "Configurable roles/permission sets exist (workspace roles in Console on all plans; fine-grained role-based access on Enterprise)."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://trust.anthropic.com/",
+          "quote": "SOC 2 Type 2",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "531f9670a5c8e3ff8f005b5d56ecb55a0c4708d04ffe17f283861e66d2223de9",
+            "final_url": "https://trust.anthropic.com/"
+          }
+        },
+        {
+          "url": "https://trust.anthropic.com/",
+          "quote": "Our updated SOC 2 Type 2 report is now available in the Trust Center.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "531f9670a5c8e3ff8f005b5d56ecb55a0c4708d04ffe17f283861e66d2223de9",
+            "final_url": "https://trust.anthropic.com/"
+          }
+        },
+        {
+          "url": "https://trust.anthropic.com/",
+          "quote": "_Scope_ | **SOC 2 Type 2** | **ISO 27001** | **ISO 27018** | **ISO 27701** | **ISO 42001** | **CSA Star** | **HIPAA** | **NIST 800-171** | **FedRAMP High** | **DoD IL4/IL5**",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"_scope_ | **soc 2 type 2** | **iso 27001** | **iso 27018** | **iso 27701** | **i\""
+          }
+        }
+      ],
+      "note": "Trust center scope table shows SOC 2 Type 2 and ISO 27001 (plus ISO 27018/27701/42001, CSA STAR) checked for \"Claude via Anthropic's API\" and Claude Team/Enterprise; current certificates available in the Trust Center."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/.well-known/security.txt",
+          "quote": "Contact: https://hackerone.com/4f1f16ba-10d3-4d09-9ecc-c721aad90f24/embedded_submissions/new\nExpires: 2027-11-01T00:00:00.000Z",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d116ca7a78ebedecde276eac9e45e1e0be72735e7af3d974d5bd607ad2e0afd1",
+            "final_url": "https://www.anthropic.com/.well-known/security.txt"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/.well-known/security.txt",
+          "quote": "Policy: https://www.anthropic.com/responsible-disclosure-policy\nHiring: https://www.anthropic.com/careers",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d116ca7a78ebedecde276eac9e45e1e0be72735e7af3d974d5bd607ad2e0afd1",
+            "final_url": "https://www.anthropic.com/.well-known/security.txt"
+          }
+        }
+      ],
+      "note": "security.txt at anthropic.com/.well-known/security.txt publishes a HackerOne contact and a responsible disclosure policy."
+    },
+    "res.uptime_sla": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://docs.anthropic.com/en/api/service-tiers",
+          "quote": "The standard tier is the default service tier for all API requests. The API prioritizes these requests alongside all other requests with best-effort availability.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1c3c540fb90530affae18fe5569e61b9dbf83dac8c473959b0775de5b382bf6f",
+            "final_url": "https://platform.claude.com/docs/en/api/service-tiers"
+          }
+        },
+        {
+          "url": "https://docs.anthropic.com/en/api/service-tiers",
+          "quote": "Priority Tier targets 99.5 percent uptime with prioritized computational resources. Requests beyond your committed capacity automatically fall back to standard tier.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1c3c540fb90530affae18fe5569e61b9dbf83dac8c473959b0775de5b382bf6f",
+            "final_url": "https://platform.claude.com/docs/en/api/service-tiers"
+          }
+        }
+      ],
+      "note": "No published uptime SLA for standard paid plans (standard tier is best-effort); only legacy Priority Tier capacity commitments mention a 99.5% uptime target, and enterprise SLAs are negotiated per contract, not published."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+          "quote": "Sessions are long-running interactions. Although most real-time interactions occur through the SSE event stream , webhooks notify you of major state changes.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0faabfb2612081cd017292ceccb88a9050dfe80927ec4f1734b5f169a3c0e647",
+            "final_url": "https://platform.claude.com/docs/en/managed-agents/webhooks"
+          }
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+          "quote": "Supported event types\n Session events Session events Vault events Vault events Agent events Agent events Deployment events Deployment events Deployment run events Deployment run events Environment events Environment events Memory store events",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0faabfb2612081cd017292ceccb88a9050dfe80927ec4f1734b5f169a3c0e647",
+            "final_url": "https://platform.claude.com/docs/en/managed-agents/webhooks"
+          }
+        }
+      ],
+      "note": "Webhooks exist but are in beta (webhooks-2026-10-07 / managed-agents beta) and cover Managed Agents events (sessions, agents, deployments, vaults, environments, memory stores) rather than all core objects."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://claude.com/docs/connectors/building/mcp",
+          "quote": "The Model Context Protocol (MCP) is an open standard created by Anthropic for AI applications to connect with tools and data sources.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cb91e1605b3841429f7706bd03613eacf9450c3cdefd42f978d31336e4ebb5cb",
+            "final_url": "https://claude.com/docs/connectors/building/mcp"
+          }
+        },
+        {
+          "url": "https://github.com/modelcontextprotocol/servers",
+          "quote": "dedicated to housing just the small number of reference servers maintained by the MCP steering group",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f6e612beb458ed3aff21e79327e6319550ea3c1bf83cc1415d4a047276f3d6d2",
+            "final_url": "https://github.com/modelcontextprotocol/servers"
+          }
+        }
+      ],
+      "note": "Anthropic created MCP and publishes the official reference MCP servers in the modelcontextprotocol GitHub org; MCP connectors are GA in the Claude API."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+          "quote": "A personal or service account key is scoped to one workspace or to the organization:\n- Scoped to one workspace: The key works only in that workspace.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"a personal or service account key is scoped to one workspace or to the organizat\""
+          }
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api",
+          "quote": "Any key with the read:compliance_activities scope can make it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e421db1c021fee20be9972cd3905dae2d2af7248c668eb0100815304cf3de42d",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/compliance-api"
+          }
+        }
+      ],
+      "note": "API keys can be scoped to a single workspace or the organization and inherit role permissions; dedicated keys (e.g. Compliance Access Keys) carry explicit scopes such as read:compliance_activities, and OAuth tokens have scopes like org:admin."
+    },
+    "ai.api_actions_audited": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api",
+          "quote": "The audit log export is a separate feature on the Data and privacy page under Organization settings in claude.ai. It lets owners and primary owners download a CSV of organization events.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e421db1c021fee20be9972cd3905dae2d2af7248c668eb0100815304cf3de42d",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/compliance-api"
+          }
+        },
+        {
+          "url": "https://support.claude.com/en/articles/9970975-access-audit-logs",
+          "quote": "user_signed_in_sso User signed in via SSO.domain: The relevant SSO domain",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "de3ade323ab82c897bbc16efb8a0b578cf3d0a347083685b1ff9ceda8f7adf25",
+            "final_url": "https://support.claude.com/en/articles/9970975-access-audit-logs"
+          }
+        }
+      ],
+      "note": "The documented audit log records sign-ins and admin/user actions (invites, SSO, exports, conversation/project/file changes) but contains no events for API actions; API requests are not recorded in the audit log or attributed to a token/app."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Free for everyone",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "For teams of 2 to 150",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "A $0 Free plan exists with no time limit, but it is an individual plan; shared Team workspaces require paid seats ($20/seat/month), so a team of 3+ cannot use the product for free."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/news/claude-for-nonprofits",
+          "quote": "Nonprofits are now eligible for a discount of up to 75% on Team and Enterprise plans.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cb03adc4eb3792f41be662bd7dd7747918e852e9210d5fd7a494e419703b1bca",
+            "final_url": "https://www.anthropic.com/news/claude-for-nonprofits"
+          }
+        }
+      ],
+      "note": "Published Claude for Nonprofits programme offers up to 75% off Team and Enterprise plans."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Per seat / month if billed annually. $25 if billed monthly.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Billing cycle \n n/a Monthly and annual Monthly Monthly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "Team seats can be billed monthly ($25) or annually ($20); Pro is $20 if billed monthly; the API is pay-as-you-go billed monthly."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+          "quote": "548 Market Street PMB 90375 San Francisco, California 94104 (415) 326-6303 (Address, including zip code, and telephone number, including area code, of registrant’s principal executive offices",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d2ee92fde08dd0bae6e07e2ade83f79f451d0e3c03b2e4ebbee23abb4d2c06e3",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm"
+          }
+        }
+      ],
+      "note": "Principal executive offices: 548 Market Street, San Francisco, California, USA (SEC S-1/A of Anthropic, PBC)."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+          "quote": "Class A common stock on the Nasdaq Global Select Market under the symbol “ANT.”",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d2ee92fde08dd0bae6e07e2ade83f79f451d0e3c03b2e4ebbee23abb4d2c06e3",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm"
+          }
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+          "quote": "We operate as a Delaware public benefit corporation.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d2ee92fde08dd0bae6e07e2ade83f79f451d0e3c03b2e4ebbee23abb4d2c06e3",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm"
+          }
+        }
+      ],
+      "note": "Anthropic, PBC is itself the top company (Delaware public benefit corporation, Nasdaq-listed under ANT); no other company controls it, so there is no ultimate parent."
+    },
+    "info.data_regions": {
+      "value": [
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+          "quote": "Workspace geo is set when you create a workspace and can’t be changed afterward. Currently, \"us\" is the only available workspace geo.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "935d772c8a039ad4632127064e49627177a1c3c378bac7e452ebf6166df78eca",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/data-residency"
+          }
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+          "quote": "Inference runs only in US-based infrastructure.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "935d772c8a039ad4632127064e49627177a1c3c378bac7e452ebf6166df78eca",
+            "final_url": "https://platform.claude.com/docs/en/manage-claude/data-residency"
+          }
+        }
+      ],
+      "note": "For the first-party vendor cloud, customer content is stored/processed in the US only (workspace geo \"us\", inference_geo \"us\"); EU/EEA storage is not offered on this offering."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Subject to these Terms, Anthropic gives Customer permission to use the Services, including to power products and services Customer makes available to its own customers and end users (“ Users ”).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "41917cde5cbd8098331a59fa9fc9e7cdfe1d80c07cca285f595144c6eff4433f",
+            "final_url": "https://www.anthropic.com/legal/commercial-terms"
+          }
+        }
+      ],
+      "note": "The core product is proprietary vendor SaaS (access permission under the Terms, no published source code); only peripheral SDKs/MCP tooling are open source."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 20,
+        "currency": "USD",
+        "plan": "Team (Standard seat)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Standard seat\n All Claude features, plus more usage than Pro*\n $20\n Per seat / month if billed annually. $25 if billed monthly.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "Cheapest paid seat plan of the platform is Team Standard at $20 per seat/month billed annually (currency as shown on the page, USD, excl. tax); the API itself is usage-based per token with no seat price."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 20,
+        "currency": "USD",
+        "plan": "Team (Standard seat)"
+      },
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso",
+          "quote": "Single sign-on is available for Team plans, Enterprise plans, and Console organizations.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a36da957d1df863126990d155fb092d7f6c834587c69ee8cbec90b614ea41040",
+            "final_url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/pricing",
+          "quote": "Standard seat\n All Claude features, plus more usage than Pro*\n $20\n Per seat / month if billed annually. $25 if billed monthly.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e1f1e0670e6cd32bb87d79a1d078b080b249fbf28467eb1188a814b0fa04066f",
+            "final_url": "https://claude.com/pricing"
+          }
+        }
+      ],
+      "note": "SSO is included on the Team plan, whose Standard seat costs $20/seat/month billed annually (USD, excl. tax); no higher plan is needed for SAML SSO."
+    }
+  }
+}
