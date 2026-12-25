@@ -1,0 +1,777 @@
+{
+  "offering": "infomaniak-public-cloud--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T07:00:45Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/trust-center",
+          "quote": "As a subcontractor for the data you host with us, we provide a Data Processing Agreement (DPA) that complies with the Swiss FADP and the European GDPR.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "05f4d95dbca6afceab63c1b44740b25f2db52a0eb04a8b1b80b50df7d51f76e9",
+            "final_url": "https://www.infomaniak.com/en/trust-center"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_(DPA).pdf",
+          "quote": "forms an integral part of the General Terms",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "a2b142381f94539ab2cfc87574eb1a712c7a99f108edc5312d83e78764d5313b",
+            "final_url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_(DPA).pdf"
+          }
+        }
+      ],
+      "note": "The DPA is a public PDF, part of the general terms, and can also be generated in the Manager."
+    },
+    "dp.subprocessors_published": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/legal/confidentiality-policy",
+          "quote": "they are listed in the “Third-Party Subcontractors” annex of our Data Processing Agreement (DPA).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c44c53c6ef5b16c41dde77cfb1e9b1494b624394e36de3caa7e34c90caf22ed8",
+            "final_url": "https://www.infomaniak.com/en/legal/confidentiality-policy"
+          }
+        }
+      ],
+      "note": "The privacy policy publicly lists payment, SMS and website providers with purpose and location, but service-specific subcontractors are in a DPA annex that was not found publicly."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB",
+          "quote": "stored and hosted exclusively in data centers",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "814499ff0125bd77ed684f066fed7daaee341865645fce8f01ba87838d6b3c40",
+            "final_url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/legal/general-data-protection-regulation",
+          "quote": "Store your data in our data centers based exclusively in Switzerland, and never transfer your data outside our own infrastructure.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fc08554af90b221c4857ab251a120522744bb6655347ba565043daecf0c9f888",
+            "final_url": "https://www.infomaniak.com/en/legal/general-data-protection-regulation"
+          }
+        }
+      ],
+      "note": "Hosting in Switzerland is the only option."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=1&locale=en_GB",
+          "quote": "The TCU are concluded between Infomaniak Network SA",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "86016626063dd7de9c39377793ca1d1f3fde94628908ca13017a53722d11b23a",
+            "final_url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=1&locale=en_GB"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/legal/legal-notice",
+          "quote": "Les Acacias, Geneva, Switzerland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "19316cc51e12c136c1ba5cb5330f7c5c3a2b9fbf62ee4496b16d171d7a1e77d2",
+            "final_url": "https://www.infomaniak.com/en/legal/legal-notice"
+          }
+        }
+      ],
+      "note": "Contracting party for all customers is Infomaniak Network SA, Geneva."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/sovereign-cloud",
+          "quote": "Your data, requests and content are used solely to provide you with our services. They are never used for commercial purposes or to train AI.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "28262417cbbce81609bab475954acf5b69cdcd194a439b096b8e77609a80fb33",
+            "final_url": "https://www.infomaniak.com/en/sovereign-cloud"
+          }
+        }
+      ],
+      "note": "Company-wide statement, not specific to Public Cloud."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/block_storage/backups/",
+          "quote": "openstack image save --file /tmp/my-snapshot.raw my-snapshot",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "280a0a7779fb0a227259ab27cb6c09270c1e15bd9f5a758163c4c9759269581f",
+            "final_url": "https://docs.infomaniak.cloud/block_storage/backups/"
+          }
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/s3aas/",
+          "quote": "Full compatibility with AWS S3 SDK, CLI, and tools",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3eeb6836a7554678e0bd7a5a31b5e0a115e266897c91e1fc935569416fc9240",
+            "final_url": "https://docs.infomaniak.cloud/s3aas/"
+          }
+        }
+      ],
+      "note": "Instances can be downloaded as raw disk images and objects through the S3 API; both are self-service."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "You only pay for the resources you consume at the end of each month.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82313c2ff1a022d3e86000e4edab55418dcf1e68616d9bb6d9905f649daa80ed",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud/prices"
+          }
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/block_storage/backups/",
+          "quote": "openstack image save --file /tmp/my-snapshot.raw my-snapshot",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "280a0a7779fb0a227259ab27cb6c09270c1e15bd9f5a758163c4c9759269581f",
+            "final_url": "https://docs.infomaniak.cloud/block_storage/backups/"
+          }
+        }
+      ],
+      "note": "There is a single pay-as-you-go offer without plan tiers, so the documented export applies to every customer."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB",
+          "quote": "This logical deletion state is maintained for seven (7) days. After this period, the Service is",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "814499ff0125bd77ed684f066fed7daaee341865645fce8f01ba87838d6b3c40",
+            "final_url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_(DPA).pdf",
+          "quote": "in any event within ten working days of the date of",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "a2b142381f94539ab2cfc87574eb1a712c7a99f108edc5312d83e78764d5313b",
+            "final_url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_(DPA).pdf"
+          }
+        }
+      ],
+      "note": "Seven days after termination under the Public Cloud terms; the DPA sets ten working days as the limit."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "OpenStack is a globally recognised technology that won't lock you into proprietary technologies.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b278679a19bd81efd969a3da709886d0ec3df50f7032c5eea272861307c2cb04",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud"
+          }
+        },
+        {
+          "url": "https://governance.openstack.org/tc/reference/licensing.html",
+          "quote": "should generally be licensed under the Apache License,",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "99bf50cb859b55089be51f1ae5574a87306b0365114221ef8206579a1573fe10",
+            "final_url": "https://governance.openstack.org/tc/reference/licensing.html"
+          }
+        }
+      ],
+      "note": "The underlying OpenStack platform is Apache-2.0, but no open-source release of the Infomaniak Manager and the managed add-on services was found."
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "OpenStack is a globally recognised technology that won't lock you into proprietary technologies.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b278679a19bd81efd969a3da709886d0ec3df50f7032c5eea272861307c2cb04",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud"
+          }
+        }
+      ],
+      "note": "Infomaniak offers no self-hosted edition, but the OpenStack core can be run by the customer or another provider without the Infomaniak Manager and managed add-ons."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/874/infomaniak-understanding-and-configuring-sso-connection-for-an-organization",
+          "quote": "Any other identity provider (IdP) that supports the standard SAML 2.0 and SCIM 2.0 protocols.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "94020c3ac1879721eac80e2f79afde34a8972e1aad8c135ffff23f80f6c8fa85",
+            "final_url": "https://www.infomaniak.com/en/support/faq/874/infomaniak-understanding-and-configuring-sso-connection-for-an-organization"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/ksuite/ksuite-pro/prices",
+          "quote": "Access management with SSO and SCIM",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0c63b22fa2995dcad05045387cccb8aee37755b17eb5afb72e0975b19b585836",
+            "final_url": "https://www.infomaniak.com/en/ksuite/ksuite-pro/prices"
+          }
+        }
+      ],
+      "note": "SAML SSO for Infomaniak logins must be activated by support and is publicly listed only as a kSuite Enterprise feature; terms for Public Cloud-only customers are not stated."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/2192/manager-organization-require-two-factor-authentication-2fa-to-be-enabled-for-users",
+          "quote": "Click the toggle switch to enable an additional login verification for all users in the Organization:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f67413f04ea81dcd2f2aa0c6a49549c55eff2f902a0bece2a68b6e2a5dd5f59f",
+            "final_url": "https://www.infomaniak.com/en/support/faq/2192/manager-organization-require-two-factor-authentication-2fa-to-be-enabled-for-users"
+          }
+        }
+      ],
+      "note": "Covers Infomaniak Manager users; OpenStack users are separate accounts for which TOTP is documented per user."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1504/manager-view-the-organizations-activity-log",
+          "quote": "To view an activity log of the actions performed on the Infomaniak Manager within the Organization you belong to:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5cdbbb1c1cbf7ea026733c1d0090235a3d3ed0f912a00df70ae8bd1627ead515",
+            "final_url": "https://www.infomaniak.com/en/support/faq/1504/manager-view-the-organizations-activity-log"
+          }
+        },
+        {
+          "url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB",
+          "quote": "Infomaniak provides the Customer with a system event log relating to",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "814499ff0125bd77ed684f066fed7daaee341865645fce8f01ba87838d6b3c40",
+            "final_url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB"
+          }
+        }
+      ],
+      "note": "The organisation log covers Manager actions and there is an instance event log, but no complete log of logins and OpenStack user actions is documented."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://infomaniakstatus.com/en/",
+          "quote": "See last 60 days' history",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6cb79b48d06bfc2cb3bf0ed42b3bbb33aff145961a8b8885d25d2bdc0ba1eb86",
+            "final_url": "https://infomaniakstatus.com/en/"
+          }
+        }
+      ],
+      "note": "The general status page includes Public Cloud incidents; a separate live page is at status.infomaniak.cloud."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/block_storage/backups/",
+          "quote": "Using this snapshot, the instance can be rolled back to the previous state with a server rebuild.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "280a0a7779fb0a227259ab27cb6c09270c1e15bd9f5a758163c4c9759269581f",
+            "final_url": "https://docs.infomaniak.cloud/block_storage/backups/"
+          }
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/compliance/shared_responsibility_model/",
+          "quote": "Provides the snapshot and backup features",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "996f39f9432e79fcc00580a113a1dc37e14251b18f301f4a395f4ed12f3e54e4",
+            "final_url": "https://docs.infomaniak.cloud/compliance/shared_responsibility_model/"
+          }
+        }
+      ],
+      "note": "Customers must create snapshots or backups themselves; deleted resources without a backup cannot be restored."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_(DPA).pdf",
+          "quote": "Infomaniak must notify the Company without undue delay as soon as Infomaniak becomes",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "a2b142381f94539ab2cfc87574eb1a712c7a99f108edc5312d83e78764d5313b",
+            "final_url": "https://www.infomaniak.com/documents/privacy/DPA/Data_Processing_Agreement_(DPA).pdf"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "Unify your local, hybrid and multi-cloud infrastructure with an API and open technology",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b278679a19bd81efd969a3da709886d0ec3df50f7032c5eea272861307c2cb04",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud"
+          }
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/applications_credentials/",
+          "quote": "Application Credentials provide secure authentication for applications and automation scripts.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1307606caeb2c71510db4fb68304934871be18026991b3651a3680fdced0f533",
+            "final_url": "https://docs.infomaniak.cloud/identity/applications_credentials/"
+          }
+        }
+      ],
+      "note": "OpenStack REST APIs and an S3-compatible API with read and write access."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "The prices shown are valid until 31 December 2026.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82313c2ff1a022d3e86000e4edab55418dcf1e68616d9bb6d9905f649daa80ed",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud/prices"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "1 to 64 CPUs ... 2 to 128 GB of RAM ... Contact our team",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b278679a19bd81efd969a3da709886d0ec3df50f7032c5eea272861307c2cb04",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud"
+          }
+        }
+      ],
+      "note": "Most resource prices are public, but ARM and NVIDIA H100 instances show \"Contact our team\" instead of a price."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/legal/legal-notice",
+          "quote": "Les Acacias, Geneva, Switzerland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "19316cc51e12c136c1ba5cb5330f7c5c3a2b9fbf62ee4496b16d171d7a1e77d2",
+            "final_url": "https://www.infomaniak.com/en/legal/legal-notice"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/investors/corporate-governance",
+          "quote": "As a Swiss public-benefit foundation, it holds the majority of voting rights",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7f62556cac6363fe18585225220dfb93658db65d13b1671060fcfd3e8167e501",
+            "final_url": "https://www.infomaniak.com/en/investors/corporate-governance"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/identity/policies/",
+          "quote": "Read-only access to project resources",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7272cc64d460522b1ad845074efcbb333b9b30b9385fc0b69cc1d3873ee56faa",
+            "final_url": "https://docs.infomaniak.cloud/identity/policies/"
+          }
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/s3aas/",
+          "quote": "Full compatibility with AWS S3 SDK, CLI, and tools",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c3eeb6836a7554678e0bd7a5a31b5e0a115e266897c91e1fc935569416fc9240",
+            "final_url": "https://docs.infomaniak.cloud/s3aas/"
+          }
+        }
+      ],
+      "note": "Per-service API policies are documented for compute, volumes, network, images, load balancers, DNS and more."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/support/faq/1610/manager-modify-an-organization-users-access-rights-to-products",
+          "quote": "This guide explains how to modify the access rights to products for a user in your Organization",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ee4f7f746841df9beea9b0fa70cd4c2c88f4e8d33f9e2a500b5c5253653d84bd",
+            "final_url": "https://www.infomaniak.com/en/support/faq/1610/manager-modify-an-organization-users-access-rights-to-products"
+          }
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/identity/",
+          "quote": "Access is controlled through role-based permissions with project-level roles:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1cd64ba33fe2ead5e380e13782757f469a9ca18c5882af8f34c061c0530a6fc9",
+            "final_url": "https://docs.infomaniak.cloud/identity/"
+          }
+        }
+      ],
+      "note": "Per-product rights in the Manager plus OpenStack roles and access rules on application credentials."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/certifications",
+          "quote": "Infomaniak has been certified ISO 27001 since June 2018.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d754e14211a279e76610ffac4adb8c270dc1b91c788a8b4af60f0f81d5ff3df0",
+            "final_url": "https://www.infomaniak.com/en/certifications"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "Certified ISO 14001, ISO 50001, ISO 9001 and ISO 27001, our data centers meet the most stringent requirements",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b278679a19bd81efd969a3da709886d0ec3df50f7032c5eea272861307c2cb04",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud"
+          }
+        }
+      ],
+      "note": "The SGS ISO/IEC 27001:2022 certificate covers development and provision of cloud infrastructures and is valid until 29 March 2027."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/trust-center",
+          "quote": "Our bug bounty programme rewards any vulnerabilities discovered",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "05f4d95dbca6afceab63c1b44740b25f2db52a0eb04a8b1b80b50df7d51f76e9",
+            "final_url": "https://www.infomaniak.com/en/trust-center"
+          }
+        }
+      ],
+      "note": "A security.txt with contact, disclosure policy and bug bounty link is also published."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/compliance/service_levels/",
+          "quote": "Infomaniak undertakes to provide, each month, the following availability rates:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d57c198925cae91e62089230c5928042410c391e9692834c910b9f660449b8ac",
+            "final_url": "https://docs.infomaniak.cloud/compliance/service_levels/"
+          }
+        }
+      ],
+      "note": "99.99% for instances and load balancers, 99.90% for storage, backups and snapshots."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/monitoring/alarming/",
+          "quote": "simply involve an HTTP(S) POST request being sent to an endpoint",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "becb0fc496d6d86e9af199d1a2155b89f18ec1f8928fd278b49d4fdb5ce701bc",
+            "final_url": "https://docs.infomaniak.cloud/monitoring/alarming/"
+          }
+        },
+        {
+          "url": "https://docs.infomaniak.cloud/monitoring/alarming/",
+          "quote": "An example of creating a event alarm based on power state of instance:",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "becb0fc496d6d86e9af199d1a2155b89f18ec1f8928fd278b49d4fdb5ce701bc",
+            "final_url": "https://docs.infomaniak.cloud/monitoring/alarming/"
+          }
+        }
+      ],
+      "note": "Implemented as configurable OpenStack alarms on metrics or events, not as a classic webhook menu."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/Infomaniak/mcp-server-kdrive",
+          "quote": "MCP Server for the kDrive API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "dda011c010c2127bafd3b62a5a8ec1a19fc5469984142e0addb25eb2dc8ef93b",
+            "final_url": "https://github.com/Infomaniak/mcp-server-kdrive"
+          }
+        }
+      ],
+      "note": "Official Infomaniak MCP servers exist only for kDrive, mail, calendar, contacts and kChat; none for Public Cloud was found."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.infomaniak.cloud/identity/applications_credentials/",
+          "quote": "Application Credentials can be further restricted using Access Rules to limit permissions to specific API endpoints and HTTP methods.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1307606caeb2c71510db4fb68304934871be18026991b3651a3680fdced0f533",
+            "final_url": "https://docs.infomaniak.cloud/identity/applications_credentials/"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No documentation found on whether OpenStack or S3 API actions are recorded with the credential in a customer-visible audit log."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB",
+          "quote": "amount offered until the amount is exhausted and for a maximum period of three (3) months.",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "814499ff0125bd77ed684f066fed7daaee341865645fce8f01ba87838d6b3c40",
+            "final_url": "https://welcome.infomaniak.com/api/web-components/1/cgu/latest?id=70&locale=en_GB"
+          }
+        }
+      ],
+      "note": "Only a one-time trial credit for new organisations."
+    },
+    "cost.nonprofit_discount": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/sales",
+          "quote": "Infomaniak supports non-profit associations and start-ups that contribute to the local economy and environmental protection.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "18010a347cd07b4a45a6d26b028079abaea4fa8183fce7ac823e249f5305c720",
+            "final_url": "https://www.infomaniak.com/en/sales"
+          }
+        }
+      ],
+      "note": "The sales page mentions support and tailor-made offers for nonprofits, but no nonprofit discount or programme with terms is published."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "The billing period extends from the first to the last day of the month.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82313c2ff1a022d3e86000e4edab55418dcf1e68616d9bb6d9905f649daa80ed",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud/prices"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "CH",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/legal/legal-notice",
+          "quote": "Les Acacias, Geneva, Switzerland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "19316cc51e12c136c1ba5cb5330f7c5c3a2b9fbf62ee4496b16d171d7a1e77d2",
+            "final_url": "https://www.infomaniak.com/en/legal/legal-notice"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.six-group.com/en/newsroom/media-releases/2026/20261001-infomaniak-listing.html",
+          "quote": "Infomaniak listed on SIX Swiss Exchange via a reverse takeover of Perrot Duval Holding SA",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a632193640ac892edef055cd7fe3298288ac69466fa975d3c475676d7b340b13",
+            "final_url": "https://www.six-group.com/en/newsroom/media-releases/2026/20261001-infomaniak-listing.html"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/investors/corporate-governance",
+          "quote": "They grant the Foundation 63,3 % of the voting rights for 14,7 % of the capital.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7f62556cac6363fe18585225220dfb93658db65d13b1671060fcfd3e8167e501",
+            "final_url": "https://www.infomaniak.com/en/investors/corporate-governance"
+          }
+        }
+      ],
+      "note": "The group parent Infomaniak SA (CH) is itself publicly listed; the non-profit Infomaniak Foundation (CH), not a company, holds the majority of votes."
+    },
+    "info.data_regions": {
+      "value": [
+        "CH"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/legal/general-data-protection-regulation",
+          "quote": "Store your data in our data centers based exclusively in Switzerland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fc08554af90b221c4857ab251a120522744bb6655347ba565043daecf0c9f888",
+            "final_url": "https://www.infomaniak.com/en/legal/general-data-protection-regulation"
+          }
+        }
+      ],
+      "note": "Regions dc3-a and dc4-a, both in Geneva."
+    },
+    "info.licence": {
+      "value": "Apache-2.0",
+      "evidence": [
+        {
+          "url": "https://governance.openstack.org/tc/reference/licensing.html",
+          "quote": "should generally be licensed under the Apache License,",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "99bf50cb859b55089be51f1ae5574a87306b0365114221ef8206579a1573fe10",
+            "final_url": "https://governance.openstack.org/tc/reference/licensing.html"
+          }
+        },
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud",
+          "quote": "OpenStack is a globally recognised technology that won't lock you into proprietary technologies.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b278679a19bd81efd969a3da709886d0ec3df50f7032c5eea272861307c2cb04",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud"
+          }
+        }
+      ],
+      "note": "Licence of the underlying OpenStack platform; no open-source licence was found for the Infomaniak Manager."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "You only pay for the resources you consume at the end of each month.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82313c2ff1a022d3e86000e4edab55418dcf1e68616d9bb6d9905f649daa80ed",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud/prices"
+          }
+        }
+      ],
+      "note": "Pay-per-use without per-user plans; general instances start at CHF 0.00435 per hour until 31 December 2026."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.infomaniak.com/en/hosting/public-cloud/prices",
+          "quote": "You only pay for the resources you consume at the end of each month.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "82313c2ff1a022d3e86000e4edab55418dcf1e68616d9bb6d9905f649daa80ed",
+            "final_url": "https://www.infomaniak.com/en/hosting/public-cloud/prices"
+          }
+        }
+      ],
+      "note": "Public Cloud has no per-user plan with SSO; Infomaniak lists SSO only in kSuite Enterprise, a different product."
+    }
+  }
+}

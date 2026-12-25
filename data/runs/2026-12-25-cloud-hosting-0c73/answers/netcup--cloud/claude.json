@@ -1,0 +1,465 @@
+{
+  "offering": "netcup--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T07:05:32+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/general/dpa",
+          "quote": "To conclude the contract, go to the Master Data menu item in the Customer Control Panel (CCP)"
+        },
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/general/dpa",
+          "quote": "Your electronic signature is sufficient for us to conclude the contract."
+        }
+      ],
+      "note": "Generated self-service in the customer panel at no extra fee."
+    },
+    "dp.subprocessors_published": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://s-edv.com/anleitungen/netcup-av-vertrag-dsgvo-ccp-abschliessen-aenderungen",
+          "quote": "In Fassung 7 nennt Anhang 2 drei Unternehmen der Anexia-Gruppe, zu der netcup gehört"
+        },
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/general/dpa",
+          "quote": "This contract regulates the rights and obligations of the client and contractor as well as possible subcontractors."
+        }
+      ],
+      "note": "The subprocessor list is Annex 2 of the DPA generated after login in the customer panel; no public list was found on the netcup website, and the current annex is described by a third-party guide."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "You select the server location directly on the product page before placing your order."
+        },
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "your server will be set up exclusively in a European data center"
+        }
+      ],
+      "note": "Nuremberg, Vienna and Amsterdam can be chosen; \"No preference Europe\" is also offered."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/terms-and-conditions",
+          "quote": "as agreed between netcup GmbH (hereinafter: netcup) and its customers"
+        },
+        {
+          "url": "https://www.netcup.com/en/contact/legal-notice",
+          "quote": "netcup GmbH Emmy-Noether-Straße 10 D-76131 Karlsruhe"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No commitment covering content stored on the servers was found; the privacy policy only excludes AI training by providers that help handle support inquiries."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/server/media",
+          "quote": "Download the snapshot either directly via a web browser or copy the link and paste it into a download manager"
+        },
+        {
+          "url": "https://www.netcup.com/en/storage-and-backup-solutions/snapshots",
+          "quote": "your snapshot is available for download as an image file on a secure S3 server for 48 hours"
+        }
+      ],
+      "note": "Full disk image export (zstd-compressed raw); one export per server is free, further exports are paid."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/server/automatic-backup",
+          "quote": "An exported snapshot is available for every VM and can be downloaded for a fee."
+        },
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/server/media",
+          "quote": "A one-off free export is included with every server."
+        }
+      ],
+      "note": "Exports after the first free one cost extra on every plan."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://webschaefer.com/wp-content/uploads/AV-Netcup.pdf",
+          "quote": "Die personenbezogenen Daten in etwaigen Backups werden nach maximal 14 Tagen gelöscht."
+        },
+        {
+          "url": "https://s-edv.com/anleitungen/netcup-av-vertrag-dsgvo-ccp-abschliessen-aenderungen",
+          "quote": "nach maximal 14 Tagen gelöscht"
+        }
+      ],
+      "note": "The DPA requires deletion or return after the service ends, with a 14-day limit stated for backups; the text is quoted from a customer's published copy (version 5) and a guide confirming the same in version 7, because netcup shows it only after login."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/terms-and-conditions",
+          "quote": "netcup grants the customer a limited, non-exclusive license to use the software for the term of the relevant contract"
+        }
+      ],
+      "note": "The hosting service and its control panels are proprietary, although customers can run open-source operating systems on the server."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "is a virtual machine that is hosted on a physical server"
+        }
+      ],
+      "note": "Inferred: the product is rented infrastructure in netcup data centres and no self-hosted edition is offered, though disk images can be moved to other KVM hosts."
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/general/scp-login",
+          "quote": "Here, you can choose between Passkey and Authenticator Application (TOTP)."
+        }
+      ],
+      "note": "The login documentation covers only password, TOTP and passkeys, and no SAML or OIDC login through a customer identity provider was found."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/general/mfa",
+          "quote": "can only be accessed with a security token"
+        },
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/general/scp-login",
+          "quote": "In the Account Data section, click Activate Two-Factor Authentication"
+        }
+      ],
+      "note": "2FA is always on in the Customer Control Panel but optional in the Server Control Panel, and no admin enforcement setting is documented."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/server/log",
+          "quote": "The Log records all changes to your system that constitute significant changes"
+        }
+      ],
+      "note": "The log covers server actions such as power, firewall and snapshots; logins are not listed."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup-status.de/category/vserver/",
+          "quote": "Informationen zu Störungen bei der netcup GmbH"
+        },
+        {
+          "url": "https://www.netcup-status.de/category/vserver/",
+          "quote": "Störung am Standort Nürnberg | Technical issue at the Nuremberg location"
+        }
+      ],
+      "note": "Lists dated past incidents with updates."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/storage-and-backup-solutions/automatic-backups",
+          "quote": "The most recent 7 backups are always available to you, and you can initiate the restore yourself in SCP."
+        },
+        {
+          "url": "https://www.netcup.com/en/storage-and-backup-solutions/snapshots",
+          "quote": "can restore your disk to that state at any time"
+        }
+      ],
+      "note": "Snapshots are included; automatic daily backups are a paid add-on kept for 7 days."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://webschaefer.com/wp-content/uploads/AV-Netcup.pdf",
+          "quote": "Der AN unterrichtet den AG unverzüglich, wenn ihm Verletzungen des Schutzes der Daten des AG bekannt werden."
+        },
+        {
+          "url": "https://s-edv.com/anleitungen/netcup-av-vertrag-dsgvo-ccp-abschliessen-aenderungen",
+          "quote": "Gleich geblieben sind die Pflicht, Datenschutzverletzungen unverzüglich zu melden"
+        }
+      ],
+      "note": "Quoted from a customer's published copy of the netcup DPA (version 5); a guide confirms the duty is unchanged in version 7 (2026/07)."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/server/rest-api",
+          "quote": "You can make programmatic changes using the REST API in the Server Control Panel (SCP)"
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "12 months contract period, from monthly €67.11 €77.16 (incl. 19% VAT)"
+        },
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "12 months contract period, from monthly €8.26 €9.50 (incl. 19% VAT)"
+        }
+      ],
+      "note": "Prices are shown for every plan from VPS 500 to VPS 8000."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/blog/sustainability/netcup-green-power-hydropower-photovoltaics",
+          "quote": "netcup is part of the Austrian Anexia Group"
+        },
+        {
+          "url": "https://anexia.com/en/discover-anexia/about-us",
+          "quote": "headquartered in Klagenfurt, Austria"
+        },
+        {
+          "url": "https://www.netcup.com/en/contact/legal-notice",
+          "quote": "netcup GmbH Emmy-Noether-Straße 10 D-76131 Karlsruhe"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.servercontrolpanel.de/scp-core/api/v1/openapi",
+          "quote": "Operations for managing Servers"
+        },
+        {
+          "url": "https://www.servercontrolpanel.de/scp-core/api/v1/openapi",
+          "quote": "Operations for server snapshots"
+        },
+        {
+          "url": "https://www.servercontrolpanel.de/scp-core/api/v1/openapi",
+          "quote": "Operations related to disks, drivers, formatting, cloud-init"
+        }
+      ],
+      "note": "The OpenAPI specification has GET endpoints for servers, disks, snapshots, images, networking, firewalls, metrics and logs; file contents are read on the server itself or through a snapshot export."
+    },
+    "sec.role_permissions": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No documentation of sub-users, roles or permission sets was found, and no page states that they are missing."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/uploads/netcup_Gmb_H_ISO_27001_EN_7acbe2a892.pdf",
+          "quote": "in the areas of web hosting, virtual servers, domains, SSL certificates, groupware"
+        },
+        {
+          "url": "https://www.netcup.com/uploads/netcup_Gmb_H_ISO_27001_EN_7acbe2a892.pdf",
+          "quote": "Valid until 2027-11-17"
+        },
+        {
+          "url": "https://www.netcup.com/en/about-netcup/certifications",
+          "quote": "We have been successfully certified according to ISO 27001 since 2023."
+        }
+      ],
+      "note": "ISO/IEC 27001:2022 certificate from TÜV NORD CERT."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No disclosure policy or bug bounty was found, and security.txt on netcup.com returned an access error (403), so its existence could not be ruled out."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/terms-and-conditions",
+          "quote": "netcup guarantees a minimum average annual availability of 99.6% for all of its Internet-based services and other products"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.servercontrolpanel.de/scp-core/api/v1/openapi",
+          "quote": "The version number is updated with each SCP release, regardless of whether the API has changed."
+        }
+      ],
+      "note": "Inferred from absence: the complete OpenAPI specification contains no webhook or event subscription endpoints, and the help center mentions none."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/server/scp-mcp-api",
+          "quote": "Please note that our MCP server does not perform any actions on its own."
+        },
+        {
+          "url": "https://www.servercontrolpanel.de/scp-core/api/v1/openapi",
+          "quote": "SCP OpenAPI Spec MCP Server"
+        }
+      ],
+      "note": "The server explores the API specification and does not execute API calls itself; it is not labelled beta."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.servercontrolpanel.de/scp-core/api/v1/openapi",
+          "quote": "The CCP customer number is used as the SCP username for authentication."
+        },
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/server/rest-api",
+          "quote": "you can add IP filters in the form of IP addresses or CIDR ranges that are allowed to use the REST API"
+        }
+      ],
+      "note": "Tokens are issued for the customer's own SCP user; only IP filters are documented, no permission scopes."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The log records an executing user, but no documentation says whether API actions are logged or attributed to a token."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "12 months contract period, from monthly €8.26 €9.50 (incl. 19% VAT)"
+        }
+      ],
+      "note": "All listed VPS plans are paid, and no free plan was found."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/about-netcup/sponsoring",
+          "quote": "We are happy to support nonprofit projects and initiatives with hosting, servers, and domains"
+        },
+        {
+          "url": "https://www.netcup.com/en/about-netcup/sponsoring",
+          "quote": "only organizations that can demonstrate their nonprofit status and have designated an IT officer in their bylaws are eligible"
+        }
+      ],
+      "note": "Sponsorship on application, reviewed case by case, not a fixed discount."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "Choose between a minimum contract term of one , twelve , or 24 months"
+        },
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "save money compared to the monthly billing option"
+        }
+      ],
+      "note": "Applies to the VPS G12.5 plans; some plans of the separate vServer Lite line have longer minimum terms."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/about-netcup",
+          "quote": "Located in Karlsruhe, the Internet Service Provider (ISP) today counts more than 300,000 customers"
+        },
+        {
+          "url": "https://www.netcup.com/en/contact/legal-notice",
+          "quote": "netcup GmbH Emmy-Noether-Straße 10 D-76131 Karlsruhe"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Anexia Holding (AT)",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/blog/sustainability/netcup-green-power-hydropower-photovoltaics",
+          "quote": "netcup is part of the Austrian Anexia Group"
+        },
+        {
+          "url": "https://www.evi.gv.at/f/388403g",
+          "quote": "Sitz Klagenfurt am Wörthersee Eintragungsdatum 06.12.2012"
+        }
+      ],
+      "note": "The holding is owned by its founder Alexander Windbichler; company data services list it as renamed ANX Holding GmbH."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US",
+        "SG"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "Manassas/USA (MNZ) and"
+        },
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "your server will be set up exclusively in a European data center"
+        },
+        {
+          "url": "https://www.netcup.com/en/about-netcup/server-locations",
+          "quote": "The server location in Singapore is particularly suitable"
+        }
+      ],
+      "note": "Nuremberg, Vienna, Amsterdam, Manassas (USA) and Singapore."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/terms-and-conditions",
+          "quote": "netcup grants the customer a limited, non-exclusive license to use the software for the term of the relevant contract"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6.94,
+        "currency": "EUR",
+        "plan": "VPS 500 G12.5"
+      },
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/server/vps",
+          "quote": "12 months contract period, from monthly €8.26 €9.50 (incl. 19% VAT)"
+        }
+      ],
+      "note": "Price per server, not per user: €8.26 including 19% VAT on a 12-month term, converted to a net price; the separate vServer Lite line starts lower with VPS pico G11.5s at €2.21 including VAT, limited to one per customer."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.netcup.com/en/helpcenter/documentation/general/scp-login",
+          "quote": "Here, you can choose between Passkey and Authenticator Application (TOTP)."
+        }
+      ],
+      "note": "No plan with SAML or OIDC single sign-on was found."
+    }
+  }
+}

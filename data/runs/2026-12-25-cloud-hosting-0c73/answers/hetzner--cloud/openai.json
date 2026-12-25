@@ -1,0 +1,402 @@
+{
+  "offering": "hetzner--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:58:40Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/",
+          "quote": "conclude our DPA directly in your customer account."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/AV/subcontractors.pdf",
+          "quote": "Server location Subcontractor Subcontractor’s address Type of service"
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/",
+          "quote": "your server data and related data are stored and processed exclusively within the EU."
+        }
+      ],
+      "note": "This applies when the customer selects an EU server location."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/legal/terms-and-conditions/",
+          "quote": "The following Terms and Conditions apply to all business relationships between the Customer and Hetzner Online GmbH"
+        },
+        {
+          "url": "https://www.hetzner.com/legal/legal-notice/",
+          "quote": "Hetzner Online GmbH Industriestr. 25 91710 Gunzenhausen Germany"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The AI training exclusions address chatbot and Inference requests, with no explicit commitment found for Cloud Server content."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/faq/",
+          "quote": "access the data on the drives, create backups, and to install operating systems."
+        },
+        {
+          "url": "https://hetshield.com/blog/can-you-download-a-hetzner-cloud-snapshot",
+          "quote": "Hetzner Cloud has no way to download or export a snapshot"
+        }
+      ],
+      "note": "Customers can copy disk contents through Rescue, but snapshots cannot be exported directly."
+    },
+    "exit.export_on_all_plans": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The Rescue documentation does not specify export availability across all paid plans."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/",
+          "quote": "the final deletion usually takes place within up to 48 hours."
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/faq/",
+          "quote": "Your Snapshots will be saved and remain available even if you delete the server a Snapshot was taken of."
+        }
+      ],
+      "note": "Longer-running servers typically take up to 48 hours for final deletion, and separately retained snapshots survive cancellation."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://faun.dev/toolbox/hetzner-cloud/",
+          "quote": "The service is proprietary and vendor-run"
+        }
+      ],
+      "note": "The open-source client tools are separate from the hosting platform."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://faun.dev/toolbox/hetzner-cloud/",
+          "quote": "The service is proprietary and vendor-run"
+        },
+        {
+          "url": "https://faun.dev/toolbox/hetzner-cloud/",
+          "quote": "Hetzner Cloud is the public cloud of the German hosting company Hetzner Online"
+        }
+      ],
+      "note": "Customers can run their own workloads on Hetzner’s infrastructure."
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Hetzner documents account invitations and password login but does not confirm whether customers can configure SAML or OIDC."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "After registration, you can enable two-factor authentication (2FA) regardless of the account type."
+        }
+      ],
+      "note": "The documented setting is per account and I found no project-wide enforcement setting."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/security-and-identify/technical-and-organizational-measures/",
+          "quote": "Our log system saves logins and administrative changes within the customer account."
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/api/faq/",
+          "quote": "The prefix can be retrieved again to identify the token, for example, in the list of account activities."
+        }
+      ],
+      "note": "Account activity is documented, but coverage of every project member’s actions is unclear."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.hetzner.com/",
+          "quote": "On this site, you'll find status reports about Hetzner Online's products and services."
+        },
+        {
+          "url": "https://status.hetzner.com/incident/7dacd945-ae3a-4cac-b7da-90eef43cbf27",
+          "quote": "Fault report on Cloud API and Hetzner Console Status: Resolved"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/",
+          "quote": "You can rebuild the server using a Backup/Snapshot"
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/",
+          "quote": "Backups and Snapshots do not include any Volumes which are attached to your server."
+        }
+      ],
+      "note": "Self-service backups and snapshots cover the server disk and exclude attached volumes."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/AV/DPA_en.pdf",
+          "quote": "This is an obligation for the Supplier to report personal data breaches to the Client without delay."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/",
+          "quote": "via a developer-friendly REST API and a CLI tool."
+        },
+        {
+          "url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/",
+          "quote": "the token will be allowed to perform GET, DELETE, PUT and POST requests."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/servers/overview/",
+          "quote": "For more information about available plans and prices, see hetzner.com/cloud."
+        },
+        {
+          "url": "https://vpsgrade.com/hetzner-pricing/",
+          "quote": "Hetzner shows every Cloud price excluding VAT"
+        }
+      ]
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://handelsregister.ai/de/organizations/gunzenhausen/erbringung-von-beratungsleistungen-auf-dem-gebiet-der-informationstechnologie/hetzner-online-gmbh-94eb910fef13f94585c48c263fa446d4",
+          "quote": "Das Mutterunternehmen der Gesellschaft, die ENSoXX Holding AG, Gunzenhausen, erstellt einen befreienden Konzernabschluss, in den die Hetzner Online GmbH einbezogen ist."
+        },
+        {
+          "url": "https://fusionbase.com/en/data/organization/58d67a0bb99b2bc5644cb8daba58e6a6/ENSoXX%2BHolding%2BAG",
+          "quote": "Industriestraße 25, 91710 Gunzenhausen, DEU"
+        },
+        {
+          "url": "https://www.hetzner.com/legal/legal-notice/",
+          "quote": "91710 Gunzenhausen Germany"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.cloud/",
+          "quote": "Using our Cloud API, you’re able to manage all cloud services and resources linked to them, such as Floatings IPs, Volumes and Load Balancers."
+        },
+        {
+          "url": "https://github.com/hetznercloud/cli/issues/677",
+          "quote": "currently does not offer the ability to move resources between objects or to download snapshots"
+        }
+      ],
+      "note": "The API exposes infrastructure resources and metadata but cannot return the disk contents of snapshots."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/general/faq/",
+          "quote": "role in a project determines what they are allowed to do:"
+        }
+      ],
+      "note": "The four documented project roles are Owner, Admin, Member and Restricted."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/information-security-at-hetzner/",
+          "quote": "Hetzner has received a BSI C5 Type 2 certification"
+        },
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/information-security-at-hetzner/",
+          "quote": "Cloud: virtual servers, volumes (block storage), load balancers, vSwitches and floating IPs"
+        }
+      ],
+      "note": "The C5 audit covers the European sites."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/.well-known/security.txt",
+          "quote": "Contact: mailto:security@hetzner.com Expires: 2027-11-11T13:14:00.000Z"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/general/company-and-policy/slas-cloud/",
+          "quote": "We will make commercially reasonable efforts to ensure a monthly availability of 99.9% for every Cloud Server."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found polling for Cloud API actions but no reliable current confirmation about outbound event subscriptions."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/hetznercloud/awesome-hcloud",
+          "quote": "Projects formatted in bold are official Hetzner Cloud projects."
+        },
+        {
+          "url": "https://github.com/hetznercloud/awesome-hcloud",
+          "quote": "MCP Hetzner Go is a Go-based Model Context Protocol (MCP) server"
+        }
+      ],
+      "note": "Hetzner lists the MCP integration as a community project and its official section contains no MCP server."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/",
+          "quote": "You can choose between Read and Read & Write."
+        }
+      ],
+      "note": "Tokens are project-specific and support a read-only permission."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/api/faq/",
+          "quote": "The prefix can be retrieved again to identify the token, for example, in the list of account activities."
+        }
+      ]
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/cost-optimized/",
+          "quote": "All servers that have finished their creation process will be billed until they are deleted, regardless of their state."
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "Hetzner describes sponsorship of selected projects, but I could not verify a published nonprofit offer for Cloud."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/billing/faq/",
+          "quote": "After the first invoice, we will create invoices based on full calendar months."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://fusionbase.com/en/data/organization/58d67a0bb99b2bc5644cb8daba58e6a6/ENSoXX%2BHolding%2BAG",
+          "quote": "Der Hauptsitz der Hetzner Online GmbH befindet sich in Gunzenhausen."
+        },
+        {
+          "url": "https://www.hetzner.com/legal/legal-notice/",
+          "quote": "91710 Gunzenhausen Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "ENSoXX Holding (DE)",
+      "evidence": [
+        {
+          "url": "https://handelsregister.ai/de/organizations/gunzenhausen/erbringung-von-beratungsleistungen-auf-dem-gebiet-der-informationstechnologie/hetzner-online-gmbh-94eb910fef13f94585c48c263fa446d4",
+          "quote": "Das Mutterunternehmen der Gesellschaft, die ENSoXX Holding AG, Gunzenhausen, erstellt einen befreienden Konzernabschluss, in den die Hetzner Online GmbH einbezogen ist."
+        },
+        {
+          "url": "https://fusionbase.com/en/data/organization/58d67a0bb99b2bc5644cb8daba58e6a6/ENSoXX%2BHolding%2BAG",
+          "quote": "Industriestraße 25, 91710 Gunzenhausen, DEU"
+        }
+      ],
+      "note": "ENSoXX Holding AG controls Hetzner Online through ENSoXX GmbH."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US",
+        "SG"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hetzner.com/cloud/",
+          "quote": "Our cloud servers are available to you in Germany, Finland, Singapore, and the USA."
+        }
+      ],
+      "note": "The EU locations are in Germany and Finland."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://faun.dev/toolbox/hetzner-cloud/",
+          "quote": "The service is proprietary and vendor-run"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://docs.hetzner.com/cloud/billing/faq/",
+          "quote": "Servers have both a monthly price cap and a price per hour."
+        }
+      ],
+      "note": "Hetzner charges per server by the hour with a monthly cap, so there is no annual per-seat plan."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I could not verify a Cloud plan supporting customer-configured SAML or OIDC."
+    }
+  }
+}

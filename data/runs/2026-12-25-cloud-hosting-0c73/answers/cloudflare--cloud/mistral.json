@@ -1,0 +1,464 @@
+{
+  "offering": "cloudflare--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:58:27.753Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+          "quote": "This Data Processing Addendum, including the appendices (the “DPA”), forms part of the Main Agreement."
+        },
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "Cloudflare will handle such Personal Data in compliance with Cloudflare’s Data Processing Addendum (“Data Processing Addendum”), which is hereby incorporated by reference into this Agreement."
+        }
+      ],
+      "note": "A GDPR Art. 28 DPA is published on the website and incorporated by reference into the self-serve agreement, so it applies without negotiation."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/",
+          "quote": "Cloudflare uses the following third-party entities as sub-processors for the activities listed below:"
+        },
+        {
+          "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+          "quote": "Cloudflare will maintain a list of sub-Processors at https://www.cloudflare.com/gdpr/subprocessors/ and will add the names of new and replacement sub-Processors to the list at least thirty (30) days prior"
+        }
+      ],
+      "note": "The public list is a table with Sub-Processor, Activity (purpose) and Location columns."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/r2/buckets/data-location/",
+          "quote": "Jurisdictional Restrictions guarantee objects in a bucket are stored within a specific jurisdiction."
+        },
+        {
+          "url": "https://developers.cloudflare.com/data-localization/regional-services/",
+          "quote": "Regional Services is an Enterprise add-on."
+        }
+      ],
+      "note": "R2 buckets can be pinned to the eu jurisdiction on all plans, but Regional Services and the Customer Metadata Boundary for traffic/logs are Enterprise add-ons, so EU/EEA storage is not the default and not available for all data on all plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "The Service is offered by Cloudflare, Inc., located at 101 Townsend St., San Francisco, California 94107."
+        }
+      ],
+      "note": "Self-serve customers, including those in the EU, contract with Cloudflare, Inc., a US company."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+          "quote": "No training: Cloudflare does not use Customer Content processed by Workers AI to train AI models."
+        },
+        {
+          "url": "https://www.cloudflare.com/gdpr/",
+          "quote": "For our most popular Core Application Layer Services, Cloudflare does not store customer content, nor do we have any control of the data our customers choose to transmit, route, switch, and cache through our Global Network."
+        }
+      ],
+      "note": "Official policy states customer content processed by Workers AI is not used to train AI models; core network services do not store customer content."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/",
+          "quote": "You can also bulk export records from Cloudflare."
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/",
+          "quote": "Cloudflare API Reference Every endpoint for managing Cloudflare, with examples in cURL, TypeScript, Python, Go and Terraform"
+        }
+      ],
+      "note": "Self-service export of DNS records in BIND format via dashboard and API, and read/export of all core objects in JSON via the documented API."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/",
+          "quote": "You can also bulk export records from Cloudflare."
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Free For personal or hobby projects that aren't business-critical. $0 /month"
+        }
+      ],
+      "note": "Export requires only a DNS Read API token permission and DNS is included on the Free plan, so export is available on every plan including the free one."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/user-profiles/delete-account/",
+          "quote": "Cloudflare will purge your personal information within a year of a deletion request unless required to retain it for legal obligations"
+        },
+        {
+          "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+          "quote": "delete or return all Personal Data (including copies thereof) processed pursuant to this DPA"
+        }
+      ],
+      "note": "Docs give a time frame (purge within a year of the deletion request) and the DPA requires deletion or return after termination."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Free For personal or hobby projects that aren't business-critical. $0 /month"
+        }
+      ],
+      "note": "The product is offered only as a hosted cloud service; no open-source edition or published source code of the core product was found."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Free For personal or hobby projects that aren't business-critical. $0 /month Get started Pro For professional websites that aren't business-critical. $20 /mo billed annually, or $25/mo billed monthly"
+        }
+      ],
+      "note": "Plans are hosted cloud subscriptions (Free/Pro/Business/Contract); there is no downloadable self-hosted edition."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/dashboard-sso/",
+          "quote": "Cloudflare Dashboard SSO is available for free to all plans."
+        }
+      ],
+      "note": "SAML dashboard SSO is marked available Yes for Free, Pro, Business and Enterprise at no extra charge."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+          "quote": "Super Administrators can turn on 2FA Enforcement to require all members to enable 2FA."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/",
+          "quote": "Audit Logs are available on all plan types and are captured for both individual users and for multi-user organizations."
+        }
+      ],
+      "note": "Audit logs record logins and zone/account configuration changes; retained 18 months, longer for Enterprise via Logpush."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflarestatus.com/",
+          "quote": "Cloudflare System Status Subscribe to updates No major incidents We're not aware of any widespread severe incidents affecting Cloudflare services."
+        }
+      ],
+      "note": "Public status page with current status and a History section listing past incidents."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+          "quote": "You can restore a database to any minute within the last 7 days on the Workers Free plan or 30 days on the Workers Paid plan."
+        }
+      ],
+      "note": "Self-service point-in-time restore for at least 30 days is documented for D1 databases; other objects such as KV keys and deleted zone records have no self-service restore."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+          "quote": "without undue delay notify the Customer upon becoming aware of any breach of security ... Personal Data transmitted, stored or otherwise processed for the purpose of providing the Services to Customer by Cloudflare"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/api/",
+          "quote": "Cloudflare API Reference Every endpoint for managing Cloudflare, with examples in cURL, TypeScript, Python, Go and Terraform"
+        }
+      ],
+      "note": "Documented REST (and GraphQL) API with read and write endpoints, usable with API tokens on all plans."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Pro For professional websites that aren't business-critical. $20 /mo billed annually, or $25/mo billed monthly"
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Contract For mission-critical applications that are core to your business. Custom Billed annually"
+        }
+      ],
+      "note": "Free ($0), Pro ($20/mo) and Business ($200/mo) prices are public, but the Enterprise plan is priced as a custom quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/gdpr/",
+          "quote": "Cloudflare is a security, performance, and reliability company headquartered in the United States with global operations including five offices in Europe"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/api/",
+          "quote": "Cloudflare API Reference Every endpoint for managing Cloudflare, with examples in cURL, TypeScript, Python, Go and Terraform"
+        },
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/",
+          "quote": "To get audit logs from the Cloudflare API, send a GET request"
+        }
+      ],
+      "note": "The API reference covers read endpoints for all core Cloudflare resources (zones, DNS, Workers, R2, KV, audit logs, etc.)."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/roles/",
+          "quote": "Whenever you add a new member to your account, you can assign policies to those users and make use of the available roles."
+        },
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/roles/",
+          "quote": "Administrator Can access the full account and edit subscriptions."
+        }
+      ],
+      "note": "Many granular predefined roles plus policies control access to data and actions across account, zone and resource scopes."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/",
+          "quote": "SOC 2 Type II Certification to attest to Security, Confidentiality, and Availability controls in place in accordance to the AICPA Trust Service Criteria."
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/",
+          "quote": "ISO 27001:2022 Implementation of an Information Security Management System (ISMS) and security risk management processes certification."
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/",
+          "quote": "C5:2020 Cloud Computing Compliance Criteria Catalogue (C5:2020) is an auditing standard created by Germany's Federal Office for Information Security (BSI)."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/.well-known/security.txt",
+          "quote": "Contact: https://hackerone.com/cloudflare Policy: https://www.cloudflare.com/disclosure/"
+        }
+      ],
+      "note": "Published security.txt with a HackerOne bug bounty contact and a disclosure policy."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/business-sla/",
+          "quote": "1.1 100% Uptime. The Service will serve Customer Content 100% of the time without qualification."
+        }
+      ],
+      "note": "A published 100% uptime SLA exists for the Business (and Enterprise) paid plans; Free and Pro have no uptime SLA."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/notifications/get-started/configure-webhooks/",
+          "quote": "Webhooks let you deliver Cloudflare alerts to any service that accepts HTTP callbacks."
+        },
+        {
+          "url": "https://developers.cloudflare.com/notifications/get-started/configure-webhooks/",
+          "quote": "Webhooks are available on all plans."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/changelog/post/2026-09-24-mcp-portals-ga/",
+          "quote": "MCP server portals are now generally available to all Cloudflare customers."
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/",
+          "quote": "Cloudflare MCP server Documentation (opens in a new tab) https://mcp.cloudflare.com/mcp"
+        }
+      ],
+      "note": "Cloudflare runs official remote MCP servers (mcp.cloudflare.com), generally available since September 2026."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/api/reference/permissions/",
+          "quote": "Permissions are segmented into three categories based on resource: Zone permissions Account permissions User permissions"
+        },
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+          "quote": "(Optional) Restrict how the token is used: Under Token expiration, select No expiration, 7 days, 30 days, 90 days, 1 year, or Custom."
+        }
+      ],
+      "note": "API tokens can be limited to specific permission groups, resource scopes, IP ranges and expiration (least privilege)."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/",
+          "quote": "Action was performed using an account API token"
+        },
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/",
+          "quote": "The action was authenticated with an API token."
+        }
+      ],
+      "note": "Audit Logs v2 record actor type, token ID and token name (ActorTokenDetails) for API actions."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Free For personal or hobby projects that aren't business-critical. $0 /month"
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Teams under 50 users or enterprise proof-of-concept tests. $0 forever"
+        }
+      ],
+      "note": "The Free plan is permanent (not a trial) and allows a team: Zero Trust is free for up to 50 users and dashboard member invites are not limited."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/galileo/",
+          "quote": "If you are an organization working in human rights, civil society, journalism, or democracy, you can apply for Project Galileo to get free cyber security protection from Cloudflare."
+        },
+        {
+          "url": "https://www.cloudflare.com/galileo/",
+          "quote": "Participants in Project Galileo receive the benefits of our Business plan, including: Unmetered DDoS attack mitigation"
+        }
+      ],
+      "note": "Project Galileo gives qualifying nonprofits the Business plan features free of charge."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Pro For professional websites that aren't business-critical. $20 /mo billed annually, or $25/mo billed monthly"
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Business For small businesses operating online. $200 /mo billed annually, or $250/mo billed monthly"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/gdpr/",
+          "quote": "Cloudflare is a security, performance, and reliability company headquartered in the United States"
+        },
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "The Service is offered by Cloudflare, Inc., located at 101 Townsend St., San Francisco, California 94107."
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://investors.cloudflare.com/",
+          "quote": "Cloudflare, Inc. (NYSE: NET) is on a mission to help build a better Internet."
+        }
+      ],
+      "note": "Cloudflare, Inc. is itself publicly listed on the New York Stock Exchange under ticker NET; no other company controls it."
+    },
+    "info.data_regions": {
+      "value": ["EU", "US", "AU", "DE", "ES", "JP"],
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/r2/buckets/data-location/",
+          "quote": "The following jurisdictions are supported: Jurisdiction Jurisdiction description eu European Union fedramp FedRAMP us United States"
+        },
+        {
+          "url": "https://developers.cloudflare.com/data-localization/region-support/",
+          "quote": "Customer Metadata Boundary can be set to the United States or the European Union."
+        },
+        {
+          "url": "https://developers.cloudflare.com/data-localization/region-support/",
+          "quote": "C5:2020 (Germany), ENS (Spain), and ISMAP — restrict traffic to data centers located within Germany, Spain, and Japan"
+        }
+      ],
+      "note": "By default data is handled on Cloudflare's global network; configurable residency includes EU and US (R2 jurisdictions eu/us, CMB US/EU) plus compliance regions AU (IRAP), DE (C5:2020), ES (ENS) and JP (ISMAP)."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Free For personal or hobby projects that aren't business-critical. $0 /month Get started Pro For professional websites that aren't business-critical. $20 /mo billed annually, or $25/mo billed monthly"
+        }
+      ],
+      "note": "The core product is a closed-source hosted cloud service with no published source code or OSI-licensed edition."
+    },
+    "info.cheapest_paid_price": {
+      "value": { "amount": 20, "currency": "USD", "plan": "Pro" },
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Pro For professional websites that aren't business-critical. $20 /mo billed annually, or $25/mo billed monthly"
+        }
+      ],
+      "note": "Cheapest paid plan is Pro at $20 per month billed annually, shown in USD on cloudflare.com/plans; Cloudflare prices per zone (domain), not per user seat."
+    },
+    "info.sso_plan_price": {
+      "value": { "amount": 0, "currency": "USD", "plan": "Free" },
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/dashboard-sso/",
+          "quote": "Cloudflare Dashboard SSO is available for free to all plans."
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "Free For personal or hobby projects that aren't business-critical. $0 /month"
+        }
+      ],
+      "note": "SAML dashboard SSO is included on the Free plan, so the cheapest plan with SSO costs $0 per month."
+    }
+  }
+}

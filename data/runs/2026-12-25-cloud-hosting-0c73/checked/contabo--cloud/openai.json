@@ -1,0 +1,642 @@
+{
+  "offering": "contabo--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:56:38Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.contabo.com/docs/account-management/dpa/",
+          "quote": "Standardised agreement generated from the selections made; no individual negotiation",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f0377a7f19ba114d22ed801f2dfa9d235aef38f4539f59d1090abd3f7026d6eb",
+            "final_url": "https://docs.contabo.com/docs/account-management/dpa/"
+          }
+        },
+        {
+          "url": "https://docs.contabo.com/docs/account-management/dpa/",
+          "quote": "Conclude the agreement by ticking the confirmation checkbox.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f0377a7f19ba114d22ed801f2dfa9d235aef38f4539f59d1090abd3f7026d6eb",
+            "final_url": "https://docs.contabo.com/docs/account-management/dpa/"
+          }
+        }
+      ],
+      "note": "Customers generate and accept the standard VPS agreement in the Customer Control Panel."
+    },
+    "dp.subprocessors_published": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The public DPA instructions do not identify a subprocessor list or describe its contents."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/",
+          "quote": "All data stored on EU-location Contabo servers stays within EU jurisdiction.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ddd1f3b03d1c6b2c9111766c72011edb934eb306b14718ab66db36e107d19570",
+            "final_url": "https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/"
+          }
+        },
+        {
+          "url": "https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/",
+          "quote": "This is the default location",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ddd1f3b03d1c6b2c9111766c72011edb934eb306b14718ab66db36e107d19570",
+            "final_url": "https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/"
+          }
+        }
+      ]
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://contabo.com/en/legal/terms-and-conditions/",
+          "quote": "Contabo GmbH, doing business at Welfenstrasse 22, 81541 Munich, Germany,",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f53191778b61b8dcf9f5748d145d10d37ba828015b88570ed300e0cffac2e5cb",
+            "final_url": "https://contabo.com/en/legal/terms-and-conditions/"
+          }
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No explicit training commitment for hosted VPS content was found in the public terms or privacy materials."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://contabo.com/blog/how-to-transfer-files-using-ssh/",
+          "quote": "Put the remote path first and the local path second: scp user@server:/path/file.txt .",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "be222a4bd0010e2f6a5efe7bcbca13ae55e23caf7c9bfd6eb4bc29e6f318aa81",
+            "final_url": "https://contabo.com/blog/how-to-transfer-files-using-ssh/"
+          }
+        },
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000270385-how-do-i-create-a-snapshot-of-my-server-",
+          "quote": "Snapshots cannot be downloaded.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "70f1ddd5c337d2d1b48e4889a4b1560b8fa84d15617605642d2d6e4107b985d4",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000270385-how-do-i-create-a-snapshot-of-my-server-"
+          }
+        }
+      ],
+      "note": "Admins can copy files over SSH, but Contabo does not offer a downloadable snapshot of the server."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://contabo.com/en/legal/terms-and-conditions/",
+          "quote": "full and exclusive administration rights",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f53191778b61b8dcf9f5748d145d10d37ba828015b88570ed300e0cffac2e5cb",
+            "final_url": "https://contabo.com/en/legal/terms-and-conditions/"
+          }
+        },
+        {
+          "url": "https://docs.contabo.com/docs/servers-hosting/vps/",
+          "quote": "mounted to repair the installation or retrieve data",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ca229dfc30b62ff924a622283d40de2410f5d0a10e8087ae019b2c3c55d7e3c",
+            "final_url": "https://docs.contabo.com/docs/servers-hosting/vps/"
+          }
+        }
+      ],
+      "note": "File retrieval through the rescue system is a shared VPS feature across the paid plans."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000269314",
+          "quote": "Cancelling your VPS will permanently delete all associated snapshots and backups.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "54bec1c4705788c2b27b2b9e3e4188c308c0ab9965a0d056835aae7fb165608d",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000269314"
+          }
+        },
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000269314",
+          "quote": "Cancellations always take effect at the end of the current billing period",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "54bec1c4705788c2b27b2b9e3e4188c308c0ab9965a0d056835aae7fb165608d",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000269314"
+          }
+        }
+      ],
+      "note": "Contabo specifies deletion of backups and snapshots on cancellation but gives no explicit erasure deadline for the live disk."
+    },
+    "exit.open_source_licence": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The documentation identifies KVM and an open-source CLI but gives no licence for the Contabo hosting platform."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://contabo.com/en-us/locations/",
+          "quote": "We use the same server blueprint and rack layout in every Region.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d09f273b117eb72b08c28a3fcff8e08b1868ae9602d19c9afb0afb352e0691c6",
+            "final_url": "https://contabo.com/en-us/locations/"
+          }
+        },
+        {
+          "url": "https://contabo.com/en/vps/",
+          "quote": "One monthly price covers the resources, the network, and the platform.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9c82b5c99dede05abc113f5d33cfa485d986cb706fe081c39105b7123cd8581b",
+            "final_url": "https://contabo.com/en/vps/"
+          }
+        },
+        {
+          "url": "https://contabo.com/en/vps/",
+          "quote": "choose your ideal VPS hosting location",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9c82b5c99dede05abc113f5d33cfa485d986cb706fe081c39105b7123cd8581b",
+            "final_url": "https://contabo.com/en/vps/"
+          }
+        }
+      ],
+      "note": "Contabo supplies the infrastructure in its own regions and gives customers administrative access to the rented server."
+    },
+    "sec.sso": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "The one-time panel token does not establish support for customer-configured SAML or OIDC federation."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000408305-how-can-i-add-more-users-under-my-account-",
+          "quote": "Force User to Setup 2FA: strongly recommended for security",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d91472784509002a4b49b2f377c09811ada308184482c8a00c418436e45238d8",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000408305-how-can-i-add-more-users-under-my-account-"
+          }
+        }
+      ],
+      "note": "The account owner can require 2FA separately for each sub-user."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://api.contabo.com/",
+          "quote": "history about your users (audit)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d904109e69c4f58aba99beccb99e14c557b48e4fdf2525bbb857ab9832b53c",
+            "final_url": "https://api.contabo.com/"
+          }
+        }
+      ],
+      "note": "Resource and user changes are documented, but login history could not be verified."
+    },
+    "res.status_page": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://contabo-status.com/",
+          "quote": "On this page we will inform you about outages, interruptions and maintenances in our data centers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "380260424a5af6efe2ee0dab53392296f36f20bda0414715db4955531c7f0d47",
+            "final_url": "https://contabo-status.com/"
+          }
+        },
+        {
+          "url": "https://contabo-status.com/",
+          "quote": "Running Maintenances Scheduled Maintenances Finished Maintenances",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "380260424a5af6efe2ee0dab53392296f36f20bda0414715db4955531c7f0d47",
+            "final_url": "https://contabo-status.com/"
+          }
+        }
+      ],
+      "note": "The page lists ongoing interruptions and finished maintenance, with no archive of resolved incidents visible."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000270385-how-do-i-create-a-snapshot-of-my-server-",
+          "quote": "After 30 days, the snapshots will be deleted.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "70f1ddd5c337d2d1b48e4889a4b1560b8fa84d15617605642d2d6e4107b985d4",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000270385-how-do-i-create-a-snapshot-of-my-server-"
+          }
+        },
+        {
+          "url": "https://docs.contabo.com/docs/servers-hosting/vps-auto-backup/",
+          "quote": "Any kept backup can be restored to the original VPS from the Control Panel.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6cef4f7639dd9f48b43f26e66dd4f235e252b02401585be36f848df73d219cbd",
+            "final_url": "https://docs.contabo.com/docs/servers-hosting/vps-auto-backup/"
+          }
+        }
+      ],
+      "note": "Cloud VPS snapshots support rollback for 30 days, and the optional backup service also supports self-service restores."
+    },
+    "res.breach_notification": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "An undated third-party copy mentions prompt notification, but I could not verify the current VPS agreement."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://contabo.com/en-us/contabo-api/",
+          "quote": "Deploy and control all aspects of Cloud VPS & VDS via RESTful HTTP requests.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d759e1b7bfa871f0a649637fe96a31a16294fdfd1d6b0db846b39e586921ff70",
+            "final_url": "https://contabo.com/en-us/contabo-api/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview",
+          "quote": "Cloud VPS 4 €6.40",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1f6ac91173284aa33699cb93e10c13bfc0c95de3da09c4c77048d49c7c77246b",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview"
+          }
+        },
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview",
+          "quote": "Cloud VPS 18 €52.00",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1f6ac91173284aa33699cb93e10c13bfc0c95de3da09c4c77048d49c7c77246b",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview"
+          }
+        }
+      ],
+      "note": "Contabo publishes monthly and term prices for all six Cloud VPS sizes."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.armapartners.com/deals/arma-partners-advises-contabo-a-leading-global-sme-cloud-hosting-platform-on-its-sale-to-kkr/",
+          "quote": "financial advisor to Contabo, ... on its majority sale to KKR.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d3462a2d1d5d4265d6e8e22d1251bd14603eed71210465e7c380fd76932df44d",
+            "final_url": "https://www.armapartners.com/deals/arma-partners-advises-contabo-a-leading-global-sme-cloud-hosting-platform-on-its-sale-to-kkr/"
+          }
+        },
+        {
+          "url": "https://www.kkr.com/insights/2025-ria-survey",
+          "quote": "hosted at KKR’s New York Headquarters in October 2025.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "700f0db3344506752c0880755617401c0eda83e34d919ae75a597186ca30f076",
+            "final_url": "https://www.kkr.com/insights/2025-ria-survey"
+          }
+        }
+      ],
+      "note": "Contabo is based in Germany and its controlling investor KKR is headquartered in the US."
+    },
+    "exit.api_read_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://api.contabo.com/",
+          "quote": "Get specific instance by id",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d904109e69c4f58aba99beccb99e14c557b48e4fdf2525bbb857ab9832b53c",
+            "final_url": "https://api.contabo.com/"
+          }
+        },
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000270385-how-do-i-create-a-snapshot-of-my-server-",
+          "quote": "Snapshots cannot be downloaded.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "70f1ddd5c337d2d1b48e4889a4b1560b8fa84d15617605642d2d6e4107b985d4",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000270385-how-do-i-create-a-snapshot-of-my-server-"
+          }
+        }
+      ],
+      "note": "The API returns instance and snapshot metadata, while reading files from the virtual disk requires server access."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://api.contabo.com/",
+          "quote": "Create a new role",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d904109e69c4f58aba99beccb99e14c557b48e4fdf2525bbb857ab9832b53c",
+            "final_url": "https://api.contabo.com/"
+          }
+        },
+        {
+          "url": "https://contabo.com/en-us/contabo-api/",
+          "quote": "Take control of their access rights and permissions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d759e1b7bfa871f0a649637fe96a31a16294fdfd1d6b0db846b39e586921ff70",
+            "final_url": "https://contabo.com/en-us/contabo-api/"
+          }
+        }
+      ],
+      "note": "The API supports custom roles with permissions for endpoints and tagged resources."
+    },
+    "sec.certification": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://contabo.com/en/locations/australia/",
+          "quote": "ISO 27001 (in progress).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6c02539486bcb8ef432d6ad4f26590314141027105b62ab09dd77cdaac2f9c81",
+            "final_url": "https://contabo.com/en/locations/australia/"
+          }
+        }
+      ],
+      "note": "The Australian hosting location lists certification as in progress, and no current service-wide certificate was verified."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000285358-is-there-a-way-to-report-security-vulnerabilities-",
+          "quote": "Yes, there is a way to report security vulnerabilities, you can email our security team at security.team@contabo.de",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e624c6b865403baf0d3ec54731c3c7096d5b775d9fd7cdca5215de89af74d557",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000285358-is-there-a-way-to-report-security-vulnerabilities-"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://contabo.com/en/legal/terms-and-conditions/",
+          "quote": "VPS is available at an annual average rate of 99.9%.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f53191778b61b8dcf9f5748d145d10d37ba828015b88570ed300e0cffac2e5cb",
+            "final_url": "https://contabo.com/en/legal/terms-and-conditions/"
+          }
+        }
+      ],
+      "note": "The annual commitment covers physical connectivity and excludes announced maintenance and circumstances outside the provider’s control."
+    },
+    "ai.webhooks": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found no documented subscription or webhook for VPS changes in the public API reference."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found community implementations but could not verify an official Contabo MCP server."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://api.contabo.com/",
+          "quote": "Permissions are organized in roles.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d904109e69c4f58aba99beccb99e14c557b48e4fdf2525bbb857ab9832b53c",
+            "final_url": "https://api.contabo.com/"
+          }
+        },
+        {
+          "url": "https://docs.contabo.com/docs/account-management/user-management/",
+          "quote": "no set limit on the number of API users",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "402e2d8c580b381ac111ccd7106307e0e03c6d498c22f25df0fd54e37aa7004e",
+            "final_url": "https://docs.contabo.com/docs/account-management/user-management/"
+          }
+        }
+      ],
+      "note": "API permissions are assigned through user roles, with no narrower per-token scopes documented."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://api.contabo.com/",
+          "quote": "action audits triggered via the API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f8d904109e69c4f58aba99beccb99e14c557b48e4fdf2525bbb857ab9832b53c",
+            "final_url": "https://api.contabo.com/"
+          }
+        }
+      ],
+      "note": "Audit records identify the request and user, with no separate app or token identifier documented."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://contabo.com/en/vps/",
+          "quote": "Cloud VPS Plans from €5.76",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9c82b5c99dede05abc113f5d33cfa485d986cb706fe081c39105b7123cd8581b",
+            "final_url": "https://contabo.com/en/vps/"
+          }
+        }
+      ],
+      "note": "The published Cloud VPS range starts with a paid subscription."
+    },
+    "cost.nonprofit_discount": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found term discounts but no reliable statement about a nonprofit programme for Cloud VPS."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview",
+          "quote": "monthly, 12 months or 24 months.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1f6ac91173284aa33699cb93e10c13bfc0c95de3da09c4c77048d49c7c77246b",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/",
+          "quote": "Contabo is a German company (headquartered in Munich)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ddd1f3b03d1c6b2c9111766c72011edb934eb306b14718ab66db36e107d19570",
+            "final_url": "https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "KKR (US)",
+      "evidence": [
+        {
+          "url": "https://www.armapartners.com/deals/arma-partners-advises-contabo-a-leading-global-sme-cloud-hosting-platform-on-its-sale-to-kkr/",
+          "quote": "financial advisor to Contabo, ... on its majority sale to KKR.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d3462a2d1d5d4265d6e8e22d1251bd14603eed71210465e7c380fd76932df44d",
+            "final_url": "https://www.armapartners.com/deals/arma-partners-advises-contabo-a-leading-global-sme-cloud-hosting-platform-on-its-sale-to-kkr/"
+          }
+        },
+        {
+          "url": "https://www.kkr.com/insights/2025-ria-survey",
+          "quote": "hosted at KKR’s New York Headquarters in October 2025.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "700f0db3344506752c0880755617401c0eda83e34d919ae75a597186ca30f076",
+            "final_url": "https://www.kkr.com/insights/2025-ria-survey"
+          }
+        }
+      ],
+      "note": "KKR is the controlling investor through its majority stake."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "UK",
+        "US",
+        "SG",
+        "JP",
+        "IN",
+        "AU"
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.contabo.com/docs/servers-hosting/vps/",
+          "quote": "EU · United Kingdom · USA (3 locations) · Singapore · Japan · India · Australia",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0ca229dfc30b62ff924a622283d40de2410f5d0a10e8087ae019b2c3c55d7e3c",
+            "final_url": "https://docs.contabo.com/docs/servers-hosting/vps/"
+          }
+        }
+      ]
+    },
+    "info.licence": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No explicit licence for the core hosting platform could be verified."
+    },
+    "info.cheapest_paid_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview",
+          "quote": "Cloud VPS 4 €6.40 / $7.70 / £6.30 5% off: €6.08",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1f6ac91173284aa33699cb93e10c13bfc0c95de3da09c4c77048d49c7c77246b",
+            "final_url": "https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview"
+          }
+        }
+      ],
+      "note": "Contabo charges per server, with Cloud VPS 4 costing €6.08 per month before VAT on a 12-month contract and no per-seat tariff."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "No plan with verified SAML or OIDC federation and a per-user tariff was found."
+    }
+  }
+}

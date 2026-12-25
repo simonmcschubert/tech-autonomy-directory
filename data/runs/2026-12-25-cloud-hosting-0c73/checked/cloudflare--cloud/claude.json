@@ -1,0 +1,1012 @@
+{
+  "offering": "cloudflare--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T06:50:47Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+          "quote": "This Data Processing Addendum, including the appendices",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d352ee6ae6be0d065ae0901b70710962152a4e4ed05b309c725030b87e3e70bd",
+            "final_url": "https://www.cloudflare.com/cloudflare-customer-dpa/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "Cloudflare will handle such Personal Data in compliance with Cloudflare’s Data Processing Addendum (“Data Processing Addendum”), which is hereby incorporated by reference into this Agreement",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a9cf7c0e55606aae9ef402d33e0f1526ed332a3786f4369b479b7656be5016d",
+            "final_url": "https://www.cloudflare.com/terms/"
+          }
+        }
+      ],
+      "note": "The published DPA is incorporated by reference into the self-serve agreement."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/",
+          "quote": "Cloudflare uses the following third-party entities as sub-processors for the activities listed below",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8fcbcc803b3cdcf85deb2e87728dd8f3f6bbb26b382a89fa19dd9b08dc560ff1",
+            "final_url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/",
+          "quote": "Cloudflare Developer Platform, Cloudflare Zero Trust and AI Gateway",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8fcbcc803b3cdcf85deb2e87728dd8f3f6bbb26b382a89fa19dd9b08dc560ff1",
+            "final_url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/"
+          }
+        }
+      ],
+      "note": "The table lists sub-processor, activity and location; the OpenAI entry only links to a description of its locations."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/r2/reference/data-location/",
+          "quote": "Jurisdictional Restrictions guarantee objects in a bucket are stored within a specific jurisdiction",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8863d812bed4eefcf12cdbf4bb1997f78f876925746ed727b7760f7754b23da7",
+            "final_url": "https://developers.cloudflare.com/r2/reference/data-location/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/d1/configuration/data-location/",
+          "quote": "Jurisdictions are used to create D1 databases that only run and store data within a region to help comply with data locality regulations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6e7ba6c60fabab437b2bf42afb0c0a687aebf1b322650fa43e3bc8a1ee927f52",
+            "final_url": "https://developers.cloudflare.com/d1/configuration/data-location/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/kv/reference/data-location/",
+          "quote": "Jurisdictions are used to create Workers KV namespaces that only durably store data within a region",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "57b39a5ec1d17e8543649eb499586291b52e14da7da6938ba1f6932ecfc05cce",
+            "final_url": "https://developers.cloudflare.com/kv/reference/data-location/"
+          }
+        }
+      ],
+      "note": "An EU jurisdiction can be chosen per R2 bucket, D1 database, KV namespace, queue and Durable Object with no documented plan limit (only R2 FedRAMP is limited to Enterprise); it is not the default and does not cover edge caching or traffic processing."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "The Service is offered by Cloudflare, Inc., located at 101 Townsend St., San Francisco, California 94107",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a9cf7c0e55606aae9ef402d33e0f1526ed332a3786f4369b479b7656be5016d",
+            "final_url": "https://www.cloudflare.com/terms/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/legal/data-act-addendum/",
+          "quote": "between Cloudflare, Inc., a Delaware company with its principal office at 101 Townsend Street, San Francisco, CA 94107",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5d8aeaba8ba97087f0d65a101ed2437d1d5836e0cc17b2cb92a0cd5bc57df88e",
+            "final_url": "https://www.cloudflare.com/legal/data-act-addendum/"
+          }
+        }
+      ],
+      "note": "The addendum for EU customers also names the US company as the contracting party."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/trust-hub/responsible-ai/",
+          "quote": "We don’t use customer data to train, improve, or develop any publicly available large language models (LLMs) or generative artificial intelligence systems",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "996a67e54428e6a14a34543abf6d6d313aaea6ce525dd85cee4f60bc57999bc5",
+            "final_url": "https://www.cloudflare.com/trust-hub/responsible-ai/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/responsible-ai/",
+          "quote": "We may also use samples of data transiting through our systems to train the ML models powering our web application firewall (WAF)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "996a67e54428e6a14a34543abf6d6d313aaea6ce525dd85cee4f60bc57999bc5",
+            "final_url": "https://www.cloudflare.com/trust-hub/responsible-ai/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+          "quote": "Cloudflare does not use Customer Content processed by Workers AI to train AI models",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a0fab665b17a51ba8452f2fc038c7bf9e7bf9c86a6537e618352572337e5bfc1",
+            "final_url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+          }
+        }
+      ],
+      "note": "The commitment covers public LLMs, generative AI and Workers AI content, but samples of transiting data may train security ML models and no opt-out is described."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
+          "quote": "You can export a D1 database to a .sql file using wrangler d1 export",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "16a4f36c149d9793e4e0909a720073e0cf735453dc8a9761658a6809feeacd62",
+            "final_url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/r2/objects/download-objects/",
+          "quote": "You can download objects from R2 using the dashboard, Workers API, S3 API, or command-line tools",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1726a94b66f22af48dd5c498de0c6bcffb141cc1275428cefed9e1ecc5f33852",
+            "final_url": "https://developers.cloudflare.com/r2/objects/download-objects/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/",
+          "quote": "You can also bulk export records from Cloudflare",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2012e0e61328af9715cc34f89f584deac0e88fbd549c26a2996300748b698632",
+            "final_url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/legal/data-act-addendum/",
+          "quote": "Customers can port most Exportable Data for this service via the Workers API",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5d8aeaba8ba97087f0d65a101ed2437d1d5836e0cc17b2cb92a0cd5bc57df88e",
+            "final_url": "https://www.cloudflare.com/legal/data-act-addendum/"
+          }
+        }
+      ],
+      "note": "Export is per product (SQL, S3 objects, zone file, scripts via API) rather than one account export; D1 export does not support virtual tables."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/legal/data-act-addendum/",
+          "quote": "Customers can download objects stored in R2 via the Cloudflare dashboard or Cloudflare R2 API",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5d8aeaba8ba97087f0d65a101ed2437d1d5836e0cc17b2cb92a0cd5bc57df88e",
+            "final_url": "https://www.cloudflare.com/legal/data-act-addendum/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/legal/data-act-addendum/",
+          "quote": "This Addendum applies solely to the provision of “Relevant Services” (defined below) to Customers who live or are headquartered in the European Union",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5d8aeaba8ba97087f0d65a101ed2437d1d5836e0cc17b2cb92a0cd5bc57df88e",
+            "final_url": "https://www.cloudflare.com/legal/data-act-addendum/"
+          }
+        }
+      ],
+      "note": "Inferred: the addendum describes these export routes by service without a plan condition, and no plan limit is documented on the export help pages."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/user-profiles/delete-account/",
+          "quote": "Cloudflare will purge your personal information within a year of a deletion request unless required to retain it for legal obligations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "327ecfdb91862410a72d7deafb843fa5a1bdfdbfc6601c309a9ff0af53b70c76",
+            "final_url": "https://developers.cloudflare.com/fundamentals/user-profiles/delete-account/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+          "quote": "you may be permitted to access the Customer Content you uploaded to the Developer Platform for up to thirty (30) days following the expiration or termination of your trial or subscription",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4b24194908876aa94f8d1a6e3c8076f9747e0edb77386b30c607504166f68fda",
+            "final_url": "https://www.cloudflare.com/service-specific-terms-developer-platform/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+          "quote": "at the choice of Customer, delete or return all Personal Data (including copies thereof) processed pursuant to this DPA",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d352ee6ae6be0d065ae0901b70710962152a4e4ed05b309c725030b87e3e70bd",
+            "final_url": "https://www.cloudflare.com/cloudflare-customer-dpa/"
+          }
+        }
+      ],
+      "note": "The only firm deletion time frame depends on a deletion request; the terms after cancellation give a 30-day access window but no deletion deadline."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/cloudflare/workerd/main/README.md",
+          "quote": "is the open-source JavaScript and WebAssembly runtime behind",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "55f790903a33e9130655f31764cc7aaf8821422b9eea0fb13cc7626eeda4263b",
+            "final_url": "https://raw.githubusercontent.com/cloudflare/workerd/main/README.md"
+          }
+        },
+        {
+          "url": "https://github.com/cloudflare/workerd",
+          "quote": "before opening a PR. Licensed under Apache-2.0",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1fc36a311ee3fc555f4c37bee70b757d93e11dbf2b72d0688378d9454f843d08",
+            "final_url": "https://github.com/cloudflare/workerd"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "All Materials contained in the Service are the property of Cloudflare or our third-party licensors",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a9cf7c0e55606aae9ef402d33e0f1526ed332a3786f4369b479b7656be5016d",
+            "final_url": "https://www.cloudflare.com/terms/"
+          }
+        }
+      ],
+      "note": "Only the Workers runtime (workerd) is open source under Apache-2.0; the platform itself (network, dashboard, storage services) is proprietary."
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/cloudflare/workerd/main/README.md",
+          "quote": "self-host Workers and Durable Objects—standalone or as an experimental cluster over an object store bucket",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "55f790903a33e9130655f31764cc7aaf8821422b9eea0fb13cc7626eeda4263b",
+            "final_url": "https://raw.githubusercontent.com/cloudflare/workerd/main/README.md"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cloudflare/workerd/main/README.md",
+          "quote": "Experimental services require `--experimental`",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "55f790903a33e9130655f31764cc7aaf8821422b9eea0fb13cc7626eeda4263b",
+            "final_url": "https://raw.githubusercontent.com/cloudflare/workerd/main/README.md"
+          }
+        }
+      ],
+      "note": "Customers can self-host the Workers runtime, but local versions of D1, R2, KV and Queues are experimental and the CDN, network and dashboard are not available for self-hosting."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/dashboard-sso/",
+          "quote": "Cloudflare Dashboard SSO is available for free to all plans",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "afb977018a97508612140e144bcb70a7c8f3f90c4b90f0d6f24d06fb88297336",
+            "final_url": "https://developers.cloudflare.com/fundamentals/manage-members/dashboard-sso/"
+          }
+        }
+      ],
+      "note": "Needs an own email domain and a Zero Trust organization, for which the Free tier is enough."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+          "quote": "Super Administrators can turn on 2FA Enforcement to require all members to enable 2FA",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cfbcf8b43103f136ade07c3e664795e452c3a87c57d1bae01fe74d119db6ab81",
+            "final_url": "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+          }
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/",
+          "quote": "All user-initiated actions are recorded automatically across both the Cloudflare API and dashboard",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f6a5f456fd1360d896595a4980b34bfa805f1dea57ca9b4f2afd280368ab27b",
+            "final_url": "https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/",
+          "quote": "Audit Logs are available on all plan types and are captured for both individual users and for multi-user organizations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1fb50cbc9aa9bbc9e3e176a5767dc3735a387079bf34d0484a753150e1d2774a",
+            "final_url": "https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/"
+          }
+        }
+      ],
+      "note": "Version 2 logs are kept for 18 months; the statement on plan types is on the version 1 page."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflarestatus.com/history",
+          "quote": "Incident & Issue History - Cloudflare Status",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d7cd3ee52d3a1ca840d09e0168862209c30830c2464b4f877fc031d1c753dfe6",
+            "final_url": "https://www.cloudflarestatus.com/history"
+          }
+        },
+        {
+          "url": "https://www.cloudflarestatus.com/",
+          "quote": "not aware of any widespread severe incidents affecting Cloudflare services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7000dfe921e6bd18c7fa3d6e3a01a2a21f0934593f6addfa1732d4efe5855e30",
+            "final_url": "https://www.cloudflarestatus.com/"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+          "quote": "You can restore a database to any minute within the last 7 days on the Workers Free plan or 30 days on the Workers Paid plan",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "803ef30c1efaa26dafb93ac1c389b2c89ff86ed6342ebfd4472effd0b24b8a78",
+            "final_url": "https://developers.cloudflare.com/d1/reference/time-travel/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/r2/objects/delete-objects/",
+          "quote": "Deleting objects from a bucket is irreversible",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0e92021815028d476e37d9575c7b54d7d9f962423050c8c4699ed4caef54ec51",
+            "final_url": "https://developers.cloudflare.com/r2/objects/delete-objects/"
+          }
+        }
+      ],
+      "note": "D1 databases, SQLite-backed Durable Objects (30 days) and Worker versions can be restored, but deleted R2 objects cannot."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+          "quote": "without undue delay notify the Customer upon becoming aware of any breach of security",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d352ee6ae6be0d065ae0901b70710962152a4e4ed05b309c725030b87e3e70bd",
+            "final_url": "https://www.cloudflare.com/cloudflare-customer-dpa/"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/r2/api/",
+          "quote": "Supports bucket management and object operations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c277d2fdfba7276149c9f47129ce0dc3bcb69f12b19f2aca8d3641bf89901e51",
+            "final_url": "https://developers.cloudflare.com/r2/api/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/kv/",
+          "quote": "Write a key-value pair with optional metadata",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd3f069db7f22395e98436acf34b76ac2e4ec852ec51b6ed0b8263ffeba16e73",
+            "final_url": "https://developers.cloudflare.com/api/kv/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+          "quote": "It provides access to the entire Cloudflare API — over 2,500 endpoints across DNS, Workers, R2, Zero Trust, and every other product",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f11cc5604f2ef7c8432e17268f14b94556fc9fc1bd4da72436131477f4985574",
+            "final_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "For small businesses operating online.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7411d3449e18655bd4e52479a5e7aadf7642acf4ba132589054b1bddd82cf65",
+            "final_url": "https://www.cloudflare.com/plans/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "For mission-critical applications that are core to your business",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7411d3449e18655bd4e52479a5e7aadf7642acf4ba132589054b1bddd82cf65",
+            "final_url": "https://www.cloudflare.com/plans/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "quote": "Workers Enterprise accounts are billed based on the usage model specified in their contract",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3bc5056c13f68aed0c7edfc2b669580ba25dfe9d259118a6b4315527d26706fb",
+            "final_url": "https://developers.cloudflare.com/workers/platform/pricing/"
+          }
+        }
+      ],
+      "note": "Free, Pro, Business and Workers Paid prices are public; the Contract (Enterprise) plan shows only \"Custom\"."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "The Service is offered by Cloudflare, Inc., located at 101 Townsend St., San Francisco, California 94107",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a9cf7c0e55606aae9ef402d33e0f1526ed332a3786f4369b479b7656be5016d",
+            "final_url": "https://www.cloudflare.com/terms/"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/r2/api/",
+          "quote": "Use the Workers API to read, write, and list objects from within a Worker",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c277d2fdfba7276149c9f47129ce0dc3bcb69f12b19f2aca8d3641bf89901e51",
+            "final_url": "https://developers.cloudflare.com/r2/api/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/d1/",
+          "quote": "Export D1 Database as SQL",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f1c6070b1d46b8e4bfd992fa5fd2185c21b4e2f400c3f42805f4a9ff54e5b795",
+            "final_url": "https://developers.cloudflare.com/api/d1/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/kv/",
+          "quote": "Get multiple key-value pairs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cd3f069db7f22395e98436acf34b76ac2e4ec852ec51b6ed0b8263ffeba16e73",
+            "final_url": "https://developers.cloudflare.com/api/kv/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/workers/legacy/scripts/methods/get/",
+          "quote": "Fetch raw content for a Worker script",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "369f5e5a7e25fc206ab65c2c2e52d6bd4408e5df99356678b885644456f4a711",
+            "final_url": "https://developers.cloudflare.com/api/workers/legacy/scripts/methods/get/"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/roles/",
+          "quote": "you can assign policies to those users and make use of the available roles",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b07a2135fb2d279cdf9816cee2d8c598b12d3205121f3e08a807620ea8d382a4",
+            "final_url": "https://developers.cloudflare.com/fundamentals/manage-members/roles/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/",
+          "quote": "Use policies to grant each member the minimum level of access they need",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ce963f76b0983c82b0b7ffad21111f4321e631597c9542d099623a425a12c016",
+            "final_url": "https://developers.cloudflare.com/fundamentals/manage-members/"
+          }
+        },
+        {
+          "url": "https://blog.cloudflare.com/rbac-for-everyone/",
+          "quote": "all of our additional roles will be rolled out to users on every plan",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "84dd27a2aea751bdbc80fa5ddfa626a9a25e759b9c6e49f711191dd2f4f8e5a9",
+            "final_url": "https://blog.cloudflare.com/rbac-for-everyone/"
+          }
+        }
+      ],
+      "note": "Predefined roles are combined into policies per member and scoped to the account, domains or single resources."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/iso-certifications/",
+          "quote": "is currently certified against ISO 27001:2022",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7e3fcbb912465ab7389c37e29c59310604e2fa7a997defd489e941c7f4916e9e",
+            "final_url": "https://www.cloudflare.com/trust-hub/compliance-resources/iso-certifications/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/iso-certifications/",
+          "quote": "The scope of Cloudflare's ISO certifications includes the Cloudflare global cloud platform and subsidiary offices",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7e3fcbb912465ab7389c37e29c59310604e2fa7a997defd489e941c7f4916e9e",
+            "final_url": "https://www.cloudflare.com/trust-hub/compliance-resources/iso-certifications/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/soc-2/",
+          "quote": "All Cloudflare plans are now in-scope for Cloudflare's SOC 2 report",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c54b2bda225f16f18e66bc267bd6d6638b3a04be84fc7927aceeddfc3e9cfa4a",
+            "final_url": "https://www.cloudflare.com/trust-hub/compliance-resources/soc-2/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/disclosure/",
+          "quote": "please submit it to our bounty program hosted by HackerOne",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1ee2ac8b39aa28bb5e6b9adc53d8733e6b1892a17a35044375bde51cb42da0b3",
+            "final_url": "https://www.cloudflare.com/disclosure/"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/business-sla/",
+          "quote": "The Service will serve Customer Content 100% of the time without qualification",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d95145525fee1417a7a0fcd68f44a5fc3ad8e011d0925d678f7906e911ec087",
+            "final_url": "https://www.cloudflare.com/business-sla/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/r2-service-level-agreement/",
+          "quote": "Cloudflare will provide a Monthly Uptime Percentage of 99.9% for Customer’s use of R2",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6b8be85c74947642e3d7281300dde8d4a05442b0ab7d06e76a5c89c113961ab6",
+            "final_url": "https://www.cloudflare.com/r2-service-level-agreement/"
+          }
+        }
+      ],
+      "note": "The self-serve Business plan has a 100% uptime SLA, but Pro has none; the published Workers and R2 SLAs refer to the Enterprise SLA for claims."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/r2/buckets/event-notifications/",
+          "quote": "Event notifications send messages to your queue when data in your R2 bucket changes",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9137bbcd6ebecf8de9d4562fce88f808149897cf54467ce071176150e37c748b",
+            "final_url": "https://developers.cloudflare.com/r2/buckets/event-notifications/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/queues/event-subscriptions/",
+          "quote": "When you subscribe to these events, your queue will automatically start receiving messages when the events occur",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7fddc81316e129333f2cae85f976b7175746675719e4782b042456037105d87c",
+            "final_url": "https://developers.cloudflare.com/queues/event-subscriptions/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/notifications/get-started/configure-webhooks/",
+          "quote": "Webhooks are available on all plans",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e644b01308446c93706c13db694f4256cd37e7a3843d4a0c51c19cf0689fffff",
+            "final_url": "https://developers.cloudflare.com/notifications/get-started/configure-webhooks/"
+          }
+        }
+      ],
+      "note": "Object and resource events go to Cloudflare Queues; HTTP webhooks deliver account alerts."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+          "quote": "Cloudflare runs a catalog of managed remote MCP servers which you can connect to using OAuth",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f11cc5604f2ef7c8432e17268f14b94556fc9fc1bd4da72436131477f4985574",
+            "final_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+          }
+        }
+      ],
+      "note": "The documentation page does not label the servers as beta or preview."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+          "quote": "Select an access level for each permission the token needs",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bbc6eecffdc7c1b1b30c847bf2d34884416a76511f05f86254b0c243b654fbfe",
+            "final_url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/",
+          "quote": "the interface (API or dashboard) through which the action was performed",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6f6a5f456fd1360d896595a4980b34bfa805f1dea57ca9b4f2afd280368ab27b",
+            "final_url": "https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/accounts/logs/audit/methods/list/",
+          "quote": "Filters by the API token ID when the actor context is an api_token or oauth",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "46f37c5e06eed3579e5ed648f9e1cc86b6ad7fe804351ff4300fef3ca3b69105",
+            "final_url": "https://developers.cloudflare.com/api/accounts/logs/audit/methods/list/"
+          }
+        }
+      ],
+      "note": "Log entries contain the token ID and token name."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "For personal or hobby projects that aren't business-critical",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7411d3449e18655bd4e52479a5e7aadf7642acf4ba132589054b1bddd82cf65",
+            "final_url": "https://www.cloudflare.com/plans/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "quote": "The Workers Free plan includes limited usage of Workers, Pages Functions, Workers KV and Hyperdrive",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3bc5056c13f68aed0c7edfc2b669580ba25dfe9d259118a6b4315527d26706fb",
+            "final_url": "https://developers.cloudflare.com/workers/platform/pricing/"
+          }
+        },
+        {
+          "url": "https://blog.cloudflare.com/rbac-for-everyone/",
+          "quote": "you can ensure that you can add users only to parts of Cloudflare you deem appropriate",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "84dd27a2aea751bdbc80fa5ddfa626a9a25e759b9c6e49f711191dd2f4f8e5a9",
+            "final_url": "https://blog.cloudflare.com/rbac-for-everyone/"
+          }
+        }
+      ],
+      "note": "The Free plan has no time limit, and member roles are available on every plan; no member limit below 3 was found."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/galileo/",
+          "quote": "you can apply for Project Galileo to get free cyber security protection from Cloudflare",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a4392403632daeffa5ef31dda35df8d8108c79c05144da644d8b4587da41d16a",
+            "final_url": "https://www.cloudflare.com/galileo/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/galileo/",
+          "quote": "Participants in Project Galileo receive the benefits of our Business plan",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a4392403632daeffa5ef31dda35df8d8108c79c05144da644d8b4587da41d16a",
+            "final_url": "https://www.cloudflare.com/galileo/"
+          }
+        }
+      ],
+      "note": "Limited to at-risk organisations in human rights, civil society, journalism or democracy; no general nonprofit discount on hosting usage was found."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/billing/understand/billing-policy/",
+          "quote": "Monthly plans are billed every 30 days and annual plans are billed yearly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "45987ba94398632dcf40a75164045f56e6b9bda819f2b07af8c5ee4419a26cf1",
+            "final_url": "https://developers.cloudflare.com/billing/understand/billing-policy/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "quote": "/mo billed annually, or $25/mo billed monthly",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f7411d3449e18655bd4e52479a5e7aadf7642acf4ba132589054b1bddd82cf65",
+            "final_url": "https://www.cloudflare.com/plans/"
+          }
+        }
+      ],
+      "note": "Applies to the self-serve plans; the Contract plan is billed annually."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "The Service is offered by Cloudflare, Inc., located at 101 Townsend St., San Francisco, California 94107",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a9cf7c0e55606aae9ef402d33e0f1526ed332a3786f4369b479b7656be5016d",
+            "final_url": "https://www.cloudflare.com/terms/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-fourth-quarter-and-fiscal-year-2025-financial-results/",
+          "quote": "Cloudflare, Inc. (NYSE: NET), the leading connectivity cloud company",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "397432fdbabb943904919f31fd3b6c38fa7e647728a40186af7151ee294dd9bf",
+            "final_url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-fourth-quarter-and-fiscal-year-2025-financial-results/"
+          }
+        }
+      ],
+      "note": "Cloudflare, Inc. is itself publicly listed on the New York Stock Exchange."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/r2/reference/data-location/",
+          "quote": "choose a jurisdiction from the list",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8863d812bed4eefcf12cdbf4bb1997f78f876925746ed727b7760f7754b23da7",
+            "final_url": "https://developers.cloudflare.com/r2/reference/data-location/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/d1/configuration/data-location/",
+          "quote": "The European Union",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6e7ba6c60fabab437b2bf42afb0c0a687aebf1b322650fa43e3bc8a1ee927f52",
+            "final_url": "https://developers.cloudflare.com/d1/configuration/data-location/"
+          }
+        },
+        {
+          "url": "https://developers.cloudflare.com/d1/configuration/data-location/",
+          "quote": "The United States",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6e7ba6c60fabab437b2bf42afb0c0a687aebf1b322650fa43e3bc8a1ee927f52",
+            "final_url": "https://developers.cloudflare.com/d1/configuration/data-location/"
+          }
+        }
+      ],
+      "note": "These are the guaranteed jurisdictions; R2 location hints (Asia-Pacific, Oceania and others) are best effort and name no country."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "All Materials contained in the Service are the property of Cloudflare or our third-party licensors",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a9cf7c0e55606aae9ef402d33e0f1526ed332a3786f4369b479b7656be5016d",
+            "final_url": "https://www.cloudflare.com/terms/"
+          }
+        },
+        {
+          "url": "https://www.cloudflare.com/terms/",
+          "quote": "Cloudflare reserves all rights to the Materials not granted expressly in this Agreement",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1a9cf7c0e55606aae9ef402d33e0f1526ed332a3786f4369b479b7656be5016d",
+            "final_url": "https://www.cloudflare.com/terms/"
+          }
+        }
+      ],
+      "note": "The Workers runtime (workerd) alone is published under Apache-2.0."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 5,
+        "currency": "USD",
+        "plan": "Workers Paid"
+      },
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "quote": "for a minimum charge of $5 USD per month for an account",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3bc5056c13f68aed0c7edfc2b669580ba25dfe9d259118a6b4315527d26706fb",
+            "final_url": "https://developers.cloudflare.com/workers/platform/pricing/"
+          }
+        }
+      ],
+      "note": "Price is per account, not per user, billed monthly plus usage; the cheapest website plan is Pro at $20 per month per domain, billed annually."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 0,
+        "currency": "USD",
+        "plan": "Free"
+      },
+      "evidence": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/manage-members/dashboard-sso/",
+          "quote": "Cloudflare Dashboard SSO is available for free to all plans",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "afb977018a97508612140e144bcb70a7c8f3f90c4b90f0d6f24d06fb88297336",
+            "final_url": "https://developers.cloudflare.com/fundamentals/manage-members/dashboard-sso/"
+          }
+        }
+      ],
+      "note": "Dashboard SSO is included in every plan, including Free."
+    }
+  }
+}
