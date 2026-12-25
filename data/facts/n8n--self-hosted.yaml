@@ -1,0 +1,973 @@
+offering: n8n--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-automation-9e1v
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry
+        quote: n8n enables telemetry collection by default. To disable it, configure the following environment variables.
+        found_via: plain
+        page_sha256: fd390cd543a26f5eaf9bb80c2bde57e8099ceb8a6d1b70b9e5f21ff3544afe07
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry
+        quote: You can opt out of data telemetry collection.
+        found_via: plain
+        page_sha256: fd390cd543a26f5eaf9bb80c2bde57e8099ceb8a6d1b70b9e5f21ff3544afe07
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry
+        quote: >-
+          n8n collects anonymous telemetry data from self-hosted n8n installations. You can opt out of data telemetry
+          collection.
+        found_via: plain
+        page_sha256: fd390cd543a26f5eaf9bb80c2bde57e8099ceb8a6d1b70b9e5f21ff3544afe07
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: You can export workflows and credentials to JSON files using the Server CLI
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: claude
+      - url: https://docs.n8n.io/build/work-with-data/data-tables
+        quote: Download a CSV of your data table.
+        found_via: plain
+        page_sha256: 7886d47584fd66ac70636b4c4332fdc21fc212cd3c3c55dc06733156e57fe9b2
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: With the default SQLite database, the .n8n folder holds everything needed to recover the instance
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line
+        quote: >-
+          export all entity types from one database type, such as SQLite, and import them into another database type,
+          such as Postgres.
+        found_via: plain
+        page_sha256: fffeb1e67a92ffcdff42373655b231db01d0b367b40337b731593a41d487e31a
+        vendor: openai
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: each workflow and credential is written as a separate, readable JSON file.
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: openai
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: >-
+          Back up a self-hosted n8n instance so you can recover from data loss, roll back a failed update, or move to a
+          new server.
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: mistral
+      - url: https://docs.n8n.io/build/manage-workflows/export-and-import
+        quote: >-
+          n8n saves workflows in JSON format. You can export your workflows as JSON files or import JSON files into your
+          n8n library.
+        found_via: plain
+        page_sha256: 284bcacddc62b5e4c331dc14ba754e368560dc3967a44a25ff2ade7db45c663d
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://github.com/n8n-io/n8n/blob/master/LICENSE.md
+        quote: Content outside of the above mentioned files or restrictions is available under the "Sustainable Use
+        found_via: plain
+        page_sha256: c17210bf81179c5b4f3ff3304175f1d89957a68bd3f82bff8e00e92050ccee6f
+        vendor: claude
+      - url: https://docs.n8n.io/n8n-community-license
+        quote: The Sustainable Use License is a fair-code software license created by n8n in 2022.
+        found_via: plain
+        page_sha256: fee91e2edadc8cea78375efdeca8f579bf28989f83caa3ff6414ca436541613d
+        vendor: claude
+      - url: https://github.com/n8n-io/n8n/blob/master/LICENSE.md
+        quote: >-
+          Content outside of the above mentioned files or restrictions is available under the "Sustainable Use License"
+          as defined below.
+        found_via: plain
+        page_sha256: c17210bf81179c5b4f3ff3304175f1d89957a68bd3f82bff8e00e92050ccee6f
+        vendor: openai
+      - url: https://spdx.org/licenses/SUL-1.0
+        quote: This is a source available license with restrictions on use.
+        found_via: plain
+        page_sha256: 3b8a6ab8c2ce06cb0125e6c22774d4a82032c7c04d54a3293bf57add570255da
+        vendor: openai
+      - url: https://docs.n8n.io/n8n-community-license
+        quote: >-
+          n8n uses the Sustainable Use License and n8n Enterprise License. These licenses are based on the fair-code
+          model.
+        found_via: plain
+        page_sha256: fee91e2edadc8cea78375efdeca8f579bf28989f83caa3ff6414ca436541613d
+        vendor: mistral
+      - url: https://docs.n8n.io/n8n-community-license
+        quote: Source code files that contain .ee. in their file name ... are licensed under the n8n Enterprise License.
+        found_via: plain
+        page_sha256: fee91e2edadc8cea78375efdeca8f579bf28989f83caa3ff6414ca436541613d
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/configure-sso
+        quote: 'Single sign-on (SAML) is available on: n8n Cloud: Enterprise Self-hosted: Business, Enterprise'
+        found_via: plain
+        page_sha256: 96ff9c48592decfb29c69381c8af239e60cefd6a3a4a40330b6940196f467c89
+        vendor: claude
+      - url: https://n8n.io/pricing/
+        quote: SSO and LDAP
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: claude
+      - url: https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/use-saml
+        quote: 'SAML is available on: n8n Cloud: Enterprise Self-hosted: Business, Enterprise'
+        found_via: plain
+        page_sha256: 895b2f444726113190c02b175291f3476b47ad1601ae1a1d47d39cd7e0bc4935
+        vendor: openai
+      - url: https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/use-saml/set-up-saml
+        quote: 'SAML is available on: n8n Cloud: Enterprise Self-hosted: Business, Enterprise'
+        found_via: plain
+        page_sha256: 6beea065a6ecc732c22a5068fcbec0d1a0e8fccaa56780381af3be0d2658a0bf
+        vendor: mistral
+      - url: https://docs.n8n.io/deploy/host-n8n/community-edition-features
+        quote: >-
+          Business and Enterprise plans: paid plans. Subscribing gives you a license key that unlocks the features for
+          that plan.
+        found_via: plain
+        page_sha256: e1872e8c73b9e542b2b8923b3e55dc899b871c8e9e19ad84de3e2ab5cf0e754d
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/manage-security-policies
+        quote: >-
+          You can require all users on your instance to set up two-factor authentication (2FA) when they sign in with
+          email and password.
+        found_via: plain
+        page_sha256: 1fb91d160759299cba0d0b12adee6488f9e0b0534a2d7dc490c5fb2005186ae8
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/manage-security-policies
+        quote: 'Enforcing two-factor authentication is available on: n8n Cloud: Enterprise Self-hosted: Enterprise'
+        found_via: plain
+        page_sha256: 1fb91d160759299cba0d0b12adee6488f9e0b0534a2d7dc490c5fb2005186ae8
+        vendor: claude
+      - url: https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/require-two-factor-auth
+        quote: n8n supports 2FA using an authenticator app.
+        found_via: plain
+        page_sha256: 0135586637ab85fca6c21d753f69445410235e1d88dfb723d75ef9ea7c93a9a8
+        vendor: mistral
+  sec.audit_log:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: 'Log Streaming is available on: n8n Cloud: Enterprise Self-hosted: Enterprise'
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: claude
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: User login success
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: claude
+      - url: https://n8n.io/enterprise/
+        quote: See who created, edited, or deleted a workflow and when. Every change is tied to a user.
+        found_via: plain
+        page_sha256: 9c660d99b197670646892b51fa9e57dbd8571a544f2ff29d592bec6a5140a4f1
+        vendor: openai
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: Audit User login success
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: openai
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: >-
+          Back up a self-hosted n8n instance so you can recover from data loss, roll back a failed update, or move to a
+          new server.
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: Import the files from your CLI backup.
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: Restore the full instance
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: openai
+      - url: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
+        quote: >-
+          Restore the full instance To restore a complete instance: Stop n8n. Restore the .n8n folder to its original
+          location, plus any custom-node directories you configured with N8N_CUSTOM_EXTENSIONS.
+        found_via: plain
+        page_sha256: 748987a1c2cbafb21f10ff50dcbb21c26363a01539de369b58cd831b73176520
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/n8n-io/n8n/releases
+        quote: 3.7.6 (2026-12-24) Bug Fixes
+        found_via: plain
+        page_sha256: e0dbfff47810bf624baeef6c118a6bc022958039af842f489dd4b3c073e3a893
+        vendor: claude
+      - url: https://github.com/n8n-io/n8n/security/advisories
+        quote: Disabling Community Packages Does Not Stop Their Installation or Loading
+        found_via: plain
+        page_sha256: 8a0f722828706c3f914864b989666db4eba6f5228e3c97c4eec578ed405e2860
+        vendor: claude
+      - url: https://github.com/n8n-io/n8n/security/advisories
+        quote: View information about security vulnerabilities from this repository's maintainers.
+        found_via: plain
+        page_sha256: 8a0f722828706c3f914864b989666db4eba6f5228e3c97c4eec578ed405e2860
+        vendor: claude
+      - url: https://docs.n8n.io/changelog
+        quote: 'Released: 2026-12-08 in n8n 3.6'
+        found_via: plain
+        page_sha256: 9e60eee5a9272d0e7b309bcbb9a8337d2621d81eaebd2afb9ebabc9687bee14b
+        vendor: openai
+      - url: https://github.com/n8n-io/n8n/security/advisories/GHSA-w8hp-vwfm-fppx
+        quote: The issue has been fixed in n8n versions 1.123.112, 2.50.19, 3.7.5 and 3.8.1.
+        found_via: plain
+        page_sha256: 1705549c8ab7899bddeb84a310a4fa62afeb288d653233b28f84241b33e641c1
+        vendor: openai
+      - url: https://docs.n8n.io/changelog/release-notes/
+        quote: 'n8n 3.7 Review with Assistant from workflow menu, plus 7 other features Released: 2026-12-15'
+        found_via: plain
+        page_sha256: cedbb352d6083fdf1aee93dbf65774b3ed2c4e3ba6d454fab6847897b119bde5
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/connect/n8n-api
+        quote: Using n8n's public API, you can programmatically perform many of the same tasks as you can in the GUI.
+        found_via: plain
+        page_sha256: 1dc97a1087ec4e1fec655b02eb864b8940e5745ad20f46b8c2b3bf7ef7921b36
+        vendor: claude
+      - url: https://docs.n8n.io/connect/n8n-api
+        quote: 'Self-hosted: All editions'
+        found_via: plain
+        page_sha256: 1dc97a1087ec4e1fec655b02eb864b8940e5745ad20f46b8c2b3bf7ef7921b36
+        vendor: claude
+      - url: https://docs.n8n.io/connect/n8n-api/api-reference
+        quote: 'The n8n API is available on: n8n Cloud: Starter, Pro, Enterprise Self-hosted: All editions'
+        found_via: plain
+        page_sha256: 2efcef0454a9de45b912c2fbc4630c1d4cc6a7e77ed1d0cd6d2458545cfa46c1
+        vendor: openai
+      - url: https://docs.n8n.io/connect/n8n-api/build-and-run/workflows
+        quote: Retrieve all workflows from your instance. ... Create a workflow in your instance.
+        found_via: plain
+        page_sha256: 1616ffa0957c266e72e0bdf6e8731ca8f361c1c4396d6ecb6ba84e031255e14b
+        vendor: openai
+      - url: https://docs.n8n.io/connect/n8n-api/api-reference
+        quote: >-
+          This section is the complete endpoint reference for n8n's public REST API, generated from the OpenAPI
+          specification.
+        found_via: plain
+        page_sha256: 2efcef0454a9de45b912c2fbc4630c1d4cc6a7e77ed1d0cd6d2458545cfa46c1
+        vendor: mistral
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://n8n.io/pricing/
+        quote: 667€ /mo, billed annually
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: claude
+      - url: https://n8n.io/pricing/
+        quote: For organizations with strict compliance and governance needs.
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/community-edition-features
+        quote: You can stick with the free Community edition indefinitely
+        found_via: plain
+        page_sha256: e1872e8c73b9e542b2b8923b3e55dc899b871c8e9e19ad84de3e2ab5cf0e754d
+        vendor: openai
+      - url: https://n8n.io/pricing/
+        quote: Enterprise For organizations with strict compliance and governance needs. Contact Sales
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: openai
+      - url: https://n8n.io/pricing/
+        quote: Business For companies with < 100 employees needing collaboration and scale.
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: mistral
+      - url: https://n8n.io/pricing/
+        quote: >-
+          Enterprise For organizations with strict compliance and governance needs. Contact Sales Custom workflow
+          executions
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: mistral
+      - url: https://n8n.io/pricing/
+        quote: Community Edition A standard, self-hosted version of n8n is available on GitHub.
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/connect/n8n-api/build-and-run/workflows
+        quote: Retrieve all workflows from your instance.
+        found_via: plain
+        page_sha256: 1616ffa0957c266e72e0bdf6e8731ca8f361c1c4396d6ecb6ba84e031255e14b
+        vendor: claude
+      - url: https://docs.n8n.io/connect/n8n-api/build-and-run/executions
+        quote: Retrieve all executions from your instance.
+        found_via: plain
+        page_sha256: 93af8592326256ea64f9a5293736c63906b317a95d0b15ad456393ed176995e3
+        vendor: claude
+      - url: https://docs.n8n.io/connect/n8n-api/build-and-run/credentials
+        quote: Retrieve all credentials from your instance.
+        found_via: plain
+        page_sha256: 388fe2667d6aa80ddca151bd126a8f1c59f4f84e22c3d4dbb0d74157f0ef0e70
+        vendor: claude
+      - url: https://docs.n8n.io/connect/n8n-api/build-and-run/data-tables
+        quote: Retrieve rows from a data table with optional filtering, sorting, and pagination.
+        found_via: plain
+        page_sha256: 2873df3345feda0412c066e63c6e4d6e0c445560dac8e5f374ed665353eb2d46
+        vendor: claude
+      - url: https://docs.n8n.io/connect/n8n-api/api-reference
+        quote: >-
+          The endpoints are grouped by resource in the left sidebar under n8n API : Workflow, Execution, Credential,
+          User, Audit, Tags, Source Control, Variables, Data Table, Projects, and more.
+        found_via: plain
+        page_sha256: 2efcef0454a9de45b912c2fbc4630c1d4cc6a7e77ed1d0cd6d2458545cfa46c1
+        vendor: mistral
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac
+        quote: Custom roles let you define granular permissions beyond the built-in roles.
+        found_via: plain
+        page_sha256: 0498be329abb70d172fe6a8a0762cecf09a89bbcf51e0c85e559c71b159c17fe
+        vendor: claude
+      - url: >-
+          https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles
+        quote: Custom project roles allow you to create roles with specific permissions tailored to your team's needs.
+        found_via: plain
+        page_sha256: ee95abfbc269709cf2e9787fdab4c296b45743b0cb7fe27c993673c97be81618
+        vendor: claude
+      - url: >-
+          https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles
+        quote: Instance owners and instance admins can create custom roles.
+        found_via: plain
+        page_sha256: ee95abfbc269709cf2e9787fdab4c296b45743b0cb7fe27c993673c97be81618
+        vendor: openai
+      - url: >-
+          https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles
+        quote: custom roles let you define granular access to workflows, credentials, and other project resources.
+        found_via: plain
+        page_sha256: ee95abfbc269709cf2e9787fdab4c296b45743b0cb7fe27c993673c97be81618
+        vendor: openai
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/n8n-io/n8n/blob/master/SECURITY.md
+        quote: >-
+          If you discover a (suspected) security vulnerability, please report it through our Vulnerability Disclosure
+          Program.
+        found_via: plain
+        page_sha256: a07a0c733fd39da0ea4c030c4a849ae393fd2b82fda15398ee07746c36ae536f
+        vendor: claude
+      - url: https://n8n.io/.well-known/security.txt
+        quote: Please submit security vulnerabilities via our official
+        found_via: plain
+        page_sha256: b04cf0e7434e8de95af7ff556bc20f0227b2cf5662f1b3314d2569070976151b
+        vendor: claude
+      - url: https://github.com/n8n-io/n8n/security/policy
+        quote: >-
+          If you discover a (suspected) security vulnerability, please report it through our Vulnerability Disclosure
+          Program.
+        found_via: plain
+        page_sha256: d3444a2b337f468b866b1f1b66bc590659c95bff0ecd2900c05a979528cc83c0
+        vendor: openai
+      - url: https://n8n.io/.well-known/security.txt
+        quote: 'Contact: https://n8n.io/report-a-vulnerability/ Policy: https://n8n.io/legal/vulnerability-disclosure-policy/'
+        found_via: plain
+        page_sha256: b04cf0e7434e8de95af7ff556bc20f0227b2cf5662f1b3314d2569070976151b
+        vendor: mistral
+      - url: https://github.com/n8n-io/n8n/blob/master/SECURITY.md
+        quote: >-
+          If you discover a (suspected) security vulnerability, please report it through our Vulnerability Disclosure
+          Program
+        found_via: plain
+        page_sha256: a07a0c733fd39da0ea4c030c4a849ae393fd2b82fda15398ee07746c36ae536f
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: Log streaming allows you to send events from n8n to your own logging tools.
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: claude
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: A generic webhook
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: claude
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: 'Log Streaming is available on: n8n Cloud: Enterprise Self-hosted: Enterprise'
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: claude
+      - url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.n8ntrigger
+        quote: This node only responds to events in its own workflow; changes to other workflows won't trigger it.
+        found_via: plain
+        page_sha256: 24072d6faa03913c158fc544a50fc355b1853321698998aded50ebe94c712669
+        vendor: openai
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/connect/connect-to-n8n-mcp-server
+        quote: >-
+          n8n's built-in MCP server lets supported clients, such as Lovable or Claude Desktop, connect securely to your
+          n8n instance.
+        found_via: plain
+        page_sha256: 6bda2235c8db8618bbb213080736e4b380704b07f732811ef8d7f3bce9a2a744
+        vendor: claude
+      - url: https://docs.n8n.io/changelog/release-notes
+        quote: Instance-level MCP settings are now generally available.
+        found_via: plain
+        page_sha256: cedbb352d6083fdf1aee93dbf65774b3ed2c4e3ba6d454fab6847897b119bde5
+        vendor: claude
+  ai.scoped_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/connect/n8n-api/authentication
+        quote: >-
+          You can limit which resources and actions an API key can access with scopes. Scopes are available on all plans
+          from n8n 2.14.0.
+        found_via: plain
+        page_sha256: 67c472dcf57a9a332ccd2f4886491ce84a8085b3c3fc0e5e10fc682e3d8e48b2
+        vendor: claude
+      - url: https://docs.n8n.io/connect/n8n-api/authentication
+        quote: You can limit which resources and actions an API key can access with scopes.
+        found_via: plain
+        page_sha256: 67c472dcf57a9a332ccd2f4886491ce84a8085b3c3fc0e5e10fc682e3d8e48b2
+        vendor: openai
+      - url: https://docs.n8n.io/connect/n8n-api/authentication
+        quote: Choose the minimum scopes needed for the key's intended purpose.
+        found_via: plain
+        page_sha256: 67c472dcf57a9a332ccd2f4886491ce84a8085b3c3fc0e5e10fc682e3d8e48b2
+        vendor: mistral
+  ai.api_actions_audited:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'no'
+        supported: false
+    evidence:
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: The changes can come from Instance settings > Policies or the n8n public API.
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: claude
+      - url: https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems
+        quote: Carries the acting user.
+        found_via: plain
+        page_sha256: b24f0858cb864a19af5edb475bbd17bb00c3c8e67ba0626acef62f642de1d874
+        vendor: openai
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.n8n.io/deploy/host-n8n/community-edition-features
+        quote: You can stick with the free Community edition indefinitely
+        found_via: plain
+        page_sha256: e1872e8c73b9e542b2b8923b3e55dc899b871c8e9e19ad84de3e2ab5cf0e754d
+        vendor: claude
+      - url: >-
+          https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles
+        quote: 'The Owner and Member instance roles are available on: n8n Cloud: All plans Self-hosted: All editions'
+        found_via: plain
+        page_sha256: 8e65dd71970365cde88d042c5d41bba2ca83a37da387c312cab833ddc745f973
+        vendor: claude
+      - url: https://n8n.io/pricing/
+        quote: All plans include unlimited users and workflows and every integration.
+        found_via: plain
+        page_sha256: a3761662198ac424655477a8d67c0dddabc58c72c6f0a6075969eb917190ea39
+        vendor: claude
+      - url: https://docs.n8n.io/deploy/host-n8n/community-edition-features
+        quote: >-
+          You can stick with the free Community edition indefinitely, register for free to unlock extra features, or
+          subscribe to a paid plan for a license key that unlocks that plan's features.
+        found_via: plain
+        page_sha256: e1872e8c73b9e542b2b8923b3e55dc899b871c8e9e19ad84de3e2ab5cf0e754d
+        vendor: mistral
+      - url: https://docs.n8n.io/administer/manage-users-and-access/manage-users
+        quote: >-
+          User management, including adding and removing users, is available on: n8n Cloud: Starter, Pro, Enterprise
+          Self-hosted: Community, Registered Community, Business, Enterprise
+        found_via: plain
+        page_sha256: d4483c50867e54d244f6d8c1e1cd283dc0a7f5a7843500bc9d5e3c5999bd0b24
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: DE
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: DE
+        supported: true
+      openai:
+        value: DE
+        supported: true
+      mistral:
+        value: DE
+        supported: true
+    evidence:
+      - url: https://n8n.io/imprint/
+        quote: Novalisstr. 10, 10115, Berlin, Germany
+        found_via: plain
+        page_sha256: 972d02dfdbcd139e30d9f8f55a89805826809864f76b49f4082c55496a493a7d
+        vendor: claude
+      - url: https://n8n.io/press/
+        quote: n8n is headquartered in Berlin and was founded by Jan Oberhauser in 2019.
+        found_via: plain
+        page_sha256: b454f4e3deeb0a1745f82ce8caadbcf486011de16d4c7ff6dc4270b730565348
+        vendor: openai
+      - url: https://n8n.io/imprint/
+        quote: n8n.io is a product of n8n GmbH Novalisstr. 10, 10115, Berlin, Germany
+        found_via: plain
+        page_sha256: 972d02dfdbcd139e30d9f8f55a89805826809864f76b49f4082c55496a493a7d
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://getleadwave.io/dossier/n8n
+        quote: It is private, owned by its founder and CEO Jan Oberhauser, its staff and investors
+        found_via: plain
+        page_sha256: 74a134131b5abad6dbea4b3497f9082dded300a9d07c292a6e65767facf2e562
+        vendor: claude
+      - url: https://en.wikipedia.org/wiki/N8n
+        quote: for a stake of around 1.3%, valuing n8n at about $5.2 billion
+        found_via: plain
+        page_sha256: 06de73a67d7730baacfdff4c39e133527f247743889448a82f5a0dee9daf7f60
+        vendor: claude
+      - url: https://www.getorchestra.io/knowledge-hub/glossary/n8n-valuation
+        quote: Independent, held by its founder, staff and investors
+        found_via: plain
+        page_sha256: 6e1a0b4e329ce0c53de1893df9e3676e157c18c0b04632337d0c312177edf01c
+        vendor: openai
+      - url: https://www.getorchestra.io/knowledge-hub/glossary/n8n-valuation
+        quote: n8n remains an independent company.
+        found_via: plain
+        page_sha256: 6e1a0b4e329ce0c53de1893df9e3676e157c18c0b04632337d0c312177edf01c
+        vendor: openai
+      - url: https://n8n.io/imprint/
+        quote: >-
+          n8n.io is a product of n8n GmbH ... Managing Director: Jan Oberhauser Commercial Register: District Court
+          Charlottenburg (Amtsgericht Charlottenburg), Berlin Company Registration Number (Handelsregisternummer): HRB
+          212509 B
+        found_via: plain
+        page_sha256: 972d02dfdbcd139e30d9f8f55a89805826809864f76b49f4082c55496a493a7d
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: SUL-1.0
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: SUL-1.0
+        supported: true
+      openai:
+        value: SUL-1.0
+        supported: true
+      mistral:
+        value: proprietary
+        supported: true
+    evidence:
+      - url: https://spdx.org/licenses/SUL-1.0.html
+        quote: Sustainable Use License v1.0
+        found_via: plain
+        page_sha256: 3b8a6ab8c2ce06cb0125e6c22774d4a82032c7c04d54a3293bf57add570255da
+        vendor: claude
+      - url: https://github.com/n8n-io/n8n/blob/master/LICENSE.md
+        quote: Content outside of the above mentioned files or restrictions is available under the "Sustainable Use
+        found_via: plain
+        page_sha256: c17210bf81179c5b4f3ff3304175f1d89957a68bd3f82bff8e00e92050ccee6f
+        vendor: claude
+      - url: https://github.com/n8n-io/n8n/blob/master/LICENSE.md
+        quote: Sustainable Use License Version 1.0
+        found_via: plain
+        page_sha256: c17210bf81179c5b4f3ff3304175f1d89957a68bd3f82bff8e00e92050ccee6f
+        vendor: openai
+      - url: https://spdx.org/licenses/SUL-1.0
+        quote: Short identifier SUL-1.0
+        found_via: plain
+        page_sha256: 3b8a6ab8c2ce06cb0125e6c22774d4a82032c7c04d54a3293bf57add570255da
+        vendor: openai
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

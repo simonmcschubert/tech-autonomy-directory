@@ -1,0 +1,316 @@
+{
+  "offering": "n8n--self-hosted",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T04:03:52+00:00",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry",
+          "quote": "n8n enables telemetry collection by default. To disable it, configure the following environment variables."
+        },
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry",
+          "quote": "You can opt out of data telemetry collection."
+        }
+      ],
+      "note": "On by default, documented, and can be switched off with environment variables."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore",
+          "quote": "You can export workflows and credentials to JSON files using the Server CLI"
+        },
+        {
+          "url": "https://docs.n8n.io/build/work-with-data/data-tables",
+          "quote": "Download a CSV of your data table."
+        },
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore",
+          "quote": "With the default SQLite database, the .n8n folder holds everything needed to recover the instance"
+        }
+      ],
+      "note": "Workflows and credentials export as JSON and data tables as CSV; users, execution history and variables are not in the CLI export but are in a full database backup."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+          "quote": "Content outside of the above mentioned files or restrictions is available under the \"Sustainable Use"
+        },
+        {
+          "url": "https://docs.n8n.io/n8n-community-license",
+          "quote": "The Sustainable Use License is a fair-code software license created by n8n in 2022."
+        }
+      ],
+      "note": "Source-available under a non-OSI licence, with enterprise (.ee) files under a separate commercial licence."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/configure-sso",
+          "quote": "Single sign-on (SAML) is available on: n8n Cloud: Enterprise Self-hosted: Business, Enterprise"
+        },
+        {
+          "url": "https://n8n.io/pricing/",
+          "quote": "SSO and LDAP"
+        }
+      ],
+      "note": "SAML is included in Business, the cheapest paid self-hosted plan; OIDC needs Enterprise and the free Community edition has no SSO."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/manage-security-policies",
+          "quote": "You can require all users on your instance to set up two-factor authentication (2FA) when they sign in with email and password."
+        },
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/manage-security-policies",
+          "quote": "Enforcing two-factor authentication is available on: n8n Cloud: Enterprise Self-hosted: Enterprise"
+        }
+      ],
+      "note": "Enforcement is listed for self-hosted Enterprise only; individual users can enable 2FA themselves."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "Log Streaming is available on: n8n Cloud: Enterprise Self-hosted: Enterprise"
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "User login success"
+        }
+      ],
+      "note": "Audit events cover logins and user and admin actions, but audit logging via log streaming is Enterprise only."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore",
+          "quote": "Back up a self-hosted n8n instance so you can recover from data loss, roll back a failed update, or move to a new server."
+        },
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore",
+          "quote": "Import the files from your CLI backup."
+        }
+      ],
+      "note": "The operator can make and restore full backups; built-in workflow history is shorter (1 day on Community, 30 days on Business)."
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/n8n-io/n8n/releases",
+          "quote": "3.7.6 (2026-12-24) Bug Fixes"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/security/advisories",
+          "quote": "Disabling Community Packages Does Not Stop Their Installation or Loading"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/security/advisories",
+          "quote": "View information about security vulnerabilities from this repository's maintainers."
+        }
+      ],
+      "note": "Stable release on 2026-12-24 and security advisories published on 2026-12-23."
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api",
+          "quote": "Using n8n's public API, you can programmatically perform many of the same tasks as you can in the GUI."
+        },
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api",
+          "quote": "Self-hosted: All editions"
+        }
+      ],
+      "note": "REST API with read and write endpoints, available in all self-hosted editions."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://n8n.io/pricing/",
+          "quote": "667€ /mo, billed annually"
+        },
+        {
+          "url": "https://n8n.io/pricing/",
+          "quote": "For organizations with strict compliance and governance needs."
+        }
+      ],
+      "note": "Community is free and the Business price is public, but Enterprise shows \"Contact Sales\"."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/build-and-run/workflows",
+          "quote": "Retrieve all workflows from your instance."
+        },
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/build-and-run/executions",
+          "quote": "Retrieve all executions from your instance."
+        },
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/build-and-run/credentials",
+          "quote": "Retrieve all credentials from your instance."
+        },
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/build-and-run/data-tables",
+          "quote": "Retrieve rows from a data table with optional filtering, sorting, and pagination."
+        }
+      ],
+      "note": "Credential secrets are deliberately not returned by the API."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac",
+          "quote": "Custom roles let you define granular permissions beyond the built-in roles."
+        },
+        {
+          "url": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles",
+          "quote": "Custom project roles allow you to create roles with specific permissions tailored to your team's needs."
+        }
+      ],
+      "note": "Custom roles need Enterprise; Business has fixed instance and project roles, and Community only Owner and Member."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/n8n-io/n8n/blob/master/SECURITY.md",
+          "quote": "If you discover a (suspected) security vulnerability, please report it through our Vulnerability Disclosure Program."
+        },
+        {
+          "url": "https://n8n.io/.well-known/security.txt",
+          "quote": "Please submit security vulnerabilities via our official"
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "Log streaming allows you to send events from n8n to your own logging tools."
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "A generic webhook"
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "Log Streaming is available on: n8n Cloud: Enterprise Self-hosted: Enterprise"
+        }
+      ],
+      "note": "Event subscriptions for workflow, execution and user changes can go to a webhook, but only on Enterprise; on other editions workflows can call webhooks but there is no instance-wide change subscription."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server",
+          "quote": "n8n's built-in MCP server lets supported clients, such as Lovable or Claude Desktop, connect securely to your n8n instance."
+        },
+        {
+          "url": "https://docs.n8n.io/changelog/release-notes",
+          "quote": "Instance-level MCP settings are now generally available."
+        }
+      ]
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/connect/n8n-api/authentication",
+          "quote": "You can limit which resources and actions an API key can access with scopes. Scopes are available on all plans from n8n 2.14.0."
+        }
+      ],
+      "note": "The pricing table still lists \"additional scope control\" as Enterprise only; the API documentation is more specific about versions."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/n8n-io/n8n/n8n@3.7.6/packages/cli/src/events/relays/log-streaming.event-relay.ts",
+          "quote": "payload: { ...user, credentialType, credentialId, publicApi: publicApi !== false },"
+        },
+        {
+          "url": "https://docs.n8n.io/administer/observe-and-log/stream-logs-to-external-systems",
+          "quote": "The changes can come from Instance settings > Policies or the n8n public API."
+        }
+      ],
+      "note": "Source code of release 3.7.6 shows audit events that carry the user and, for some events, a public API flag, but no API key identifier was found; MCP tool calls do record an OAuth client ID. Enterprise only."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.n8n.io/deploy/host-n8n/community-edition-features",
+          "quote": "You can stick with the free Community edition indefinitely"
+        },
+        {
+          "url": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles",
+          "quote": "The Owner and Member instance roles are available on: n8n Cloud: All plans Self-hosted: All editions"
+        },
+        {
+          "url": "https://n8n.io/pricing/",
+          "quote": "All plans include unlimited users and workflows and every integration."
+        }
+      ],
+      "note": "The free Community edition supports several users, but sharing workflows and credentials between them needs a paid plan."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://n8n.io/imprint/",
+          "quote": "Novalisstr. 10, 10115, Berlin, Germany"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://getleadwave.io/dossier/n8n",
+          "quote": "It is private, owned by its founder and CEO Jan Oberhauser, its staff and investors"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/N8n",
+          "quote": "for a stake of around 1.3%, valuing n8n at about $5.2 billion"
+        }
+      ],
+      "note": "Venture-backed private company; no source names a controlling shareholder, and SAP holds only about 1.3%."
+    },
+    "info.licence": {
+      "value": "SUL-1.0",
+      "evidence": [
+        {
+          "url": "https://spdx.org/licenses/SUL-1.0.html",
+          "quote": "Sustainable Use License v1.0"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+          "quote": "Content outside of the above mentioned files or restrictions is available under the \"Sustainable Use"
+        }
+      ],
+      "note": "Enterprise (.ee) files are under the separate n8n Enterprise License."
+    }
+  }
+}

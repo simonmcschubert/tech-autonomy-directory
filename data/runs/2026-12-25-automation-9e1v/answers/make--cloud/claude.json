@@ -1,0 +1,497 @@
+{
+  "offering": "make--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T03:57:57Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/data-processing-agreement.pdf",
+          "quote": "If you need a signed version of our Data Processing Agreement, you can generate it here."
+        },
+        {
+          "url": "https://cdn.make.com/cms/documents/data-processing-agreement.pdf",
+          "quote": "This Data Processing Agreement forms part of and is integrated into the Agreement"
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/make-sub-processors-november-2025.pdf",
+          "quote": "Name of sub-processor Description of processing"
+        },
+        {
+          "url": "https://cdn.make.com/cms/documents/make-sub-processors-november-2025.pdf",
+          "quote": "Hosting location for EU customers"
+        }
+      ],
+      "note": "The list in effect since 12 December 2025 names each subprocessor with hosting location and purpose."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.make.com/organizations",
+          "quote": "Each organization allows you to select the geographical location of the data center where the organization's data will be stored and processed."
+        }
+      ],
+      "note": "The region is chosen when the organization is created and cannot be changed later; some AI features (such as Maia) are processed in the US even for EU organizations."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/master-service-agreement.pdf",
+          "quote": "THESE TERMS ARE BETWEEN YOU ... AND CELONIS, INC."
+        },
+        {
+          "url": "https://cdn.make.com/cms/documents/data-processing-agreement.pdf",
+          "quote": "contract with Celonis, Inc., the Data Privacy Framework"
+        }
+      ],
+      "note": "The standard online terms name only Celonis, Inc. (New York law); the DPA mentions that some customers may contract with an EEA Celonis entity, but no rule for this is published."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.make.com/maia-by-make-system-card",
+          "quote": "No customer data modifies the model weights."
+        },
+        {
+          "url": "https://apps.make.com/ai-tools",
+          "quote": "your data is not used to train the AI"
+        }
+      ],
+      "note": "The explicit commitments cover Make's own AI features Maia and Make AI Toolkit; the general terms limit use of customer data to providing the service but do not mention AI training."
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.make.com/blueprints",
+          "quote": "Once exported, the blueprint downloads to your device as a .json file."
+        },
+        {
+          "url": "https://help.make.com/blueprints",
+          "quote": "users still need to create connections"
+        },
+        {
+          "url": "https://help.make.com/scenario-history",
+          "quote": "The CSV file downloads to your device."
+        }
+      ],
+      "note": "Scenarios export one by one as JSON and run history as CSV, but connections are not included and no built-in export is documented for data stores (backup needs a self-built scenario or the API)."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/master-service-agreement.pdf",
+          "quote": "of Customer Data, such Customer Data is available to You for export or download at any time during the Subscription Term"
+        },
+        {
+          "url": "https://help.make.com/blueprints",
+          "quote": "Once exported, the blueprint downloads to your device as a .json file."
+        }
+      ],
+      "note": "The standard terms grant export to every subscriber and the blueprint export article states no plan restriction, unlike other plan-limited features in the help center."
+    },
+    "exit.deletion_documented": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/data-processing-agreement.pdf",
+          "quote": "days of the expiry of Your Subscription Term or termination of the Agreement for any reason, and at Your request, We will either"
+        }
+      ],
+      "note": "The DPA gives a 30-day time frame, but deletion happens only at the customer's request; a cancelled account otherwise moves to the Free plan."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/master-service-agreement.pdf",
+          "quote": "We are and remain exclusive owners of all right, title and interest"
+        }
+      ],
+      "note": "The terms also prohibit modifying or decompiling the service to build a competing product."
+    },
+    "exit.self_host_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://developers.make.com/white-label-documentation/release-notes/release-2026.05",
+          "quote": "This is a breaking change for on-premises and self-hosted deployments only."
+        }
+      ],
+      "note": "On-premises deployment is documented only for the separate Make White Label (OEM) product, not for ordinary customers of the regular plans."
+    },
+    "sec.sso": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.make.com/single-sign-on",
+          "quote": "This feature is available to Enterprise customers."
+        }
+      ],
+      "note": "Supports SAML 2 and OpenID Connect, Enterprise plan only."
+    },
+    "sec.mfa_enforcement": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.make.com/two-factor-authentication-enforcement",
+          "quote": "This feature is available to Enterprise customers."
+        },
+        {
+          "url": "https://help.make.com/two-factor-authentication-enforcement",
+          "quote": "can enforce Two-factor authentication (2FA) within their organization, requiring all users to enable it"
+        }
+      ],
+      "note": "Users on other plans can enable 2FA themselves, but enforcement needs the Enterprise plan."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.make.com/audit-logs",
+          "quote": "Audit logs are available on the Enterprise plan only."
+        }
+      ]
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.make.com/",
+          "quote": "No incidents reported today."
+        },
+        {
+          "url": "https://status.make.com/",
+          "quote": "The scheduled maintenance has been completed."
+        }
+      ],
+      "note": "The page lists past incidents by day and links to an incident history."
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.make.com/delete-a-scenario",
+          "quote": "stores it for 30 days before permanently deleting it"
+        },
+        {
+          "url": "https://help.make.com/scenario-version-control",
+          "quote": "stores each saved version for 60 days"
+        },
+        {
+          "url": "https://help.make.com/l6du-data-stores",
+          "quote": "You cannot roll back deleted records."
+        }
+      ],
+      "note": "Scenarios can be restored from Trash for 30 days and from saved versions for 60 days, but deleted data store records cannot be restored."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/data-processing-agreement.pdf",
+          "quote": "In the event of a Personal Data Breach by Us, We shall notify You without undue delay after becoming aware of the breach."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.make.com/api-documentation",
+          "quote": "Most Make API endpoints are reserved for our paid subscription plans and may not be accessible on the free tier."
+        },
+        {
+          "url": "https://developers.make.com/api-documentation/authentication/api-scopes-overview",
+          "quote": "Allows creating new scenarios and scenario folders."
+        }
+      ],
+      "note": "The REST API is included from the cheapest paid plan (Core)."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.make.com/en/pricing",
+          "quote": "Scaling powerful automation across departments"
+        },
+        {
+          "url": "https://www.make.com/en/pricing",
+          "quote": "Automating fundamental use cases"
+        },
+        {
+          "url": "https://smallopslab.com/make-pricing/",
+          "quote": "and Enterprise is a quote"
+        }
+      ],
+      "note": "Core, Pro and Teams have public prices; the Enterprise plan shows only \"Custom\" and \"Talk to sales\"."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.celonis.com/news/press/celonis-and-oracle-collaborate-to-power-enterprise-ai-and-accelerate-it-modernization",
+          "quote": "Celonis is headquartered in Munich, Germany, and New York City, USA, with more than 20 offices worldwide."
+        }
+      ],
+      "note": "Celonis SE is a German company in Munich, but Celonis itself states a dual headquarters in Munich and New York City, so the criterion cannot be answered clearly."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.make.com/api-documentation/authentication/api-scopes-overview",
+          "quote": "Allows getting scenario blueprints."
+        },
+        {
+          "url": "https://developers.make.com/api-documentation/authentication/api-scopes-overview",
+          "quote": "Allows getting records from a data store."
+        },
+        {
+          "url": "https://developers.make.com/api-documentation/authentication/api-scopes-overview",
+          "quote": "Allows retrieving connections for a given team."
+        }
+      ],
+      "note": "Read endpoints cover scenarios, logs, data stores, connections, webhooks, keys, teams and users; they need a paid plan."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.make.com/custom-roles",
+          "quote": "Custom roles are available for Enterprise plan users only."
+        },
+        {
+          "url": "https://help.make.com/custom-roles",
+          "quote": "Each permission controls a specific action, such as viewing organization details, managing users, or managing scenarios."
+        }
+      ],
+      "note": "Configurable roles need the Enterprise plan; the Teams plan has fixed team roles, and lower plans only organization roles."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/celonis-iso27001-certification-2025.pdf",
+          "quote": "The scope of the ISO 27001:2022 certification covers the ... Process Management (formerly Symbio) and Make"
+        },
+        {
+          "url": "https://www.make.com/en/security",
+          "quote": "we have completed SOC 2 Type II and SOC 3 audits"
+        }
+      ],
+      "note": "The ISO/IEC 27001:2022 certificate of Celonis SE names Make in its scope and is valid until 16 March 2027."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.make.com/bounty",
+          "quote": "we welcome responsible disclosure of any vulnerability you find in Make"
+        },
+        {
+          "url": "https://www.make.com/bounty",
+          "quote": "with any vulnerability reports or questions about the program"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://www.make.com/en/security",
+          "quote": "As an Enterprise Plan customer, you enjoy 99.5% Cloud Service Uptime"
+        }
+      ],
+      "note": "The published uptime figure applies to the Enterprise plan only; the standard terms contain no uptime commitment."
+    },
+    "ai.webhooks": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.make.com/event-subscriptions",
+          "quote": "Event subscriptions are available on Teams plans (3 subscriptions per organization) and Enterprise plans (unlimited subscriptions)."
+        },
+        {
+          "url": "https://help.make.com/event-subscriptions",
+          "quote": "Event subscriptions are in open beta."
+        }
+      ],
+      "note": "Scenarios on any plan can also receive webhooks and send HTTP requests, but subscriptions to changes in Make itself need the Teams plan or higher."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.make.com/make-mcp-server",
+          "quote": "users on all plans can use scenario run scopes, and those on paid plans can use management scopes"
+        },
+        {
+          "url": "https://developers.make.com/mcp-server",
+          "quote": "Make MCP server is a Make-hosted, cloud-based server"
+        }
+      ],
+      "note": "The documentation carries no beta label for the MCP server."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.make.com/api-documentation/authentication/api-scopes-overview",
+          "quote": "Allows getting all data stores for a given team."
+        },
+        {
+          "url": "https://help.make.com/make-mcp-server",
+          "quote": "Scopes determine the tools available to MCP clients."
+        }
+      ],
+      "note": "API tokens and OAuth clients use separate read and write scopes per resource, for example scenarios:read and scenarios:write."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://help.make.com/audit-logs",
+          "quote": "only apply to actions done within the ... interface or API. They don't apply to actions done through the datastore modules."
+        },
+        {
+          "url": "https://help.make.com/audit-logs",
+          "quote": "The audit logs allow you to see what was changed, who made the change, when it was made"
+        }
+      ],
+      "note": "API actions on data store records are logged, but the documented log entry names the user as actor and has no token or app field; Enterprise plan only."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.make.com/en/pricing",
+          "quote": "Share access with users in your organization to collaborate on workflows."
+        },
+        {
+          "url": "https://help.make.com/cancel-your-subscription",
+          "quote": "You will have the standard free subscription (i.e., 1,000 credits per month)."
+        }
+      ],
+      "note": "The pricing table lists unlimited users for the Free plan too; it is limited to 1,000 credits per month and 2 active scenarios, and no time limit is stated."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.make.com/ngo-program",
+          "quote": "provides selected NGOs with a license for 12 months, with the opportunity to renew after the initial period"
+        }
+      ],
+      "note": "Selected registered NGOs get a free Pro plan licence for 12 months on application."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://help.make.com/monthly-and-annual-subscriptions",
+          "quote": "you can choose between a monthly and annual subscription"
+        }
+      ],
+      "note": "Applies to Core, Pro and Teams; Enterprise is sold by quote."
+    },
+    "info.hq_country": {
+      "value": "DE",
+      "evidence": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Celonis",
+          "quote": "It is headquartered in Munich, Germany"
+        },
+        {
+          "url": "https://www.celonis.com/news/press/celonis-and-oracle-collaborate-to-power-enterprise-ai-and-accelerate-it-modernization",
+          "quote": "Celonis is headquartered in Munich, Germany, and New York City, USA"
+        }
+      ],
+      "note": "Celonis SE has its seat in Munich; the company also names New York City as a second headquarters, and the Make unit is run from Prague."
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.make.com/en/about",
+          "quote": "Make is part of Celonis, the leading process mining and execution management software company"
+        },
+        {
+          "url": "https://www.make.com/en/privacy-notice",
+          "quote": "on behalf of Celonis Inc., the headquarter Celonis SE and all subsidiaries"
+        }
+      ],
+      "note": "Celonis SE (Germany) is the top company of the group that owns Make; it is privately held by its founders and investors, and no controlling company was found."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://help.make.com/organizations",
+          "quote": "supports two data center locations"
+        },
+        {
+          "url": "https://cdn.make.com/cms/documents/make-sub-processors-november-2025.pdf",
+          "quote": "Hosting location can be selected by customer"
+        }
+      ],
+      "note": "EU hosting is in Ireland, or Germany for the Enterprise plan."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://cdn.make.com/cms/documents/master-service-agreement.pdf",
+          "quote": "We are and remain exclusive owners of all right, title and interest"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 11,
+        "currency": "USD",
+        "plan": "Core"
+      },
+      "evidence": [
+        {
+          "url": "https://www.make.com/en/pricing",
+          "quote": "Automating fundamental use cases"
+        },
+        {
+          "url": "https://smallopslab.com/make-pricing/",
+          "quote": "You may still have seen Core at $11 a month, Pro at $20 and Teams at $36, billed yearly."
+        },
+        {
+          "url": "https://retailbox-automation.com/blog/make-com-pricing",
+          "quote": "$132 for Germany and the UK, all in US dollars"
+        }
+      ],
+      "note": "Flat price per organization with unlimited users, not per user: $11 per month billed annually for 10,000 credits, as shown in Germany; prices differ by country and no EUR price is shown."
+    },
+    "info.sso_plan_price": {
+      "value": "unknown",
+      "evidence": [
+        {
+          "url": "https://www.make.com/en/pricing",
+          "quote": "Scaling powerful automation across departments"
+        }
+      ],
+      "note": "SSO is included only in the Enterprise plan, whose price is available only by quote."
+    }
+  }
+}
