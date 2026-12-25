@@ -1,0 +1,847 @@
+{
+  "offering": "microsoft-exchange-online--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:36:26+00:00",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "quote": "The current and archived editions of the DPA are available for download.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "acbae4af2cb412693a6dcf58107942f2d8c711265a5d1644585eb2ad27190b59",
+            "final_url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA"
+          }
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access",
+          "quote": "The Microsoft Online Services Subprocessor List identifies subprocessors authorized to subprocess customer or personal data in Microsoft Online Services.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6fa290b2e20cf6f13ab52486e54578a3ae8dc14e772460a51da49e72ef1d3fc6",
+            "final_url": "https://www.microsoft.com/en-us/trust-center/privacy/data-access"
+          }
+        },
+        {
+          "url": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/f2cc90fe-471f-4f07-a9ae-af71ebce8486/7b1d8c02-6105-4be4-9995-ff01f87443bc",
+          "quote": "we disclose these subprocessors to you in advance of their first engagement with Microsoft",
+          "check": {
+            "status": "found",
+            "via": "pdf",
+            "sha256": "e9e428f82166f73b4375b1566dc4f17bef02e5c398e004cebedcdd164caae685",
+            "final_url": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/f2cc90fe-471f-4f07-a9ae-af71ebce8486/7b1d8c02-6105-4be4-9995-ff01f87443bc"
+          }
+        }
+      ],
+      "note": "The downloadable PDF lists entity, applicable service, sub-processing activity and processing location; the copy read is dated February 28, 2025."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-exo?view=o365-worldwide",
+          "quote": "Microsoft will store the following Customer Data at rest only within that Geo: Exchange Online mailbox content (e-mail body, calendar entries, and the content of e-mail attachments)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "504f32523b0546315816c2810d48d6b8b2ea7de2b25a16d1aa01689d1ad4c780",
+            "final_url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-exo?view=o365-worldwide"
+          }
+        }
+      ],
+      "note": "The commitment applies to tenants provisioned in the European Union and several EU/EEA countries and Switzerland without an add-on."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/docs/documents/download/MCASample_Germany_March2023_en-us.docx",
+          "quote": "“Microsoft” means Microsoft Ireland Operations Limited.",
+          "check": {
+            "status": "not_found",
+            "reason": "not found in order: \"microsoft\" means microsoft ireland operations limited\""
+          }
+        }
+      ],
+      "note": "From the Microsoft Customer Agreement sample for Germany (March 2023), the latest sample offered on the licensing site."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA",
+          "quote": "Microsoft Generative AI Services will not use Customer Data to train any generative AI foundation model, except pursuant to Customer’s documented instructions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bf44c659ba600b09d986ac05badccb1c78347b5090f4e385f0f72124b014e0bc",
+            "final_url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA"
+          }
+        }
+      ],
+      "note": "The commitment in the Product Terms covers generative AI foundation models."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/edisc-search-export",
+          "quote": "When you export search results, you download mailbox items in PST files or as individual messages.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03fdb699143d74b12d66110fd1a972a965e1130025db62610992c0cc4055d379",
+            "final_url": "https://learn.microsoft.com/en-us/purview/edisc-search-export"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-pst/141923d5-15ab-4ef1-a524-6dce75aae546",
+          "quote": "provides the necessary technical information required to read and write the contents of a Personal Folders File",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5b7a17d1867c96c5f6232e3e1567a536a04e91edc0b29959a872e8d275f25742",
+            "final_url": "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-pst/141923d5-15ab-4ef1-a524-6dce75aae546"
+          }
+        }
+      ],
+      "note": "Admins export mailboxes through Microsoft Purview eDiscovery, which requires an E3 or E5 licence for the eDiscovery user."
+    },
+    "exit.export_on_all_plans": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/edisc-search-export",
+          "quote": "To export content in eDiscovery, assign the eDiscovery user a Microsoft 365 Enterprise E3 or E5 license.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "03fdb699143d74b12d66110fd1a972a965e1130025db62610992c0cc4055d379",
+            "final_url": "https://learn.microsoft.com/en-us/purview/edisc-search-export"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/edisc-features-components",
+          "quote": "Both admins and users working with eDiscovery cases require a Microsoft 365 Enterprise E3 or E5 license.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b8809163c0849df2221b8b7014eb6115cceafece1f2fe6fd92b87c24bcb286fd",
+            "final_url": "https://learn.microsoft.com/en-us/purview/edisc-features-components"
+          }
+        }
+      ],
+      "note": "The standalone Exchange Online plans do not include the licence Microsoft requires for eDiscovery export."
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-data-retention-deletion-and-destruction-overview",
+          "quote": "No more than 180 days after expiration or termination of a subscription to Microsoft 365, Microsoft disables the account and deletes all customer data from the account.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "46914d2d8945ccb3c3ca6be32fefa4c5e18ed0fdf67346de1e4df163286483c2",
+            "final_url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-data-retention-deletion-and-destruction-overview"
+          }
+        }
+      ]
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA",
+          "quote": "to reverse engineer any Online Service or exfiltrate the weights of any AI models",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bf44c659ba600b09d986ac05badccb1c78347b5090f4e385f0f72124b014e0bc",
+            "final_url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA",
+          "quote": "Microsoft reserves all other rights.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bf44c659ba600b09d986ac05badccb1c78347b5090f4e385f0f72124b014e0bc",
+            "final_url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA"
+          }
+        }
+      ],
+      "note": "The Product Terms forbid reverse engineering and reserve all other rights."
+    },
+    "exit.self_host_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/exchange/new-features/new-features",
+          "quote": "the messaging platform that provides email, scheduling, and tools for custom collaboration and messaging service applications",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e9898be4dac07bdd2353a132e2a2dbcfa1f72ade477f997f421974e556d452f1",
+            "final_url": "https://learn.microsoft.com/en-us/exchange/new-features/new-features"
+          }
+        }
+      ],
+      "note": "Exchange Server Subscription Edition is the separately licensed self-hosted edition of Exchange."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing",
+          "quote": "Microsoft Entra ID Free: Included with Microsoft cloud subscriptions such as Microsoft Azure, Microsoft 365, and others.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f0be7b01bfc2347ac6b08559dd1b548d24444a5cac80c0c3321e3fef9a26159f",
+            "final_url": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/microsoft-entra-pricing",
+          "quote": "Get seamless, protected sign in experiences with MFA, unlimited SSO, and password self-service.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "34bb8cf594ade19679e5f345917b0796867b2eb457d40a7e2982405ceb22d6cd",
+            "final_url": "https://www.microsoft.com/en-us/security/microsoft-entra-pricing"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp",
+          "quote": "Use a SAML 2.0 Identity Provider (IdP) for Single Sign On",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f107963bcb73989c8ad3d3122ab1a5b1ba0fc6744faf631291f2fd191bf302fa",
+            "final_url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp"
+          }
+        }
+      ],
+      "note": "Exchange Online signs in through Microsoft Entra ID, whose free version is listed for Exchange Online Plan 1."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "quote": "Requiring all users to register for multifactor authentication",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5142477de2c4ec3b04e78d4259cfb65e7e38acdf56cdbd301465b3c6ca0f4996",
+            "final_url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults"
+          }
+        }
+      ],
+      "note": "Admins can switch on security defaults with the free Entra ID tier; granular rules need Conditional Access (Entra ID P1)."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-mailboxes",
+          "quote": "This setting automatically logs certain actions that mailbox owners, delegates, and admins perform.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ed63fb3fac759309f69ab2a54fa7a217ce7f0f7b6c130069af2ee5bcb36e99bc",
+            "final_url": "https://learn.microsoft.com/en-us/purview/audit-mailboxes"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+          "quote": "When a user or admin performs an audited activity, the system generates an audit record and stores it in the audit log for your organization.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a26cb8f00d264c760c143fe7bec9524723d434fa36963d4d7e184af535beba87",
+            "final_url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview"
+          }
+        }
+      ],
+      "note": "Audit (Standard) keeps records for 180 days."
+    },
+    "res.status_page": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide",
+          "quote": "If you're unable to sign in to the admin center, you can use the service status page to check for known issues preventing you from logging into your tenant.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "eb0495c0c9c6b1503246bdeece989c39530113eca260376686f9b958694d4841",
+            "final_url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide",
+          "quote": "view the history of any service advisories and incidents that have affected your tenant in the past 30 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "eb0495c0c9c6b1503246bdeece989c39530113eca260376686f9b958694d4841",
+            "final_url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide"
+          }
+        }
+      ],
+      "note": "The public page status.cloud.microsoft shows only the current state; incident history is in the admin center after sign-in."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+          "quote": "kept there for 14 days, by default. You can change how long items are kept, up to a maximum of 30 days.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bd3d80239d1245a305e060cc62044469edd404c26c29d7561bb075a5b185c571",
+            "final_url": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention"
+          }
+        }
+      ],
+      "note": "The default is 14 days after an item leaves Deleted Items; an admin must raise it to reach 30 days."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-breach-office365",
+          "quote": "Notify customers of a personal data breach within 72 hours of a breach being declared.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "13b3496f0ad4df72c90f4c16f684a8bbce9718dc7af4e31f1cf5eaef0f10c02d",
+            "final_url": "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-breach-office365"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/calendar-overview?view=graph-rest-1.0",
+          "quote": "With the Calendar API, you can create, read, update, and delete calendars, create and view calendar events",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7ccb64fcc4d6bf016c89ad37a36ce7c83822fb4bb0df756311c0bc76ed44b4c5",
+            "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/calendar-overview?view=graph-rest-1.0"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0",
+          "quote": "your app can access the mail data of the signed-in user or any user in a tenant",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f05e7f14990cf55bd88c86c9ecbc1c5a1c447f2c9115f3a720ecdd5dc1ba6a55",
+            "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0"
+          }
+        }
+      ],
+      "note": "Microsoft Graph REST API."
+    },
+    "cost.public_pricing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "Exchange Online (Plan 1) €3.50 user/month, paid yearly",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "7f33a300fa8a264a6ee7c6f994bb4d495fd17d6a738d6f95d603cedbae13d3c3",
+            "final_url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "Exchange Online (Plan 2) Hosted email service with additional storage and built-in data loss prevention for business users €6.90",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "7f33a300fa8a264a6ee7c6f994bb4d495fd17d6a738d6f95d603cedbae13d3c3",
+            "final_url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans"
+          }
+        }
+      ],
+      "note": "Covers both plans on Microsoft's price page; Exchange Online Kiosk exists as a licence but is not shown there."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "One Microsoft Way Redmond, WA 98052-7329",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a2a26f83a2f39970eec23a7317ac12006a7a6551320335df8bd129af359ce47c",
+            "final_url": "https://news.microsoft.com/facts-about-microsoft/"
+          }
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0",
+          "quote": "The data can be calendar, mail, or personal contacts stored in a mailbox in the cloud on Exchange Online as part of Microsoft 365",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f05e7f14990cf55bd88c86c9ecbc1c5a1c447f2c9115f3a720ecdd5dc1ba6a55",
+            "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/outlook-contacts-concept-overview",
+          "quote": "You can use the typical CRUD operations for an Outlook contact to create and manage contacts.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd69a658e2f3df66543836991b3c6f2847771e199e00fdc20ce89fd9d718f1fd",
+            "final_url": "https://learn.microsoft.com/en-us/graph/outlook-contacts-concept-overview"
+          }
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/permissions-exo",
+          "quote": "Exchange Online includes a large set of predefined permissions, based on the Role Based Access Control (RBAC) permissions model",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1b79d461a654796d13890eca3c205fe3ea7ccbd4c17466b6ad1e95ba7cc4d5a8",
+            "final_url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/permissions-exo"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/permissions-exo",
+          "quote": "allows users to view, create, and modify Exchange Online role groups",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1b79d461a654796d13890eca3c205fe3ea7ccbd4c17466b6ad1e95ba7cc4d5a8",
+            "final_url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/permissions-exo"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001",
+          "quote": "Microsoft's achievement of ISO/IEC 27001 certification points up its commitment to making good on customer promises",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a073afbab0139267e04f84e8901d12ac9ceb74927f2669fc0614ef9a38c2e92f",
+            "final_url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-27001"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2",
+          "quote": "Office 365 SOC 2 attestations are based on rigorous comprehensive third-party examinations",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "50c587ecbc3a333cf44096ffac2197ea20eac07e27058d90e9f35ca6625fdd18",
+            "final_url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2"
+          }
+        }
+      ],
+      "note": "Both pages list Exchange Online among the in-scope services."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/msrc/bounty",
+          "quote": "Partner with Microsoft to strengthen our products and services by identifying and reporting security vulnerabilities that could impact our customers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f9888af35217bf1af54a81842c4922c7493a96f9bafbbe097ac68e130f284d41",
+            "final_url": "https://www.microsoft.com/en-us/msrc/bounty"
+          }
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/exchange-online",
+          "quote": "With a guaranteed 99.9% uptime, financially-backed service level agreement",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "5bd256174adbdd68d190476f9ec513093319f222ffb844fd9bbcbb637605f92f",
+            "final_url": "https://www.microsoft.com/en-us/microsoft-365/exchange/exchange-online"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services",
+          "quote": "describe Microsoft’s commitments for uptime and connectivity for Microsoft Online Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5763ff0bb2b3846741baaf14070e645faf54cfa65d33e2befbbe03a1b7e44926",
+            "final_url": "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/change-notifications-overview",
+          "quote": "Changes to all messages in a user's mailbox: /users/{id}/messages",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "02d023365a22515b0426af2ac3358767714323a097fb14e307ac4bd87e151467",
+            "final_url": "https://learn.microsoft.com/en-us/graph/change-notifications-overview"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/change-notifications-overview",
+          "quote": "Changes to all events in a user's mailbox: /users/{id}/events",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "02d023365a22515b0426af2ac3358767714323a097fb14e307ac4bd87e151467",
+            "final_url": "https://learn.microsoft.com/en-us/graph/change-notifications-overview"
+          }
+        }
+      ],
+      "note": "Microsoft Graph change notifications are delivered through webhooks, Event Hubs or Event Grid."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/",
+          "quote": "The Work IQ MCP collapses hundreds of operations into just 10 generic tools that provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1e749408f209447a0e21684b0a933a37c5a2dd111c0ff2c38d16bcf951911e03",
+            "final_url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli",
+          "quote": "After the General Availability of Work IQ on June 16, 2026",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "963ad0a683977483e838b809637c07e99629f9a483e6ee95c96c7b70b129d1e5",
+            "final_url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli"
+          }
+        }
+      ],
+      "note": "Work IQ MCP is billed by usage on top of the plan; the older Mail and Calendar MCP servers are still in preview."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/permissions-overview",
+          "quote": "Delegated permissions, also called scopes, work in the delegated access scenario.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "76c5d29da3121ab461553868656e33a4d2d276f962f7a90792fa88219a4878ad",
+            "final_url": "https://learn.microsoft.com/en-us/graph/permissions-overview"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+          "quote": "The Id of the Microsoft Entra app that performed the access on behalf of the user.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "adced81d453bc677aa8548afcd972af50f11eb16a35cfa15db07a7174da52644",
+            "final_url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/audit-mailboxes",
+          "quote": "A mail message attachment was accessed through the Microsoft Graph API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ed63fb3fac759309f69ab2a54fa7a217ce7f0f7b6c130069af2ee5bcb36e99bc",
+            "final_url": "https://learn.microsoft.com/en-us/purview/audit-mailboxes"
+          }
+        }
+      ],
+      "note": "Audit records carry the app id in AppAccessContext and in the Exchange mailbox fields."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/microsoft-365/exchange/exchange-online",
+          "quote": "Free trial with Microsoft 365 Business Standard",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "5bd256174adbdd68d190476f9ec513093319f222ffb844fd9bbcbb637605f92f",
+            "final_url": "https://www.microsoft.com/en-us/microsoft-365/exchange/exchange-online"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "Exchange Online (Plan 1) €3.50 user/month, paid yearly",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "7f33a300fa8a264a6ee7c6f994bb4d495fd17d6a738d6f95d603cedbae13d3c3",
+            "final_url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans"
+          }
+        }
+      ],
+      "note": "Only paid plans are listed, and the only free offer is a trial."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/nonprofits/offers-for-nonprofits",
+          "quote": "Get grants and discounts across our cloud products, including Azure, Dynamics 365, Microsoft 365, and more.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5a802f85b0f711db10b5068fb68e06675b600b332bc7a8d2bea62443b199a0cd",
+            "final_url": "https://www.microsoft.com/en-us/nonprofits/offers-for-nonprofits"
+          }
+        }
+      ],
+      "note": "The offers named on the page are Microsoft 365 suites that include Exchange, not the standalone Exchange Online plans."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/faqs/5",
+          "quote": "(including standalone plans such as Exchange Online) are available for annual commitment.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e689f87a297aad5b41f836d72c6747d9df6b70031c82cf558c41e24b7c9bbbf5",
+            "final_url": "https://www.microsoft.com/licensing/faqs/5"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/faqs/5",
+          "quote": "Sign up for a one-year subscription and choose to pay monthly or for the entire year at the time you sign up.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "e689f87a297aad5b41f836d72c6747d9df6b70031c82cf558c41e24b7c9bbbf5",
+            "final_url": "https://www.microsoft.com/licensing/faqs/5"
+          }
+        }
+      ],
+      "note": "Payment can be monthly, but the standalone plans carry a one-year commitment."
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://news.microsoft.com/facts-about-microsoft/",
+          "quote": "One Microsoft Way Redmond, WA 98052-7329",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a2a26f83a2f39970eec23a7317ac12006a7a6551320335df8bd129af359ce47c",
+            "final_url": "https://news.microsoft.com/facts-about-microsoft/"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-us/investor/faq",
+          "quote": "Microsoft common shares are traded on The Nasdaq Stock Market.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "cda062be0ffab28a59777771e1a2ff89e097457f452eb0e112391b4a49897eb3",
+            "final_url": "https://www.microsoft.com/en-us/investor/faq"
+          }
+        }
+      ],
+      "note": "Microsoft Corporation is itself the publicly listed top company."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "CH",
+        "UK",
+        "US",
+        "CA",
+        "AU",
+        "JP",
+        "IN",
+        "BR",
+        "KR",
+        "ZA",
+        "AE",
+        "QA",
+        "CL",
+        "ID",
+        "IL",
+        "MY",
+        "MX",
+        "NZ",
+        "TW"
+      ],
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-exo?view=o365-worldwide",
+          "quote": "If Customer provisions its tenant in Australia, Brazil, Canada, the European Union, France, Germany, India, Japan, Norway, Qatar, South Africa, South Korea, Sweden, Switzerland, United Arab Emirates, United Kingdom, or United States",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "504f32523b0546315816c2810d48d6b8b2ea7de2b25a16d1aa01689d1ad4c780",
+            "final_url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-service-exo?view=o365-worldwide"
+          }
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-services-data-location?view=o365-worldwide",
+          "quote": "Chile, Denmark, France, Germany, India, Indonesia, Israel, Italy, Japan, Malaysia, Mexico, New Zealand, Norway, Poland, Qatar, South Africa, South Korea, Spain, Sweden, Switzerland, Taiwan",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "0d5bdf80206a8c6509b379255986f125e87a463a3aaa9cb5a65882a3ccbf8ca3",
+            "final_url": "https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-services-data-location?view=o365-worldwide"
+          }
+        }
+      ],
+      "note": "CL, ID, IL, MY, MX, NZ and TW are named for the paid Advanced Data Residency add-on."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA",
+          "quote": "to reverse engineer any Online Service or exfiltrate the weights of any AI models",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bf44c659ba600b09d986ac05badccb1c78347b5090f4e385f0f72124b014e0bc",
+            "final_url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA",
+          "quote": "Microsoft reserves all other rights.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "bf44c659ba600b09d986ac05badccb1c78347b5090f4e385f0f72124b014e0bc",
+            "final_url": "https://www.microsoft.com/licensing/terms/product/ForOnlineServices/MCA"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 3.5,
+        "currency": "EUR",
+        "plan": "Exchange Online (Plan 1)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "Exchange Online (Plan 1) €3.50 user/month, paid yearly",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "7f33a300fa8a264a6ee7c6f994bb4d495fd17d6a738d6f95d603cedbae13d3c3",
+            "final_url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "Price does not include VAT.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "7f33a300fa8a264a6ee7c6f994bb4d495fd17d6a738d6f95d603cedbae13d3c3",
+            "final_url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans"
+          }
+        }
+      ],
+      "note": "Exchange Online Kiosk is not priced on Microsoft's public price page."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 3.5,
+        "currency": "EUR",
+        "plan": "Exchange Online (Plan 1)"
+      },
+      "evidence": [
+        {
+          "url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans",
+          "quote": "Exchange Online (Plan 1) €3.50 user/month, paid yearly",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "7f33a300fa8a264a6ee7c6f994bb4d495fd17d6a738d6f95d603cedbae13d3c3",
+            "final_url": "https://www.microsoft.com/en-ie/microsoft-365/exchange/compare-microsoft-exchange-online-plans"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/microsoft-entra-pricing",
+          "quote": "Get seamless, protected sign in experiences with MFA, unlimited SSO, and password self-service.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "34bb8cf594ade19679e5f345917b0796867b2eb457d40a7e2982405ceb22d6cd",
+            "final_url": "https://www.microsoft.com/en-us/security/microsoft-entra-pricing"
+          }
+        }
+      ],
+      "note": "SSO comes with Microsoft Entra ID Free, which the price page lists for this plan."
+    }
+  }
+}

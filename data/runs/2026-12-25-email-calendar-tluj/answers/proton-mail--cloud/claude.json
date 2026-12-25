@@ -1,0 +1,472 @@
+{
+  "offering": "proton-mail--cloud",
+  "vendor": "claude",
+  "model": "claude-opus-5-6",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:38:35Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "This Data Processing Agreement (\"Agreement\") forms part of the Contract for Services under Proton AG’s Terms and Conditions"
+        }
+      ],
+      "note": "The full DPA is published and forms part of the terms for business customers."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "The Company acknowledges and approves the list of Subprocessors outlined in the Processor’s Privacy Policy"
+        },
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "Purpose: Provide services in relation with the processing of customer support data (section 2.6)"
+        },
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "Data processing location: United States"
+        }
+      ],
+      "note": "Section 4 of the privacy policy names each processor with purpose and processing location."
+    },
+    "dp.eu_data_residency": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/mail/privacy-policy",
+          "quote": "Data is always stored in encrypted format on our servers, which are exclusively located in Switzerland, Germany or Norway"
+        }
+      ],
+      "note": "Default for all plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "The Services are operated by Proton AG (“We”, the “Company”), a Swiss company located at Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva, Switzerland"
+        }
+      ]
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/mail-categories",
+          "quote": "we don’t have the technical ability to scan your email content for things like ads, AI training, or sharing with third parties"
+        },
+        {
+          "url": "https://proton.me/legal/privacy",
+          "quote": "Scribe writing assistant does not use content data or any of your data to train its models."
+        },
+        {
+          "url": "https://proton.me/business/mail",
+          "quote": "No ads, no data harvesting, no AI training."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/proton-mail-export-tool",
+          "quote": "The tool will export all your emails and their metadata. They will be saved as EML and JSON files."
+        },
+        {
+          "url": "https://proton.me/support/protoncalendar-calendars",
+          "quote": "export it as an iCalendar"
+        },
+        {
+          "url": "https://proton.me/support/proton-contacts",
+          "quote": "select Export selection as .VCF"
+        }
+      ],
+      "note": "Export is self-service per mailbox (mail as EML/JSON, calendars as ICS, contacts as VCF); no organisation-wide bulk export was found."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/proton-mail-export-tool",
+          "quote": "The Proton Mail Export Tool is available for everyone."
+        }
+      ]
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/free-plan-limits",
+          "quote": "12 months is the absolute maximum amount of time that we can store data that isn’t being covered by a paid subscription"
+        },
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "In case of cessation of any Service involving the Processing of Company Personal Data, the Processor shall delete all Company Personal Data"
+        },
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "We may delete Accounts in a delinquent restricted state, and/or part or all of the data they contain after 12 months in that state."
+        }
+      ],
+      "note": "The 12 months apply to accounts that exceed the free plan limits after downgrade; accounts within the free limits continue as free accounts until deleted."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://github.com/ProtonMail/WebClients",
+          "quote": "The code and data files in this distribution are licensed under the terms of the GNU General Public License"
+        },
+        {
+          "url": "https://github.com/ProtonMail/WebClients/issues/257",
+          "quote": "extracting a version which is runnable by others that has full, non-mocked functionality without the thousands of lines of supporting infrastructure we have is not something that we are ready to invest in"
+        }
+      ],
+      "note": "The client apps are open source (GPL), but the server is closed source."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/ProtonMail/WebClients/issues/257",
+          "quote": "our software in production mode is designed to run on our infrastructure at scale and will continue to be written to that aim"
+        },
+        {
+          "url": "https://proton.me/mail/privacy-policy",
+          "quote": "Servers used in connection with the Proton Mail service are wholly owned and operated by Proton or our subsidiaries."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://ifeeltech.com/blog/proton-business-suite-review",
+          "quote": "Proton Mail, Calendar, and Drive do not yet support external identity provider authentication on the Workspace Standard tier"
+        },
+        {
+          "url": "https://proton.me/support/sso",
+          "quote": "Our VPN Professional and VPN Enterprise plans support single sign-on (SSO)."
+        }
+      ],
+      "note": "Proton documents SAML SSO only for VPN, Pass and Lumo plans, not for Proton Mail; the explicit statement on Mail comes from a third-party review updated September 2026."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/two-factor-authentication-organization",
+          "quote": "If you’re an admin with a Proton for Business plan, you can:"
+        },
+        {
+          "url": "https://proton.me/support/two-factor-authentication-organization",
+          "quote": "Switch on either Require 2FA for administrators or Require 2FA for all."
+        }
+      ]
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/business-activity-monitor",
+          "quote": "Activity monitor is available with Proton Workspace Standard and Proton Workspace plans."
+        },
+        {
+          "url": "https://proton.me/support/account-monitor",
+          "quote": "Account monitor is available with Proton Workspace and all Proton for Business plans at the Professional tier."
+        }
+      ],
+      "note": "Not available on Mail Essentials, the cheapest plan with Proton Mail."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://status.proton.me/",
+          "quote": "This site shows the current status of Proton services."
+        },
+        {
+          "url": "https://status.proton.me/",
+          "quote": "The scheduled maintenance has been completed."
+        }
+      ],
+      "note": "The page has a \"Past Incidents\" section and a separate history page at https://status.proton.me/history."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/proton-mail-export-tool",
+          "quote": "The tool will restore emails that have been exported using the tool’s backup procedure."
+        },
+        {
+          "url": "https://proton.me/support/auto-delete-unwanted-messages",
+          "quote": "Messages in your trash and spam folders will now be automatically deleted 30 days after you move them there."
+        },
+        {
+          "url": "https://proton.me/blog/inbox-zero",
+          "quote": "its contents remain in that folder for 30 days, so you can retrieve something if you deleted something important by accident"
+        }
+      ],
+      "note": "Applies to email; the automatic deletion after 30 days is optional and off by default. No restore function for calendar events was found."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/dpa",
+          "quote": "In the event of a Personal Data Breach affecting company Personal Data, the Processor shall notify the Company without delay"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/mgwedd/eido/issues/191",
+          "quote": "Proton has not announced or released an official third-party SDK, public REST API, OAuth2/PAT grant, or CalDAV endpoint for Proton Mail or Proton Calendar."
+        },
+        {
+          "url": "https://protonmail.uservoice.com/forums/945460-general-ideas/suggestions/7179569-proton-api",
+          "quote": "A documented, officially supported REST API for Proton Mail that allows authenticated users to programmatically interact with their own mailbox."
+        }
+      ],
+      "note": "No vendor API documentation for Mail or Calendar was found, and a public API is still an open customer request; only Bridge (local IMAP/SMTP), SMTP submission and a SCIM user provisioning API exist."
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/mail/pricing",
+          "quote": "Mail Essentials $6.99/user per month"
+        },
+        {
+          "url": "https://proton.me/business/mail/pricing",
+          "quote": "Enterprise Customizable solution Dedicated account manager All Proton services Let's talk"
+        }
+      ],
+      "note": "Mail Essentials, Workspace Standard and Workspace Premium have public prices; Enterprise requires a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/about",
+          "quote": "Proton services are operated by Proton AG, a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland."
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://github.com/mgwedd/eido/issues/191",
+          "quote": "Proton has not announced or released an official third-party SDK, public REST API, OAuth2/PAT grant, or CalDAV endpoint for Proton Mail or Proton Calendar."
+        }
+      ],
+      "note": "No documented read API for mail, calendar or contacts was found; Bridge offers local IMAP access to email only."
+    },
+    "sec.role_permissions": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/admin-roles",
+          "quote": "Proton supports three types of admin roles:"
+        },
+        {
+          "url": "https://proton.me/support/admin-roles",
+          "quote": "Other Proton plans use a binary user roles system, where users are either Administrators (with full administrative access) or Users (with no administrative access)."
+        }
+      ],
+      "note": "Roles are fixed; the three admin roles need a Professional, Workspace or Enterprise plan, so Mail Essentials has only administrator and user."
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/trust",
+          "quote": "Proton has completed a SOC 2 Type II audit, demonstrating that our infrastructure, processes, and controls are independently verified"
+        },
+        {
+          "url": "https://proton.me/blog/soc-2",
+          "quote": "on May 2, 2024 — received our ISO 27001"
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/.well-known/security.txt",
+          "quote": "Policy: https://proton.me/security/bug-bounty"
+        },
+        {
+          "url": "https://proton.me/security/vulnerability-disclosure",
+          "quote": "How to report potential security vulnerabilities to us"
+        },
+        {
+          "url": "https://proton.me/business/trust",
+          "quote": "We encourage researchers to report vulnerabilities and offer rewards through our bug bounty program."
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "The Company aims to provide Service availability of 99.95% or better. If downtime in any month exceeds 0.05% of that month, the Company will credit the user’s Account."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://protonmail.uservoice.com/forums/945460-general-ideas/suggestions/7179569-proton-api",
+          "quote": "Webhook or polling support for new mail notifications"
+        },
+        {
+          "url": "https://protonmail.uservoice.com/forums/945460-general-ideas/suggestions/7179569-proton-api",
+          "quote": "the only programmatic options are IMAP via Proton Bridge"
+        }
+      ],
+      "note": "No webhook documentation was found on Proton's site; webhooks for Mail are requested by customers in Proton's feedback forum (comment of July 2026)."
+    },
+    "ai.official_mcp_server": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://protonmail.uservoice.com/forums/284483-proton-mail-calendar/suggestions/51470524-proton-mail-calendar-mcp-server",
+          "quote": "Please add official MCP support for Proton Mail and Proton Calendar via remote streamable HTTP."
+        }
+      ],
+      "note": "An official MCP server is an open customer request from July 2026; only community servers were found, and Proton's autumn/winter 2026 and 2027 business roadmaps mention none."
+    },
+    "ai.scoped_access": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "There is no public API for Proton Mail, so API permissions cannot be assessed; SMTP tokens are limited to sending from one address."
+    },
+    "ai.api_actions_audited": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "There is no public API for Proton Mail, so logging of API actions cannot be assessed."
+    },
+    "cost.free_option": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/proton-plans",
+          "quote": "Proton Free gives you access to Proton Mail (and all other Proton services) under one account."
+        },
+        {
+          "url": "https://proton.me/support/creating-an-organization",
+          "quote": "If you have a Proton for Business plan or legacy Proton Visionary plan, you can enable multi-user support and create an organization"
+        }
+      ],
+      "note": "The free plan is for a single user without a custom domain or team; business plans have only a 14-day trial."
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/business/nonprofit-discount",
+          "quote": "The Proton nonprofit discount is available to registered nonprofit organizations with proper documentation."
+        }
+      ],
+      "note": "The discount level is only given on request."
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://proton.me/support/proton-for-business-free-trial",
+          "quote": "Depending on the billing cycle you chose at signup, you’ll be charged on a monthly or annual basis when your subscription begins."
+        },
+        {
+          "url": "https://proton.me/support/proton-for-business",
+          "quote": "Pay per user per month with no long-term contract."
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "CH",
+      "evidence": [
+        {
+          "url": "https://proton.me/legal/terms",
+          "quote": "a Swiss company located at Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva, Switzerland"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Proton Foundation (CH)",
+      "evidence": [
+        {
+          "url": "https://proton.me/about",
+          "quote": "a Swiss corporation whose primary shareholder is the non-profit Proton Foundation based in Geneva, Switzerland"
+        },
+        {
+          "url": "https://proton.me/foundation",
+          "quote": "No change of control of Proton can occur without the consent of the Foundation"
+        }
+      ],
+      "note": "The non-profit foundation is the primary shareholder and exercises control over Proton AG."
+    },
+    "info.data_regions": {
+      "value": [
+        "CH",
+        "EU"
+      ],
+      "evidence": [
+        {
+          "url": "https://proton.me/mail/privacy-policy",
+          "quote": "our servers, which are exclusively located in Switzerland, Germany or Norway"
+        }
+      ],
+      "note": "Germany (EU) and Norway (EEA) are covered by \"EU\"."
+    },
+    "info.licence": {
+      "value": "GPL-3.0-or-later",
+      "evidence": [
+        {
+          "url": "https://github.com/ProtonMail/WebClients",
+          "quote": "either version 3 of the License, or (at your option) any later version"
+        }
+      ],
+      "note": "Applies to the web clients; the server is closed source."
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6.99,
+        "currency": "USD",
+        "plan": "Mail Essentials"
+      },
+      "evidence": [
+        {
+          "url": "https://proton.me/business/mail/pricing",
+          "quote": "Mail Essentials $6.99/user per month"
+        },
+        {
+          "url": "https://proton.me/business/mail/pricing",
+          "quote": "Billed at $83.88 every 12 months."
+        }
+      ],
+      "note": "The page shows USD by default; EUR can be selected but its amount could not be read from the page. Taxes may apply on top."
+    },
+    "info.sso_plan_price": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://ifeeltech.com/blog/proton-business-suite-review",
+          "quote": "Proton Mail, Calendar, and Drive do not yet support external identity provider authentication on the Workspace Standard tier"
+        }
+      ],
+      "note": "No plan with documented SAML or OIDC SSO for Proton Mail was found; SSO is documented only for VPN, Pass and Lumo plans."
+    }
+  }
+}
