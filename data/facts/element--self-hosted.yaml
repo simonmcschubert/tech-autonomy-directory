@@ -1,0 +1,907 @@
+offering: element--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-chat-meetings-1en1
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/configuring/
+        quote: The Telemetry service gets deployed by default (but does not automatically send any data)
+        found_via: plain
+        page_sha256: 918910095b61d0cd0bb5de83d06200e90538af5346efcd9ebea4b4f09a8dc933
+        vendor: claude
+      - url: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html
+        quote: Whether or not to report homeserver usage statistics.
+        found_via: plain
+        page_sha256: c8e234e4105d184709dcc5dac92195fba2fa4d2e73ad6739df16c10a139b17e3
+        vendor: claude
+      - url: https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/
+        quote: >-
+          The Telemetry service can also be optionally configured to send data to Element automatically. It currently
+          defaults to being disabled.
+        found_via: plain
+        page_sha256: 7e99e4fab166d08f807d5fa75c3f49b4850faf32e97e3a8420d42fe14e3493f3
+        vendor: openai
+      - url: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html
+        quote: Whether or not to report homeserver usage statistics ... Defaults to false.
+        found_via: plain
+        page_sha256: c8e234e4105d184709dcc5dac92195fba2fa4d2e73ad6739df16c10a139b17e3
+        vendor: mistral
+      - url: https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/configuring/
+        quote: >-
+          The Telemetry service gets deployed by default (but does not automatically send any data), however it can be
+          disabled with the following values
+        found_via: plain
+        page_sha256: 918910095b61d0cd0bb5de83d06200e90538af5346efcd9ebea4b4f09a8dc933
+        vendor: mistral
+      - url: https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/configuring/
+        quote: The Telemetry component can also be configured to automatically send the Telemetry data to Element.
+        found_via: plain
+        page_sha256: 918910095b61d0cd0bb5de83d06200e90538af5346efcd9ebea4b4f09a8dc933
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://element-hq.github.io/synapse/latest/usage/administration/admin_faq.html
+        quote: Synapse includes a Python command to export data for a specific user.
+        found_via: plain
+        page_sha256: 55b1ac55dd0003fe4ec536fa900801c04516ee0b21a9f5628f095c82a50c0b21
+        vendor: claude
+      - url: https://element.io/pricing
+        quote: The ability to easily migrate your data, protecting against vendor lock-in.
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: claude
+      - url: https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/
+        quote: >-
+          The procedure described below explains how to do a full backup of your ESS Pro installation, and how to
+          restore it.
+        found_via: plain
+        page_sha256: f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3
+        vendor: claude
+      - url: https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/
+        quote: >-
+          If you are using the provided Postgres database, build a dump using the command kubectl exec --namespace ess
+          -it sts/ess-postgres -- pg_dumpall -U postgres > dump.sql
+        found_via: plain
+        page_sha256: f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3
+        vendor: openai
+      - url: https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/
+        quote: If you are storing media in persistent volume, Synapse stores media that should be backed up.
+        found_via: plain
+        page_sha256: f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3
+        vendor: openai
+      - url: https://element.io/en/pricing
+        quote: 'Data export The ability to easily migrate your data, protecting against vendor lock-in. Community: included'
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: mistral
+      - url: https://docs.element.io/latest/element-support/matrix-rooms/exporting-messages/
+        quote: >-
+          Using your Element client you can export your Room's message history in HTML, Plain Text or JSON format -
+          including attachments.
+        found_via: plain
+        page_sha256: 3ded719126420bbe1f79129309887155685a4dce5aa6016dd59c70d21cc8e998
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/element-hq/ess-helm
+        quote: Yes, it is fully open source under the AGPLv3 license and does not contain any proprietary or closed parts.
+        found_via: plain
+        page_sha256: fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723
+        vendor: openai
+      - url: https://github.com/element-hq/ess-helm
+        quote: >-
+          It includes everything in ESS Community plus additional features and services that are tailored to
+          professional environments with more than 100 users up to massive scale in the millions.
+        found_via: plain
+        page_sha256: fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723
+        vendor: openai
+      - url: https://element.io/en/pricing
+        quote: >-
+          Element Server Suite Community Open source under AGPL Official FOSS distribution from Element Free of charge
+          frontend and backend
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: mistral
+      - url: https://github.com/element-hq/synapse/blob/develop/LICENSE-AGPL-3.0
+        quote: GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007
+        found_via: plain
+        page_sha256: 550a59e51a6acb715e188fdf1e128cea30f5e7ee34fe355cc0e30a2f1d3c327a
+        vendor: mistral
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://element.io/pricing
+        quote: OIDC authentication to support SSO.
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: claude
+      - url: https://docs.element.io/latest/element-server-suite-pro/configuring-components/authentication/configuring/
+        quote: You can configure a list of OIDC providers to use in the chart.
+        found_via: plain
+        page_sha256: 007a555b20546b7b689abdb4bdf78f617fe0d14438f8179d84b7eb4a63caffc4
+        vendor: claude
+      - url: https://element.io/en/pricing
+        quote: 'Single Sign-On OIDC authentication to support SSO. Community: included'
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: openai
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://element.io/en/server-suite/identity-access-management
+        quote: >-
+          Depending on the provider, advanced security measures like Multi-Factor Authentication (MFA), password
+          policies, or adaptive/risk-based authentication can be enforced.
+        found_via: plain
+        page_sha256: 1ec19d7228dd48fb8a4d7e54a35e6eb0a95f46d4652e2c457336070f10062166
+        vendor: openai
+      - url: https://element-hq.github.io/matrix-authentication-service/setup/sso.html
+        quote: If there is only one upstream provider configured and the local password database is disabled
+        found_via: plain
+        page_sha256: a69ac664855c1bb121c410fb32fea0006894bea0eeed9dfd8ae20b7fe0d3bd94
+        vendor: openai
+      - url: https://support.elements.cloud/en/articles/12095394-setting-up-and-managing-two-factor-authentication-2fa
+        quote: Locate the policy named Enforce 2FA and switch the toggle to ON.
+        found_via: plain
+        page_sha256: 1a55b0dc3c9a93ebfb4ec401172d5474d809b0e1d3af668724dc468b1bcc7252
+        vendor: mistral
+      - url: https://support.elements.cloud/en/articles/12095394-setting-up-and-managing-two-factor-authentication-2fa
+        quote: Once the grace period expires (or if none was set), users will be blocked from accessing any content.
+        found_via: plain
+        page_sha256: 1a55b0dc3c9a93ebfb4ec401172d5474d809b0e1d3af668724dc468b1bcc7252
+        vendor: mistral
+  sec.audit_log:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.element.io/latest/element-server-suite-pro/configuring-components/auditbot/
+        quote: AuditBot is a bot user that is invited into every room, and will write raw events to configured outputs.
+        found_via: plain
+        page_sha256: f14c42dd772cb50029c025a8ab39b71c74fe7d6fd964db919909c159b9bfa01a
+        vendor: claude
+      - url: https://element.io/server-suite/auditing
+        quote: >-
+          Auditing is a feature within Element Server Suite Pro (ESS Pro) that allows organisations to retain official
+          records
+        found_via: plain
+        page_sha256: 969383f5b4bb1d108d771ff6979de246c9ff5565f835080c7ec416b6f498d1fd
+        vendor: claude
+      - url: https://element-hq.github.io/matrix-authentication-service/reference/request-log.html
+        quote: >-
+          They are designed to be ingested by log analysis systems, to keep an audit trail and to classify activity such
+          as logins, logouts and token issuance.
+        found_via: plain
+        page_sha256: 9f499faf2298c88652958d0aba31443011082c63edc9e48564e945a18b7285b0
+        vendor: openai
+      - url: https://element.io/en/pricing
+        quote: >-
+          Auditing and reporting Visible in-room auditing to capture an official record of discussion and
+          decision-making for regulation and compliance purposes. Community: not included
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: mistral
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/
+        quote: >-
+          The procedure described below explains how to do a full backup of your ESS Pro installation, and how to
+          restore it.
+        found_via: plain
+        page_sha256: f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3
+        vendor: claude
+      - url: https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/
+        quote: Point-in-time backups allow you to restore your data at any point in time on a given retention period.
+        found_via: plain
+        page_sha256: f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3
+        vendor: claude
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/element-hq/ess-helm/releases
+        quote: ESS Community Helm Chart 26.12.4 (2026-12-17)
+        found_via: plain
+        page_sha256: 34cf13eab5a13a62b0174f003481a3791401a1ed25ec0561ea23158d87ac6373
+        vendor: claude
+      - url: https://github.com/element-hq/ess-helm/releases
+        quote: >-
+          Fixes a number of vulnerabilities across server and client components, the highest severity of which is
+          Critical.
+        found_via: plain
+        page_sha256: 34cf13eab5a13a62b0174f003481a3791401a1ed25ec0561ea23158d87ac6373
+        vendor: claude
+      - url: https://github.com/element-hq/synapse/releases
+        quote: This security release addresses several vulnerabilities.
+        found_via: plain
+        page_sha256: 020ccb546e2805c6ecdd0d309e20cfcfa6926365d39f0a808f5fb6f8d1713104
+        vendor: claude
+      - url: https://github.com/element-hq/ess-helm/releases/tag/26.12.4
+        quote: ESS Community Helm Chart 26.12.4 (2026-12-17)
+        found_via: plain
+        page_sha256: 66667310e4d14e0208e343f0178a8accfab3ee2b274bc100ae8e5c2865469b54
+        vendor: openai
+      - url: https://github.com/element-hq/ess-helm/releases/tag/26.12.4
+        quote: >-
+          Fixes a number of vulnerabilities across server and client components, the highest severity of which is
+          Critical.
+        found_via: plain
+        page_sha256: 66667310e4d14e0208e343f0178a8accfab3ee2b274bc100ae8e5c2865469b54
+        vendor: openai
+      - url: https://github.com/element-hq/synapse/releases/tag/v1.167.1
+        quote: This security release addresses several vulnerabilities.
+        found_via: plain
+        page_sha256: 27e5166cfd4254ca32dd6cc5251d8f4b58dc15c8092537d6deced32b9c3bb9b8
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: >-
+          https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-client-server-api/
+        quote: The Client-Server API allows a user to perform any action they could via a Matrix client programmatically.
+        found_via: plain
+        page_sha256: 3b12aa59289f519ab1b9b795992c89f6a0aca91a495cdd0193531f42f8b67b9c
+        vendor: claude
+      - url: https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-admin-api/
+        quote: The Synapse Admin API allows administration of your homeserver, such as managing users, rooms and media.
+        found_via: plain
+        page_sha256: 484a8c733c0d42c00d61d47fc9d1c87fcceeab9d3da57e888b6bcac0151d1d19
+        vendor: claude
+      - url: https://spec.matrix.org/latest/client-server-api/
+        quote: The client-server API allows clients to send messages, control rooms and synchronise conversation history.
+        found_via: plain
+        page_sha256: 2cb6dec3b1af1757b276091248cb5ba93fbd3f01000097fea87112724e15f9b8
+        vendor: openai
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://element.io/pricing
+        quote: Free of charge frontend and backend
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: claude
+      - url: https://element.io/pricing
+        quote: Priced per seat/month
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: claude
+      - url: https://element.io/en/pricing
+        quote: >-
+          Element Server Suite Community Open source under AGPL Official FOSS distribution from Element Free of charge
+          frontend and backend
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: openai
+      - url: https://element.io/en/pricing
+        quote: Talk to an expert Priced per seat/month
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: openai
+      - url: https://element.io/en/pricing
+        quote: Talk to an expert Priced per deployment
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: openai
+      - url: https://element.io/en/pricing
+        quote: >-
+          Sovereign. Complete sovereignty with no dependence on the internet. Air-gapped Element Server Suite Pro ...
+          Priced per deployment
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: >-
+          https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-client-server-api/
+        quote: The Client-Server API allows a user to perform any action they could via a Matrix client programmatically.
+        found_via: plain
+        page_sha256: 3b12aa59289f519ab1b9b795992c89f6a0aca91a495cdd0193531f42f8b67b9c
+        vendor: claude
+      - url: https://element-hq.github.io/synapse/latest/admin_api/rooms.html
+        quote: The Room Messages admin API allows server admins to get all messages
+        found_via: plain
+        page_sha256: 6890f1d5e8d205852c1a5ca0f5effdbb2c30eae8620126cf1734bd4f451dfc2b
+        vendor: claude
+      - url: https://element-hq.github.io/synapse/latest/admin_api/rooms.html
+        quote: The List Room admin API allows server admins to get a list of rooms on their
+        found_via: plain
+        page_sha256: 6890f1d5e8d205852c1a5ca0f5effdbb2c30eae8620126cf1734bd4f451dfc2b
+        vendor: claude
+      - url: https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-admin-api/
+        quote: The Synapse Admin API allows administration of your homeserver, such as managing users, rooms and media.
+        found_via: plain
+        page_sha256: 484a8c733c0d42c00d61d47fc9d1c87fcceeab9d3da57e888b6bcac0151d1d19
+        vendor: openai
+      - url: https://element-hq.github.io/synapse/latest/admin_api/rooms.html
+        quote: The Room Messages admin API allows server admins to get all messages sent to a room in a given timeframe.
+        found_via: plain
+        page_sha256: 6890f1d5e8d205852c1a5ca0f5effdbb2c30eae8620126cf1734bd4f451dfc2b
+        vendor: openai
+      - url: https://element-hq.github.io/synapse/latest/admin_api/rooms.html
+        quote: The Room Members admin API allows server admins to get a list of all members of a room.
+        found_via: plain
+        page_sha256: 6890f1d5e8d205852c1a5ca0f5effdbb2c30eae8620126cf1734bd4f451dfc2b
+        vendor: openai
+      - url: https://spec.matrix.org/latest/client-server-api/
+        quote: The client-server API allows clients to send messages, control rooms and synchronise conversation history.
+        found_via: plain
+        page_sha256: 2cb6dec3b1af1757b276091248cb5ba93fbd3f01000097fea87112724e15f9b8
+        vendor: mistral
+      - url: https://spec.matrix.org/latest/client-server-api/
+        quote: GET /_matrix/client/v3/rooms/{roomId}/messages
+        found_via: plain
+        page_sha256: 2cb6dec3b1af1757b276091248cb5ba93fbd3f01000097fea87112724e15f9b8
+        vendor: mistral
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.element.io/latest/element-support/matrix-rooms/managing-a-room-room-settings/
+        quote: you can specify any custom power level for specific actions
+        found_via: plain
+        page_sha256: b25eecc0919ac0b492ce6d42637ea2a672a04578db86cb9ceefea9f361b4cbcc
+        vendor: claude
+      - url: https://docs.element.io/latest/element-support/matrix-rooms/managing-a-room-room-settings/
+        quote: >-
+          From here you can see a list of all actions possible within a room, and control the required power level to
+          perform those actions.
+        found_via: plain
+        page_sha256: b25eecc0919ac0b492ce6d42637ea2a672a04578db86cb9ceefea9f361b4cbcc
+        vendor: claude
+      - url: https://docs.element.io/latest/element-support/matrix-rooms/managing-a-room-room-settings/
+        quote: >-
+          The default power levels for the admin and moderator roles are 100 and 50 respectively, however you can
+          specify any custom power level for specific actions.
+        found_via: plain
+        page_sha256: b25eecc0919ac0b492ce6d42637ea2a672a04578db86cb9ceefea9f361b4cbcc
+        vendor: openai
+      - url: https://spec.matrix.org/latest/client-server-api/#mroompower_levels
+        quote: >-
+          This event specifies the minimum level a user must have in order to perform a certain action. It also
+          specifies the levels of each user in the room.
+        found_via: plain
+        page_sha256: 2cb6dec3b1af1757b276091248cb5ba93fbd3f01000097fea87112724e15f9b8
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/element-hq/synapse/security/policy
+        quote: If you've found a security vulnerability in Element software, please report it to security@element.io.
+        found_via: plain
+        page_sha256: f0676a475118c8f50c7dc97d220d84b268c1eda24f0c6cf62731dea0012d3157
+        vendor: claude
+      - url: https://element.io/en/security/security-disclosure-policy
+        quote: >-
+          If you have found a security vulnerability in one of the projects from Element, we ask that you disclose it
+          responsibly by emailing
+        found_via: plain
+        page_sha256: ce569b9d54e36958b5bebed041c6378f542141a7f78e350719e28cba3c75c9f0
+        vendor: openai
+      - url: https://www.matrix.org/security-disclosure-policy/
+        quote: If you have found a security vulnerability in Matrix, we ask that you disclose it responsibly by emailing
+        found_via: plain
+        page_sha256: 796978ea7d7817ef86f9f2982ed7a213564aeac037b107be037d0c7786328ec1
+        vendor: mistral
+      - url: https://www.matrix.org/security-disclosure-policy/
+        quote: We will respond to security incidents as a priority.
+        found_via: plain
+        page_sha256: 796978ea7d7817ef86f9f2982ed7a213564aeac037b107be037d0c7786328ec1
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://matrix-org.github.io/matrix-hookshot/latest/setup/webhooks.html
+        quote: You can also configure Hookshot to send outgoing requests to other services when a message appears
+        found_via: plain
+        page_sha256: 8623a5a56708b5240ee8ed849c8af9c08370f0b7069d0975fa57f1de854436d0
+        vendor: claude
+      - url: https://matrix-org.github.io/matrix-hookshot/latest/setup/webhooks.html
+        quote: All events that occur in the room will be sent to the outbound URL
+        found_via: plain
+        page_sha256: 8623a5a56708b5240ee8ed849c8af9c08370f0b7069d0975fa57f1de854436d0
+        vendor: claude
+      - url: https://spec.matrix.org/latest/application-service-api/
+        quote: All events sent in a room with an ID which matches one of the namespaces will be sent to the AS.
+        found_via: plain
+        page_sha256: 2eadd448fd7422031aec4e15db44d0db6d718034c5c333c3a8c8ffb545259b09
+        vendor: openai
+  ai.official_mcp_server:
+    value: 'no'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - mistral
+    answers:
+      claude:
+        value: 'no'
+        supported: true
+      openai:
+        value: unknown
+        supported: false
+      mistral:
+        value: 'no'
+        supported: true
+    evidence:
+      - url: https://github.com/orgs/element-hq/repositories?q=mcp
+        quote: No repositories matched your search.
+        found_via: plain
+        page_sha256: a7f540aa2fc2c76f85229232e07728f8230d44042ef769c433cfc71e4311b2e1
+        vendor: claude
+      - url: https://api.github.com/search/repositories?q=org:element-hq+mcp
+        quote: '"total_count": 0, "incomplete_results": false, "items": []'
+        found_via: plain
+        page_sha256: 4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f
+        vendor: mistral
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://element-hq.github.io/matrix-authentication-service/reference/scopes.html
+        quote: This scope grants access to the full Matrix client-server API.
+        found_via: plain
+        page_sha256: c878a42ec968ebc019ef43ad7acb2859b60207ee6307450344375ef3306c10fc
+        vendor: openai
+      - url: https://element-hq.github.io/matrix-authentication-service/reference/scopes.html
+        quote: urn:matrix:client:api:* This scope grants access to the full Matrix client-server API.
+        found_via: plain
+        page_sha256: c878a42ec968ebc019ef43ad7acb2859b60207ee6307450344375ef3306c10fc
+        vendor: mistral
+  ai.api_actions_audited:
+    value: unknown
+    status: unresolved
+    answers:
+      claude:
+        value: unknown
+        supported: false
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: unknown
+        supported: false
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://github.com/element-hq/ess-helm
+        quote: >-
+          It is freely available under the AGPLv3 license and tailored to small-/mid-scale, non-commercial community use
+          cases with up to 100 users.
+        found_via: plain
+        page_sha256: fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723
+        vendor: claude
+      - url: https://github.com/element-hq/ess-helm
+        quote: ESS Community does not impose any arbitrary, hard user limits.
+        found_via: plain
+        page_sha256: fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723
+        vendor: claude
+      - url: https://element.io/en/pricing
+        quote: >-
+          Community. Non-professional deployments and evaluations. Self-hosted Element Server Suite Community Open
+          source under AGPL Official FOSS distribution from Element Free of charge frontend and backend
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: mistral
+      - url: https://element.io/en/pricing
+        quote: 'Number of users Community: 1-100'
+        found_via: plain
+        page_sha256: 4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: GB
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: GB
+        supported: true
+      openai:
+        value: GB
+        supported: true
+      mistral:
+        value: GB
+        supported: true
+    evidence:
+      - url: https://element.io/legal/company-information
+        quote: 14 Turnham Green Terrace Mews, London, W4 1QU, UNITED KINGDOM
+        found_via: plain
+        page_sha256: 1b59da53e85a70bb06310819c62ecbccec5f9ef8f78229d5098b5cb145762e50
+        vendor: claude
+      - url: https://find-and-update.company-information.service.gov.uk/company/10873661
+        quote: 10 Queen Street Place, London, United Kingdom, EC4R 1AG
+        found_via: plain
+        page_sha256: 2781a883f44e26a429afeeeed4963617277e015697b2c3edfe4f031320d4d47a
+        vendor: claude
+      - url: https://element.io/en/about
+        quote: Element is headquartered in the UK and led by Matthew Hodgson, CEO.
+        found_via: plain
+        page_sha256: 56a2eea469d035eb201e73eacde818f1c80993a2617b2ab9691fbfa501d069c6
+        vendor: openai
+      - url: https://element.io/en/legal/company-information
+        quote: Element Creations Ltd Registered address 10 Queen Street Place, London, EC4R 1AG, UNITED KINGDOM
+        found_via: plain
+        page_sha256: 1b59da53e85a70bb06310819c62ecbccec5f9ef8f78229d5098b5cb145762e50
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://find-and-update.company-information.service.gov.uk/company/10873661/persons-with-significant-control
+        quote: >-
+          The company knows or has reasonable cause to believe that there is no registrable person or registrable
+          relevant legal entity in relation to the company
+        found_via: plain
+        page_sha256: 22fa1d50ffd9303e028f3fcab87ab63f9ac6dba76c6ac37232f7b7cfe8729ce0
+        vendor: claude
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-only
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: AGPL-3.0-only
+        supported: true
+      openai:
+        value: AGPL-3.0-only
+        supported: true
+      mistral:
+        value: AGPL-3.0-or-later
+        supported: true
+    evidence:
+      - url: https://element.io/server-suite/community
+        quote: ESS Community is distributed under AGPLv3.
+        found_via: plain
+        page_sha256: d17e76bad2f0d1f81c4863458b487af0391bc1af1c5247cf1d0acc10cb187ce8
+        vendor: claude
+      - url: https://raw.githubusercontent.com/element-hq/ess-helm/main/charts/matrix-stack/Chart.yaml
+        quote: 'Copyright 2025-2026 Element Creations Ltd # # SPDX-License-Identifier: AGPL-3.0-only'
+        found_via: plain
+        page_sha256: 190d6a47945620f8e1b607fddec47df1faffee34f036c4e0e0016f6e55c664f3
+        vendor: openai
+      - url: https://github.com/element-hq/ess-helm
+        quote: Yes, it is fully open source under the AGPLv3 license and does not contain any proprietary or closed parts.
+        found_via: plain
+        page_sha256: fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723
+        vendor: openai
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

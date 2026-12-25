@@ -1,0 +1,546 @@
+{
+  "offering": "google-chat-meet--cloud",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:42:45Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity",
+          "quote": "under Cloud Data Processing Addendum to Google Workspace or Cloud Identity Agreement, click Review and Accept."
+        }
+      ]
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/subprocessors/",
+          "quote": "Entity name Relevant Service(s) Activity Country where processing is performed"
+        },
+        {
+          "url": "https://workspace.google.com/terms/subprocessors/",
+          "quote": "Cognizant Technology Solutions Ireland Limited All Google Workspace Core Services and Cloud Identity Services Technical Support Ireland"
+        }
+      ]
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "Your location options are the United States, European Union (labeled Europe in the Google Admin console), or No preference."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "Business Standard Fundamental Data Regions"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "Google Chat Messages (including regular and custom status messages), attachments, and room names"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions",
+          "quote": "Google Meet Meet recordings (including chats in Google Drive), attendance reports, polling results, transcripts, and questions"
+        }
+      ],
+      "note": "Business Standard and above can select the EU for covered content, while Business Starter lacks this setting."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/google-entity?hl=en",
+          "quote": "EMEA except France, Italy and Poland Google Cloud EMEA Limited"
+        },
+        {
+          "url": "https://cloud.google.com/terms/google-entity?hl=en",
+          "quote": "France Google Cloud France Italy Google Cloud Italy S.r.l."
+        },
+        {
+          "url": "https://cloud.google.com/terms/google-entity?hl=en",
+          "quote": "Poland Google Cloud Poland Sp. z o.o"
+        },
+        {
+          "url": "https://workspace.google.com/terms/reseller/mca_emea/",
+          "quote": "Google Cloud EMEA Limited, a company incorporated under the laws of Ireland"
+        }
+      ],
+      "note": "Google contracts through its Irish entity or local entities in France, Italy and Poland."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+          "quote": "Workspace does not use customer data for training models without customer's prior permission or instruction."
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "messages and attachments for rooms created by users in your organization."
+        },
+        {
+          "url": "https://support.google.com/chat/answer/10126829?hl=en",
+          "quote": "Group messages and spaces created by users from outside your domain will not be available in the export."
+        },
+        {
+          "url": "https://developers.google.com/workspace/meet/api/guides/artifacts",
+          "quote": "After a conference ends, Meet saves recordings, transcripts, and smart notes to the meeting organizer's Google Drive."
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "Your exported data archive is available in compressed files called zip files."
+        }
+      ],
+      "note": "The admin export includes Chat and Drive data but excludes group messages and spaces created outside the domain."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data",
+          "quote": "These steps initiate a full export of your organization's data and are available in all Google Workspace editions."
+        }
+      ]
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum/",
+          "quote": "Customer instructs Google to delete all remaining Customer Data (including existing copies) from Google’s systems at the end of the Term."
+        },
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum/",
+          "quote": "After a recovery period of up to 30 days from that date, Google will comply with this Instruction as soon as reasonably practicable and within a maximum period of 180 days"
+        }
+      ],
+      "note": "The deadline is subject to legal retention requirements and the addendum’s deferred deletion provision."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/premier_terms/",
+          "quote": "Customer will not, and will not allow End Users to, (a) copy, modify, or create a derivative work of the Services"
+        }
+      ]
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/blog/identity-and-security/general-availability-google-workspace-assured-controls-future-digital-sovereignty?hl=en",
+          "quote": "Our cloud-only architecture and secure-by-design infrastructure can reduce security risks by eliminating dependence on data storage on user devices, desktop client apps, and on-premises servers."
+        },
+        {
+          "url": "https://workspace.google.com/intl/en/terms/premier_terms/",
+          "quote": "the GWS Services or Cloud Identity Services are provided by Google."
+        }
+      ]
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Single Sign On (SSO) using a 3rd-party IdP"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/apps/about-sso",
+          "quote": "Workspace supports both SAML and OIDC SSO protocols."
+        }
+      ],
+      "note": "The comparison table includes third-party SSO in Business Starter, Standard and Plus."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+          "quote": "To apply the setting only to some users, at the side, select an organizational unit"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+          "quote": "Turn on enforcement from date"
+        }
+      ],
+      "note": "Selecting a subset of users is optional."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Log events of user and administrator activity"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Admin log events"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Chat log events"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Meet log events"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/user-log-events",
+          "quote": "Review user sign-in activity"
+        }
+      ],
+      "note": "The Business editions include these logs, with domain verification required for User log events."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/appsstatus/dashboard/",
+          "quote": "This page provides status information on the services that are part of Google Workspace."
+        },
+        {
+          "url": "https://www.google.com/appsstatus/dashboard/",
+          "quote": "View incident history"
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.google.com/chat/answer/7653281?hl=en",
+          "quote": "The message is permanently removed from your Google Account and can’t be recovered."
+        },
+        {
+          "url": "https://support.google.com/meet/answer/9308681?hl=en",
+          "quote": "Recordings are saved in the meeting organizer’s Google Drive"
+        },
+        {
+          "url": "https://support.google.com/drive/answer/1716222?hl=en",
+          "quote": "Restore a file from Google Drive Trash"
+        },
+        {
+          "url": "https://support.google.com/drive/answer/1716222?hl=en",
+          "quote": "Files remain in Trash for 30 days, then they’re deleted forever."
+        }
+      ],
+      "note": "The Drive recovery window covers Meet recordings, while deleting a Chat message is permanent."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/terms/data-processing-addendum/",
+          "quote": "Google will notify Customer promptly and without undue delay after becoming aware of a Data Incident"
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest",
+          "quote": "Creates a message in a Google Chat space."
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest",
+          "quote": "Returns details about a message."
+        },
+        {
+          "url": "https://developers.google.com/workspace/meet/api/guides/overview",
+          "quote": "Create and configure meeting spaces to connect users over video."
+        },
+        {
+          "url": "https://developers.google.com/workspace/meet/api/guides/overview",
+          "quote": "Get conference records, attendance details, and participant session metadata."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "Enterprise edition and other Google Workspace product pricing is available through Google sales and resellers."
+        },
+        {
+          "url": "https://workspace.google.com/pricing.html",
+          "quote": "Enterprise Enterprise Contact sales"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "EUR €8.10 €6.80"
+        }
+      ],
+      "note": "Business rates are public, while Enterprise requires a sales quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://economicimpact.google/state/ca/",
+          "quote": "Google is proud to call California home, with our global headquarters based in Mountain View"
+        }
+      ]
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest",
+          "quote": "Lists spaces the caller is a member of."
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest",
+          "quote": "Lists memberships in a space."
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/list",
+          "quote": "Lists messages in a space that the caller is a member of, including messages from blocked members and spaces."
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest",
+          "quote": "Gets the metadata of a message attachment."
+        },
+        {
+          "url": "https://developers.google.com/workspace/meet/api/guides/overview",
+          "quote": "Get conference records, attendance details, and participant session metadata."
+        },
+        {
+          "url": "https://developers.google.com/workspace/meet/api/guides/overview",
+          "quote": "Retrieve meeting artifacts (recordings, transcripts, transcript entries, and smart notes)."
+        }
+      ],
+      "note": "The APIs cover core conversations, membership, attachments and meeting records within the caller’s permissions, excluding system notices."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/users/create-edit-and-delete-custom-admin-roles",
+          "quote": "Each custom role can include one or more administrator privileges for specific management tasks in your Google Admin console."
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/security/compliance/iso-27001",
+          "quote": "Google Cloud, Google Workspace, and Apigee ISO/IEC 27001 certificates may be requested using the Compliance Reports Manager."
+        }
+      ],
+      "note": "Google lists both Google Chat and Google Meet in the Workspace scope of its ISO/IEC 27001 certification."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://about.google/company-info/appsecurity/",
+          "quote": "If you believe you have discovered a vulnerability in a Google product or have a security incident to report, go to bughunters.google.com/report"
+        }
+      ]
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/sla/",
+          "quote": "the Monthly Uptime Percentage will be at least 99.9% in any calendar month"
+        },
+        {
+          "url": "https://workspace.google.com/terms/sla/",
+          "quote": "Google Calendar, Google Chat, Google Cloud Search, Google Docs, Google Drive, Google Forms, Google Groups for Business, Google Keep, Google Meet"
+        }
+      ],
+      "note": "The Workspace SLA covers Chat and Meet and excludes the free Essentials Starter edition."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/events/guides/events-chat",
+          "quote": "Google Workspace subscriptions let you receive events about the following types of changes in Chat:"
+        },
+        {
+          "url": "https://developers.google.com/workspace/events/guides/events-chat",
+          "quote": "New, updated, or deleted messages in the space."
+        },
+        {
+          "url": "https://developers.google.com/workspace/events/guides/events-meet",
+          "quote": "Google Workspace subscriptions let you receive events about the following types of changes in Meet:"
+        },
+        {
+          "url": "https://developers.google.com/workspace/events/guides/events-meet",
+          "quote": "A participant joins or leaves a conference."
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/chat/release-notes",
+          "quote": "The Google Chat Model Context Protocol (MCP) server is now generally available."
+        }
+      ],
+      "note": "Google announced general availability for the Chat server on November 24, 2026."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/chat/authenticate-authorize",
+          "quote": "To define the level of access granted to your app, you need to identify and declare authorization scopes."
+        },
+        {
+          "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+          "quote": "Authorization scopes are the permissions that you request users to authorize for your app to access the meeting content."
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/chat-log-events",
+          "quote": "Identifier for the third-party app that performed the action"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events",
+          "quote": "Name of the API method that was called using the OAuth token"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events",
+          "quote": "API call events are available only for Enterprise Plus, Education Plus, Enterprise Standard, Education Standard, and Cloud Identity Premium."
+        }
+      ],
+      "note": "Chat logs can identify the client, while dedicated OAuth API call events require one of the listed higher editions."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/essentials/",
+          "quote": "Google Workspace Essentials Starter is available at no cost, and there is no trial period or time limit."
+        },
+        {
+          "url": "https://workspace.google.com/intl/en/essentials/",
+          "quote": "Up to 100 users can sign up to use the same team account"
+        }
+      ]
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/nonprofits/find-solutions/workspace/",
+          "quote": "Exclusive nonprofit discounts"
+        },
+        {
+          "url": "https://www.google.com/nonprofits/find-solutions/workspace/",
+          "quote": "get 70% to 75% off of advanced Workspace Business and Enterprise plans."
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing.html",
+          "quote": "All plans billed monthly"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://economicimpact.google/state/ca/",
+          "quote": "Google is proud to call California home, with our global headquarters based in Mountain View"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "Alphabet (US)",
+      "evidence": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202600261",
+          "quote": "Google LLC (‘Google’, United States), controlled by Alphabet Inc. (‘Alphabet’, United States)"
+        }
+      ]
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data",
+          "quote": "Your location options are the United States, European Union (labeled Europe in the Google Admin console), or No preference."
+        }
+      ],
+      "note": "These are the selectable regions for covered data."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/intl/en/terms/premier_terms/",
+          "quote": "reverse engineer, decompile, translate, disassemble, or otherwise attempt to extract any or all of the source code of, the Services"
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "Business Starter Flexible Plan (per month) Annual Plan (per month) Contract None 1 year Price per user USD $8.40 $7.00 EUR €8.10 €6.80"
+        },
+        {
+          "url": "https://workspace.google.com/pricing.html",
+          "quote": "Price is per user/month and does not include tax"
+        }
+      ],
+      "note": "Standard annual rate, excluding introductory offers."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+          "quote": "Business Starter Flexible Plan (per month) Annual Plan (per month) Contract None 1 year Price per user USD $8.40 $7.00 EUR €8.10 €6.80"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Single Sign On (SSO) using a 3rd-party IdP"
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/apps/about-sso",
+          "quote": "Workspace supports both SAML and OIDC SSO protocols."
+        }
+      ],
+      "note": "The Business Starter column includes SSO using a third-party identity provider."
+    }
+  }
+}

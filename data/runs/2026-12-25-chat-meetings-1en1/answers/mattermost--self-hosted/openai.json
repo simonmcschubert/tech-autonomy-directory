@@ -1,0 +1,285 @@
+{
+  "offering": "mattermost--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:46:48Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/administration-guide/manage/telemetry",
+          "quote": "Telemetry data collection is enabled by default for all Mattermost deployments. Self-hosted system admins can opt out of sharing telemetry data"
+        }
+      ]
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/administration-guide/manage/bulk-export-tool",
+          "quote": "Moving data from one Mattermost instance into another begins with exporting data to a JSONL file"
+        },
+        {
+          "url": "https://docs.mattermost.com/administration-guide/manage/bulk-export-tool",
+          "quote": "Create a full export file including attachments"
+        }
+      ],
+      "note": "The mmctl export covers teams, users, channels, messages, replies, reactions and attachments."
+    },
+    "exit.open_source_licence": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+          "quote": "The Mattermost open source project is used to produce Mattermost’s commercial Enterprise Edition that provides proprietary capabilities through paid subscriptions."
+        }
+      ],
+      "note": "Mattermost uses an open core model with proprietary enterprise features."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mattermost.com/pricing/",
+          "quote": "SSO (SAML, OIDC, OAuth) with MFA and AD/LDAP sync"
+        },
+        {
+          "url": "https://docs.mattermost.com/administration-guide/onboard/sso-saml",
+          "quote": "SAML Single Sign-On Available on Entry, Professional, Enterprise, and Enterprise Advanced plans"
+        }
+      ],
+      "note": "Professional includes both SAML and OpenID Connect."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/administration-guide/onboard/multi-factor-authentication",
+          "quote": "Admins can fulfill Multi-Factor Authentication (MFA) compliance requirements by enforcing an MFA requirement for login with email and LDAP accounts."
+        },
+        {
+          "url": "https://docs.mattermost.com/administration-guide/configure/authentication-configuration-settings",
+          "quote": "MFA must be enforced with the authentication provider outside of Mattermost."
+        }
+      ],
+      "note": "Professional supports mandatory MFA for email and LDAP logins, and other sign-in methods require enforcement at the identity provider."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/administration-guide/manage/logging",
+          "quote": "Available on Enterprise and Enterprise Advanced plans"
+        },
+        {
+          "url": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+          "quote": "Enhanced compliance controls and granular audit logs with data export"
+        }
+      ],
+      "note": "Advanced audit logging requires Enterprise or Enterprise Advanced."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/deployment-guide/backup-disaster-recovery",
+          "quote": "To restore a Mattermost instance from backup, restore your database, config.json file, and optionally the locally stored user files"
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/product-overview/mattermost-v11-changelog",
+          "quote": "11.7.17, released 2026-12-17 Mattermost v11.7.17 contains Low to High severity level security fixes."
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/integrations-guide/restful-api",
+          "quote": "Available on Entry, Professional, Enterprise, and Enterprise Advanced plans"
+        },
+        {
+          "url": "https://docs.mattermost.com/api/reference/get-posts-for-channel",
+          "quote": "Get a page of posts in a channel."
+        },
+        {
+          "url": "https://docs.mattermost.com/api/reference/create-post",
+          "quote": "Create a new post in a channel."
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+          "quote": "you can run it as-is in a free mode, known as Entry"
+        },
+        {
+          "url": "https://mattermost.com/get-a-quote/",
+          "quote": "Get clear Enterprise Advanced pricing options based on your team size, deployment model, and operational requirements."
+        }
+      ],
+      "note": "Entry is free and Enterprise Advanced pricing requires a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/api/reference/get-all-teams",
+          "quote": "Users with the “manage_system” permission will return teams regardless of type."
+        },
+        {
+          "url": "https://docs.mattermost.com/api/reference/get-users",
+          "quote": "Get a page of a list of users."
+        },
+        {
+          "url": "https://docs.mattermost.com/api/reference/get-channel",
+          "quote": "Get channel from the provided channel id string."
+        },
+        {
+          "url": "https://docs.mattermost.com/api/reference/get-posts-for-channel",
+          "quote": "Get a page of posts in a channel."
+        },
+        {
+          "url": "https://docs.mattermost.com/api/reference/get-file",
+          "quote": "Gets a file that has been uploaded previously."
+        }
+      ]
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/administration-guide/onboard/advanced-permissions",
+          "quote": "can use Advanced Permissions to customize which users can perform specific actions, such as creating teams, managing channels, and configuring webhooks."
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://mattermost.com/company/responsible-disclosure/",
+          "quote": "If you believe you have discovered a vulnerability in a Mattermost product please report it."
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/integrations-guide/outgoing-webhooks",
+          "quote": "When a message triggers the webhook, Mattermost will send an HTTP POST request to the callback URL(s) you specified."
+        },
+        {
+          "url": "https://docs.mattermost.com/api/reference/mattermost-api",
+          "quote": "WebSocket events are primarily used to alert the client to changes in Mattermost"
+        }
+      ],
+      "note": "WebSocket events also cover changes to channels, posts, reactions and membership."
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/agents/docs/mcp_server",
+          "quote": "Why use the official Mattermost MCP server"
+        },
+        {
+          "url": "https://docs.mattermost.com/agents/docs/mcp_server",
+          "quote": "It runs inside Mattermost and is installed and upgraded with the Agents plugin"
+        },
+        {
+          "url": "https://docs.mattermost.com/agents/docs/mcp_server",
+          "quote": "An admin has enabled the endpoint, which needs an Enterprise license to turn on."
+        }
+      ],
+      "note": "The built-in endpoint requires Mattermost Server v12.0 or later with the Agents plugin and an Enterprise license."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/developers/integrate/reference/personal-access-token",
+          "quote": "The token enables a user to have full access to the account, including System Admin privileges."
+        },
+        {
+          "url": "https://docs.mattermost.com/developers/integrate/reference/personal-access-token",
+          "quote": "Besides the above differences, personal access tokens are exactly the same as regular session tokens."
+        }
+      ],
+      "note": "Personal access tokens inherit the permissions of the issuing account."
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/administration-guide/manage/logging",
+          "quote": "record activities and events performed within Mattermost, such as user access to the Mattermost REST API or mmctl."
+        },
+        {
+          "url": "https://docs.mattermost.com/administration-guide/comply/embedded-json-audit-log-schema",
+          "quote": "From Mattermost v11.11.0, audit log entries for requests authenticated via a Personal Access Token include a user_access_token_id field in the meta object, identifying the token used."
+        }
+      ]
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+          "quote": "Team Edition is a free-to-use, open source, self-hosted collaboration platform"
+        },
+        {
+          "url": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+          "quote": "Team Edition is intended for small teams, hobbyists, or personal use under 250 activated users"
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.highergov.com/awardee/mattermost-inc-12004960/",
+          "quote": "It is headquartered in Palo Alto, CA."
+        },
+        {
+          "url": "https://mattermost.com/company/about-us/",
+          "quote": "United States 2100 Geng Road Suite 210 Palo Alto, California 94303"
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://mattermost.com/company/about-us/",
+          "quote": "Leads Mattermost, Inc. global parent company delivering sovereign collaboration, automation and AI solutions"
+        }
+      ],
+      "note": "Mattermost identifies Mattermost, Inc. as the global parent company."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/mattermost/mattermost/master/LICENSE.txt",
+          "quote": "Under the Free Software Foundation’s GNU AGPL v3.0, subject to the exceptions outlined in this policy"
+        },
+        {
+          "url": "https://docs.mattermost.com/product-overview/editions-and-offerings",
+          "quote": "Community members creating derivative works of the open source code base are required to use the same reciprocal open source license, AGPLv3, to downstream beneficiaries."
+        }
+      ],
+      "note": "This covers the core server source, while the vendor distributes the compiled Team Edition under MIT."
+    }
+  }
+}

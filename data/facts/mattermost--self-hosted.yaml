@@ -1,0 +1,1018 @@
+offering: mattermost--self-hosted
+method_version: 2.0.0
+prompt_version: research-2
+run: 2026-12-25-chat-meetings-1en1
+checked_at: '2026-12-25'
+vendors:
+  - claude
+  - openai
+  - mistral
+models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+reported_models:
+  claude: claude-opus-5-6
+  openai: gpt-6.3-astra
+  mistral: mistral-large-4-0
+facts:
+  dp.dpa_published:
+    value: not_applicable
+    status: not_applicable
+  dp.subprocessors_published:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_data_residency:
+    value: not_applicable
+    status: not_applicable
+  dp.eu_contracting_entity:
+    value: not_applicable
+    status: not_applicable
+  dp.no_ai_training_on_customer_data:
+    value: not_applicable
+    status: not_applicable
+  dp.telemetry_opt_in:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/administration-guide/manage/telemetry
+        quote: >-
+          Telemetry data collection is enabled by default for all Mattermost deployments. Self-hosted system admins can
+          opt out of sharing telemetry data
+        found_via: plain
+        page_sha256: 956a609de3b2c645d88ad5ead5850860a01296a2e50a604b90f48514a9da9c6d
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/manage/telemetry
+        quote: >-
+          Telemetry data collection is enabled by default for all Mattermost deployments. Self-hosted system admins can
+          opt out of sharing telemetry data from Mattermost self-hosted servers within the System Console.
+        found_via: plain
+        page_sha256: 956a609de3b2c645d88ad5ead5850860a01296a2e50a604b90f48514a9da9c6d
+        vendor: mistral
+  exit.full_export:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/administration-guide/manage/bulk-export-tool
+        quote: exporting data to a JSONL file, in the same format used to bulk import data
+        found_via: plain
+        page_sha256: 057b3bb598d3530e6a8364d69a4d9497a5f663a67b8aaba36bfe34f82d30aa52
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/manage/mmctl-command-line-tool
+        quote: Create an export file including message attachments.
+        found_via: plain
+        page_sha256: 7c14734d0bbb9b7d17c7c267f05b4fcae827eb06ac6d11d4baad4855cc87a13e
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/manage/bulk-export-tool
+        quote: Moving data from one Mattermost instance into another begins with exporting data to a JSONL file
+        found_via: plain
+        page_sha256: 057b3bb598d3530e6a8364d69a4d9497a5f663a67b8aaba36bfe34f82d30aa52
+        vendor: openai
+      - url: https://docs.mattermost.com/administration-guide/manage/bulk-export-tool
+        quote: Create a full export file including attachments
+        found_via: plain
+        page_sha256: 057b3bb598d3530e6a8364d69a4d9497a5f663a67b8aaba36bfe34f82d30aa52
+        vendor: openai
+      - url: https://docs.mattermost.com/administration-guide/manage/bulk-export-tool
+        quote: >-
+          Available on Entry, Professional, Enterprise, and Enterprise Advanced plans ... exporting data to a JSONL
+          file, in the same format used to bulk import data ... Create a full export file including attachments by
+          running the mmctl export create -- attachments command.
+        found_via: plain
+        page_sha256: 057b3bb598d3530e6a8364d69a4d9497a5f663a67b8aaba36bfe34f82d30aa52
+        vendor: mistral
+  exit.export_on_all_plans:
+    value: not_applicable
+    status: not_applicable
+  exit.deletion_documented:
+    value: not_applicable
+    status: not_applicable
+  exit.open_source_licence:
+    value: partial
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: >-
+          The Mattermost open source project is used to produce Mattermost’s commercial Enterprise Edition that provides
+          proprietary capabilities through paid subscriptions.
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: claude
+      - url: https://raw.githubusercontent.com/mattermost/mattermost/master/LICENSE.txt
+        quote: Under the Free Software Foundation’s GNU AGPL v3.0, subject to the exceptions outlined in this policy
+        found_via: plain
+        page_sha256: 860f88e6a21010f5bb678cda5a19d73cb7ce485141445cb950c868663127d956
+        vendor: claude
+  exit.self_host_option:
+    value: not_applicable
+    status: not_applicable
+  sec.sso:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/administration-guide/onboard/sso-saml
+        quote: Available on Entry, Professional, Enterprise, and Enterprise Advanced plans
+        found_via: plain
+        page_sha256: da8b61f5a98e67b00bccfe879ec6c3141d2144817d017a87f20ca9c411747eed
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/onboard/sso-openidconnect
+        quote: Available on Entry, Professional, Enterprise, and Enterprise Advanced plans
+        found_via: plain
+        page_sha256: 3e54059ddc3615799d6cfe69b7807e564aa51f05bc78f53c847f309af7a88cfe
+        vendor: claude
+      - url: https://mattermost.com/pricing/
+        quote: SSO (SAML, OIDC, OAuth) with MFA and AD/LDAP sync
+        found_via: plain
+        page_sha256: 5982b338406904fb9c13dcb863789ea8ed4ba7f0a89c4d7254800582e2a7860d
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/onboard/sso-saml
+        quote: SAML Single Sign-On Available on Entry, Professional, Enterprise, and Enterprise Advanced plans
+        found_via: plain
+        page_sha256: da8b61f5a98e67b00bccfe879ec6c3141d2144817d017a87f20ca9c411747eed
+        vendor: openai
+      - url: https://mattermost.com/pricing/
+        quote: >-
+          Teams and departments Professional Sovereign collaboration for teams ... Contact Sales Includes: Self-hosted:
+          your data stays on your infrastructure SSO (SAML, OIDC, OAuth) with MFA and AD/LDAP sync
+        found_via: plain
+        page_sha256: 5982b338406904fb9c13dcb863789ea8ed4ba7f0a89c4d7254800582e2a7860d
+        vendor: mistral
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: Single Sign-on with GitLab using the OpenID Connect standard, Google , OpenID Connect , SAML or Entra ID
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: mistral
+  sec.mfa_enforcement:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/administration-guide/onboard/multi-factor-authentication
+        quote: Go to System Console > Authentication > MFA, then set Enforce Multi-factor Authentication to true.
+        found_via: plain
+        page_sha256: 8a8ae335c2a7e04d4aded85dd44f420f009236f7cb4f75bacbe6cf7346c526cf
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/onboard/multi-factor-authentication
+        quote: Available on Entry, Professional, Enterprise, and Enterprise Advanced plans
+        found_via: plain
+        page_sha256: 8a8ae335c2a7e04d4aded85dd44f420f009236f7cb4f75bacbe6cf7346c526cf
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/onboard/multi-factor-authentication
+        quote: >-
+          Admins can fulfill Multi-Factor Authentication (MFA) compliance requirements by enforcing an MFA requirement
+          for login with email and LDAP accounts.
+        found_via: plain
+        page_sha256: 8a8ae335c2a7e04d4aded85dd44f420f009236f7cb4f75bacbe6cf7346c526cf
+        vendor: openai
+      - url: https://docs.mattermost.com/administration-guide/configure/authentication-configuration-settings
+        quote: MFA must be enforced with the authentication provider outside of Mattermost.
+        found_via: plain
+        page_sha256: 78d06767129bc6b4a9b0944545c3b3f463c5355ef52f1f4be7900161d7a3456d
+        vendor: openai
+      - url: https://docs.mattermost.com/administration-guide/onboard/multi-factor-authentication
+        quote: >-
+          Available on Entry, Professional, Enterprise, and Enterprise Advanced plans ... Admins can fulfill
+          Multi-Factor Authentication (MFA) compliance requirements by enforcing an MFA requirement for login with email
+          and LDAP accounts. ... set Enforce Multi-factor Authentication to true
+        found_via: plain
+        page_sha256: 8a8ae335c2a7e04d4aded85dd44f420f009236f7cb4f75bacbe6cf7346c526cf
+        vendor: mistral
+  sec.audit_log:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/administration-guide/comply/embedded-json-audit-log-schema
+        quote: Available on Entry, Enterprise, and Enterprise Advanced plans (not available on Professional)
+        found_via: plain
+        page_sha256: 8db2e20e53c1ac898076663e077f6b1d7eb62cd2b85cf01a61a0be7b474cc3eb
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/manage/logging
+        quote: >-
+          You can enable and customize advanced audit logging in Mattermost to record activities and events performed
+          within Mattermost
+        found_via: plain
+        page_sha256: fa03019298e406a8531909da6593f207bcfde3268d79488fb776a4565292e9f3
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/manage/logging
+        quote: Available on Enterprise and Enterprise Advanced plans
+        found_via: plain
+        page_sha256: fa03019298e406a8531909da6593f207bcfde3268d79488fb776a4565292e9f3
+        vendor: openai
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: Enhanced compliance controls and granular audit logs with data export
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: openai
+  res.status_page:
+    value: not_applicable
+    status: not_applicable
+  res.restore:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/deployment-guide/backup-disaster-recovery
+        quote: >-
+          To restore a Mattermost instance from backup, restore your database, config.json file, and optionally the
+          locally stored user files
+        found_via: plain
+        page_sha256: dfe07c3d75c3645ca784e8d684bd9e6f2e7ed90c3d7bcfdc4d32903c1adfeb8d
+        vendor: claude
+      - url: https://docs.mattermost.com/deployment-guide/backup-disaster-recovery
+        quote: >-
+          Backup and disaster recovery Available on Entry, Professional, Enterprise, and Enterprise Advanced plans ...
+          To restore a Mattermost instance from backup, restore your database, config.json file, and optionally the
+          locally stored user files into the locations from which they were backed up.
+        found_via: plain
+        page_sha256: dfe07c3d75c3645ca784e8d684bd9e6f2e7ed90c3d7bcfdc4d32903c1adfeb8d
+        vendor: mistral
+  res.breach_notification:
+    value: not_applicable
+    status: not_applicable
+  res.active_maintenance:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/product-overview/mattermost-v12-changelog
+        quote: 12.2.1, released 2026-12-17
+        found_via: plain
+        page_sha256: a36a7aaf0af8d9e8791c4a3e5109a5b776cb4b973963ed96b22103b58abfc47c
+        vendor: claude
+      - url: https://docs.mattermost.com/security-guide/security-updates
+        quote: >-
+          This bulletin lists publicly disclosed security issues for Mattermost Server, Desktop, Mobile, and Plugins
+          after a fix is available.
+        found_via: plain
+        page_sha256: de3a06c2f18503fd09da3198ba478096d7fe919bb234c4293b035a17058e4e4a
+        vendor: claude
+      - url: https://docs.mattermost.com/product-overview/mattermost-v11-changelog
+        quote: 11.7.17, released 2026-12-17 Mattermost v11.7.17 contains Low to High severity level security fixes.
+        found_via: plain
+        page_sha256: 32a10b6de8ac432e602d10e525f2d6f992175af74db1f03a92568cd1a17ffc65
+        vendor: openai
+      - url: https://mattermost.com/security-updates/
+        quote: Mattermost has a mandatory upgrade policy and provides updates for supported releases.
+        found_via: plain
+        page_sha256: de3a06c2f18503fd09da3198ba478096d7fe919bb234c4293b035a17058e4e4a
+        vendor: mistral
+  ai.public_api:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/api
+        quote: 'Every endpoint, grouped by resource: Users, Channels, Posts, Teams, Files, Webhooks, and more.'
+        found_via: plain
+        page_sha256: a0eba0e13d553138ada0f66788214265da17a93bb8fcaa37d1ead3e90a6bfd81
+        vendor: claude
+      - url: https://docs.mattermost.com/api
+        quote: Post, edit, delete, pin, react. Search, fetch threads, retrieve flagged posts.
+        found_via: plain
+        page_sha256: a0eba0e13d553138ada0f66788214265da17a93bb8fcaa37d1ead3e90a6bfd81
+        vendor: claude
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: Extensive integration support via webhooks, APIs, drivers, and third-party extensions.
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: claude
+      - url: https://docs.mattermost.com/integrations-guide/restful-api
+        quote: Available on Entry, Professional, Enterprise, and Enterprise Advanced plans
+        found_via: plain
+        page_sha256: 5b5a472a647bdc08c25263917d9c403a28b63be4c512054d0ea3305de00a37f9
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/get-posts-for-channel
+        quote: Get a page of posts in a channel.
+        found_via: plain
+        page_sha256: 848e9445a12164b7ee798a6a286a2eca83a19517f3684a5dc3eb67dbff1ace77
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/create-post
+        quote: Create a new post in a channel.
+        found_via: plain
+        page_sha256: 4737dc79d341a89b7e81ff51e523ee94bddcae504093881a05645a0cba0ccc0c
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/mattermost-api
+        quote: >-
+          The Mattermost Web Services API enables Mattermost clients and third-party applications to interact with
+          Mattermost servers. ... All API access is through HTTP(S) requests at your-mattermost-url/api/v4
+        found_via: plain
+        page_sha256: c1b3c56bdda22ad11a2e7a3e06cdb4ef3d4af7b1059ebe9313f87b8e0b2a4705
+        vendor: mistral
+  cost.public_pricing:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: Mattermost Entry gives small, forward-leaning teams a free self-hosted Intelligent Mission Environment
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: claude
+      - url: https://mattermost.com/pricing/
+        quote: >-
+          For engineering, security, and operations teams that need collaboration on their own infrastructure, with
+          their own identity stack and their own LLM. Contact Sales
+        found_via: plain
+        page_sha256: 5982b338406904fb9c13dcb863789ea8ed4ba7f0a89c4d7254800582e2a7860d
+        vendor: claude
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: you can run it as-is in a free mode, known as Entry
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: openai
+      - url: https://mattermost.com/get-a-quote/
+        quote: >-
+          Get clear Enterprise Advanced pricing options based on your team size, deployment model, and operational
+          requirements.
+        found_via: plain
+        page_sha256: 5dcca16d93675a29222d15b6368bcb83e54eabc8fd3d5f4cf60b2493c3a9222c
+        vendor: openai
+      - url: https://mattermost.com/pricing/
+        quote: >-
+          Teams and departments Professional ... Contact Sales Includes: Self-hosted: your data stays on your
+          infrastructure
+        found_via: plain
+        page_sha256: 5982b338406904fb9c13dcb863789ea8ed4ba7f0a89c4d7254800582e2a7860d
+        vendor: mistral
+      - url: https://mattermost.com/download/
+        quote: Every install starts as Mattermost Entry, a free, limited-use edition of Enterprise Advanced.
+        found_via: plain
+        page_sha256: 4efd8b48635c9d37a18a2c2c6d821055c4ab7a06518052abda5c8d6e4ce0d23f
+        vendor: mistral
+  dp.non_us_jurisdiction:
+    value: not_applicable
+    status: not_applicable
+  exit.api_read_access:
+    value: 'yes'
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: false
+    evidence:
+      - url: https://docs.mattermost.com/api
+        quote: 'Every endpoint, grouped by resource: Users, Channels, Posts, Teams, Files, Webhooks, and more.'
+        found_via: plain
+        page_sha256: a0eba0e13d553138ada0f66788214265da17a93bb8fcaa37d1ead3e90a6bfd81
+        vendor: claude
+      - url: https://docs.mattermost.com/api
+        quote: Post, edit, delete, pin, react. Search, fetch threads, retrieve flagged posts.
+        found_via: plain
+        page_sha256: a0eba0e13d553138ada0f66788214265da17a93bb8fcaa37d1ead3e90a6bfd81
+        vendor: claude
+      - url: https://docs.mattermost.com/api/reference/get-all-teams
+        quote: Users with the “manage_system” permission will return teams regardless of type.
+        found_via: plain
+        page_sha256: 1b484176fc6e6da81c8a17346a9cf72006a3006c1f81206d16c3d5c9193a0da0
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/get-users
+        quote: Get a page of a list of users.
+        found_via: plain
+        page_sha256: 2621a64389135f45bf5ebcff0e67774fe9c1f3ba7345eb2bc3c6f4d1d0cb24a6
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/get-channel
+        quote: Get channel from the provided channel id string.
+        found_via: plain
+        page_sha256: bfae8fec712f22ba32c43e9e204e75e4ec30a8eb4125b8c5fedaff728db7c62c
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/get-posts-for-channel
+        quote: Get a page of posts in a channel.
+        found_via: plain
+        page_sha256: 848e9445a12164b7ee798a6a286a2eca83a19517f3684a5dc3eb67dbff1ace77
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/get-file
+        quote: Gets a file that has been uploaded previously.
+        found_via: plain
+        page_sha256: 97602c9facaa2e65d06e20ac91298983ae9bbc6a9d838b9fe54ffe8a7af96035
+        vendor: openai
+  sec.role_permissions:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/administration-guide/onboard/advanced-permissions
+        quote: >-
+          can use Advanced Permissions to customize which users can perform specific actions, such as creating teams,
+          managing channels, and configuring webhooks
+        found_via: plain
+        page_sha256: b9df32caeadd34171f9cfbcdb0ef32d93ccec0b81757d6ae7667365b717747da
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/onboard/advanced-permissions
+        quote: Available on Entry, Professional, Enterprise, and Enterprise Advanced plans
+        found_via: plain
+        page_sha256: b9df32caeadd34171f9cfbcdb0ef32d93ccec0b81757d6ae7667365b717747da
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/onboard/advanced-permissions
+        quote: >-
+          can use Advanced Permissions to customize which users can perform specific actions, such as creating teams,
+          managing channels, and configuring webhooks.
+        found_via: plain
+        page_sha256: b9df32caeadd34171f9cfbcdb0ef32d93ccec0b81757d6ae7667365b717747da
+        vendor: openai
+      - url: https://mattermost.com/pricing/
+        quote: >-
+          Contact Sales Includes: Self-hosted: your data stays on your infrastructure ... Channel controls: read-only,
+          restricted, locked
+        found_via: plain
+        page_sha256: 5982b338406904fb9c13dcb863789ea8ed4ba7f0a89c4d7254800582e2a7860d
+        vendor: mistral
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: >-
+          Granular system permissions . Highly customizable third-party bots, integrations , and command line tools ...
+          Advanced team permissions . Read-only announcement channels
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: mistral
+  sec.certification:
+    value: not_applicable
+    status: not_applicable
+  sec.vulnerability_disclosure:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://mattermost.com/company/responsible-disclosure/
+        quote: >-
+          Please contact us to report any security vulnerabilities found in our community test server, any of the open
+          source code bases maintained by Mattermost, or any of our commercial offerings.
+        found_via: plain
+        page_sha256: feb78cae85bccd1420318ede1dd2bb5e6d3c87b45052e26445f8db4721ad871c
+        vendor: claude
+      - url: https://raw.githubusercontent.com/mattermost/mattermost/master/SECURITY.md
+        quote: should be reported via email to
+        found_via: plain
+        page_sha256: e80fe94dffa3d8884ce2ac04c3c87b8c4398249514791546f26cbe5a9f7a2d66
+        vendor: claude
+      - url: https://mattermost.com/company/responsible-disclosure/
+        quote: If you believe you have discovered a vulnerability in a Mattermost product please report it.
+        found_via: plain
+        page_sha256: feb78cae85bccd1420318ede1dd2bb5e6d3c87b45052e26445f8db4721ad871c
+        vendor: openai
+      - url: https://github.com/mattermost/mattermost/blob/master/SECURITY.md
+        quote: >-
+          Security issues in the community test server, any of the open source codebases maintained by Mattermost, or
+          any of our commercial offerings should be reported via email to responsibledisclosure@mattermost.com.
+        found_via: plain
+        page_sha256: 6e1434d5ce64227de3e461447905dac77b0ec7f40637ca410d7ecfa3ed5e55e6
+        vendor: mistral
+      - url: https://mattermost.com/company/responsible-disclosure/
+        quote: >-
+          If you believe you have discovered a vulnerability in a Mattermost product please report it. Responsible
+          Disclosure Policy ... Our Bug Bounty Program Mattermost is committed to working with the security community to
+          find security vulnerabilities
+        found_via: plain
+        page_sha256: feb78cae85bccd1420318ede1dd2bb5e6d3c87b45052e26445f8db4721ad871c
+        vendor: mistral
+  res.uptime_sla:
+    value: not_applicable
+    status: not_applicable
+  ai.webhooks:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/integrations-guide/outgoing-webhooks
+        quote: If you leave the channel blank, the webhook will listen to all public channels in your team.
+        found_via: plain
+        page_sha256: 78cae2bb84dc4c7055818aff5ba9a9019d6767d95d834ae8acd04b6df47278e1
+        vendor: claude
+      - url: https://docs.mattermost.com/api/reference/mattermost-api
+        quote: WebSocket events are primarily used to alert the client to changes in Mattermost, such as delivering new posts
+        found_via: plain
+        page_sha256: c1b3c56bdda22ad11a2e7a3e06cdb4ef3d4af7b1059ebe9313f87b8e0b2a4705
+        vendor: claude
+      - url: https://docs.mattermost.com/integrations-guide/outgoing-webhooks
+        quote: >-
+          When a message triggers the webhook, Mattermost will send an HTTP POST request to the callback URL(s) you
+          specified.
+        found_via: plain
+        page_sha256: 78cae2bb84dc4c7055818aff5ba9a9019d6767d95d834ae8acd04b6df47278e1
+        vendor: openai
+      - url: https://docs.mattermost.com/api/reference/mattermost-api
+        quote: WebSocket events are primarily used to alert the client to changes in Mattermost
+        found_via: plain
+        page_sha256: c1b3c56bdda22ad11a2e7a3e06cdb4ef3d4af7b1059ebe9313f87b8e0b2a4705
+        vendor: openai
+      - url: https://developers.mattermost.com/integrate/webhooks/
+        quote: >-
+          Mattermost supports webhooks to easily integrate external applications into the server. ... Outgoing webhooks
+          will send an HTTP POST request to a web service and process a response back to Mattermost when a message
+          matches one or both of the following conditions
+        found_via: plain
+        page_sha256: ca01dbb02a1340c844957f5e5e7a4acacd41d9f4852cfc619fa905ff263e1994
+        vendor: mistral
+  ai.official_mcp_server:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/agents/docs/mcp_server
+        quote: >-
+          The server is built into the Agents plugin, so there's nothing else to install, and each request runs as the
+          Mattermost user who signed in.
+        found_via: plain
+        page_sha256: 55f4cddb7b791ececf26b3da333f2accbd3b35f6bfeaeac723009016720eb3a5
+        vendor: claude
+      - url: https://mattermost.com/blog/mattermost-mcp-server/
+        quote: We’re excited to announce the Mattermost MCP Server, now available through Mattermost Agents.
+        found_via: plain
+        page_sha256: f3970ceafa8816675b72509288040bed83b999e75255db11031805dfd255810d
+        vendor: claude
+      - url: https://docs.mattermost.com/agents/docs/mcp_server
+        quote: Why use the official Mattermost MCP server
+        found_via: plain
+        page_sha256: 55f4cddb7b791ececf26b3da333f2accbd3b35f6bfeaeac723009016720eb3a5
+        vendor: openai
+      - url: https://docs.mattermost.com/agents/docs/mcp_server
+        quote: It runs inside Mattermost and is installed and upgraded with the Agents plugin
+        found_via: plain
+        page_sha256: 55f4cddb7b791ececf26b3da333f2accbd3b35f6bfeaeac723009016720eb3a5
+        vendor: openai
+      - url: https://docs.mattermost.com/agents/docs/mcp_server
+        quote: An admin has enabled the endpoint, which needs an Enterprise license to turn on.
+        found_via: plain
+        page_sha256: 55f4cddb7b791ececf26b3da333f2accbd3b35f6bfeaeac723009016720eb3a5
+        vendor: openai
+      - url: https://mattermost.com/blog/mattermost-mcp-server/
+        quote: >-
+          We're excited to announce the Mattermost MCP Server, now available through Mattermost Agents. ... The
+          Mattermost MCP Server is available through Mattermost Agents ( v1.7.2+ ) for all Mattermost plans.
+        found_via: plain
+        page_sha256: f3970ceafa8816675b72509288040bed83b999e75255db11031805dfd255810d
+        vendor: mistral
+  ai.scoped_access:
+    value: partial
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: partial
+        supported: true
+      openai:
+        value: partial
+        supported: true
+      mistral:
+        value: partial
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/developers/integrate/apps/authentication/oauth2
+        quote: The application can then perform any action for which the user has permission.
+        found_via: plain
+        page_sha256: 49e43943087694412af758b99d3d34f440e0bc9f585d93a25a91ffeb60671a6c
+        vendor: claude
+      - url: https://docs.mattermost.com/developers/integrate/reference/personal-access-token
+        quote: The token enables a user to have full access to the account, including System Admin privileges.
+        found_via: plain
+        page_sha256: d76cf1a41247a67ab2dadce70b5574af039646b8fb02864941f54b97fb71ab60
+        vendor: claude
+      - url: https://docs.mattermost.com/developers/integrate/reference/personal-access-token
+        quote: Besides the above differences, personal access tokens are exactly the same as regular session tokens.
+        found_via: plain
+        page_sha256: d76cf1a41247a67ab2dadce70b5574af039646b8fb02864941f54b97fb71ab60
+        vendor: openai
+      - url: https://docs.mattermost.com/developers/integrate/reference/personal-access-token
+        quote: >-
+          The token enables a user to have full access to the account, including System Admin privileges. ... Besides
+          the above differences, personal access tokens are exactly the same as regular session tokens.
+        found_via: plain
+        page_sha256: d76cf1a41247a67ab2dadce70b5574af039646b8fb02864941f54b97fb71ab60
+        vendor: mistral
+  ai.api_actions_audited:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/administration-guide/comply/embedded-json-audit-log-schema
+        quote: >-
+          audit log entries for requests authenticated via a Personal Access Token include a user_access_token_id field
+          in the meta object, identifying the token used
+        found_via: plain
+        page_sha256: 8db2e20e53c1ac898076663e077f6b1d7eb62cd2b85cf01a61a0be7b474cc3eb
+        vendor: claude
+      - url: https://docs.mattermost.com/administration-guide/manage/logging
+        quote: >-
+          record activities and events performed within Mattermost, such as user access to the Mattermost REST API or
+          mmctl.
+        found_via: plain
+        page_sha256: fa03019298e406a8531909da6593f207bcfde3268d79488fb776a4565292e9f3
+        vendor: openai
+      - url: https://docs.mattermost.com/administration-guide/comply/embedded-json-audit-log-schema
+        quote: >-
+          From Mattermost v11.11.0, audit log entries for requests authenticated via a Personal Access Token include a
+          user_access_token_id field in the meta object, identifying the token used.
+        found_via: plain
+        page_sha256: 8db2e20e53c1ac898076663e077f6b1d7eb62cd2b85cf01a61a0be7b474cc3eb
+        vendor: openai
+      - url: https://docs.mattermost.com/administration-guide/manage/logging
+        quote: >-
+          You can enable and customize advanced audit logging in Mattermost to record activities and events performed
+          within Mattermost, such as user access to the Mattermost REST API or mmctl.
+        found_via: plain
+        page_sha256: fa03019298e406a8531909da6593f207bcfde3268d79488fb776a4565292e9f3
+        vendor: mistral
+  cost.free_option:
+    value: 'yes'
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: 'yes'
+        supported: true
+      openai:
+        value: 'yes'
+        supported: true
+      mistral:
+        value: 'yes'
+        supported: true
+    evidence:
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: >-
+          Team Edition is intended for small teams, hobbyists, or personal use under 250 activated users where single
+          sign-on (SSO) is not required.
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: claude
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: Team Edition is a free-to-use, open source, self-hosted collaboration platform
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: claude
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: Team Edition is intended for small teams, hobbyists, or personal use under 250 activated users
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: openai
+      - url: https://mattermost.com/download/
+        quote: Every install starts as Mattermost Entry, a free, limited-use edition of Enterprise Advanced.
+        found_via: plain
+        page_sha256: 4efd8b48635c9d37a18a2c2c6d821055c4ab7a06518052abda5c8d6e4ce0d23f
+        vendor: mistral
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: >-
+          Team Edition is a free-to-use, open source, self-hosted collaboration platform ... Team Edition is intended
+          for small teams, hobbyists, or personal use under 250 activated users
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: mistral
+  cost.nonprofit_discount:
+    value: not_applicable
+    status: not_applicable
+  cost.monthly_billing:
+    value: not_applicable
+    status: not_applicable
+  info.hq_country:
+    value: US
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: US
+        supported: true
+      openai:
+        value: US
+        supported: true
+      mistral:
+        value: US
+        supported: true
+    evidence:
+      - url: https://tracxn.com/d/companies/mattermost/__mA-LyZGF_QeZzxcGwT0pypkgDzS5os4kYj0A4m_b4vc
+        quote: Mattermost is headquartered in Palo Alto, United States.
+        found_via: plain
+        page_sha256: 8f9212000c873695fc7f1f954b864f06bd2fc02568989dcb5a7572b1eb1a569c
+        vendor: claude
+      - url: https://mattermost.com/company/about-us/
+        quote: Palo Alto, California 94303
+        found_via: plain
+        page_sha256: 6f8e4d4ca5e237704bcadbb93f25653364cd600e9c17556181d5d854344a5d55
+        vendor: claude
+      - url: https://www.highergov.com/awardee/mattermost-inc-12004960/
+        quote: It is headquartered in Palo Alto, CA.
+        found_via: plain
+        page_sha256: 77a30422a3fd8fc87893bbce762570a7f86f452e597c467df4e7770f7512e27a
+        vendor: openai
+      - url: https://mattermost.com/company/about-us/
+        quote: United States 2100 Geng Road Suite 210 Palo Alto, California 94303
+        found_via: plain
+        page_sha256: 6f8e4d4ca5e237704bcadbb93f25653364cd600e9c17556181d5d854344a5d55
+        vendor: openai
+      - url: https://mattermost.com/company/about-us/
+        quote: North America United States 2100 Geng Road Suite 210 Palo Alto, California 94303
+        found_via: plain
+        page_sha256: 6f8e4d4ca5e237704bcadbb93f25653364cd600e9c17556181d5d854344a5d55
+        vendor: mistral
+  info.ultimate_parent:
+    value: none
+    status: agreed
+    confidence: high
+    agreed_by:
+      - claude
+      - openai
+      - mistral
+    answers:
+      claude:
+        value: none
+        supported: true
+      openai:
+        value: none
+        supported: true
+      mistral:
+        value: none
+        supported: true
+    evidence:
+      - url: https://mattermost.com/company/about-us/
+        quote: Leads Mattermost, Inc. global parent company delivering sovereign collaboration
+        found_via: plain
+        page_sha256: 6f8e4d4ca5e237704bcadbb93f25653364cd600e9c17556181d5d854344a5d55
+        vendor: claude
+      - url: https://tracxn.com/d/companies/mattermost/__mA-LyZGF_QeZzxcGwT0pypkgDzS5os4kYj0A4m_b4vc
+        quote: Mattermost is a series B company based in Palo Alto (United States), founded in 2011.
+        found_via: plain
+        page_sha256: 8f9212000c873695fc7f1f954b864f06bd2fc02568989dcb5a7572b1eb1a569c
+        vendor: claude
+      - url: https://mattermost.com/company/about-us/
+        quote: Leads Mattermost, Inc. global parent company delivering sovereign collaboration, automation and AI solutions
+        found_via: plain
+        page_sha256: 6f8e4d4ca5e237704bcadbb93f25653364cd600e9c17556181d5d854344a5d55
+        vendor: openai
+      - url: https://mattermost.com/company/about-us/
+        quote: >-
+          Ian Tien CEO & Co-Founder Leads Mattermost, Inc. global parent company delivering sovereign collaboration,
+          automation and AI solutions for national security and critical infrastructure enterprises.
+        found_via: plain
+        page_sha256: 6f8e4d4ca5e237704bcadbb93f25653364cd600e9c17556181d5d854344a5d55
+        vendor: mistral
+  info.data_regions:
+    value: not_applicable
+    status: not_applicable
+  info.licence:
+    value: AGPL-3.0-only
+    status: agreed
+    confidence: medium
+    agreed_by:
+      - claude
+      - openai
+    answers:
+      claude:
+        value: AGPL-3.0-only
+        supported: true
+      openai:
+        value: AGPL-3.0-only
+        supported: true
+      mistral:
+        value: MIT
+        supported: true
+    evidence:
+      - url: https://raw.githubusercontent.com/mattermost/mattermost/master/LICENSE.txt
+        quote: Under the Free Software Foundation’s GNU AGPL v3.0, subject to the exceptions outlined in this policy
+        found_via: plain
+        page_sha256: 860f88e6a21010f5bb678cda5a19d73cb7ce485141445cb950c868663127d956
+        vendor: claude
+      - url: https://docs.mattermost.com/product-overview/editions-and-offerings
+        quote: >-
+          Community members creating derivative works of the open source code base are required to use the same
+          reciprocal open source license, AGPLv3, to downstream beneficiaries.
+        found_via: plain
+        page_sha256: 4d54449a9d21aa3b91a222e305a9096203290845511afea3bdb3d9839df5a042
+        vendor: openai
+  info.cheapest_paid_price:
+    value: not_applicable
+    status: not_applicable
+  info.sso_plan_price:
+    value: not_applicable
+    status: not_applicable

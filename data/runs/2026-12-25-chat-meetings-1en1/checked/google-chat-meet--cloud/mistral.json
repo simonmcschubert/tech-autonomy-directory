@@ -1,0 +1,840 @@
+{
+  "offering": "google-chat-meet--cloud",
+  "vendor": "mistral",
+  "model": "mistral-large-4-0",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:41:53.303Z",
+  "answers": {
+    "dp.dpa_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/dpa_terms.html",
+          "quote": "European Data Protection Law requires Google to ensure via a written contract that the data protection obligations described in this Addendum, as referred to in Article 28(3) of the GDPR, if applicable, are imposed on any Subprocessor engaged by Google.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "48e7a9643830f1407f166ed774e9519e185f00a777b591804443ceb579f5defb",
+            "final_url": "https://cloud.google.com/terms/data-processing-addendum/"
+          }
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity",
+          "quote": "In Security and Privacy Additional Terms, under Cloud Data Processing Addendum to Google Workspace or Cloud Identity Agreement, click Review and Accept. ... Click I Accept.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "df0456a34c65162a8d04113bebce526e2b040bfe353f125f6e0864243225e93b",
+            "final_url": "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity"
+          }
+        }
+      ],
+      "note": "Cloud Data Processing Addendum is published and can be accepted self-service by super admins in the Admin console."
+    },
+    "dp.subprocessors_published": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/subprocessors/",
+          "quote": "Google and its affiliates engage the third-party entities in the table below to perform limited activities in connection with the Google Workspace Core Services ... The table shows what activity each entity performs and indicates if an entity is only relevant to a specific Service.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "317eb533bd80dc666e75723c6aefef2a2924bd47b9128140b82be059e0ad16dd",
+            "final_url": "https://workspace.google.com/terms/subprocessors/"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/terms/subprocessors/",
+          "quote": "Entity name Relevant Service(s) Activity Country where processing is performed Registered address Country of registration Company number",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "317eb533bd80dc666e75723c6aefef2a2924bd47b9128140b82be059e0ad16dd",
+            "final_url": "https://workspace.google.com/terms/subprocessors/"
+          }
+        }
+      ],
+      "note": "Public table lists each subprocessor with its activity (purpose) and the country where processing is performed."
+    },
+    "dp.eu_data_residency": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/7630496?hl=en",
+          "quote": "As an administrator, you can use data regions to store your covered Google Workspace data in a specific geographic location. Your location options are the United States, European Union (labeled Europe in the Google Admin console), or No preference.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9ae4c367e9d3e3fb9ab3b88a28b088858753252d0a460415c5c4a74826873b39",
+            "final_url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data?hl=en&visit_id=639337750203155540-1471520671&rd=2"
+          }
+        },
+        {
+          "url": "https://support.google.com/a/answer/7630496?hl=en",
+          "quote": "Supported editions for this feature: Frontline Starter, Frontline Standard, and Frontline Plus; Business Standard and Business Plus; Enterprise Standard and Enterprise Plus; Education Standard and Education Plus; Enterprise Essentials Plus.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9ae4c367e9d3e3fb9ab3b88a28b088858753252d0a460415c5c4a74826873b39",
+            "final_url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data?hl=en&visit_id=639337750203155540-1471520671&rd=2"
+          }
+        }
+      ],
+      "note": "EU storage can be chosen, but data region policies do not cover Business Starter, the cheapest paid plan, so EU storage is not available on all paid plans."
+    },
+    "dp.eu_contracting_entity": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "is made and entered into between the entity or person agreeing to these terms (\"Customer\") and one of the following Google entities (as applicable \"Google\"): (a) Google Ireland Limited, a company incorporated under the laws of Ireland with offices at Gordon House, Barrow Street, Dublin 4, Ireland",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6cec47f44614c6b89c7e4b60a4510fad263e8906d209ba759cb5da22dbb0b1c6",
+            "final_url": "https://workspace.google.com/terms/premier_terms_eea/"
+          }
+        }
+      ],
+      "note": "The EEA Terms of Service (which Google applies to EEA and Switzerland customers) name Google Ireland Limited as the contracting entity."
+    },
+    "dp.no_ai_training_on_customer_data": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub",
+          "quote": "Your content is not human reviewed or otherwise used for Generative AI model training outside your domain without permission.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "1811966dca359d2edfa9d60cf16726c531c79f253859dd1982d1f092cce25455",
+            "final_url": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing/",
+          "quote": "Chat with AI in Gemini, your company data is not used to train models",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5d027f18c57ee3731b491c2674298771837868e32d3646fc49c21544a1df676",
+            "final_url": "https://workspace.google.com/pricing/"
+          }
+        }
+      ],
+      "note": "Official Workspace AI privacy hub and pricing page state customer content is not used for model training without permission."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/14339894?hl=en",
+          "quote": "With the Data Export tool, you can export your organization's data to a Google Cloud Storage archive and download it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "250ef885bc344056b2a977580fcb6ab3f4a8521d3d3af8a6ae161a435c1ad8c6",
+            "final_url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data?hl=en&visit_id=639337750208729600-2164236669&rd=1"
+          }
+        },
+        {
+          "url": "https://support.google.com/a/answer/14339894?hl=en",
+          "quote": "Chat data - The following customer-owned data is also included: messages and attachments for rooms created by users in your organization.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "250ef885bc344056b2a977580fcb6ab3f4a8521d3d3af8a6ae161a435c1ad8c6",
+            "final_url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data?hl=en&visit_id=639337750208729600-2164236669&rd=1"
+          }
+        }
+      ],
+      "note": "Super-admin self-service Data Export tool exports all core Workspace data (including Chat) to a downloadable Cloud Storage archive in documented Takeout formats; user-level Google Takeout is also available."
+    },
+    "exit.export_on_all_plans": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/14339894?hl=en",
+          "quote": "These steps initiate a full export of your organization's data and are available in all Google Workspace editions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "250ef885bc344056b2a977580fcb6ab3f4a8521d3d3af8a6ae161a435c1ad8c6",
+            "final_url": "https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data?hl=en&visit_id=639337750208729600-2164236669&rd=1"
+          }
+        }
+      ]
+    },
+    "exit.deletion_documented": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/dpa_terms.html",
+          "quote": "Customer instructs Google to delete all remaining Customer Data (including existing copies) from Google's systems at the end of the Term. After a recovery period of up to 30 days ... within a maximum period of 180 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "48e7a9643830f1407f166ed774e9519e185f00a777b591804443ceb579f5defb",
+            "final_url": "https://cloud.google.com/terms/data-processing-addendum/"
+          }
+        }
+      ],
+      "note": "Cloud Data Processing Addendum section 6.2 documents deletion at end of term with a recovery period of up to 30 days and deletion within a maximum of 180 days."
+    },
+    "exit.open_source_licence": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "As between the parties, Customer retains all Intellectual Property Rights in Customer Data and Customer's Brand Features, and Google retains all Intellectual Property Rights in the Services and Google's Brand Features.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6cec47f44614c6b89c7e4b60a4510fad263e8906d209ba759cb5da22dbb0b1c6",
+            "final_url": "https://workspace.google.com/terms/premier_terms_eea/"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "Customer will not, and will not allow End Users or third parties under its control to: (a) copy, modify, create a derivative work of, reverse engineer, decompile, translate, disassemble or otherwise attempt to extract any of the source code of the Services",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6cec47f44614c6b89c7e4b60a4510fad263e8906d209ba759cb5da22dbb0b1c6",
+            "final_url": "https://workspace.google.com/terms/premier_terms_eea/"
+          }
+        }
+      ],
+      "note": "Google Workspace is proprietary; no source code is published under an OSI-approved licence."
+    },
+    "exit.self_host_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "Customer will not, and will not allow End Users or third parties under its control to: ... (b) sublicense, transfer or distribute any of the Services; (c) sell, resell, or otherwise make the Services available to a third party ...",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6cec47f44614c6b89c7e4b60a4510fad263e8906d209ba759cb5da22dbb0b1c6",
+            "final_url": "https://workspace.google.com/terms/premier_terms_eea/"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing/",
+          "quote": "Try Google Workspace for 14 days ... Enterprise Let's talk Contact sales",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5d027f18c57ee3731b491c2674298771837868e32d3646fc49c21544a1df676",
+            "final_url": "https://workspace.google.com/pricing/"
+          }
+        }
+      ],
+      "note": "Google Workspace is offered only as Google's cloud service; the pricing page lists only cloud subscription plans and the terms prohibit redistributing or self-hosting the Services."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus ... Single Sign On (SSO) using a 3rd-party IdP ✔* ✔* ✔*",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "34cc2b6ca99b83dbbc8e4a2f84f01157721df916152ffb9810192eceb4ec3ecc",
+            "final_url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions"
+          }
+        },
+        {
+          "url": "https://support.google.com/a/answer/60224?hl=en",
+          "quote": "Workspace (and Google Cloud Platform) support SSO from third-party identity providers (IdPs). Workspace supports both SAML and OIDC SSO protocols.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f4c572dab47710ef89f475f3dc0d408333ce0eee0394add6d5e9f78f1752d23d",
+            "final_url": "https://knowledge.workspace.google.com/admin/apps/about-sso?hl=en&visit_id=639337750214532769-4149763468&rd=1"
+          }
+        }
+      ],
+      "note": "SAML/OIDC SSO with a third-party IdP is included in Business Starter, the cheapest paid plan."
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/9176657?hl=en",
+          "quote": "For Enforcement, choose an option: On — Starts immediately. Turn on enforcement from date — Select the start date.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d95e55c9b05ae6f241b09a6985cba3a8cfa79210e81c07dae342b0bfd1cc788a",
+            "final_url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification?hl=en&visit_id=639337750214513025-1364385203&rd=1"
+          }
+        }
+      ],
+      "note": "Admins can set 2-Step Verification enforcement On for the whole organization or per organizational unit/group."
+    },
+    "sec.audit_log": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/9142478?hl=en",
+          "quote": "As your organization's administrator, you can run searches and take action on security issues related to Chat log events.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "24bbf0feddbc6b9fbdf75bdb2a4c3531f9db0c3be49dc01c7fa9fcd56e40a455",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/chat-log-events?hl=en&visit_id=639337750215244968-3334838734&rd=1"
+          }
+        },
+        {
+          "url": "https://support.google.com/a/answer/4579579?hl=en",
+          "quote": "you can view a record of actions performed in your Google Admin console, such as when an administrator added a user or turned on a Google Workspace service.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4fa80fe488ffd291cf52668c44c16f4f27180904836022c362bfff05dcb43174",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/admin-log-events?hl=en&visit_id=639337750218227210-301251747&rd=1"
+          }
+        }
+      ],
+      "note": "Admin console audit logs cover Chat, admin, login, Drive, Meet and other events on standard paid plans."
+    },
+    "res.status_page": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/appsstatus/",
+          "quote": "Google Workspace Status Dashboard ... This page provides status information on the services that are part of Google Workspace. Check back here to view the current status of the services listed below.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "837e5873f8f520c65adeacb8ba46d3d00ae15fb69f01aefdc0fe4d893b3b8bc9",
+            "final_url": "https://www.google.com/appsstatus/dashboard/"
+          }
+        },
+        {
+          "url": "https://www.google.com/appsstatus/",
+          "quote": "View incident history",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "837e5873f8f520c65adeacb8ba46d3d00ae15fb69f01aefdc0fe4d893b3b8bc9",
+            "final_url": "https://www.google.com/appsstatus/dashboard/"
+          }
+        }
+      ]
+    },
+    "res.restore": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://support.google.com/drive/answer/1716222?hl=en",
+          "quote": "To restore a file: Right-click the file. Click Restore. Tip: Files remain in Trash for 30 days, then they're deleted forever.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4f7ce1d219e17c169256eebca2606bcfd9a15e21c389452207f6c7b83a4a7673",
+            "final_url": "https://support.google.com/drive/answer/1716222?hl=en"
+          }
+        },
+        {
+          "url": "https://support.google.com/chat/answer/7653281?hl=en",
+          "quote": "When you delete a message: The message is permanently removed from your Google Account and can't be recovered. You can't undo the message deletion.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "75a17e45375f887a877d7622aa87bf7fc42abf76bddd972c1183c7bfe54aedbb",
+            "final_url": "https://support.google.com/chat/answer/7653281?hl=en"
+          }
+        }
+      ],
+      "note": "Deleted Drive files (including Meet recordings) can be restored self-service from Trash for 30 days, but deleted Chat messages cannot be recovered by users or admins."
+    },
+    "res.breach_notification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/dpa_terms.html",
+          "quote": "Google will notify Customer promptly and without undue delay after becoming aware of a Data Incident, and promptly take reasonable steps to minimize harm and secure Customer Data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "48e7a9643830f1407f166ed774e9519e185f00a777b591804443ceb579f5defb",
+            "final_url": "https://cloud.google.com/terms/data-processing-addendum/"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/chat/overview",
+          "quote": "The Chat API consists of gRPC services or REST resources and methods that grant access to Chat, including spaces, space members, messages, message reactions, message attachments, space events, and user read states.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d8ae628773b863668efd721c9aa70ba2b61323b6fb40bbe799eae9068094dd69",
+            "final_url": "https://developers.google.com/workspace/chat/overview"
+          }
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest",
+          "quote": "This service has the following service endpoint and all URIs below are relative to this service endpoint: https://chat.googleapis.com",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b2fcb50274fa7ed989fc92294d111034745d8af93341455bb4da3bfcee7db086",
+            "final_url": "https://developers.google.com/workspace/chat/api/reference/rest"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing/",
+          "quote": "For all users €6.80 • Price is per user/month and does not include tax",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5d027f18c57ee3731b491c2674298771837868e32d3646fc49c21544a1df676",
+            "final_url": "https://workspace.google.com/pricing/"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing/",
+          "quote": "Enterprise Let's talk Contact sales",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5d027f18c57ee3731b491c2674298771837868e32d3646fc49c21544a1df676",
+            "final_url": "https://workspace.google.com/pricing/"
+          }
+        }
+      ],
+      "note": "Business Starter/Standard/Plus prices are public, but the Enterprise plans (highest tier) require contacting sales for a quote."
+    },
+    "dp.non_us_jurisdiction": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "1600 Amphitheatre Parkway Mountain View, CA 94043 (Address of principal executive offices, including zip code)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "489b61abf111639134f9a9eac7d68ab71cd15b5eef963001819c3c5b6c46c53e",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "Google LLC, a subsidiary of Alphabet, filed notifications with the Russian Federal Security Service (FSB)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "489b61abf111639134f9a9eac7d68ab71cd15b5eef963001819c3c5b6c46c53e",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        }
+      ],
+      "note": "Vendor Google (Google LLC) and its ultimate parent Alphabet Inc. are headquartered in Mountain View, California, USA."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/list",
+          "quote": "Lists messages in a space that the caller is a member of, including messages from blocked members and spaces.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8bb92946c4f493d254bb324f2ab0ea2f2e40c6affa374b6fa08e67b9af4dc7e1",
+            "final_url": "https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/list"
+          }
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/api/reference/rest",
+          "quote": "REST Resources ... spaces Overview completeImport create delete findDirectMessage findGroupChats get list patch search setup ... spaces.messages Overview ... create delete get list patch ... spaces.members Overview create delete get list patch",
+          "check": {
+            "status": "not_found",
+            "reason": "quote too short"
+          }
+        }
+      ],
+      "note": "Documented REST API covers read access to all core Chat objects: spaces, members, messages, reactions, attachments."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/2406043?hl=en",
+          "quote": "If the pre-built administrator roles don't grant the privileges that you want to assign to a user, create a custom role that does. Each custom role can include one or more administrator privileges for specific management tasks in your Google Admin console.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "49e6d5f4ce83c8bb41cdbbdb21945ac23d41043a755e2620055804a54f810ce0",
+            "final_url": "https://knowledge.workspace.google.com/admin/users/create-edit-and-delete-custom-admin-roles?hl=en&visit_id=639337750221731079-2749874601&rd=1"
+          }
+        }
+      ]
+    },
+    "sec.certification": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://cloud.google.com/security/compliance/iso-27001",
+          "quote": "Google Cloud, Google Workspace, and Apigee ISO/IEC 27001 certificates may be requested using the Compliance Reports Manager",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "296a520cd3ddd6d3a85a4beaab07e290cf77a9297408120c0ba224ea535ecf5b",
+            "final_url": "https://cloud.google.com/security/compliance/iso-27001"
+          }
+        },
+        {
+          "url": "https://cloud.google.com/security/compliance",
+          "quote": "ISO/IEC 27001 | ISO/IEC 27017 | ISO/IEC 27018 | ISO/IEC 27701 | ISO/IEC 42001 | PCI 3DS Core Security Standard | PCI DSS ... SOC 1 | SOC 2 | SOC 3",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "5a2e858c9158f034ce11d451a8bc282c7692d9f39518dacaaf37f69416f58380",
+            "final_url": "https://cloud.google.com/compliance"
+          }
+        }
+      ],
+      "note": "ISO/IEC 27001 certificate explicitly covers Google Workspace; SOC 2 reports are available via the Compliance Reports Manager."
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://www.google.com/.well-known/security.txt",
+          "quote": "Contact: https://g.co/vulnz Contact: mailto:security@google.com Encryption: https://services.google.com/corporate/publickey.txt Acknowledgments: https://bughunters.google.com/ Policy: https://g.co/vrp",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "8cdc5106eefbd57bb992491c02c55dff0e52899b2d302074fb84062d7a3f243b",
+            "final_url": "https://www.google.com/.well-known/security.txt"
+          }
+        }
+      ],
+      "note": "Published security.txt points to Google's Vulnerability Reward Program (g.co/vrp) and security@google.com."
+    },
+    "res.uptime_sla": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/sla/",
+          "quote": "the Monthly Uptime Percentage will be at least 99.9% in any calendar month (the \"Google Workspace SLA\")",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cf5d657c857d0d9e9323f16b075dac80569037c8bce7615bdabaaae30592445",
+            "final_url": "https://workspace.google.com/terms/sla/"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/terms/sla/",
+          "quote": "\"Google Workspace Covered Services\" means the Gmail, Google Calendar, Google Chat, Google Cloud Search, Google Docs, Google Drive, Google Forms, Google Groups for Business, Google Keep, Google Meet, ...",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cf5d657c857d0d9e9323f16b075dac80569037c8bce7615bdabaaae30592445",
+            "final_url": "https://workspace.google.com/terms/sla/"
+          }
+        }
+      ],
+      "note": "99.9% monthly uptime SLA covers Google Chat and Google Meet for all Google Workspace plans."
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/events",
+          "quote": "Subscribe to changes in Google Workspace resources like Google Chat and Google Meet, receiving notifications when resources are created, updated, or deleted. Your app receives events through Google Cloud Pub/Sub after subscribing to a specific Google Workspace resource",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "5f13d91794575161b5da67e2fa49162db808d64aaceee145d60115e117e5a0a1",
+            "final_url": "https://developers.google.com/workspace/events"
+          }
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/quickstart/webhooks",
+          "quote": "This page describes how to set up a webhook to send asynchronous messages into a Chat space using external triggers.",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "dafc0b21b884899f890ae60f39703f6a1ce2938fa68521d5bfd0116f2e1efe08",
+            "final_url": "https://developers.google.com/workspace/chat/quickstart/webhooks"
+          }
+        }
+      ]
+    },
+    "ai.official_mcp_server": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "quote": "Google Workspace offers remote Model Context Protocol (MCP) servers that allow AI agents to securely interact with Google Workspace data.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "203ae0ce4df54169826b4bc5deecc382726be1ed1b92913b70f2d3a3ef2960f8",
+            "final_url": "https://developers.google.com/workspace/guides/configure-mcp-servers"
+          }
+        },
+        {
+          "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "quote": "Google Docs, Google Sheets, Google Slides, Google Calendar, Google Chat, Google Tasks, and the People API. Each Google Workspace product has its own dedicated MCP server. This guide covers setup for generally available Google Workspace MCP servers.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "203ae0ce4df54169826b4bc5deecc382726be1ed1b92913b70f2d3a3ef2960f8",
+            "final_url": "https://developers.google.com/workspace/guides/configure-mcp-servers"
+          }
+        }
+      ],
+      "note": "Official Google Workspace MCP servers (including a dedicated Google Chat server) are generally available."
+    },
+    "ai.scoped_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://developers.google.com/workspace/chat/api/guides/auth",
+          "quote": "An authorization scope is an OAuth 2.0 URI string that contains the Google Workspace app name, what kind of data it accesses, and the level of access.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fed9c325a040a3bf16bf7e4eecc87797d43b30750fe60ab50ea252314436929f",
+            "final_url": "https://developers.google.com/workspace/chat/authenticate-authorize"
+          }
+        },
+        {
+          "url": "https://developers.google.com/workspace/chat/api/guides/auth",
+          "quote": "https://www.googleapis.com/auth/chat.spaces.readonly View chat and spaces in Chat.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fed9c325a040a3bf16bf7e4eecc87797d43b30750fe60ab50ea252314436929f",
+            "final_url": "https://developers.google.com/workspace/chat/authenticate-authorize"
+          }
+        }
+      ]
+    },
+    "ai.api_actions_audited": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/6124308?hl=en",
+          "quote": "API method Name of the API method that was called using the OAuth token API name Name of the API that was called using the OAuth token Application ID OAuth client ID of the application for which access was authorized or revoked",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47dcb4768c1250b2d56d08c64189779e1eec2b45b58cf15bfd20fe577e04a07a",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events?hl=en&visit_id=639337750243840888-1395100792&rd=1"
+          }
+        },
+        {
+          "url": "https://support.google.com/a/answer/6124308?hl=en",
+          "quote": "The log also records each time a third-party application is authorized to access Google Account data, such as Google Contacts, Calendar, and Drive files (Google Workspace only).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "47dcb4768c1250b2d56d08c64189779e1eec2b45b58cf15bfd20fe577e04a07a",
+            "final_url": "https://knowledge.workspace.google.com/admin/reports/oauth-log-events?hl=en&visit_id=639337750243840888-1395100792&rd=1"
+          }
+        }
+      ],
+      "note": "OAuth log events record API calls made with OAuth tokens and identify the application by OAuth client ID."
+    },
+    "cost.free_option": {
+      "value": "no",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing/",
+          "quote": "Try Google Workspace for 14 days ... Try now No cost for 14 days",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5d027f18c57ee3731b491c2674298771837868e32d3646fc49c21544a1df676",
+            "final_url": "https://workspace.google.com/pricing/"
+          }
+        }
+      ],
+      "note": "No free Google Workspace plan exists; only a time-limited 14-day trial. (Free personal Google Chat exists but is not a Workspace team plan.)"
+    },
+    "cost.nonprofit_discount": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/nonprofits/answer/2858465?hl=en",
+          "quote": "If your organization qualifies for Google for Nonprofits, you can get Google Workspace for Nonprofits at no charge.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "d445989f3db22e80f4f149cabf4daa2f73dc0538a3785bcb9ac20d55d38d93c6",
+            "final_url": "https://support.google.com/nonprofits/answer/2858465?hl=en"
+          }
+        }
+      ]
+    },
+    "cost.monthly_billing": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/1247360?hl=en",
+          "quote": "For your Google Workspace subscription, you can choose between 2 payment plans. Flexible Plan You're billed monthly for each user account. You can add or remove user accounts at any time.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "da2111d993696283529c39a992029d46b97be4d2e346a0af93c4dc5bfa5e4b01",
+            "final_url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans?visit_id=639337750247813731-3077462041&hl=en&rd=1"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "US",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "Our headquarters are located in Mountain View, California.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "489b61abf111639134f9a9eac7d68ab71cd15b5eef963001819c3c5b6c46c53e",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "1600 Amphitheatre Parkway Mountain View, CA 94043 (Address of principal executive offices, including zip code)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "489b61abf111639134f9a9eac7d68ab71cd15b5eef963001819c3c5b6c46c53e",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        }
+      ],
+      "note": "Vendor Google (Google LLC, the entity in the Google group of companies per policies.google.com/terms) is headquartered in Mountain View, California, USA."
+    },
+    "info.ultimate_parent": {
+      "value": "Alphabet (US)",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "Google LLC, a subsidiary of Alphabet, filed notifications with the Russian Federal Security Service (FSB)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "489b61abf111639134f9a9eac7d68ab71cd15b5eef963001819c3c5b6c46c53e",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "quote": "1600 Amphitheatre Parkway Mountain View, CA 94043 (Address of principal executive offices, including zip code)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "489b61abf111639134f9a9eac7d68ab71cd15b5eef963001819c3c5b6c46c53e",
+            "final_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        }
+      ],
+      "note": "Alphabet Inc. is the publicly listed ultimate parent of Google LLC, headquartered in Mountain View, CA, USA."
+    },
+    "info.data_regions": {
+      "value": [
+        "EU",
+        "US"
+      ],
+      "evidence": [
+        {
+          "url": "https://support.google.com/a/answer/7630496?hl=en",
+          "quote": "Your location options are the United States, European Union (labeled Europe in the Google Admin console), or No preference.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9ae4c367e9d3e3fb9ab3b88a28b088858753252d0a460415c5c4a74826873b39",
+            "final_url": "https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data?hl=en&visit_id=639337750203155540-1471520671&rd=2"
+          }
+        }
+      ],
+      "note": "Admins can choose United States or European Union as the data region (or No preference = global); the choice is only available on the supported editions listed on that page, not on Business Starter."
+    },
+    "info.licence": {
+      "value": "proprietary",
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/terms/premier_terms_eea/",
+          "quote": "Google retains all Intellectual Property Rights in the Services and Google's Brand Features.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6cec47f44614c6b89c7e4b60a4510fad263e8906d209ba759cb5da22dbb0b1c6",
+            "final_url": "https://workspace.google.com/terms/premier_terms_eea/"
+          }
+        }
+      ]
+    },
+    "info.cheapest_paid_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://workspace.google.com/pricing/",
+          "quote": "Annual (Save 16% with 1 year commitment) ... For all users €6.80 • Price is per user/month and does not include tax",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5d027f18c57ee3731b491c2674298771837868e32d3646fc49c21544a1df676",
+            "final_url": "https://workspace.google.com/pricing/"
+          }
+        }
+      ],
+      "note": "Business Starter at €6.80 per user/month billed annually, excluding VAT; temporary intro discounts (50%/20% for the first 3 months) excluded."
+    },
+    "info.sso_plan_price": {
+      "value": {
+        "amount": 6.8,
+        "currency": "EUR",
+        "plan": "Business Starter"
+      },
+      "evidence": [
+        {
+          "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
+          "quote": "Business Starter Business Standard Business Plus ... Single Sign On (SSO) using a 3rd-party IdP ✔* ✔* ✔*",
+          "check": {
+            "status": "found",
+            "via": "rendered",
+            "sha256": "34cc2b6ca99b83dbbc8e4a2f84f01157721df916152ffb9810192eceb4ec3ecc",
+            "final_url": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions"
+          }
+        },
+        {
+          "url": "https://workspace.google.com/pricing/",
+          "quote": "Annual (Save 16% with 1 year commitment) ... For all users €6.80 • Price is per user/month and does not include tax",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a5d027f18c57ee3731b491c2674298771837868e32d3646fc49c21544a1df676",
+            "final_url": "https://workspace.google.com/pricing/"
+          }
+        }
+      ],
+      "note": "Business Starter, the cheapest paid plan, already includes SAML SSO with a third-party IdP, so the cheapest SSO plan is Business Starter at €6.80/user/month billed annually excl. VAT."
+    }
+  }
+}

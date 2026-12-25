@@ -1,0 +1,446 @@
+{
+  "offering": "element--self-hosted",
+  "vendor": "openai",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "research-2",
+  "answered_at": "2026-12-25T05:38:28Z",
+  "answers": {
+    "dp.telemetry_opt_in": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/",
+          "quote": "The Telemetry service can also be optionally configured to send data to Element automatically. It currently defaults to being disabled.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "7e99e4fab166d08f807d5fa75c3f49b4850faf32e97e3a8420d42fe14e3493f3",
+            "final_url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/telemetry/"
+          }
+        }
+      ],
+      "note": "ESS Pro collects telemetry locally by default and requires opt-in for automatic reporting."
+    },
+    "exit.full_export": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/",
+          "quote": "If you are using the provided Postgres database, build a dump using the command kubectl exec --namespace ess -it sts/ess-postgres -- pg_dumpall -U postgres > dump.sql",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3",
+            "final_url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/"
+          }
+        },
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/",
+          "quote": "If you are storing media in persistent volume, Synapse stores media that should be backed up.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3",
+            "final_url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/"
+          }
+        }
+      ],
+      "note": "Operators can export the server databases as SQL and copy the media files separately, with encrypted content remaining encrypted."
+    },
+    "exit.open_source_licence": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/element-hq/ess-helm",
+          "quote": "Yes, it is fully open source under the AGPLv3 license and does not contain any proprietary or closed parts.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723",
+            "final_url": "https://github.com/element-hq/ess-helm"
+          }
+        },
+        {
+          "url": "https://github.com/element-hq/ess-helm",
+          "quote": "It includes everything in ESS Community plus additional features and services that are tailored to professional environments with more than 100 users up to massive scale in the millions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723",
+            "final_url": "https://github.com/element-hq/ess-helm"
+          }
+        }
+      ],
+      "note": "The AGPL covers the complete Community core, while Pro adds commercial features."
+    },
+    "sec.sso": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Single Sign-On OIDC authentication to support SSO. Community: included",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5",
+            "final_url": "https://element.io/en/pricing"
+          }
+        }
+      ]
+    },
+    "sec.mfa_enforcement": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element.io/en/server-suite/identity-access-management",
+          "quote": "Depending on the provider, advanced security measures like Multi-Factor Authentication (MFA), password policies, or adaptive/risk-based authentication can be enforced.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "1ec19d7228dd48fb8a4d7e54a35e6eb0a95f46d4652e2c457336070f10062166",
+            "final_url": "https://element.io/en/server-suite/identity-access-management"
+          }
+        },
+        {
+          "url": "https://element-hq.github.io/matrix-authentication-service/setup/sso.html",
+          "quote": "If there is only one upstream provider configured and the local password database is disabled",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "a69ac664855c1bb121c410fb32fea0006894bea0eeed9dfd8ae20b7fe0d3bd94",
+            "final_url": "https://element-hq.github.io/matrix-authentication-service/setup/sso.html"
+          }
+        }
+      ],
+      "note": "Admins can disable local passwords and require MFA for everyone through the sole OIDC provider."
+    },
+    "sec.audit_log": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/auditbot/",
+          "quote": "AuditBot is a bot user that is invited into every room, and will write raw events to configured outputs.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f14c42dd772cb50029c025a8ab39b71c74fe7d6fd964db919909c159b9bfa01a",
+            "final_url": "https://docs.element.io/latest/element-server-suite-pro/configuring-components/auditbot/"
+          }
+        },
+        {
+          "url": "https://element-hq.github.io/matrix-authentication-service/reference/request-log.html",
+          "quote": "They are designed to be ingested by log analysis systems, to keep an audit trail and to classify activity such as logins, logouts and token issuance.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9f499faf2298c88652958d0aba31443011082c63edc9e48564e945a18b7285b0",
+            "final_url": "https://element-hq.github.io/matrix-authentication-service/reference/request-log.html"
+          }
+        }
+      ],
+      "note": "Room events and authentication activity are documented, but comprehensive auditing of administrator actions is unclear."
+    },
+    "res.restore": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/",
+          "quote": "The procedure described below explains how to do a full backup of your ESS Pro installation, and how to restore it.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "f2b15154197a93f5501e28e2a805313089f4648ee87cfad7ed192f13166d77f3",
+            "final_url": "https://docs.element.io/latest/element-server-suite-pro/administration/backup-and-restore/"
+          }
+        }
+      ]
+    },
+    "res.active_maintenance": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/element-hq/ess-helm/releases/tag/26.12.4",
+          "quote": "ESS Community Helm Chart 26.12.4 (2026-12-17)",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "66667310e4d14e0208e343f0178a8accfab3ee2b274bc100ae8e5c2865469b54",
+            "final_url": "https://github.com/element-hq/ess-helm/releases/tag/26.12.4"
+          }
+        },
+        {
+          "url": "https://github.com/element-hq/ess-helm/releases/tag/26.12.4",
+          "quote": "Fixes a number of vulnerabilities across server and client components, the highest severity of which is Critical.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "66667310e4d14e0208e343f0178a8accfab3ee2b274bc100ae8e5c2865469b54",
+            "final_url": "https://github.com/element-hq/ess-helm/releases/tag/26.12.4"
+          }
+        }
+      ]
+    },
+    "ai.public_api": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://spec.matrix.org/latest/client-server-api/",
+          "quote": "The client-server API allows clients to send messages, control rooms and synchronise conversation history.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2cb6dec3b1af1757b276091248cb5ba93fbd3f01000097fea87112724e15f9b8",
+            "final_url": "https://spec.matrix.org/latest/client-server-api/"
+          }
+        },
+        {
+          "url": "https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-client-server-api/",
+          "quote": "The Client-Server API allows a user to perform any action they could via a Matrix client programmatically.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "3b12aa59289f519ab1b9b795992c89f6a0aca91a495cdd0193531f42f8b67b9c",
+            "final_url": "https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-client-server-api/"
+          }
+        }
+      ]
+    },
+    "cost.public_pricing": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Element Server Suite Community Open source under AGPL Official FOSS distribution from Element Free of charge frontend and backend",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5",
+            "final_url": "https://element.io/en/pricing"
+          }
+        },
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Talk to an expert Priced per seat/month",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5",
+            "final_url": "https://element.io/en/pricing"
+          }
+        },
+        {
+          "url": "https://element.io/en/pricing",
+          "quote": "Talk to an expert Priced per deployment",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "4e5b7fa6f6314a5d9809dce19bd1f42549391a58f924049985d3f81fb5dbc4c5",
+            "final_url": "https://element.io/en/pricing"
+          }
+        }
+      ],
+      "note": "Community is free, while Enterprise and Sovereign require a quote."
+    },
+    "exit.api_read_access": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-admin-api/",
+          "quote": "The Synapse Admin API allows administration of your homeserver, such as managing users, rooms and media.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "484a8c733c0d42c00d61d47fc9d1c87fcceeab9d3da57e888b6bcac0151d1d19",
+            "final_url": "https://docs.element.io/latest/element-support/advanced-administration/getting-started-using-the-admin-api/"
+          }
+        },
+        {
+          "url": "https://element-hq.github.io/synapse/latest/admin_api/rooms.html",
+          "quote": "The Room Messages admin API allows server admins to get all messages sent to a room in a given timeframe.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6890f1d5e8d205852c1a5ca0f5effdbb2c30eae8620126cf1734bd4f451dfc2b",
+            "final_url": "https://element-hq.github.io/synapse/latest/admin_api/rooms.html"
+          }
+        },
+        {
+          "url": "https://element-hq.github.io/synapse/latest/admin_api/rooms.html",
+          "quote": "The Room Members admin API allows server admins to get a list of all members of a room.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "6890f1d5e8d205852c1a5ca0f5effdbb2c30eae8620126cf1734bd4f451dfc2b",
+            "final_url": "https://element-hq.github.io/synapse/latest/admin_api/rooms.html"
+          }
+        }
+      ],
+      "note": "The API exposes stored events, and reading encrypted content requires the corresponding keys."
+    },
+    "sec.role_permissions": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://docs.element.io/latest/element-support/matrix-rooms/managing-a-room-room-settings/",
+          "quote": "The default power levels for the admin and moderator roles are 100 and 50 respectively, however you can specify any custom power level for specific actions.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "b25eecc0919ac0b492ce6d42637ea2a672a04578db86cb9ceefea9f361b4cbcc",
+            "final_url": "https://docs.element.io/latest/element-support/matrix-rooms/managing-a-room-room-settings/"
+          }
+        }
+      ]
+    },
+    "sec.vulnerability_disclosure": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://element.io/en/security/security-disclosure-policy",
+          "quote": "If you have found a security vulnerability in one of the projects from Element, we ask that you disclose it responsibly by emailing",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "ce569b9d54e36958b5bebed041c6378f542141a7f78e350719e28cba3c75c9f0",
+            "final_url": "https://element.io/en/security/security-disclosure-policy"
+          }
+        }
+      ]
+    },
+    "ai.webhooks": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://spec.matrix.org/latest/application-service-api/",
+          "quote": "All events sent in a room with an ID which matches one of the namespaces will be sent to the AS.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "2eadd448fd7422031aec4e15db44d0db6d718034c5c333c3a8c8ffb545259b09",
+            "final_url": "https://spec.matrix.org/latest/application-service-api/"
+          }
+        }
+      ],
+      "note": "Matrix application services subscribe to events by room, alias or user namespace."
+    },
+    "ai.official_mcp_server": {
+      "value": "unknown",
+      "evidence": [],
+      "note": "I found community MCP servers but could not verify an official Element release or preview."
+    },
+    "ai.scoped_access": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://element-hq.github.io/matrix-authentication-service/reference/scopes.html",
+          "quote": "This scope grants access to the full Matrix client-server API.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "c878a42ec968ebc019ef43ad7acb2859b60207ee6307450344375ef3306c10fc",
+            "final_url": "https://element-hq.github.io/matrix-authentication-service/reference/scopes.html"
+          }
+        }
+      ],
+      "note": "The client scope grants the user's full Matrix API rights, with separate scopes for administration."
+    },
+    "ai.api_actions_audited": {
+      "value": "partial",
+      "evidence": [
+        {
+          "url": "https://element-hq.github.io/synapse/latest/usage/administration/request_log.html",
+          "quote": "HTTP request logs are written by synapse",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9923a49a086c720e09f5d5499c03b2603f71d2841b34b5297d8426db2c87dd0f",
+            "final_url": "https://element-hq.github.io/synapse/latest/usage/administration/request_log.html"
+          }
+        },
+        {
+          "url": "https://element-hq.github.io/synapse/latest/usage/administration/request_log.html",
+          "quote": "Federated Server or Local User making request (blank if unauthenticated or not supplied).",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "9923a49a086c720e09f5d5499c03b2603f71d2841b34b5297d8426db2c87dd0f",
+            "final_url": "https://element-hq.github.io/synapse/latest/usage/administration/request_log.html"
+          }
+        }
+      ],
+      "note": "Synapse logs requests by user or server without a documented token identifier."
+    },
+    "cost.free_option": {
+      "value": "yes",
+      "evidence": [
+        {
+          "url": "https://github.com/element-hq/ess-helm",
+          "quote": "It is freely available under the AGPLv3 license and tailored to small-/mid-scale, non-commercial community use cases with up to 100 users.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723",
+            "final_url": "https://github.com/element-hq/ess-helm"
+          }
+        }
+      ]
+    },
+    "info.hq_country": {
+      "value": "GB",
+      "evidence": [
+        {
+          "url": "https://element.io/en/about",
+          "quote": "Element is headquartered in the UK and led by Matthew Hodgson, CEO.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "56a2eea469d035eb201e73eacde818f1c80993a2617b2ab9691fbfa501d069c6",
+            "final_url": "https://element.io/en/about"
+          }
+        }
+      ]
+    },
+    "info.ultimate_parent": {
+      "value": "none",
+      "evidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/10873661/persons-with-significant-control",
+          "quote": "The company knows or has reasonable cause to believe that there is no registrable person or registrable relevant legal entity in relation to the company",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "22fa1d50ffd9303e028f3fcab87ab63f9ac6dba76c6ac37232f7b7cfe8729ce0",
+            "final_url": "https://find-and-update.company-information.service.gov.uk/company/10873661/persons-with-significant-control"
+          }
+        }
+      ],
+      "note": "Element Creations Limited has an active Companies House statement declaring no registrable controlling entity."
+    },
+    "info.licence": {
+      "value": "AGPL-3.0-only",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/element-hq/ess-helm/main/charts/matrix-stack/Chart.yaml",
+          "quote": "Copyright 2025-2026 Element Creations Ltd # # SPDX-License-Identifier: AGPL-3.0-only",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "190d6a47945620f8e1b607fddec47df1faffee34f036c4e0e0016f6e55c664f3",
+            "final_url": "https://raw.githubusercontent.com/element-hq/ess-helm/main/charts/matrix-stack/Chart.yaml"
+          }
+        },
+        {
+          "url": "https://github.com/element-hq/ess-helm",
+          "quote": "Yes, it is fully open source under the AGPLv3 license and does not contain any proprietary or closed parts.",
+          "check": {
+            "status": "found",
+            "via": "plain",
+            "sha256": "fd9e53dac219b494896e6bf9d2927fd6a4c33bff76c535716b00e9b2c8027723",
+            "final_url": "https://github.com/element-hq/ess-helm"
+          }
+        }
+      ],
+      "note": "This identifier applies to ESS Community."
+    }
+  }
+}
